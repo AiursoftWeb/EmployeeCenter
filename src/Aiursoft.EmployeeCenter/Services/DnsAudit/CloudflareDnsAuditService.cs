@@ -188,6 +188,7 @@ public sealed class CloudflareDnsAuditService(
                 Scheme: ServiceAvailabilityEvaluator.GetHttpScheme(service.Protocols)!))
             .ToList();
         var results = new ConcurrentDictionary<int, ServiceAvailabilityResult>();
+        var targetIpGate = new TargetIpConcurrencyGate();
 
         await Parallel.ForEachAsync(
             candidates,
@@ -222,8 +223,7 @@ public sealed class CloudflareDnsAuditService(
                             request.Options.Set(ServiceAvailabilityDiagnostics.RequestKey, diagnostics);
                             request.Headers.UserAgent.ParseAdd("Aiursoft-EmployeeCenter-ServiceAudit/1.0");
                             request.Headers.Accept.ParseAdd("text/html,application/json;q=0.9,*/*;q=0.1");
-                            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(attemptToken);
-                            timeout.CancelAfter(TimeSpan.FromSeconds(10));
+                            var deadlineExceeded = false;
                             ServiceAvailabilityResult Complete(ServiceAvailabilityResult probeResult, Exception? error = null)
                             {
                                 var details = diagnostics.Describe(probeResult.Details, error);
@@ -238,26 +238,54 @@ public sealed class CloudflareDnsAuditService(
                                 // DNS errors remain failures and use the same retries.
                                 published = null;
                                 var dnsTimer = Stopwatch.StartNew();
-                                var addresses = await new PublicDnsResolver(httpClientFactory)
-                                    .ResolveAsync(domain, family, timeout.Token);
+                                IReadOnlyList<IPAddress> addresses;
+                                using (var dnsTimeout = CancellationTokenSource.CreateLinkedTokenSource(attemptToken))
+                                {
+                                    dnsTimeout.CancelAfter(TimeSpan.FromSeconds(10));
+                                    try
+                                    {
+                                        addresses = await new PublicDnsResolver(httpClientFactory)
+                                            .ResolveAsync(domain, family, dnsTimeout.Token);
+                                    }
+                                    catch (OperationCanceledException) when (dnsTimeout.IsCancellationRequested && !attemptToken.IsCancellationRequested)
+                                    {
+                                        deadlineExceeded = true;
+                                        throw;
+                                    }
+                                }
                                 diagnostics.Resolved(addresses, dnsTimer.Elapsed);
                                 published = addresses.Count > 0;
                                 if (published == false)
                                     return Complete(new ServiceAvailabilityResult(true, null, "Not published in public DNS."));
 
-                                using var response = await client.SendAsync(
-                                    request,
-                                    HttpCompletionOption.ResponseHeadersRead,
-                                    timeout.Token);
-                                diagnostics.ReceivedHeaders();
-                                return Complete(ServiceAvailabilityEvaluator.Evaluate(response.StatusCode));
+                                // Serialize probes hitting the same public IP so concurrent checks do not
+                                // trip origin or high-defense rate limits; start the HTTP deadline inside the gate.
+                                return await targetIpGate.RunAsync(addresses[0], async gateToken =>
+                                {
+                                    using var requestTimeout = CancellationTokenSource.CreateLinkedTokenSource(gateToken);
+                                    requestTimeout.CancelAfter(TimeSpan.FromSeconds(10));
+                                    try
+                                    {
+                                        using var response = await client.SendAsync(
+                                            request,
+                                            HttpCompletionOption.ResponseHeadersRead,
+                                            requestTimeout.Token);
+                                        diagnostics.ReceivedHeaders();
+                                        return Complete(ServiceAvailabilityEvaluator.Evaluate(response.StatusCode));
+                                    }
+                                    catch (OperationCanceledException) when (requestTimeout.IsCancellationRequested && !gateToken.IsCancellationRequested)
+                                    {
+                                        deadlineExceeded = true;
+                                        throw;
+                                    }
+                                }, attemptToken);
                             }
                             catch (OperationCanceledException ex) when (!attemptToken.IsCancellationRequested)
                             {
                                 return Complete(new ServiceAvailabilityResult(
                                     false,
                                     null,
-                                    timeout.IsCancellationRequested
+                                    deadlineExceeded
                                         ? "Request deadline exceeded (10s)."
                                         : "HTTP client timeout."), ex);
                             }
@@ -305,7 +333,7 @@ public sealed class CloudflareDnsAuditService(
         CancellationToken cancellationToken)
     {
         var results = new ConcurrentDictionary<string, DomainAliasRedirectResult>(StringComparer.OrdinalIgnoreCase);
-        var client = httpClientFactory.CreateClient("DnsAliasAudit");
+        var targetIpGate = new TargetIpConcurrencyGate();
 
         await Parallel.ForEachAsync(
             aliases.Where(alias => alias.Type == DomainAliasType.HttpRedirect),
@@ -324,40 +352,171 @@ public sealed class CloudflareDnsAuditService(
                 }
 
                 var sourceUri = new UriBuilder(Uri.UriSchemeHttps, domain) { Path = "/" }.Uri;
-                using var request = new HttpRequestMessage(HttpMethod.Get, sourceUri);
-                request.Headers.UserAgent.ParseAdd("Aiursoft-EmployeeCenter-DnsAliasAudit/1.0");
-                request.Headers.Accept.ParseAdd("text/html,application/xhtml+xml;q=0.9,*/*;q=0.1");
-                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-                timeout.CancelAfter(TimeSpan.FromSeconds(10));
-                try
+                var resolver = new PublicDnsResolver(httpClientFactory);
+
+                async Task<(bool Completed, IReadOnlyList<IPAddress> Addresses, TimeSpan Elapsed)> DiscoverFamilyAsync(AddressFamily family)
                 {
-                    using var response = await client.SendAsync(
-                        request,
-                        HttpCompletionOption.ResponseHeadersRead,
-                        timeout.Token);
-                    results[domain] = DomainAliasRedirectEvaluator.Evaluate(
-                        sourceUri,
-                        alias.TargetUrl ?? string.Empty,
-                        response.StatusCode,
-                        response.Headers.Location);
+                    var timer = Stopwatch.StartNew();
+                    using var dnsTimeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+                    dnsTimeout.CancelAfter(TimeSpan.FromSeconds(10));
+                    try
+                    {
+                        var addresses = await resolver.ResolveAsync(domain, family, dnsTimeout.Token);
+                        return (true, addresses, timer.Elapsed);
+                    }
+                    catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException && !token.IsCancellationRequested)
+                    {
+                        return (false, [], timer.Elapsed);
+                    }
                 }
-                catch (OperationCanceledException ex) when (!token.IsCancellationRequested)
+
+                var discovered = await Task.WhenAll(
+                    DiscoverFamilyAsync(AddressFamily.InterNetwork),
+                    DiscoverFamilyAsync(AddressFamily.InterNetworkV6));
+                var ipv4Discovery = discovered[0];
+                var ipv6Discovery = discovered[1];
+
+                var ipv4Possible = !ipv4Discovery.Completed || ipv4Discovery.Addresses.Count > 0;
+                var ipv6Possible = !ipv6Discovery.Completed || ipv6Discovery.Addresses.Count > 0;
+                var attemptFamilies = DomainAliasRedirectRetryPolicy.SelectAttemptFamilies(ipv4Possible, ipv6Possible);
+                if (attemptFamilies.Count == 0)
                 {
-                    logger.LogWarning(ex, "Domain alias HTTP audit for '{Domain}' timed out", domain);
                     results[domain] = new DomainAliasRedirectResult(
                         false,
                         null,
                         null,
-                        "The alias could not be verified because its HTTPS request timed out after 10 seconds.");
+                        $"Public DNS returned no public IPv4 or IPv6 address for '{domain}'.");
+                    return;
                 }
-                catch (HttpRequestException ex)
+
+                var usedInitialIpv4 = false;
+                var usedInitialIpv6 = false;
+                var result = await DomainAliasRedirectRetryPolicy.ExecuteAsync(
+                    attemptFamilies,
+                    async (family, attempt, attemptToken) =>
+                    {
+                        var clientName = family == AddressFamily.InterNetwork
+                            ? "DnsAliasAuditIPv4"
+                            : "DnsAliasAuditIPv6";
+                        var client = httpClientFactory.CreateClient(clientName);
+                        var diagnostics = new ServiceAvailabilityDiagnostics();
+                        var deadlineExceeded = false;
+
+                        DomainAliasRedirectResult Complete(DomainAliasRedirectResult probeResult, Exception? error = null)
+                        {
+                            var details = diagnostics.Describe(probeResult.Details, error);
+                            logger.Log(probeResult.IsMatch ? LogLevel.Information : LogLevel.Warning,
+                                "Domain alias probe {Domain} {AddressFamily} attempt {Attempt}/{MaxAttempts}: {Details}",
+                                domain, family, attempt, attemptFamilies.Count, details);
+                            return probeResult with { Details = details };
+                        }
+
+                        try
+                        {
+                            IReadOnlyList<IPAddress> addresses;
+                            TimeSpan dnsElapsed;
+                            if (family == AddressFamily.InterNetwork && !usedInitialIpv4 && ipv4Discovery.Completed && ipv4Discovery.Addresses.Count > 0)
+                            {
+                                usedInitialIpv4 = true;
+                                addresses = ipv4Discovery.Addresses;
+                                dnsElapsed = ipv4Discovery.Elapsed;
+                            }
+                            else if (family == AddressFamily.InterNetworkV6 && !usedInitialIpv6 && ipv6Discovery.Completed && ipv6Discovery.Addresses.Count > 0)
+                            {
+                                usedInitialIpv6 = true;
+                                addresses = ipv6Discovery.Addresses;
+                                dnsElapsed = ipv6Discovery.Elapsed;
+                            }
+                            else
+                            {
+                                var dnsTimer = Stopwatch.StartNew();
+                                using var dnsTimeout = CancellationTokenSource.CreateLinkedTokenSource(attemptToken);
+                                dnsTimeout.CancelAfter(TimeSpan.FromSeconds(10));
+                                try
+                                {
+                                    addresses = await resolver.ResolveAsync(domain, family, dnsTimeout.Token);
+                                }
+                                catch (OperationCanceledException) when (dnsTimeout.IsCancellationRequested && !attemptToken.IsCancellationRequested)
+                                {
+                                    deadlineExceeded = true;
+                                    throw;
+                                }
+                                dnsElapsed = dnsTimer.Elapsed;
+                            }
+
+                            diagnostics.Resolved(addresses, dnsElapsed);
+                            if (addresses.Count == 0)
+                            {
+                                return Complete(new DomainAliasRedirectResult(
+                                    false,
+                                    null,
+                                    null,
+                                    $"Public DNS returned no public {DomainAliasRedirectRetryPolicy.FormatFamily(family)} address for '{domain}'."));
+                            }
+
+                            return await targetIpGate.RunAsync(addresses[0], async gateToken =>
+                            {
+                                using var request = new HttpRequestMessage(HttpMethod.Get, sourceUri);
+                                request.Options.Set(ServiceAvailabilityDiagnostics.RequestKey, diagnostics);
+                                request.Headers.UserAgent.ParseAdd("Aiursoft-EmployeeCenter-DnsAliasAudit/1.0");
+                                request.Headers.Accept.ParseAdd("text/html,application/xhtml+xml;q=0.9,*/*;q=0.1");
+                                using var requestTimeout = CancellationTokenSource.CreateLinkedTokenSource(gateToken);
+                                requestTimeout.CancelAfter(TimeSpan.FromSeconds(10));
+                                try
+                                {
+                                    using var response = await client.SendAsync(
+                                        request,
+                                        HttpCompletionOption.ResponseHeadersRead,
+                                        requestTimeout.Token);
+                                    diagnostics.ReceivedHeaders();
+                                    return Complete(DomainAliasRedirectEvaluator.Evaluate(
+                                        sourceUri,
+                                        alias.TargetUrl ?? string.Empty,
+                                        response.StatusCode,
+                                        response.Headers.Location));
+                                }
+                                catch (OperationCanceledException) when (requestTimeout.IsCancellationRequested && !gateToken.IsCancellationRequested)
+                                {
+                                    deadlineExceeded = true;
+                                    throw;
+                                }
+                            }, attemptToken);
+                        }
+                        catch (OperationCanceledException ex) when (!attemptToken.IsCancellationRequested)
+                        {
+                            return Complete(new DomainAliasRedirectResult(
+                                false,
+                                null,
+                                null,
+                                deadlineExceeded
+                                    ? "The alias HTTPS request timed out after 10 seconds."
+                                    : "HTTP client timeout."), ex);
+                        }
+                        catch (HttpRequestException ex)
+                        {
+                            attemptToken.ThrowIfCancellationRequested();
+                            return Complete(new DomainAliasRedirectResult(
+                                false,
+                                null,
+                                null,
+                                "The alias HTTPS request failed."), ex);
+                        }
+                    },
+                    async (failedAttempt, delayToken) =>
+                    {
+                        var jitter = TimeSpan.FromMilliseconds(Math.Abs(alias.Id % 5) * 150);
+                        var backoff = failedAttempt == 1 ? TimeSpan.FromSeconds(1) : TimeSpan.FromSeconds(3);
+                        await Task.Delay(backoff + jitter, delayToken);
+                    },
+                    token);
+
+                results[domain] = result;
+                if (!result.IsMatch)
                 {
-                    logger.LogWarning(ex, "Domain alias HTTP audit for '{Domain}' failed", domain);
-                    results[domain] = new DomainAliasRedirectResult(
-                        false,
-                        null,
-                        null,
-                        $"The alias HTTPS request failed: {ex.Message}");
+                    logger.LogWarning(
+                        "Domain alias HTTP audit for '{Domain}' failed: {Details}",
+                        domain,
+                        result.Details);
                 }
             });
 

@@ -439,6 +439,234 @@ public class DnsAuditControllerTests : TestBase
         }
     }
 
+    [TestMethod]
+    public async Task DomainAliasAuditFallsBackToIpv6WhenIpv4TlsResetsAndRetainsNoIssue()
+    {
+        using var scope = Server!.Services.CreateScope();
+        var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+        await settings.UpdateSettingAsync(SettingsMap.CloudflareApiToken, "synthetic-audit-token");
+        await settings.UpdateSettingAsync(SettingsMap.ServiceAuditScope, "{}");
+        await using var db = new InMemoryContext(new DbContextOptionsBuilder<InMemoryContext>()
+            .UseInMemoryDatabase($"alias-fallback-{Guid.NewGuid():N}").Options);
+        var targetService = new Service { PrimaryDomain = "www.aiursoft.com", Protocols = "HTTPS", IsAvailabilityAuditEnabled = false };
+        db.Services.Add(targetService);
+        db.DomainAliases.Add(new DomainAlias
+        {
+            Id = 1,
+            Domain = "www.aiursoft.cn",
+            TargetService = targetService,
+            Type = DomainAliasType.HttpRedirect,
+            TargetUrl = "https://www.aiursoft.com/"
+        });
+        await db.SaveChangesAsync();
+
+        var logs = new ProbeLogger();
+        var factory = new AliasProbeHttpFactory(
+            ipv4Action: request =>
+            {
+                request.Options.TryGetValue(ServiceAvailabilityDiagnostics.RequestKey, out var diagnostics);
+                diagnostics!.Connected(new IPEndPoint(IPAddress.Parse("110.42.41.114"), 443), null, TimeSpan.FromMilliseconds(15));
+                throw new HttpRequestException(HttpRequestError.SecureConnectionError, "TLS reset",
+                    new System.Net.Sockets.SocketException((int)System.Net.Sockets.SocketError.ConnectionReset));
+            },
+            ipv6Action: _ =>
+            {
+                var response = new HttpResponseMessage(HttpStatusCode.Found);
+                response.Headers.Location = new Uri("https://www.aiursoft.com/");
+                return response;
+            });
+        var audit = new CloudflareDnsAuditService(db, settings, factory, logs);
+
+        var report = await audit.AuditAsync();
+
+        Assert.IsFalse(report.Issues.Any(issue => issue.Type == DnsAuditIssueType.DomainAliasRedirectMismatch));
+        Assert.AreEqual(1, factory.Attempts.GetValueOrDefault("DnsAliasAuditIPv4"));
+        Assert.AreEqual(1, factory.Attempts.GetValueOrDefault("DnsAliasAuditIPv6"));
+        Assert.IsTrue(logs.Events.Any(entry => entry.Contains("InterNetwork attempt 1/3", StringComparison.Ordinal) &&
+                                               entry.Contains("ConnectionReset", StringComparison.Ordinal)));
+        Assert.IsTrue(logs.Events.Any(entry => entry.Contains("InterNetworkV6 attempt 2/3", StringComparison.Ordinal) &&
+                                               entry.Contains("HTTP 302", StringComparison.Ordinal)));
+    }
+
+    [TestMethod]
+    public async Task DomainAliasAuditSerializesConcurrentAliasesSharingSameTargetIp()
+    {
+        using var scope = Server!.Services.CreateScope();
+        var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+        await settings.UpdateSettingAsync(SettingsMap.CloudflareApiToken, "synthetic-audit-token");
+        await settings.UpdateSettingAsync(SettingsMap.ServiceAuditScope, "{}");
+        await using var db = new InMemoryContext(new DbContextOptionsBuilder<InMemoryContext>()
+            .UseInMemoryDatabase($"alias-concurrency-{Guid.NewGuid():N}").Options);
+        var targetService = new Service { PrimaryDomain = "www.aiursoft.com", Protocols = "HTTPS", IsAvailabilityAuditEnabled = false };
+        db.Services.Add(targetService);
+        db.DomainAliases.AddRange(
+            new DomainAlias { Id = 1, Domain = "aiursoft.cn", TargetService = targetService, Type = DomainAliasType.HttpRedirect, TargetUrl = "https://www.aiursoft.com/" },
+            new DomainAlias { Id = 2, Domain = "www.aiursoft.cn", TargetService = targetService, Type = DomainAliasType.HttpRedirect, TargetUrl = "https://www.aiursoft.com/" },
+            new DomainAlias { Id = 3, Domain = "docs.aiursoft.cn", TargetService = targetService, Type = DomainAliasType.HttpRedirect, TargetUrl = "https://www.aiursoft.com/" });
+        await db.SaveChangesAsync();
+
+        var factory = new AliasProbeHttpFactory(
+            ipv4Action: _ =>
+            {
+                Thread.Sleep(50);
+                var response = new HttpResponseMessage(HttpStatusCode.Found);
+                response.Headers.Location = new Uri("https://www.aiursoft.com/");
+                return response;
+            },
+            ipv6Action: _ => new HttpResponseMessage(HttpStatusCode.Found) { Headers = { Location = new Uri("https://www.aiursoft.com/") } });
+        var audit = new CloudflareDnsAuditService(db, settings, factory, NullLogger<CloudflareDnsAuditService>.Instance);
+
+        var report = await audit.AuditAsync();
+
+        Assert.IsFalse(report.Issues.Any(issue => issue.Type == DnsAuditIssueType.DomainAliasRedirectMismatch));
+        Assert.AreEqual(3, factory.Attempts.GetValueOrDefault("DnsAliasAuditIPv4"));
+        Assert.AreEqual(1, factory.PeakIpv4Concurrency);
+    }
+
+    [TestMethod]
+    public async Task DomainAliasAuditFailsFastOnWrongRedirectWithoutFallbackToIpv6()
+    {
+        using var scope = Server!.Services.CreateScope();
+        var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+        await settings.UpdateSettingAsync(SettingsMap.CloudflareApiToken, "synthetic-audit-token");
+        await settings.UpdateSettingAsync(SettingsMap.ServiceAuditScope, "{}");
+        await using var db = new InMemoryContext(new DbContextOptionsBuilder<InMemoryContext>()
+            .UseInMemoryDatabase($"alias-wrong-target-{Guid.NewGuid():N}").Options);
+        var targetService = new Service { PrimaryDomain = "www.aiursoft.com", Protocols = "HTTPS", IsAvailabilityAuditEnabled = false };
+        db.Services.Add(targetService);
+        db.DomainAliases.Add(new DomainAlias
+        {
+            Id = 1,
+            Domain = "www.aiursoft.cn",
+            TargetService = targetService,
+            Type = DomainAliasType.HttpRedirect,
+            TargetUrl = "https://www.aiursoft.com/"
+        });
+        await db.SaveChangesAsync();
+
+        var factory = new AliasProbeHttpFactory(
+            ipv4Action: _ => new HttpResponseMessage(HttpStatusCode.Found) { Headers = { Location = new Uri("https://wrong.example.com/") } },
+            ipv6Action: _ => new HttpResponseMessage(HttpStatusCode.Found) { Headers = { Location = new Uri("https://www.aiursoft.com/") } });
+        var audit = new CloudflareDnsAuditService(db, settings, factory, NullLogger<CloudflareDnsAuditService>.Instance);
+
+        var report = await audit.AuditAsync();
+
+        var issue = report.Issues.Single(item => item.Type == DnsAuditIssueType.DomainAliasRedirectMismatch);
+        Assert.Contains("wrong.example.com", issue.Details);
+        Assert.AreEqual(1, factory.Attempts.GetValueOrDefault("DnsAliasAuditIPv4"));
+        Assert.AreEqual(0, factory.Attempts.GetValueOrDefault("DnsAliasAuditIPv6"));
+    }
+
+    [TestMethod]
+    public async Task DomainAliasAuditReportsAllAttemptDiagnosticsWithinStorageBudgetWhenAllAttemptsFail()
+    {
+        using var scope = Server!.Services.CreateScope();
+        var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+        await settings.UpdateSettingAsync(SettingsMap.CloudflareApiToken, "synthetic-audit-token");
+        await settings.UpdateSettingAsync(SettingsMap.ServiceAuditScope, "{}");
+        await using var db = new InMemoryContext(new DbContextOptionsBuilder<InMemoryContext>()
+            .UseInMemoryDatabase($"alias-all-fail-{Guid.NewGuid():N}").Options);
+        var targetService = new Service { PrimaryDomain = "www.aiursoft.com", Protocols = "HTTPS", IsAvailabilityAuditEnabled = false };
+        db.Services.Add(targetService);
+        db.DomainAliases.Add(new DomainAlias
+        {
+            Id = 1,
+            Domain = "www.aiursoft.cn",
+            TargetService = targetService,
+            Type = DomainAliasType.HttpRedirect,
+            TargetUrl = "https://www.aiursoft.com/"
+        });
+        await db.SaveChangesAsync();
+
+        HttpResponseMessage ThrowReset(HttpRequestMessage request, string ip)
+        {
+            request.Options.TryGetValue(ServiceAvailabilityDiagnostics.RequestKey, out var diagnostics);
+            diagnostics!.Connected(new IPEndPoint(IPAddress.Parse(ip), 443), null, TimeSpan.FromMilliseconds(10));
+            throw new HttpRequestException(HttpRequestError.SecureConnectionError, "TLS reset",
+                new System.Net.Sockets.SocketException((int)System.Net.Sockets.SocketError.ConnectionReset));
+        }
+
+        var factory = new AliasProbeHttpFactory(
+            ipv4Action: request => ThrowReset(request, "110.42.41.114"),
+            ipv6Action: request => ThrowReset(request, "240e:f7:a020:203::9:318"));
+        var audit = new CloudflareDnsAuditService(db, settings, factory, NullLogger<CloudflareDnsAuditService>.Instance);
+
+        var report = await audit.AuditAsync();
+
+        var issue = report.Issues.Single(item => item.Type == DnsAuditIssueType.DomainAliasRedirectMismatch);
+        Assert.AreEqual(2, factory.Attempts.GetValueOrDefault("DnsAliasAuditIPv4"));
+        Assert.AreEqual(1, factory.Attempts.GetValueOrDefault("DnsAliasAuditIPv6"));
+        Assert.Contains("Attempt 1 (IPv4):", issue.Details);
+        Assert.Contains("Attempt 2 (IPv6):", issue.Details);
+        Assert.Contains("Attempt 3 (IPv4):", issue.Details);
+        Assert.Contains("ConnectionReset", issue.Details);
+        Assert.IsTrue(issue.Details.Length <= 2000);
+    }
+
+    private sealed class AliasProbeHttpFactory(
+        Func<HttpRequestMessage, HttpResponseMessage> ipv4Action,
+        Func<HttpRequestMessage, HttpResponseMessage> ipv6Action) : IHttpClientFactory
+    {
+        private int _currentIpv4;
+        private int _peakIpv4;
+        public int PeakIpv4Concurrency => Volatile.Read(ref _peakIpv4);
+        public System.Collections.Concurrent.ConcurrentDictionary<string, int> Attempts { get; } = new();
+
+        public void RecordIpv4Enter()
+        {
+            var current = Interlocked.Increment(ref _currentIpv4);
+            while (true)
+            {
+                var snapshot = Volatile.Read(ref _peakIpv4);
+                if (current <= snapshot || Interlocked.CompareExchange(ref _peakIpv4, current, snapshot) == snapshot)
+                    break;
+            }
+        }
+
+        public void RecordIpv4Exit() => Interlocked.Decrement(ref _currentIpv4);
+
+        public HttpClient CreateClient(string name) => name switch
+        {
+            "DnsAliasAuditIPv4" => new HttpClient(new AliasFamilyHandler(this, name, ipv4Action, trackIpv4: true)),
+            "DnsAliasAuditIPv6" => new HttpClient(new AliasFamilyHandler(this, name, ipv6Action, trackIpv4: false)),
+            "PublicDnsResolver" => new HttpClient(new AliasDnsHandler()),
+            _ => new AuditHttpFactory(true).CreateClient(name)
+        };
+    }
+
+    private sealed class AliasDnsHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var ipv6 = request.RequestUri!.Query.EndsWith("type=28", StringComparison.Ordinal);
+            var body = ipv6
+                ? """{"Status":0,"Answer":[{"type":28,"data":"240e:f7:a020:203::9:318"}]}"""
+                : """{"Status":0,"Answer":[{"type":1,"data":"110.42.41.114"}]}""";
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
+        }
+    }
+
+    private sealed class AliasFamilyHandler(
+        AliasProbeHttpFactory factory,
+        string clientName,
+        Func<HttpRequestMessage, HttpResponseMessage> responder,
+        bool trackIpv4) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            factory.Attempts.AddOrUpdate(clientName, 1, (_, count) => count + 1);
+            if (trackIpv4) factory.RecordIpv4Enter();
+            try
+            {
+                return Task.FromResult(responder(request));
+            }
+            finally
+            {
+                if (trackIpv4) factory.RecordIpv4Exit();
+            }
+        }
+    }
+
     private sealed class ProbeLogger : ILogger<CloudflareDnsAuditService>
     {
         public System.Collections.Concurrent.ConcurrentQueue<string> Events { get; } = new();

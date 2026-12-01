@@ -117,6 +117,12 @@ public class Startup : IWebStartup
         services.AddSingleton<Services.DnsAudit.PublicDnsResolver>();
         services.AddHttpClient("DnsAliasAudit")
             .ConfigurePrimaryHttpMessageHandler(serviceProvider => CreatePublicAuditHandler(serviceProvider));
+        services.AddHttpClient("DnsAliasAuditIPv4")
+            .ConfigurePrimaryHttpMessageHandler(serviceProvider =>
+                CreatePublicAuditHandler(serviceProvider, System.Net.Sockets.AddressFamily.InterNetwork));
+        services.AddHttpClient("DnsAliasAuditIPv6")
+            .ConfigurePrimaryHttpMessageHandler(serviceProvider =>
+                CreatePublicAuditHandler(serviceProvider, System.Net.Sockets.AddressFamily.InterNetworkV6));
         services.AddHttpClient("ServiceAvailabilityAuditIPv4")
             .ConfigurePrimaryHttpMessageHandler(serviceProvider =>
                 CreatePublicAuditHandler(serviceProvider, System.Net.Sockets.AddressFamily.InterNetwork));
