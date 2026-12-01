@@ -527,6 +527,464 @@ public sealed class EmployeeCenterApiClient(
             headers: await AuthorizationHeadersAsync(cancellationToken));
     }
 
+    // ---- Users, Reporting Line & Promotions ----
+
+    public async Task<SearchUsersResponse> SearchUsersAsync(
+        string? query = null,
+        int page = 1,
+        int pageSize = 20,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<SearchUsersResponse>(
+            Endpoint("/api/v1/users/search", new { query, page, pageSize }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<ListUsersResponse> ListUsersAsync(
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ListUsersResponse>(
+            Endpoint("/api/v1/users"),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<UserDetailResponse> GetUserAsync(
+        string id,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return await http.Get<UserDetailResponse>(
+            Endpoint($"/api/v1/users/{Uri.EscapeDataString(id.Trim())}"),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<UserDetailResponse> CreateUserAsync(
+        CreateUserRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Post<UserDetailResponse>(
+            Endpoint("/api/v1/users"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<UserDetailResponse> UpdateUserAsync(
+        string id,
+        UpdateUserRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Put<UserDetailResponse>(
+            Endpoint($"/api/v1/users/{Uri.EscapeDataString(id.Trim())}"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<UserDetailResponse> UpdateUserRolesAsync(
+        string id,
+        IEnumerable<string> roles,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        ArgumentNullException.ThrowIfNull(roles);
+        return await http.Put<UserDetailResponse>(
+            Endpoint($"/api/v1/users/{Uri.EscapeDataString(id.Trim())}/roles"),
+            new AiurApiPayload(new UpdateUserRolesRequest { Roles = roles.ToList() }),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<AiurResponse> DeleteUserAsync(
+        string id,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return await http.Http<AiurResponse>(
+            Endpoint($"/api/v1/users/{Uri.EscapeDataString(id.Trim())}"),
+            new AiurApiPayload(new { }),
+            HttpMethod.Delete,
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<UserDetailResponse> UpdateMyProfileAsync(
+        UpdateMyProfileRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Put<UserDetailResponse>(
+            Endpoint("/api/v1/users/me/profile"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<ReportLineResponse> GetReportLineAsync(
+        string? userId = null,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ReportLineResponse>(
+            Endpoint("/api/v1/users/report-line", new { userId }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<ListPromotionsResponse> ListPromotionsAsync(
+        int take = 100,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ListPromotionsResponse>(
+            Endpoint("/api/v1/users/promotions", new { take }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<PromotionResponse> CreatePromotionAsync(
+        CreatePromotionRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Post<PromotionResponse>(
+            Endpoint("/api/v1/users/promotions"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    // ---- Roles & Permissions ----
+
+    public async Task<ListRolesResponse> ListRolesAsync(
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ListRolesResponse>(
+            Endpoint("/api/v1/roles"),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<RoleResponse> GetRoleAsync(
+        string id,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return await http.Get<RoleResponse>(
+            Endpoint($"/api/v1/roles/{Uri.EscapeDataString(id.Trim())}"),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<RoleResponse> CreateRoleAsync(
+        SaveRoleRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Post<RoleResponse>(
+            Endpoint("/api/v1/roles"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<RoleResponse> UpdateRoleAsync(
+        string id,
+        SaveRoleRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Put<RoleResponse>(
+            Endpoint($"/api/v1/roles/{Uri.EscapeDataString(id.Trim())}"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<AiurResponse> DeleteRoleAsync(
+        string id,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        return await http.Http<AiurResponse>(
+            Endpoint($"/api/v1/roles/{Uri.EscapeDataString(id.Trim())}"),
+            new AiurApiPayload(new { }),
+            HttpMethod.Delete,
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<ListPermissionsResponse> ListPermissionsAsync(
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ListPermissionsResponse>(
+            Endpoint("/api/v1/roles/permissions"),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    // ---- Leaves ----
+
+    public async Task<MyLeavesResponse> GetMyLeavesAsync(
+        int? year = null,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<MyLeavesResponse>(
+            Endpoint("/api/v1/leaves/mine", new { year }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<LeaveApplicationResponse> ApplyLeaveAsync(
+        ApplyLeaveRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Post<LeaveApplicationResponse>(
+            Endpoint("/api/v1/leaves"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<LeaveApplicationResponse> WithdrawLeaveAsync(
+        int id,
+        CancellationToken cancellationToken = default) =>
+        await http.Post<LeaveApplicationResponse>(
+            Endpoint($"/api/v1/leaves/{id}/withdraw"),
+            new AiurApiPayload(new { }),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<IncomingLeavesResponse> GetIncomingLeavesAsync(
+        bool showAll = true,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<IncomingLeavesResponse>(
+            Endpoint("/api/v1/leaves/incoming", new { showAll }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<LeaveApplicationResponse> ReviewLeaveAsync(
+        int id,
+        bool approved,
+        CancellationToken cancellationToken = default) =>
+        await http.Post<LeaveApplicationResponse>(
+            Endpoint($"/api/v1/leaves/{id}/review"),
+            new AiurApiPayload(new ReviewLeaveRequest { Approved = approved }),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<TeamCalendarResponse> GetTeamCalendarAsync(
+        string? searchUserId = null,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<TeamCalendarResponse>(
+            Endpoint("/api/v1/leaves/team-calendar", new { searchUserId }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<HolidaysResponse> GetHolidaysAsync(
+        DateTime? start = null,
+        DateTime? end = null,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<HolidaysResponse>(
+            Endpoint("/api/v1/leaves/holidays", new
+            {
+                start = start?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                end = end?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+            }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    // ---- Contracts & Folders ----
+
+    public async Task<ListContractsResponse> ListContractsAsync(
+        int? folderId = null,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ListContractsResponse>(
+            Endpoint("/api/v1/contracts", new { folderId }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<ContractResponse> GetContractAsync(
+        int id,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ContractResponse>(
+            Endpoint($"/api/v1/contracts/{id}"),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<ContractResponse> CreateContractAsync(
+        SaveContractRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Post<ContractResponse>(
+            Endpoint("/api/v1/contracts"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<ContractResponse> UpdateContractAsync(
+        int id,
+        SaveContractRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Put<ContractResponse>(
+            Endpoint($"/api/v1/contracts/{id}"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<ContractResponse> MoveContractAsync(
+        int id,
+        int? folderId,
+        CancellationToken cancellationToken = default) =>
+        await http.Post<ContractResponse>(
+            Endpoint($"/api/v1/contracts/{id}/move"),
+            new AiurApiPayload(new MoveContractRequest { FolderId = folderId }),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<AiurResponse> DeleteContractAsync(
+        int id,
+        CancellationToken cancellationToken = default) =>
+        await http.Http<AiurResponse>(
+            Endpoint($"/api/v1/contracts/{id}"),
+            new AiurApiPayload(new { }),
+            HttpMethod.Delete,
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<ContractOcrResponse> GetContractOcrAsync(
+        int id,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ContractOcrResponse>(
+            Endpoint($"/api/v1/contracts/{id}/ocr"),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<ContractOcrResponse> ResetContractOcrAsync(
+        int id,
+        CancellationToken cancellationToken = default) =>
+        await http.Post<ContractOcrResponse>(
+            Endpoint($"/api/v1/contracts/{id}/reset-ocr"),
+            new AiurApiPayload(new { }),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<ContractHistoryResponse> GetContractHistoryAsync(
+        string? contractKey = null,
+        int page = 1,
+        int pageSize = 25,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ContractHistoryResponse>(
+            Endpoint("/api/v1/contracts/history", new { contractKey, page, pageSize }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<ListContractFoldersResponse> ListContractFoldersAsync(
+        int? parentFolderId = null,
+        bool all = false,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ListContractFoldersResponse>(
+            Endpoint("/api/v1/contracts/folders", new { parentFolderId, all }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<ContractFolderResponse> CreateContractFolderAsync(
+        SaveContractFolderRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Post<ContractFolderResponse>(
+            Endpoint("/api/v1/contracts/folders"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<ContractFolderResponse> UpdateContractFolderAsync(
+        int id,
+        SaveContractFolderRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Put<ContractFolderResponse>(
+            Endpoint($"/api/v1/contracts/folders/{id}"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<AiurResponse> DeleteContractFolderAsync(
+        int id,
+        CancellationToken cancellationToken = default) =>
+        await http.Http<AiurResponse>(
+            Endpoint($"/api/v1/contracts/folders/{id}"),
+            new AiurApiPayload(new { }),
+            HttpMethod.Delete,
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    // ---- Weekly Reports & Notepad ----
+
+    public async Task<ListWeeklyReportsResponse> ListWeeklyReportsAsync(
+        string? userId = null,
+        int take = 20,
+        DateTime? beforeWeek = null,
+        DateTime? beforeCreate = null,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ListWeeklyReportsResponse>(
+            Endpoint("/api/v1/weekly-reports", new
+            {
+                userId,
+                take,
+                beforeWeek = beforeWeek?.ToString("O", CultureInfo.InvariantCulture),
+                beforeCreate = beforeCreate?.ToString("O", CultureInfo.InvariantCulture)
+            }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<WeeklyReportResponse> GetWeeklyReportAsync(
+        int id,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<WeeklyReportResponse>(
+            Endpoint($"/api/v1/weekly-reports/{id}"),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<AvailableWeeksResponse> GetAvailableWeeklyReportWeeksAsync(
+        string? userId = null,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<AvailableWeeksResponse>(
+            Endpoint("/api/v1/weekly-reports/available-weeks", new { userId }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<WeeklyReportResponse> CreateWeeklyReportAsync(
+        CreateWeeklyReportRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Post<WeeklyReportResponse>(
+            Endpoint("/api/v1/weekly-reports"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<WeeklyReportResponse> UpdateWeeklyReportAsync(
+        int id,
+        UpdateWeeklyReportRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return await http.Put<WeeklyReportResponse>(
+            Endpoint($"/api/v1/weekly-reports/{id}"),
+            new AiurApiPayload(request),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+    }
+
+    public async Task<AiurResponse> DeleteWeeklyReportAsync(
+        int id,
+        CancellationToken cancellationToken = default) =>
+        await http.Http<AiurResponse>(
+            Endpoint($"/api/v1/weekly-reports/{id}"),
+            new AiurApiPayload(new { }),
+            HttpMethod.Delete,
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<NotepadResponse> GetNotepadAsync(
+        CancellationToken cancellationToken = default) =>
+        await http.Get<NotepadResponse>(
+            Endpoint("/api/v1/weekly-reports/notepad"),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<NotepadResponse> SaveNotepadAsync(
+        string content,
+        CancellationToken cancellationToken = default) =>
+        await http.Put<NotepadResponse>(
+            Endpoint("/api/v1/weekly-reports/notepad"),
+            new AiurApiPayload(new SaveNotepadRequest { Content = content }),
+            BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
     private AiurApiEndpoint Endpoint(string route) => new(_endpoint, route, new { });
 
     private AiurApiEndpoint Endpoint(string route, object parameters) => new(_endpoint, route, parameters);

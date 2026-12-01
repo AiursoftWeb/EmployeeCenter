@@ -15,6 +15,11 @@ public static class EmplCommandApp
             .WithFeature(new CompanyHandler(environment))
             .WithFeature(new LedgerHandler(environment))
             .WithFeature(new PayrollHandler(environment))
-            .WithFeature(new ReimbursementHandler(environment));
+            .WithFeature(new ReimbursementHandler(environment))
+            .WithFeature(new UserHandler(environment))
+            .WithFeature(new RoleHandler(environment))
+            .WithFeature(new LeaveHandler(environment))
+            .WithFeature(new ContractHandler(environment))
+            .WithFeature(new WeeklyReportHandler(environment));
     }
 }
