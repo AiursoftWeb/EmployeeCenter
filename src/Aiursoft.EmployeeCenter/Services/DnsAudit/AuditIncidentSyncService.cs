@@ -168,12 +168,17 @@ public sealed class AuditIncidentSyncService(
             {
                 if (results.Count != expectedTotal || results.Select(item => item.IncidentId).Distinct().Count() != results.Count)
                     throw new InvalidOperationException("The active incident pages overlap or have inconsistent totals.");
-                return results;
+                // AlertCenter's ActiveOnly query excludes only resolved incidents and still returns mitigated ones.
+                return results.Where(item => !IsClosedStatus(item.Status)).ToList();
             }
             if (result.Items.Count == 0)
                 throw new InvalidOperationException("The active incident listing ended before its reported total.");
         }
     }
+
+    private static bool IsClosedStatus(string? status) =>
+        string.Equals(status, "mitigated", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(status, "resolved", StringComparison.OrdinalIgnoreCase);
 
     private static Identity? ReadIdentity(JObject? context)
     {

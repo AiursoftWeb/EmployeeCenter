@@ -480,6 +480,94 @@ public class AuditIncidentSyncTests
         Assert.HasCount(1, client.Created);
     }
 
+    [TestMethod]
+    public async Task MitigatedIncidentReturnedByActiveOnlyQueryIsNeverEscalatedOrReMitigated()
+    {
+        var client = new FakeClient();
+        var sync = Synchronizer(client);
+        var issue = new DnsAuditIssue
+        {
+            Type = DnsAuditIssueType.DomainAliasRedirectMismatch, Severity = DnsAuditSeverity.Critical,
+            Domain = "www.aiursoft.cn", DomainAliasId = 5, Details = "TLS reset."
+        };
+        var unhealthyEvidence = Evidence() with
+        {
+            DomainAliases = [new DomainAlias { Id = 5, Domain = "www.aiursoft.cn", Type = DomainAliasType.HttpRedirect }],
+            DomainAliasRedirectResults = new Dictionary<string, DomainAliasRedirectResult>
+            {
+                ["www.aiursoft.cn"] = new(false, null, null, "TLS reset.")
+            }
+        };
+        var healthyEvidence = unhealthyEvidence with
+        {
+            DomainAliasRedirectResults = new Dictionary<string, DomainAliasRedirectResult>
+            {
+                ["www.aiursoft.cn"] = new(true, 302, "https://www.aiursoft.com/", "HTTP 302 match.")
+            }
+        };
+
+        var failingReport = Report([issue], unhealthyEvidence);
+        var healthyReport = Report([], healthyEvidence);
+
+        Assert.IsTrue(await sync.SynchronizeAsync(1, failingReport));
+        var oldIncident = client.Incidents.Single();
+        Assert.AreEqual("sev3", oldIncident.Level);
+        Assert.IsTrue(await sync.SynchronizeAsync(2, healthyReport, failingReport));
+        Assert.AreEqual("mitigated", oldIncident.Status);
+        Assert.HasCount(1, client.Mitigated);
+
+        // Recurrence after mitigation must open a brand-new incident rather than escalating the mitigated one.
+        Assert.IsTrue(await sync.SynchronizeAsync(3, failingReport, healthyReport));
+        Assert.HasCount(2, client.Incidents);
+        var newIncident = client.Incidents[1];
+        Assert.AreEqual("new", newIncident.Status);
+        Assert.AreEqual("sev3", newIncident.Level);
+        Assert.AreEqual("mitigated", oldIncident.Status);
+        Assert.AreEqual("sev3", oldIncident.Level);
+        Assert.IsEmpty(client.SeverityChanges);
+
+        // Consecutive recurrence escalates only the new active incident, leaving the mitigated one untouched.
+        Assert.IsTrue(await sync.SynchronizeAsync(4, failingReport, failingReport));
+        Assert.AreEqual("sev2", newIncident.Level);
+        Assert.AreEqual("sev3", oldIncident.Level);
+        Assert.AreEqual("mitigated", oldIncident.Status);
+        Assert.HasCount(1, client.SeverityChanges);
+        Assert.AreEqual(newIncident.IncidentId, client.SeverityChanges[0].Id);
+
+        // Recovery mitigates only the new active incident and never re-mitigates the historical one.
+        Assert.IsTrue(await sync.SynchronizeAsync(5, healthyReport, failingReport));
+        Assert.AreEqual("mitigated", newIncident.Status);
+        Assert.HasCount(2, client.Mitigated);
+        Assert.AreEqual(newIncident.IncidentId, client.Mitigated[1].Id);
+    }
+
+    [TestMethod]
+    public async Task MultiPageActiveOnlyQueryWithMitigatedIncidentsValidatesFullTotalBeforeFiltering()
+    {
+        var client = new FakeClient();
+        var sync = Synchronizer(client);
+        var issue = Issue();
+        Assert.IsTrue(await sync.SynchronizeAsync(1, Report([issue], Evidence(false))));
+        var activeIncident = client.Incidents.Single();
+
+        // Add >100 mitigated historical incidents so ActiveOnly pagination spans multiple pages.
+        for (var i = 0; i < 105; i++)
+        {
+            client.Incidents.Add(new IncidentDetails
+            {
+                IncidentId = Guid.NewGuid(), Version = Guid.NewGuid(), Status = "mitigated",
+                Level = "sev3", Context = (JObject)activeIncident.Context!.DeepClone(),
+                ReceivedAtUtc = activeIncident.ReceivedAtUtc.AddDays(-1)
+            });
+        }
+
+        client.QueriedPages.Clear();
+        Assert.IsTrue(await sync.SynchronizeAsync(2, Report([], Evidence())));
+        CollectionAssert.AreEqual(new[] { 1, 2 }, client.QueriedPages);
+        Assert.HasCount(1, client.Mitigated);
+        Assert.AreEqual(activeIncident.IncidentId, client.Mitigated[0].Id);
+    }
+
     private sealed class FakeClient : IAuditIncidentClient
     {
         public List<IncidentDetails> Incidents { get; } = [];
@@ -495,7 +583,8 @@ public class AuditIncidentSyncTests
             if (FailQueries || request.Page == FailPage) throw new HttpRequestException("Query unavailable");
             QueriedPages.Add(request.Page);
             Assert.IsTrue(request.ActiveOnly);
-            var active = Incidents.Where(item => item.Status is not ("mitigated" or "resolved")).ToList();
+            // Mirror AlertCenter IncidentReportsController.Query: ActiveOnly excludes only resolved incidents.
+            var active = Incidents.Where(item => !string.Equals(item.Status, "resolved", StringComparison.OrdinalIgnoreCase)).ToList();
             return Task.FromResult(new QueryIncidentsResponse
             {
                 Code = Code.JobDone, Page = request.Page, PageSize = request.PageSize, TotalCount = active.Count,
