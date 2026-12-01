@@ -243,7 +243,7 @@ public class RolesApiController(
         var users = string.IsNullOrWhiteSpace(role.Name)
             ? []
             : (await userManager.GetUsersInRoleAsync(role.Name))
-                .OrderBy(u => u.DisplayName)
+                .OrderBy(u => u.DisplayName, StringComparer.Ordinal)
                 .Select(u => new UserSummaryDto
                 {
                     Id = u.Id,
