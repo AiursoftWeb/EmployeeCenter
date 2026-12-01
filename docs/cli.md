@@ -16,7 +16,7 @@ Key properties:
 
 ## Installation
 
-Once published to NuGet, install the global tool with the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0):
+Install the global tool with the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0):
 
 ```bash
 dotnet tool install --global Aiursoft.EmployeeCenter.Client
@@ -73,12 +73,13 @@ empl whoami
 empl whoami --json
 ```
 
-### `empl file upload`
+### `empl file`
 
-Requests a signed, policy-checked upload grant from `POST /api/v1/files/upload-grant` and uploads a local file:
+Upload or download files using signed, policy-checked grants:
 
 ```bash
 empl file upload --purpose reimbursement --file ./receipt.pdf --json
+empl file download --url "/download/avatar/example.png" --output ./avatar.png
 ```
 
 Supported upload purposes and required account permissions:
@@ -103,12 +104,73 @@ Supported upload purposes and required account permissions:
 | `password-attachment` | Vault (`password-attachments`) | `CanAddGlobalPassword` |
 | `audio` | Vault (`audio`) | `CanManageAudio` |
 
-### `empl file download`
+### `empl company`
 
-Downloads a same-origin file URL or relative path (such as a signed `/download-private/...` link) to a local file:
+Manage company legal entities, audit logs, and invoice drafts (`/api/v1/company-entities`). Listing and viewing are available to all authenticated users (admin-only certificate/capital/bank details require `CanManageCompanyEntities`); creating, updating, deleting, viewing audit logs, and generating invoice drafts require `CanManageCompanyEntities`.
 
 ```bash
-empl file download --url "/download/avatar/example.png" --output ./avatar.png
+empl company list --json
+empl company get --id 1
+empl company create --name "Aiursoft Ltd." --code "USCC-001" --currency USD --create-ledger
+empl company update --id 1 --bank-name "HSBC" --bank-account "001-234567" --logo-file ./logo.png
+empl company logs --id 1
+empl company invoice-draft --seller-id 1 --buyer-id 2 --json
+empl company delete --id 3
+```
+
+### `empl ledger`
+
+Double-entry bookkeeping accounts, transactions, OCR results, and financial analytics (`/api/v1/ledger`, requires `CanManageLedger`).
+
+```bash
+empl ledger entities
+empl ledger account list --entity 1
+empl ledger account create --entity 1 --name "Operating Cash" --type Asset --currency USD --show-in-dashboard
+empl ledger account update --id 10 --name "Operating Cash" --type Asset --currency USD --show-in-dashboard --archived false
+
+empl ledger tx list --entity 1 --year 2026 --month 12
+empl ledger tx create --entity 1 --from 10 --to 11 --amount 1200.50 --description "Cloud hosting" --invoice-file ./invoice.pdf
+empl ledger tx get --id 42
+empl ledger tx update --id 42 --notes "Reconciled" --voucher-file ./voucher.pdf
+empl ledger tx ocr --id 42 --json
+empl ledger tx delete --id 42
+
+empl ledger summary --entity 1 --year 2026 --month 12 --json
+empl ledger chart --entity 1 --year 2026 --json
+empl ledger asset-trend --entity 1 --year 2026 --json
+empl ledger distribution --entity 1 --account 10 --year 2026 --json
+```
+
+### `empl payroll`
+
+Self-service payroll viewing and administrative payroll issuance/export (`/api/v1/payrolls`). `mine` is available to all authenticated users; `get` allows the payroll owner or `CanManagePayroll`; `list`, `create`, `update`, and `export` require `CanManagePayroll`.
+
+```bash
+empl payroll mine --year 2026
+empl payroll list --user <userId> --year 2026 --json
+empl payroll get --id 7
+empl payroll create --user <userId> --month 2026-11 --content "2026-11 Salary" \
+  --base-salary 15000 --performance-bonus 2000 --pension-personal 1200 --income-tax 350
+empl payroll update --id 7 --performance-bonus 2500 --recalculate-total
+empl payroll export --year 2026 --output ./payrolls-2026.csv
+```
+
+### `empl reimbursement`
+
+Full expense reimbursement submission and approval workflow (`/api/v1/reimbursements`). Submitting, editing/deleting drafts, and revoking require `CanSubmitReimbursement`; managing, acknowledging, reimbursing, and rejecting require `CanApproveReimbursement` (self-approval is strictly blocked by the server).
+
+```bash
+empl reimbursement mine --status Applying
+empl reimbursement create --expense-time 2026-11-28 --purpose "Client flight" \
+  --amount 1850.00 --category Travel --currency CNY --invoice-file ./ticket.pdf --draft
+empl reimbursement update --id 15 --amount 1920.00 --draft false
+empl reimbursement revoke --id 15
+empl reimbursement delete --id 16
+
+empl reimbursement manage --json
+empl reimbursement acknowledge --id 15
+empl reimbursement reimburse --id 15 --comment "Paid via wire #8821"
+empl reimbursement reject --id 15 --comment "Missing itemized receipt"
 ```
 
 ## HTTP API (AiurProtocol)
@@ -120,6 +182,15 @@ curl -fsSL \
   -H "Authorization: Bearer empl_<your-personal-api-key>" \
   https://employee.aiursoft.com/api/v1/whoami
 ```
+
+API route groups:
+
+- `/api/v1/whoami` — authenticated identity, roles, permissions, and key metadata
+- `/api/v1/files/upload-grant` — signed, policy-checked file upload grants
+- `/api/v1/company-entities` — company entities CRUD, audit logs, and invoice draft
+- `/api/v1/ledger` — double-entry accounts, transactions, OCR results, summary, cashflow chart, asset trend, and distribution
+- `/api/v1/payrolls` — personal and managed payrolls CRUD and CSV export
+- `/api/v1/reimbursements` — reimbursement draft/submit/revoke/acknowledge/reimburse/reject workflow
 
 Invalid, expired, or revoked keys return AiurProtocol `Code.WrongKey` JSON, and missing permissions return AiurProtocol `Code.Unauthorized` JSON with `Cache-Control: no-store` (never an HTML login redirect).
 

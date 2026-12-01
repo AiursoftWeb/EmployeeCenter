@@ -159,11 +159,7 @@ public sealed class FilesApiController(
         if (!PurposeSpecs.TryGetValue(request.Purpose.Trim(), out var spec))
         {
             var supported = string.Join(", ", PurposeSpecs.Keys.OrderBy(k => k, StringComparer.Ordinal));
-            return this.Protocol(new AiurResponse
-            {
-                Code = Code.InvalidInput,
-                Message = $"Unsupported upload purpose '{request.Purpose}'. Supported purposes: {supported}."
-            });
+            return this.InvalidInput($"Unsupported upload purpose '{request.Purpose}'. Supported purposes: {supported}.");
         }
 
         if (spec.RequiredPolicy != null)

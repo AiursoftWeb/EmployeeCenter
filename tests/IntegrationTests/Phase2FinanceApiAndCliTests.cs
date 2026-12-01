@@ -1,0 +1,761 @@
+using System.Globalization;
+using System.Text;
+using Aiursoft.AiurProtocol.Exceptions;
+using Aiursoft.AiurProtocol.Models;
+using Aiursoft.EmployeeCenter.Authorization;
+using Aiursoft.EmployeeCenter.Client;
+using Aiursoft.EmployeeCenter.SDK;
+using Aiursoft.EmployeeCenter.SDK.Models;
+using AngleSharp.Html.Parser;
+using Newtonsoft.Json.Linq;
+
+namespace Aiursoft.EmployeeCenter.Tests.IntegrationTests;
+
+[TestClass]
+public class Phase2FinanceApiAndCliTests : TestBase
+{
+    private string _tempDir = null!;
+
+    [TestInitialize]
+    public void CreateTempWorkspace()
+    {
+        _tempDir = Directory.CreateTempSubdirectory("EmplPhase2Tests-").FullName;
+    }
+
+    [TestCleanup]
+    public void CleanupTempWorkspace()
+    {
+        if (!string.IsNullOrEmpty(_tempDir) && Directory.Exists(_tempDir))
+        {
+            Directory.Delete(_tempDir, recursive: true);
+        }
+    }
+
+    private EmplCliEnvironment CreateEnv(string apiKey)
+    {
+        var serverUrl = Http.BaseAddress!.ToString().TrimEnd('/');
+        var credentialsFile = Path.Combine(_tempDir, $"auth-{Guid.NewGuid():N}.json");
+        var vars = new Dictionary<string, string?>
+        {
+            [EmplCredentials.ServerEnvVar] = serverUrl,
+            [EmplCredentials.ApiKeyEnvVar] = apiKey
+        };
+        return new EmplCliEnvironment(
+            credentialsFile,
+            key => vars.GetValueOrDefault(key),
+            () => null,
+            () => string.Empty);
+    }
+
+    private (ServiceProvider Provider, EmployeeCenterApiClient Client) CreateSdkClient(string apiKey)
+    {
+        var serverUrl = Http.BaseAddress!.ToString().TrimEnd('/');
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddEmployeeCenterSdk(serverUrl);
+        services.AddScoped<IEmployeeCenterAccessTokenProvider>(_ => new StaticTokenProvider(apiKey));
+        var provider = services.BuildServiceProvider();
+        return (provider, provider.GetRequiredService<EmployeeCenterApiClient>());
+    }
+
+    private async Task<string> CreateCurrentUserApiKeyAsync(string name)
+    {
+        var response = await PostForm("/ApiKeys/Create", new Dictionary<string, string>
+        {
+            ["Name"] = name,
+            ["ExpirationDays"] = "30"
+        });
+        Assert.AreEqual(HttpStatusCode.Found, response.StatusCode);
+        var usageResponse = await Http.GetAsync(response.Headers.Location!);
+        usageResponse.EnsureSuccessStatusCode();
+        using var doc = new HtmlParser().ParseDocument(await usageResponse.Content.ReadAsStringAsync());
+        return doc.QuerySelector("#new-api-key")!.TextContent.Trim();
+    }
+
+    private async Task<(string UserId, string Email, string ApiKey)> RegisterUserWithApiKeyAsync(
+        string keyName,
+        params string[] permissions)
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var apiKey = await CreateCurrentUserApiKeyAsync(keyName);
+
+        using var scope = Server!.Services.CreateScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var user = (await userManager.FindByEmailAsync(email))!;
+
+        if (permissions.Length > 0)
+        {
+            var roleName = $"Phase2Role-{Guid.NewGuid():N}";
+            var role = new IdentityRole(roleName);
+            await roleManager.CreateAsync(role);
+            foreach (var perm in permissions)
+            {
+                await roleManager.AddClaimAsync(role, new Claim(AppPermissions.Type, perm));
+            }
+
+            await userManager.AddToRoleAsync(user, roleName);
+        }
+
+        return (user.Id, email, apiKey);
+    }
+
+    [TestMethod]
+    public async Task CompanyEntitiesLifecyclePermissionsFkProtectionLogsAndInvoiceDraft()
+    {
+        await LoginAsAdmin();
+        var adminKey = await CreateCurrentUserApiKeyAsync("Admin Company Key");
+        var (_, _, employeeKey) = await RegisterUserWithApiKeyAsync("Employee View Key");
+
+        var adminEnv = CreateEnv(adminKey);
+        var empEnv = CreateEnv(employeeKey);
+        using var adminSdk = CreateSdkClient(adminKey).Provider;
+        var adminClient = adminSdk.GetRequiredService<EmployeeCenterApiClient>();
+        using var empSdk = CreateSdkClient(employeeKey).Provider;
+        var empClient = empSdk.GetRequiredService<EmployeeCenterApiClient>();
+
+        // 1. Admin creates primary entity via CLI (--json).
+        var createRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "company", "create",
+            "--name", "Aiursoft Test Holdings",
+            "--english-name", "Aiursoft Test Holdings Ltd.",
+            "--code", "USCC-TEST-001",
+            "--currency", "USD",
+            "--legal-rep", "Anduin Xue",
+            "--legal-rep-legal-name", "Xue Anduin Legal",
+            "--ci-number", "CI-998877",
+            "--registered-capital", "1,000,000 USD",
+            "--bank-name", "HSBC HK",
+            "--bank-account", "808-123456-838",
+            "--swift-code", "HSBCHKHHHKH",
+            "--create-ledger",
+            "--json"
+        ]);
+        Assert.AreEqual(0, createRes.ProgramReturn, createRes.StdErr);
+        var createdJson = JObject.Parse(createRes.StdOut);
+        var entityId = createdJson["entity"]!.Value<int>("id");
+        Assert.IsTrue(entityId > 0);
+        Assert.AreEqual("USD", createdJson["entity"]!.Value<string>("baseCurrency"));
+        Assert.IsTrue(createdJson["entity"]!.Value<bool>("createLedger"));
+
+        // 2. Regular employee can list and view public fields, while admin-only fields are masked.
+        var empList = await empClient.ListCompanyEntitiesAsync();
+        var listedForEmp = empList.Entities.Single(e => e.Id == entityId);
+        Assert.AreEqual("Aiursoft Test Holdings", listedForEmp.CompanyName);
+        Assert.AreEqual("USCC-TEST-001", listedForEmp.EntityCode);
+        Assert.AreEqual("Anduin Xue", listedForEmp.LegalRepresentative);
+        Assert.IsNull(listedForEmp.LegalRepresentativeLegalName);
+        Assert.IsNull(listedForEmp.CINumber);
+        Assert.IsNull(listedForEmp.RegisteredCapital);
+
+        var empDetail = await empClient.GetCompanyEntityAsync(entityId);
+        Assert.AreEqual("Aiursoft Test Holdings", empDetail.Entity.CompanyName);
+        Assert.IsNull(empDetail.Entity.LegalRepresentativeLegalName);
+        Assert.IsNull(empDetail.Entity.CINumber);
+        Assert.IsNull(empDetail.ServersCount);
+
+        // Regular employee cannot create, update, delete, view logs, or generate invoice drafts.
+        await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() => empClient.CreateCompanyEntityAsync(new SaveCompanyEntityRequest
+        {
+            CompanyName = "Unauthorized Co",
+            EntityCode = "NOPE"
+        }));
+        await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() => empClient.GetCompanyEntityLogsAsync(entityId));
+        await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() => empClient.GetInvoiceDraftAsync(entityId));
+
+        // 3. Admin updates entity with partial patch + local logo upload via CLI.
+        var logoFile = Path.Combine(_tempDir, "logo.png");
+        await File.WriteAllBytesAsync(logoFile, [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
+        var updateRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "company", "update",
+            "--id", entityId.ToString(CultureInfo.InvariantCulture),
+            "--bank-name", "DBS Hong Kong",
+            "--logo-file", logoFile,
+            "--json"
+        ]);
+        Assert.AreEqual(0, updateRes.ProgramReturn, updateRes.StdErr);
+        var updated = JObject.Parse(updateRes.StdOut)["entity"]!;
+        Assert.AreEqual("Aiursoft Test Holdings", updated.Value<string>("companyName"));
+        Assert.AreEqual("DBS Hong Kong", updated.Value<string>("bankName"));
+        Assert.AreEqual("808-123456-838", updated.Value<string>("bankAccount"));
+        Assert.IsFalse(string.IsNullOrWhiteSpace(updated.Value<string>("logoPath")));
+        StringAssert.Contains(updated.Value<string>("logoUrl")!, "/download/");
+
+        // 4. Audit logs record Create + Edit.
+        var logsRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "company", "logs", "--id", entityId.ToString(CultureInfo.InvariantCulture), "--json"
+        ]);
+        Assert.AreEqual(0, logsRes.ProgramReturn, logsRes.StdErr);
+        var logActions = JObject.Parse(logsRes.StdOut)["logs"]!
+            .Select(l => l.Value<string>("action"))
+            .ToList();
+        CollectionAssert.Contains(logActions, "Create");
+        CollectionAssert.Contains(logActions, "Update");
+
+        // 5. Create buyer entity and generate invoice draft via CLI.
+        var buyer = (await adminClient.CreateCompanyEntityAsync(new SaveCompanyEntityRequest
+        {
+            CompanyName = "Buyer Corp",
+            EntityCode = "BUYER-999",
+            RegisteredAddress = "100 Main St",
+            BaseCurrency = "USD"
+        })).Entity;
+
+        var draftRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "company", "invoice-draft",
+            "--seller-id", entityId.ToString(CultureInfo.InvariantCulture),
+            "--buyer-id", buyer.Id.ToString(CultureInfo.InvariantCulture),
+            "--json"
+        ]);
+        Assert.AreEqual(0, draftRes.ProgramReturn, draftRes.StdErr);
+        var draftJson = JObject.Parse(draftRes.StdOut);
+        Assert.AreEqual("Aiursoft Test Holdings Ltd.", draftJson.Value<string>("sellerName"));
+        Assert.AreEqual("Buyer Corp", draftJson.Value<string>("buyerName"));
+        Assert.AreEqual("DBS Hong Kong", draftJson.Value<string>("bankName"));
+        StringAssert.StartsWith(draftJson.Value<string>("invoiceNo")!, "INV-");
+
+        // 6. FK protection: attach a FinanceAccount to entityId -> delete must return Code.Conflict.
+        await adminClient.CreateLedgerAccountAsync(entityId, new SaveLedgerAccountRequest
+        {
+            AccountName = "FK Guard Cash",
+            AccountType = "Asset",
+            Currency = "USD"
+        });
+        var conflictEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(
+            () => adminClient.DeleteCompanyEntityAsync(entityId));
+        Assert.AreEqual(Code.Conflict, conflictEx.Response.Code);
+
+        // Unreferenced buyer entity can be deleted cleanly via CLI.
+        var deleteBuyerRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "company", "delete", "--id", buyer.Id.ToString(CultureInfo.InvariantCulture)
+        ]);
+        Assert.AreEqual(0, deleteBuyerRes.ProgramReturn, deleteBuyerRes.StdErr);
+        var listHuman = await EmplCommandApp.Create(empEnv).TestRunAsync(["company", "list"]);
+        Assert.AreEqual(0, listHuman.ProgramReturn, listHuman.StdErr);
+        StringAssert.Contains(listHuman.StdOut, "Aiursoft Test Holdings");
+    }
+
+    [TestMethod]
+    public async Task LedgerDoubleEntryAccountingOcrInvalidationAndAnalyticsEndToEnd()
+    {
+        await LoginAsAdmin();
+        var adminKey = await CreateCurrentUserApiKeyAsync("Admin Ledger Key");
+        var (_, _, noLedgerKey) = await RegisterUserWithApiKeyAsync("No Ledger Key");
+
+        var adminEnv = CreateEnv(adminKey);
+        using var adminSdk = CreateSdkClient(adminKey).Provider;
+        var adminClient = adminSdk.GetRequiredService<EmployeeCenterApiClient>();
+        using var noLedgerSdk = CreateSdkClient(noLedgerKey).Provider;
+        var noLedgerClient = noLedgerSdk.GetRequiredService<EmployeeCenterApiClient>();
+
+        // 1. User without CanManageLedger is blocked.
+        await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() => noLedgerClient.ListLedgerEntitiesAsync());
+
+        // 2. Create ledger-enabled company entity and verify `empl ledger entities`.
+        var entity = (await adminClient.CreateCompanyEntityAsync(new SaveCompanyEntityRequest
+        {
+            CompanyName = "Ledger Demo Co",
+            EntityCode = "LEDGER-001",
+            BaseCurrency = "USD",
+            CreateLedger = true
+        })).Entity;
+        var entityIdStr = entity.Id.ToString(CultureInfo.InvariantCulture);
+
+        var entitiesRes = await EmplCommandApp.Create(adminEnv).TestRunAsync(["ledger", "entities", "--json"]);
+        Assert.AreEqual(0, entitiesRes.ProgramReturn, entitiesRes.StdErr);
+        Assert.IsTrue(JObject.Parse(entitiesRes.StdOut)["entities"]!.Any(e => e.Value<int>("id") == entity.Id));
+
+        // 3. Create accounts via CLI and SDK, plus update/archive check.
+        var assetRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "account", "create",
+            "--entity", entityIdStr,
+            "--name", "Operating Bank",
+            "--type", "Asset",
+            "--currency", "USD",
+            "--show-in-dashboard",
+            "--json"
+        ]);
+        Assert.AreEqual(0, assetRes.ProgramReturn, assetRes.StdErr);
+        var assetId = JObject.Parse(assetRes.StdOut)["account"]!.Value<int>("id");
+
+        var equityId = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Founder Equity",
+            AccountType = "Equity",
+            Currency = "USD"
+        })).Account.Id;
+        var incomeId = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "SaaS Subscriptions",
+            AccountType = "Income",
+            Currency = "USD"
+        })).Account.Id;
+        var expenseId = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Cloud Servers",
+            AccountType = "Expense",
+            Currency = "USD"
+        })).Account.Id;
+        var archivedId = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Old Bank",
+            AccountType = "Asset",
+            Currency = "USD"
+        })).Account.Id;
+
+        var archiveRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "account", "update",
+            "--id", archivedId.ToString(CultureInfo.InvariantCulture),
+            "--name", "Old Bank (Closed)",
+            "--type", "Asset",
+            "--currency", "USD",
+            "--archived",
+            "--json"
+        ]);
+        Assert.AreEqual(0, archiveRes.ProgramReturn, archiveRes.StdErr);
+        Assert.IsTrue(JObject.Parse(archiveRes.StdOut)["account"]!.Value<bool>("isArchived"));
+
+        var activeOnlyAccounts = await adminClient.ListLedgerAccountsAsync(entity.Id, includeArchived: false);
+        Assert.IsFalse(activeOnlyAccounts.Accounts.Any(a => a.Id == archivedId));
+
+        // 4. Create 3 double-entry transactions in current UTC month (including CLI local invoice upload).
+        var now = DateTime.UtcNow;
+        var txDateStr = new DateTime(now.Year, now.Month, Math.Min(now.Day, 15), 10, 0, 0, DateTimeKind.Utc)
+            .ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture);
+
+        await adminClient.CreateLedgerTransactionAsync(entity.Id, new SaveLedgerTransactionRequest
+        {
+            Description = "Initial capital injection",
+            SourceAccountId = equityId,
+            DestinationAccountId = assetId,
+            Amount = 10000m,
+            ExchangeRate = 1m,
+            TransactionTime = DateTime.Parse(txDateStr, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal)
+        });
+
+        await adminClient.CreateLedgerTransactionAsync(entity.Id, new SaveLedgerTransactionRequest
+        {
+            Description = "Monthly SaaS payout",
+            SourceAccountId = incomeId,
+            DestinationAccountId = assetId,
+            Amount = 5000m,
+            ExchangeRate = 1m,
+            TransactionTime = DateTime.Parse(txDateStr, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal)
+        });
+
+        var invoiceFile = Path.Combine(_tempDir, "cloud-invoice.pdf");
+        await File.WriteAllBytesAsync(invoiceFile, Encoding.UTF8.GetBytes("%PDF-1.4\nInvoice #1001\n"));
+        var expenseTxRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "create",
+            "--entity", entityIdStr,
+            "--description", "Azure Cloud Bill",
+            "--from", assetId.ToString(CultureInfo.InvariantCulture),
+            "--to", expenseId.ToString(CultureInfo.InvariantCulture),
+            "--amount", "1500",
+            "--time", txDateStr,
+            "--invoice-file", invoiceFile,
+            "--json"
+        ]);
+        Assert.AreEqual(0, expenseTxRes.ProgramReturn, expenseTxRes.StdErr);
+        var expenseTxJson = JObject.Parse(expenseTxRes.StdOut)["transaction"]!;
+        var expenseTxId = expenseTxJson.Value<int>("id");
+        StringAssert.StartsWith(expenseTxJson.Value<string>("invoicePath")!, "ledger-invoices/");
+        StringAssert.Contains(expenseTxJson.Value<string>("invoiceUrl")!, "/download-private/");
+
+        // 5. Verify live account balances.
+        var balancesRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "account", "list", "--entity", entityIdStr, "--active-only", "--json"
+        ]);
+        Assert.AreEqual(0, balancesRes.ProgramReturn, balancesRes.StdErr);
+        var accountsById = JObject.Parse(balancesRes.StdOut)["accounts"]!
+            .ToDictionary(a => a.Value<int>("id"), a => a.Value<decimal>("balance"));
+        Assert.AreEqual(13500m, accountsById[assetId]);
+        Assert.AreEqual(10000m, accountsById[equityId]);
+        Assert.AreEqual(5000m, accountsById[incomeId]);
+        Assert.AreEqual(1500m, accountsById[expenseId]);
+
+        // 6. Verify OCR preservation on non-attachment edit & OCR invalidation on attachment edit.
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var txEntity = await db.Transactions.SingleAsync(t => t.Id == expenseTxId);
+            txEntity.OcrAttemptCount = 2;
+            txEntity.EmptyResultCount = 1;
+            txEntity.LastOcrAttemptTime = DateTime.UtcNow;
+            db.TransactionOcrResults.Add(new TransactionOcrResult
+            {
+                TransactionId = expenseTxId,
+                AttachmentType = TransactionAttachmentType.Invoice,
+                PlainText = "Azure Cloud USD 1500.00",
+                JsonResult = "{\"amount\":1500}",
+                CreateTime = DateTime.UtcNow
+            });
+            await db.SaveChangesAsync();
+        }
+
+        var ocrBefore = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "ocr", "--id", expenseTxId.ToString(CultureInfo.InvariantCulture), "--json"
+        ]);
+        Assert.AreEqual(0, ocrBefore.ProgramReturn, ocrBefore.StdErr);
+        Assert.AreEqual(1, JObject.Parse(ocrBefore.StdOut)["results"]!.Count());
+
+        // Edit notes only -> OCR must stay intact.
+        var editNotesRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "update",
+            "--id", expenseTxId.ToString(CultureInfo.InvariantCulture),
+            "--notes", "Verified with finance",
+            "--json"
+        ]);
+        Assert.AreEqual(0, editNotesRes.ProgramReturn, editNotesRes.StdErr);
+        var ocrAfterNotes = await adminClient.GetLedgerTransactionOcrAsync(expenseTxId);
+        Assert.AreEqual(1, ocrAfterNotes.Results.Count);
+        Assert.AreEqual(2, ocrAfterNotes.OcrAttemptCount);
+
+        // Attach a payment voucher -> attempt counters reset for new attachment while unchanged Invoice OCR remains.
+        var voucherFile = Path.Combine(_tempDir, "voucher.pdf");
+        await File.WriteAllBytesAsync(voucherFile, Encoding.UTF8.GetBytes("%PDF-1.4\nVoucher #1001\n"));
+        var editVoucherRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "update",
+            "--id", expenseTxId.ToString(CultureInfo.InvariantCulture),
+            "--voucher-file", voucherFile,
+            "--json"
+        ]);
+        Assert.AreEqual(0, editVoucherRes.ProgramReturn, editVoucherRes.StdErr);
+        var ocrAfterVoucher = await adminClient.GetLedgerTransactionOcrAsync(expenseTxId);
+        Assert.AreEqual(1, ocrAfterVoucher.Results.Count);
+        Assert.AreEqual(0, ocrAfterVoucher.OcrAttemptCount);
+        Assert.AreEqual(0, ocrAfterVoucher.EmptyResultCount);
+
+        // Clearing the invoice attachment invalidates its stale Invoice OCR result!
+        var clearInvoiceRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "update",
+            "--id", expenseTxId.ToString(CultureInfo.InvariantCulture),
+            "--clear-invoice",
+            "--json"
+        ]);
+        Assert.AreEqual(0, clearInvoiceRes.ProgramReturn, clearInvoiceRes.StdErr);
+        var ocrAfterInvoiceClear = await adminClient.GetLedgerTransactionOcrAsync(expenseTxId);
+        Assert.AreEqual(0, ocrAfterInvoiceClear.Results.Count);
+        Assert.AreEqual(0, ocrAfterInvoiceClear.OcrAttemptCount);
+
+        // 7. Analytics endpoints via CLI (summary, chart, asset-trend, distribution).
+        var yearStr = now.Year.ToString(CultureInfo.InvariantCulture);
+        var monthStr = now.Month.ToString(CultureInfo.InvariantCulture);
+
+        var summaryRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "summary", "--entity", entityIdStr, "--year", yearStr, "--month", monthStr, "--json"
+        ]);
+        Assert.AreEqual(0, summaryRes.ProgramReturn, summaryRes.StdErr);
+        var summaryJson = JObject.Parse(summaryRes.StdOut);
+        Assert.AreEqual(13500m, summaryJson.Value<decimal>("totalAssets"));
+        Assert.AreEqual(5000m, summaryJson.Value<decimal>("revenueForPeriod"));
+        Assert.AreEqual(1500m, summaryJson.Value<decimal>("expensesForPeriod"));
+        Assert.AreEqual(3500m, summaryJson.Value<decimal>("netIncomeForPeriod"));
+
+        var chartRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "chart", "--entity", entityIdStr, "--year", yearStr, "--json"
+        ]);
+        Assert.AreEqual(0, chartRes.ProgramReturn, chartRes.StdErr);
+        Assert.AreEqual(12, JObject.Parse(chartRes.StdOut)["labels"]!.Count());
+
+        var trendRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "asset-trend", "--entity", entityIdStr, "--year", yearStr, "--json"
+        ]);
+        Assert.AreEqual(0, trendRes.ProgramReturn, trendRes.StdErr);
+        Assert.AreEqual(13, JObject.Parse(trendRes.StdOut)["labels"]!.Count());
+
+        var distRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "distribution",
+            "--entity", entityIdStr,
+            "--account", assetId.ToString(CultureInfo.InvariantCulture),
+            "--year", yearStr,
+            "--month", monthStr,
+            "--json"
+        ]);
+        Assert.AreEqual(0, distRes.ProgramReturn, distRes.StdErr);
+        var distJson = JObject.Parse(distRes.StdOut);
+        Assert.AreEqual(5000m, distJson["inflowDistribution"]!.Single(i => i.Value<string>("accountName") == "SaaS Subscriptions").Value<decimal>("amount"));
+        Assert.AreEqual(1500m, distJson["outflowDistribution"]!.Single(i => i.Value<string>("accountName") == "Cloud Servers").Value<decimal>("amount"));
+
+        // 8. Delete expense transaction via CLI and confirm Asset balance returns to 15000.
+        var delRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "delete", "--id", expenseTxId.ToString(CultureInfo.InvariantCulture)
+        ]);
+        Assert.AreEqual(0, delRes.ProgramReturn, delRes.StdErr);
+        var finalAccounts = await adminClient.ListLedgerAccountsAsync(entity.Id, includeArchived: false);
+        Assert.AreEqual(15000m, finalAccounts.Accounts.Single(a => a.Id == assetId).Balance);
+    }
+
+    [TestMethod]
+    public async Task PayrollSelfServiceAdminManagementAutoCalcAndCsvExportEndToEnd()
+    {
+        await LoginAsAdmin();
+        var adminKey = await CreateCurrentUserApiKeyAsync("Admin Payroll Key");
+        var (empAId, _, empAKey) = await RegisterUserWithApiKeyAsync("EmpA Payroll Key");
+        var (_, _, empBKey) = await RegisterUserWithApiKeyAsync("EmpB Payroll Key");
+
+        // Populate default bank details on empA.
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var empA = await db.Users.SingleAsync(u => u.Id == empAId);
+            empA.BankName = "China Merchants Bank";
+            empA.BankAccount = "6225-8801-0000-1234";
+            await db.SaveChangesAsync();
+        }
+
+        var adminEnv = CreateEnv(adminKey);
+        var empAEnv = CreateEnv(empAKey);
+        using var empBSdk = CreateSdkClient(empBKey).Provider;
+        var empBClient = empBSdk.GetRequiredService<EmployeeCenterApiClient>();
+
+        // 1. Admin creates payroll via CLI omitting --total-amount, --bank-name, --bank-account, --currency.
+        var createRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "payroll", "create",
+            "--user", empAId,
+            "--month", "2026-11",
+            "--content", "2026-11 Engineering Salary",
+            "--base-salary", "10000",
+            "--performance-bonus", "2000",
+            "--late-early", "-100",
+            "--pension-personal", "800",
+            "--income-tax", "300",
+            "--pension-company", "1600",
+            "--json"
+        ]);
+        Assert.AreEqual(0, createRes.ProgramReturn, createRes.StdErr);
+        var created = JObject.Parse(createRes.StdOut)["payroll"]!;
+        var payrollId = created.Value<int>("id");
+        Assert.AreEqual(10800m, created.Value<decimal>("totalAmount"));
+        Assert.AreEqual(13600m, created.Value<decimal>("totalCompanyCost"));
+        Assert.AreEqual("China Merchants Bank", created.Value<string>("bankName"));
+        Assert.AreEqual("6225-8801-0000-1234", created.Value<string>("bankAccount"));
+        Assert.IsFalse(string.IsNullOrWhiteSpace(created.Value<string>("currency")));
+
+        // 2. Admin updates payroll with --recalculate-total; OwnerId stays empAId.
+        var updateRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "payroll", "update",
+            "--id", payrollId.ToString(CultureInfo.InvariantCulture),
+            "--performance-bonus", "2500",
+            "--recalculate-total",
+            "--json"
+        ]);
+        Assert.AreEqual(0, updateRes.ProgramReturn, updateRes.StdErr);
+        var updated = JObject.Parse(updateRes.StdOut)["payroll"]!;
+        Assert.AreEqual(11300m, updated.Value<decimal>("totalAmount"));
+        Assert.AreEqual(empAId, updated.Value<string>("ownerId"));
+
+        // 3. empA can list and view own payroll via CLI.
+        var mineRes = await EmplCommandApp.Create(empAEnv).TestRunAsync([
+            "payroll", "mine", "--year", "2026", "--month", "11", "--json"
+        ]);
+        Assert.AreEqual(0, mineRes.ProgramReturn, mineRes.StdErr);
+        var mineList = JObject.Parse(mineRes.StdOut)["payrolls"]!;
+        Assert.AreEqual(1, mineList.Count());
+        Assert.AreEqual(payrollId, mineList[0]!.Value<int>("id"));
+
+        var getSelfRes = await EmplCommandApp.Create(empAEnv).TestRunAsync([
+            "payroll", "get", "--id", payrollId.ToString(CultureInfo.InvariantCulture)
+        ]);
+        Assert.AreEqual(0, getSelfRes.ProgramReturn, getSelfRes.StdErr);
+        StringAssert.Contains(getSelfRes.StdOut, "11,300.00");
+
+        // 4. empB is blocked from reading empA's payroll, listing all payrolls, or exporting CSV.
+        await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() => empBClient.GetPayrollAsync(payrollId));
+        await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() => empBClient.ListPayrollsAsync());
+        await Assert.ThrowsAsync<HttpRequestException>(() => empBClient.ExportPayrollsCsvAsync());
+
+        // 5. Admin exports payrolls to CSV file via CLI.
+        var csvPath = Path.Combine(_tempDir, "payrolls-2026.csv");
+        var exportRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "payroll", "export", "--user", empAId, "--year", "2026", "--output", csvPath, "--json"
+        ]);
+        Assert.AreEqual(0, exportRes.ProgramReturn, exportRes.StdErr);
+        Assert.IsTrue(File.Exists(csvPath));
+        var csvContent = await File.ReadAllTextAsync(csvPath);
+        StringAssert.Contains(csvContent, "2026-11 Engineering Salary");
+        StringAssert.Contains(csvContent, "11300");
+    }
+
+    [TestMethod]
+    public async Task ReimbursementFullStateMachineSelfApprovalBlockAndAttachmentsEndToEnd()
+    {
+        await LoginAsAdmin();
+        var adminKey = await CreateCurrentUserApiKeyAsync("Admin Reimbursement Key");
+        var (_, _, submitterKey) = await RegisterUserWithApiKeyAsync(
+            "Submitter Key",
+            AppPermissionNames.CanSubmitReimbursement);
+
+        var adminEnv = CreateEnv(adminKey);
+        var subEnv = CreateEnv(submitterKey);
+        using var adminSdk = CreateSdkClient(adminKey).Provider;
+        var adminClient = adminSdk.GetRequiredService<EmployeeCenterApiClient>();
+        using var subSdk = CreateSdkClient(submitterKey).Provider;
+        var subClient = subSdk.GetRequiredService<EmployeeCenterApiClient>();
+
+        // 1. Future expense time is rejected with Code.InvalidInput.
+        var futureEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            subClient.CreateReimbursementAsync(new SaveReimbursementRequest
+            {
+                ExpenseTime = DateTime.UtcNow.AddDays(5),
+                Purpose = "Future flight",
+                Amount = 500m,
+                Category = "Travel"
+            }));
+        Assert.AreEqual(Code.InvalidInput, futureEx.Response.Code);
+
+        // 2. Submitter creates Draft with local invoice upload via CLI.
+        var receiptFile = Path.Combine(_tempDir, "flight-receipt.pdf");
+        await File.WriteAllBytesAsync(receiptFile, Encoding.UTF8.GetBytes("%PDF-1.4\nReceipt\n"));
+        var expenseDate = DateTime.UtcNow.AddDays(-2).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+        var draftRes = await EmplCommandApp.Create(subEnv).TestRunAsync([
+            "reimbursement", "create",
+            "--expense-time", expenseDate,
+            "--purpose", "Client Onsite Flight",
+            "--amount", "200.50",
+            "--category", "Travel",
+            "--currency", "CNY",
+            "--invoice-file", receiptFile,
+            "--draft",
+            "--json"
+        ]);
+        Assert.AreEqual(0, draftRes.ProgramReturn, draftRes.StdErr);
+        var draftObj = JObject.Parse(draftRes.StdOut)["reimbursement"]!;
+        var claimId = draftObj.Value<int>("id");
+        Assert.AreEqual("Draft", draftObj.Value<string>("status"));
+        StringAssert.StartsWith(draftObj.Value<string>("invoicePath")!, "reimbursement/");
+        StringAssert.Contains(draftObj.Value<string>("invoiceUrl")!, "/download-private/");
+
+        // 3. Edit Draft -> still Draft, then submit (--draft false) -> Applying.
+        var editDraftRes = await EmplCommandApp.Create(subEnv).TestRunAsync([
+            "reimbursement", "update",
+            "--id", claimId.ToString(CultureInfo.InvariantCulture),
+            "--amount", "250.00",
+            "--draft", "true",
+            "--json"
+        ]);
+        Assert.AreEqual(0, editDraftRes.ProgramReturn, editDraftRes.StdErr);
+        Assert.AreEqual("Draft", JObject.Parse(editDraftRes.StdOut)["reimbursement"]!.Value<string>("status"));
+        Assert.AreEqual(250m, JObject.Parse(editDraftRes.StdOut)["reimbursement"]!.Value<decimal>("amount"));
+
+        var submitDraftRes = await EmplCommandApp.Create(subEnv).TestRunAsync([
+            "reimbursement", "update",
+            "--id", claimId.ToString(CultureInfo.InvariantCulture),
+            "--draft", "false",
+            "--json"
+        ]);
+        Assert.AreEqual(0, submitDraftRes.ProgramReturn, submitDraftRes.StdErr);
+        Assert.AreEqual("Applying", JObject.Parse(submitDraftRes.StdOut)["reimbursement"]!.Value<string>("status"));
+
+        // 4. Draft delete & Applying revoke flows.
+        var throwawayDraft = (await subClient.CreateReimbursementAsync(new SaveReimbursementRequest
+        {
+            ExpenseTime = DateTime.UtcNow.AddDays(-1),
+            Purpose = "Temp draft",
+            Amount = 50m,
+            Category = "Meals",
+            SaveAsDraft = true
+        })).Reimbursement;
+        var delDraftRes = await EmplCommandApp.Create(subEnv).TestRunAsync([
+            "reimbursement", "delete", "--id", throwawayDraft.Id.ToString(CultureInfo.InvariantCulture)
+        ]);
+        Assert.AreEqual(0, delDraftRes.ProgramReturn, delDraftRes.StdErr);
+
+        var revokableClaim = (await subClient.CreateReimbursementAsync(new SaveReimbursementRequest
+        {
+            ExpenseTime = DateTime.UtcNow.AddDays(-1),
+            Purpose = "Cancelable dinner",
+            Amount = 88m,
+            Category = "Meals",
+            SaveAsDraft = false
+        })).Reimbursement;
+        var revokeRes = await EmplCommandApp.Create(subEnv).TestRunAsync([
+            "reimbursement", "revoke", "--id", revokableClaim.Id.ToString(CultureInfo.InvariantCulture), "--json"
+        ]);
+        Assert.AreEqual(0, revokeRes.ProgramReturn, revokeRes.StdErr);
+        Assert.AreEqual("Revoked", JObject.Parse(revokeRes.StdOut)["reimbursement"]!.Value<string>("status"));
+
+        // 5. Submitter cannot access manage or approval endpoints.
+        await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() => subClient.ManageReimbursementsAsync());
+        await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() => subClient.AcknowledgeReimbursementAsync(claimId));
+
+        // 6. Admin manages -> acknowledges -> reimburses submitter's claim.
+        var manageRes = await EmplCommandApp.Create(adminEnv).TestRunAsync(["reimbursement", "manage", "--json"]);
+        Assert.AreEqual(0, manageRes.ProgramReturn, manageRes.StdErr);
+        var pendingEntry = JObject.Parse(manageRes.StdOut)["pending"]!.Single(r => r.Value<int>("id") == claimId);
+        Assert.IsTrue(pendingEntry.Value<bool>("canApprove"));
+
+        var ackRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "reimbursement", "acknowledge", "--id", claimId.ToString(CultureInfo.InvariantCulture), "--json"
+        ]);
+        Assert.AreEqual(0, ackRes.ProgramReturn, ackRes.StdErr);
+        Assert.AreEqual("Acknowledged", JObject.Parse(ackRes.StdOut)["reimbursement"]!.Value<string>("status"));
+
+        var payRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "reimbursement", "reimburse",
+            "--id", claimId.ToString(CultureInfo.InvariantCulture),
+            "--comment", "Paid via wire #8821",
+            "--json"
+        ]);
+        Assert.AreEqual(0, payRes.ProgramReturn, payRes.StdErr);
+        var paidObj = JObject.Parse(payRes.StdOut)["reimbursement"]!;
+        Assert.AreEqual("Reimbursed", paidObj.Value<string>("status"));
+        Assert.AreEqual("Paid via wire #8821", paidObj.Value<string>("comment"));
+
+        // 7. Reject workflow.
+        var rejectTarget = (await subClient.CreateReimbursementAsync(new SaveReimbursementRequest
+        {
+            ExpenseTime = DateTime.UtcNow.AddDays(-1),
+            Purpose = "Unapproved software",
+            Amount = 300m,
+            Category = "Software",
+            SaveAsDraft = false
+        })).Reimbursement;
+        var rejectRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "reimbursement", "reject",
+            "--id", rejectTarget.Id.ToString(CultureInfo.InvariantCulture),
+            "--comment", "Missing itemized invoice",
+            "--json"
+        ]);
+        Assert.AreEqual(0, rejectRes.ProgramReturn, rejectRes.StdErr);
+        Assert.AreEqual("Rejected", JObject.Parse(rejectRes.StdOut)["reimbursement"]!.Value<string>("status"));
+
+        // 8. Self-approval security invariant: admin cannot acknowledge, reimburse, or reject own claim.
+        var selfClaim = (await adminClient.CreateReimbursementAsync(new SaveReimbursementRequest
+        {
+            ExpenseTime = DateTime.UtcNow.AddDays(-1),
+            Purpose = "Admin own expense",
+            Amount = 120m,
+            Category = "Travel",
+            SaveAsDraft = false
+        })).Reimbursement;
+
+        var selfAck = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            adminClient.AcknowledgeReimbursementAsync(selfClaim.Id));
+        Assert.AreEqual(Code.InvalidInput, selfAck.Response.Code);
+
+        var selfPay = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            adminClient.ReimburseAsync(selfClaim.Id, "Trying self-approval"));
+        Assert.AreEqual(Code.InvalidInput, selfPay.Response.Code);
+
+        var selfReject = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            adminClient.RejectReimbursementAsync(selfClaim.Id, "Trying self-rejection"));
+        Assert.AreEqual(Code.InvalidInput, selfReject.Response.Code);
+
+        // Verify `mine --status Reimbursed` works cleanly.
+        var mineFiltered = await EmplCommandApp.Create(subEnv).TestRunAsync([
+            "reimbursement", "mine", "--status", "Reimbursed", "--json"
+        ]);
+        Assert.AreEqual(0, mineFiltered.ProgramReturn, mineFiltered.StdErr);
+        var filteredItems = JObject.Parse(mineFiltered.StdOut)["reimbursements"]!;
+        Assert.AreEqual(1, filteredItems.Count());
+        Assert.AreEqual(claimId, filteredItems[0]!.Value<int>("id"));
+    }
+
+    private sealed class StaticTokenProvider(string key) : IEmployeeCenterAccessTokenProvider
+    {
+        public ValueTask<string?> GetAccessTokenAsync(CancellationToken cancellationToken = default) =>
+            ValueTask.FromResult<string?>(key);
+    }
+}
