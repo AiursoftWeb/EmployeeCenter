@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net.Http.Headers;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.EmployeeCenter.Authorization;
@@ -16,13 +17,13 @@ public class PersonalApiKeyTests : TestBase
         var response = await PostForm("/ApiKeys/Create", new Dictionary<string, string>
         {
             ["Name"] = name,
-            ["ExpirationDays"] = expirationDays.ToString()
+            ["ExpirationDays"] = expirationDays.ToString(CultureInfo.InvariantCulture)
         });
         Assert.AreEqual(HttpStatusCode.Found, response.StatusCode);
         var location = response.Headers.Location?.OriginalString ?? string.Empty;
         var match = Regex.Match(location, @"/ApiKeys/Usage/(\d+)$", RegexOptions.IgnoreCase);
         Assert.IsTrue(match.Success, $"Expected redirect to /ApiKeys/Usage/{{id}}, got: {location}");
-        var id = int.Parse(match.Groups[1].Value);
+        var id = int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture);
 
         var usageResponse = await Http.GetAsync($"/ApiKeys/Usage/{id}");
         usageResponse.EnsureSuccessStatusCode();
@@ -91,7 +92,7 @@ public class PersonalApiKeyTests : TestBase
         var editPost = await PostForm($"/ApiKeys/Edit/{keyId}", new Dictionary<string, string>
         {
             ["Name"] = "Finance Bot Renamed",
-            ["ExpirationTime"] = newExpiration.ToString("yyyy-MM-ddTHH:mm:ssZ")
+            ["ExpirationTime"] = newExpiration.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture)
         });
         AssertRedirect(editPost, "/ApiKeys");
 
@@ -106,7 +107,7 @@ public class PersonalApiKeyTests : TestBase
         var invalidEdit = await PostForm($"/ApiKeys/Edit/{keyId}", new Dictionary<string, string>
         {
             ["Name"] = "Too Far",
-            ["ExpirationTime"] = DateTime.UtcNow.AddDays(36600).ToString("yyyy-MM-ddTHH:mm:ssZ")
+            ["ExpirationTime"] = DateTime.UtcNow.AddDays(36600).ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture)
         });
         Assert.AreEqual(HttpStatusCode.OK, invalidEdit.StatusCode);
         StringAssert.Contains(await invalidEdit.Content.ReadAsStringAsync(), "100 years");
