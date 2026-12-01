@@ -22,6 +22,56 @@ Default user name is `admin@default.com` and default password is `Admin@123456!`
 
 Employee Center is a project for managing employee information, attendance, leaves, and more. It is built with ASP.NET Core and provides a user-friendly interface for both employees and administrators.
 
+## CLI & SDK
+
+### CLI
+
+The `empl` CLI global tool package (`Aiursoft.EmployeeCenter.Client`) will be installable with the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) once the release package is published:
+
+```bash
+dotnet tool install --global Aiursoft.EmployeeCenter.Client
+```
+
+Update an existing installation:
+
+```bash
+dotnet tool update --global Aiursoft.EmployeeCenter.Client
+```
+
+Remove the CLI:
+
+```bash
+dotnet tool uninstall --global Aiursoft.EmployeeCenter.Client
+```
+
+To build the CLI directly from source:
+
+```bash
+dotnet publish src/Aiursoft.EmployeeCenter.Client/Aiursoft.EmployeeCenter.Client.csproj -c Release \
+  --no-self-contained -p:UseAppHost=false -o ./bin/client
+dotnet ./bin/client/empl.dll --help
+```
+
+Set the server URL and your personal API key (or sign in interactively with `empl login`):
+
+```bash
+export EMPL_SERVER=https://employee.aiursoft.com
+export EMPL_API_KEY='<personal-api-key>'
+empl whoami --json
+```
+
+Run `empl --help` to explore commands. See [the CLI guide](docs/cli.md) for authentication, credential precedence, and examples.
+
+### SDK
+
+The [SDK source](src/Aiursoft.EmployeeCenter.SDK/) is included in this repository, and the `Aiursoft.EmployeeCenter.SDK` NuGet package will be available once published:
+
+```bash
+dotnet add package Aiursoft.EmployeeCenter.SDK
+```
+
+See [the CLI & SDK guide](docs/cli.md) for initialization and a complete example.
+
 ## Try
 
 Try a running Employee Center [here](https://employee.aiursoft.com).
@@ -90,7 +140,7 @@ private deployment configuration. Synchronization is disabled by default; an ena
 requires an API key with query, create, severity-change and mitigate permissions.
 
 Critical findings start at sev3 and escalate to sev2 on the next consecutive finding; Error
-starts at sev4 and escalates to sev3. Warning stays at sev4; Info remains in the audit only.
+starts at sev4 and escalate to sev3. Warning stays at sev4; Info remains in the audit only.
 Audits repeat after 15 minutes while findings persist, or three hours when all three counts are zero.
 Identity is the check type, normalized hostname, service ID and alias ID, not its title, severity or changing diagnostic text. Existing active incidents are
 retained; manually closed findings that persist create a new incident on the next audit. Severity

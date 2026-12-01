@@ -19,6 +19,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Aiursoft.AiurProtocol.Server" Version="10.0.42" />
     <PackageReference Include="Aiursoft.AlertCenter.SDK" Version="10.11.0" />
     <PackageReference Include="Aiursoft.Canon.ScheduledTasks" Version="10.0.19" />
     <PackageReference Include="Aiursoft.ClickhouseLoggerProvider" Version="10.0.30" />
@@ -41,6 +42,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Aiursoft.EmployeeCenter.InMemory\Aiursoft.EmployeeCenter.InMemory.csproj" />
     <ProjectReference Include="..\Aiursoft.EmployeeCenter.MySql\Aiursoft.EmployeeCenter.MySql.csproj" />
+    <ProjectReference Include="..\Aiursoft.EmployeeCenter.SDK\Aiursoft.EmployeeCenter.SDK.csproj" />
     <ProjectReference Include="..\Aiursoft.EmployeeCenter.Sqlite\Aiursoft.EmployeeCenter.Sqlite.csproj" />
   </ItemGroup>
   <Target Name="PrepareFrontendResources" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true'">
