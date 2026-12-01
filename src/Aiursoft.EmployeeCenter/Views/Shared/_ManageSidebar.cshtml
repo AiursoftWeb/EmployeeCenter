@@ -54,6 +54,11 @@
             <i class="align-middle me-2" data-lucide="key"></i>
             @Localizer["SSH Keys"]
         </a>
+        <a asp-controller="ApiKeys" asp-action="Index"
+            class="list-group-item list-group-item-action @IsActive("ApiKeys", "Index")">
+            <i class="align-middle me-2" data-lucide="key-round"></i>
+            @Localizer["API Keys"]
+        </a>
 
         <a asp-controller="Manage" asp-action="Index" class="list-group-item list-group-item-action">
             <i class="align-middle me-2" data-lucide="arrow-left"></i>

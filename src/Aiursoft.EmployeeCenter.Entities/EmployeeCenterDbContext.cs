@@ -24,6 +24,11 @@ public abstract partial class EmployeeCenterDbContext(DbContextOptions options) 
     public DbSet<SshKey> SshKeys => Set<SshKey>();
 
     /// <summary>
+    /// Stores personal API keys for CLI, SDK, and HTTP API authentication.
+    /// </summary>
+    public DbSet<PersonalApiKey> PersonalApiKeys => Set<PersonalApiKey>();
+
+    /// <summary>
     /// Secure storage for shared accounts and passwords, including secrets and optional attachments.
     /// </summary>
     public DbSet<Password> Passwords => Set<Password>();
@@ -277,6 +282,16 @@ public abstract partial class EmployeeCenterDbContext(DbContextOptions options) 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        builder.Entity<PersonalApiKey>(entity =>
+        {
+            entity.HasIndex(k => k.KeyHash).IsUnique();
+            entity.HasIndex(k => k.UserId);
+            entity.HasOne(k => k.User)
+                .WithMany()
+                .HasForeignKey(k => k.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
         builder.Entity<ContractChangeLog>().HasIndex(log => new { log.ContractKey, log.CreatedAt });
         builder.Entity<ContractChangeLog>().HasIndex(log => log.CreatedAt);
 
