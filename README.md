@@ -26,7 +26,7 @@ Employee Center is a project for managing employee information, attendance, leav
 
 ### CLI
 
-The `empl` CLI global tool package (`Aiursoft.EmployeeCenter.Client`) will be installable with the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) once the release package is published:
+Install the `empl` CLI global tool package (`Aiursoft.EmployeeCenter.Client`) with the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0):
 
 ```bash
 dotnet tool install --global Aiursoft.EmployeeCenter.Client
@@ -60,11 +60,11 @@ export EMPL_API_KEY='<personal-api-key>'
 empl whoami --json
 ```
 
-Run `empl --help` to explore commands. See [the CLI guide](docs/cli.md) for authentication, credential precedence, and examples.
+Available command groups include `login`, `logout`, `whoami`, `file`, `company`, `ledger`, `payroll`, and `reimbursement`. Run `empl --help` to explore commands, or see [the CLI guide](docs/cli.md) for authentication, credential precedence, and examples.
 
 ### SDK
 
-The [SDK source](src/Aiursoft.EmployeeCenter.SDK/) is included in this repository, and the `Aiursoft.EmployeeCenter.SDK` NuGet package will be available once published:
+Install the `Aiursoft.EmployeeCenter.SDK` NuGet package (source in [`src/Aiursoft.EmployeeCenter.SDK/`](src/Aiursoft.EmployeeCenter.SDK/)):
 
 ```bash
 dotnet add package Aiursoft.EmployeeCenter.SDK
