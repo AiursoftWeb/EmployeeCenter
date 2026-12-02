@@ -100,8 +100,10 @@ Supported upload purposes and required account permissions:
 | `intangible-trademark` | Public (`intangible-assets/trademark-images`) | `CanManageAssets` |
 | `company-file` | Public (`companyfiles`) | `CanManageCompanyEntities` |
 | `company-cert` | Vault (`company-certs`) | `CanManageCompanyEntities` |
-| `qualification` | Vault (`qualifications-upload/<id>`) | `CanManageQualifications` |
+| `qualification` | Vault (`qualifications-upload/<userId>/<id>`) | `CanManageQualifications` |
+| `qualification-detection` | Vault (`qualifications-detect/<userId>/<id>`) | `CanManageQualifications` |
 | `password-attachment` | Vault (`password-attachments`) | `CanAddGlobalPassword` |
+| `project-logo` | Public (`project-logo`) | `CanManageGlobalSettings` |
 | `audio` | Vault (`audio`) | `CanManageAudio` |
 
 ### `empl company`
@@ -383,6 +385,193 @@ empl password share add --password-id <passwordGuid> --role-id <roleId> --permis
 empl password share remove --password-id <passwordGuid> --share-id <shareGuid>
 ```
 
+### `empl collection`
+
+Collection channels and recurring/one-off receivable records (`/api/v1/collection-channels`). Reading requires `CanViewCollectionChannels`; creating, updating, terminating, and managing records require `CanManageCollectionChannels`.
+
+```bash
+empl collection list --status Active --json
+empl collection get --id 1
+empl collection create --payer-id 2 --payee-id 1 --amount 50000 --currency CNY --payment-method Wire --recurring --period Monthly --first-payment-date 2026-12-15
+empl collection update --id 1 --amount 55000 --contract-id 5
+empl collection terminate --id 1
+
+empl collection record-create --channel-id 1 --expected 55000 --actual 55000 --due-date 2026-12-15 --paid-date 2026-12-14 --status Paid --receipt-file ./receipt.pdf --invoice-file ./invoice.pdf --swift-file ./swift.pdf
+empl collection record-update --id 10 --status Paid --transaction-id TXN-001
+empl collection record-delete --id 10
+```
+
+### `empl customer`
+
+CRM customer relationships (`/api/v1/customers`). Reading is available to all authenticated users; creating, updating, and deleting require `CanManageCustomerRelationships`.
+
+```bash
+empl customer list --search "Acme" --json
+empl customer get --id 1
+empl customer create --name "Jane Doe" --company-id 2 --job-title "CTO" --email jane@acme.example --phone "+1-555-0199"
+empl customer update --id 1 --remark "Key decision maker"
+empl customer delete --id 1
+```
+
+### `empl market`
+
+Market channels and campaigns (`/api/v1/market-channels`). Reading is available to all authenticated users; creating, updating, and deleting require `CanManageMarketChannels`.
+
+```bash
+empl market list --search "GitHub" --json
+empl market get --id 1
+empl market create --name "GitHub Sponsors" --manager-id <userId> --audience "Open-source developers" --description "Developer outreach"
+empl market update --id 1 --audience "Enterprise OSS teams"
+empl market delete --id 1
+```
+
+### `empl blueprint`
+
+Technical blueprints and hierarchical folders (`/api/v1/blueprints`). Viewing is available to all authenticated users; creating, updating, deleting, and managing folders require `CanManageBlueprints` (circular folder nesting and deleting non-empty folders are blocked).
+
+```bash
+empl blueprint list --folder-id 1 --json
+empl blueprint get --id 3
+empl blueprint create --title "API Gateway RFC" --content-file ./rfc.md --folder-id 1
+empl blueprint update --id 3 --title "API Gateway RFC v2" --content-file ./rfc-v2.md
+empl blueprint delete --id 3
+
+empl blueprint folder-list --json
+empl blueprint folder-create --name "Architecture" --parent-id 1
+empl blueprint folder-update --id 2 --name "Core Architecture" --to-root
+empl blueprint folder-delete --id 2
+```
+
+### `empl requirement`
+
+Project requirements, approval workflow, and threaded comments (`/api/v1/requirements`). Authenticated users can list approved/own requirements, submit, edit pending/changes-requested drafts, and comment; viewing pending items, approving, rejecting, and requesting changes require `CanApproveProjectRequirements`.
+
+```bash
+empl requirement list --scope all --json
+empl requirement get --id 7
+empl requirement create --title "Automated Billing Pipeline" --content-file ./spec.md
+empl requirement update --id 7 --title "Automated Billing Pipeline v2" --content "Updated acceptance criteria"
+empl requirement request-changes --id 7
+empl requirement approve --id 7
+empl requirement reject --id 7
+empl requirement comment --id 7 --content "Looks good, targeting Q1." --reply-to 12
+```
+
+### `empl qualification`
+
+Company qualification certificates, traceable watermarked ZIP issuance, and leaked-image trace detection (`/api/v1/qualifications`). Viewing active certificates, issuing watermarked ZIPs, and downloading own records are available to all authenticated users; managing master certificates, listing retired items, viewing all records (`--all`), and running leak detection require `CanManageQualifications`.
+
+```bash
+empl qualification list --include-retired --json
+empl qualification create --name "ISO 27001" --company-id 1 --file ./iso27001.png --version "2026"
+empl qualification retire --id 1
+empl qualification enable --id 1
+
+empl qualification apply --id 1 --recipient "Partner Corp" --purpose "Vendor onboarding" --language auto
+empl qualification records --all --query "Partner" --page 1 --json
+empl qualification record-get --id 12
+empl qualification download-link --id 12 --json
+empl qualification detect --file ./leaked-copy.png --json
+```
+
+### `empl onboarding`
+
+Employee onboarding progress and administrative task templates (`/api/v1/onboarding`). Employees can view (`mine`), `start`, and `complete` tasks (respecting the server-enforced expected duration cooldown); template CRUD (`list`, `create`, `update`, `delete`) requires `CanManageOnboarding`.
+
+```bash
+empl onboarding mine --json
+empl onboarding start --id 1
+empl onboarding complete --id 1
+
+empl onboarding list --json
+empl onboarding create --order 1 --title "Security Training" --description "Complete infosec handbook" --duration 300 --start-link "https://wiki.example.com/security"
+empl onboarding update --id 1 --duration 600
+empl onboarding delete --id 1
+```
+
+### `empl certificate`
+
+Employment and income certificates in 29 supported cultures (`/api/v1/certificates`). Listing `cultures` is available to all authenticated users; generating your own certificate requires `CanPrintSelfCertificates`; generating on behalf of another user (`--user-id`) requires `CanPrintCertificates`.
+
+```bash
+empl certificate cultures --json
+empl certificate generate --type Employment --lang en-US --json
+empl certificate generate --type Income --lang zh-CN --user-id <userId>
+```
+
+### `empl holiday`
+
+Public holiday overrides and adjusted workdays (`/api/v1/holiday-adjustments`). Requires `CanManageGlobalSettings`.
+
+```bash
+empl holiday list --json
+empl holiday calendar --start 2026-01-01 --end 2026-12-31 --json
+empl holiday toggle --date 2026-10-08
+empl holiday create --date 2026-05-04 --type Holiday --reason "Company Day"
+empl holiday update --id 5 --type WorkDay --reason "Swap workday"
+empl holiday delete --id 5
+```
+
+### `empl audio`
+
+Meeting audio recordings, ASR transcripts, AI meeting minutes, optimistic-concurrency editing, and user/role sharing (`/api/v1/audios`). Reading/editing obeys ownership, `ReadOnly`/`Editable` user or role shares, and `CanManageAudio` (required for `create`, `delete`, `retry-media`, `reset-asr`, and sharing on managed records).
+
+```bash
+empl audio list --page 1 --page-size 20 --json
+empl audio get --id 4
+empl audio create --name "Weekly Engineering Sync" --file ./sync.mp3
+empl audio update --id 4 --name "Weekly Engineering Sync (2026-12-02)"
+empl audio edit-transcript --id 4 --text-file ./transcript.txt --expected-revision 1
+empl audio edit-minutes --id 4 --markdown-file ./minutes.md --expected-revision 1
+empl audio regenerate-minutes --id 4
+empl audio retry-media --id 4
+empl audio reset-asr --id 4
+empl audio delete --id 4
+
+empl audio shares --id 4 --json
+empl audio share-add --id 4 --user-id <userId> --permission ReadOnly
+empl audio share-add --id 4 --role-id <roleId> --permission Editable
+empl audio share-remove --id 4 --share-id <shareGuid>
+```
+
+### `empl ai`
+
+Asynchronous EmployeeCenter AI Assistant (`/api/v1/ai`, rate-limited to 5 requests/min per user, requires `CanChatWithAi`).
+
+```bash
+empl ai ask --question "How many annual leave days do I have left?" --language en-US --wait --timeout-seconds 90
+empl ai status --task-id <taskId> --json
+```
+
+### `empl setting`
+
+Global application settings (`/api/v1/settings`, requires `CanManageGlobalSettings`). Secret keys (`Cloudflare_API_Token`, `AlertCenter_ApiKey`, etc.) are masked in API responses (`hasValue`/`isSecret`); environment-variable overrides are reported as read-only (`isOverriddenByConfig`); `ServiceAudit_Scope` is managed exclusively via `empl service-audit set-settings`.
+
+```bash
+empl setting list --json
+empl setting get --key ProjectName
+empl setting set --key ProjectName --value "Aiursoft EmployeeCenter"
+```
+
+### `empl job`
+
+Registered recurring background jobs and execution queue (`/api/v1/jobs`, requires `CanViewBackgroundJobs`).
+
+```bash
+empl job list --json
+empl job trigger --job AnnualLeaveAllocationJob
+empl job cancel --id <jobGuid>
+```
+
+### `empl system`
+
+Server runtime diagnostics, EF Core table counts, migration status, and controlled application shutdown (`/api/v1/system`). `info` requires `CanViewSystemContext`; `shutdown` requires `CanRebootThisApp` and explicit `--confirm`.
+
+```bash
+empl system info --json
+empl system shutdown --confirm
+```
+
 ## HTTP API (AiurProtocol)
 
 Send your personal API key in the `Authorization: Bearer` header:
@@ -414,6 +603,20 @@ API route groups:
 - `/api/v1/service-audit` — service/DNS audit status, recent runs, scope settings, and manual refresh trigger
 - `/api/v1/ssh-keys` — self-service and administrative SSH public key management (max 5 per user)
 - `/api/v1/passwords` — encrypted password vault CRUD, vault attachments, and user/role sharing
+- `/api/v1/collection-channels` — collection channels, termination, and receivable records with Vault attachments
+- `/api/v1/customers` — CRM customer relationships CRUD
+- `/api/v1/market-channels` — market channels CRUD
+- `/api/v1/blueprints` — technical blueprints and hierarchical folders CRUD
+- `/api/v1/requirements` — project requirements, approval state transitions, and threaded comments
+- `/api/v1/qualifications` — qualification certificates, watermarked ZIP issuance, download links, and leak detection
+- `/api/v1/onboarding` — employee onboarding progress with cooldown enforcement and task templates CRUD
+- `/api/v1/certificates` — employment/income certificate generation across 29 localized cultures
+- `/api/v1/holiday-adjustments` — public holiday/workday adjustments CRUD, toggle, and effective calendar
+- `/api/v1/audios` — meeting audio recordings, ASR transcripts, meeting minutes, media/ASR retry, and sharing
+- `/api/v1/ai` — asynchronous AI assistant ask & task status polling
+- `/api/v1/settings` — global settings inspection and updates with secret redaction and config-override protection
+- `/api/v1/jobs` — registered background jobs, recent queue runs, manual trigger, and cancellation
+- `/api/v1/system` — runtime metrics, table counts, migration status, and guarded application shutdown
 
 Invalid, expired, or revoked keys return AiurProtocol `Code.WrongKey` JSON, and missing permissions return AiurProtocol `Code.Unauthorized` JSON with `Cache-Control: no-store` (never an HTML login redirect).
 
