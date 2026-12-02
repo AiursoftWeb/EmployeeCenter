@@ -173,6 +173,84 @@ empl reimbursement reimburse --id 15 --comment "Paid via wire #8821"
 empl reimbursement reject --id 15 --comment "Missing itemized receipt"
 ```
 
+### `empl user` & `empl role`
+
+Employee directory, account administration, self-profile updates, reporting lines, promotions, and RBAC roles/permissions (`/api/v1/users`, `/api/v1/roles`). Sensitive fields (`BaseSalary`, bank details) are automatically masked unless the caller has `CanEditAndViewDetailsOfUsers` (or owns the profile where allowed).
+
+```bash
+empl user search --query "Alice" --json
+empl user list
+empl user get --id <userId>
+empl user create --username alice --display-name "Alice Chen" --email alice@example.com --password "<initial-password>" --job-level P6 --title "Senior Engineer"
+empl user update --id <userId> --manager-id <managerId> --base-salary 20000
+empl user set-roles --id <userId> --role Administrators --role Finance
+empl user update-profile --phone "+1-555-0100" --bank-name "HSBC" --bank-account "622200001234"
+empl user report-line --user-id <userId> --json
+empl user promotions --take 50
+empl user promote --user-id <userId> --job-level P7 --title "Staff Engineer"
+empl user delete --id <userId>
+
+empl role list --json
+empl role get --id <roleId>
+empl role create --name "HR Reviewers" --permission CanReadUsers --permission CanApproveAnyLeave
+empl role update --id <roleId> --permission CanReadUsers --permission CanViewReportLine
+empl role delete --id <roleId>
+empl role permissions --json
+```
+
+### `empl leave`
+
+Annual/sick leave balances, leave applications, withdrawals (>24h before start), subordinate/company-wide approval, team calendar, and public holidays (`/api/v1/leaves`). Self-approval is strictly blocked; managers automatically see and can review their recursive subordinate chain, while `CanApproveAnyLeave` unlocks company-wide approvals and user search in the team calendar.
+
+```bash
+empl leave mine --year 2026 --json
+empl leave apply --type AnnualLeave --start 2026-12-10 --end 2026-12-11 --reason "Family trip"
+empl leave withdraw --id 12
+empl leave incoming --json
+empl leave incoming --subordinates-only
+empl leave review --id 12 --approve
+empl leave review --id 13 --reject
+empl leave team-calendar --search-user-id <userId>
+empl leave holidays --start 2026-01-01 --end 2026-12-31
+```
+
+### `empl contract`
+
+Company contracts, hierarchical contract folders, Vault uploads, OCR inspection/reset, and contract audit logs (`/api/v1/contracts`). Non-privileged users can browse folders and public contracts; `CanViewContractHistory` reveals private contracts and audit logs; `CanCreateContract` grants create/update/move/delete/folder/OCR-reset permissions.
+
+```bash
+empl contract list --folder-id 2 --json
+empl contract get --id 5
+empl contract create --name "2026 Cloud MSA" --file ./msa.pdf --status Active --public --folder-id 2
+empl contract update --id 5 --status Invalid --file ./msa-v2.pdf
+empl contract move --id 5 --folder-id 3
+empl contract ocr --id 5 --json
+empl contract reset-ocr --id 5
+empl contract history --contract-key <historyKey> --page 1 --page-size 25
+empl contract delete --id 5
+
+empl contract folder list --all
+empl contract folder create --name "Vendor Agreements" --parent-id 2
+empl contract folder update --id 4 --name "Archived Agreements" --root
+empl contract folder delete --id 4
+```
+
+### `empl report`
+
+Weekly reports (Sunday-aligned weeks, automatic same-week append, optional project requirement hours, 28-day owner edit window) and personal scratchpad (`/api/v1/weekly-reports`). All authenticated users can read reports and manage their personal notepad; creating requires `CanCreateWeeklyReport` (or `CanManageAnyoneWeeklyReport`), and acting on behalf of others or bypassing the 28-day edit window requires `CanManageAnyoneWeeklyReport`.
+
+```bash
+empl report list --user-id <userId> --take 10 --json
+empl report get --id 18
+empl report available-weeks --json
+empl report create --content "## Completed\n- Shipped Phase 3 CLI" --week 2026-11-29 --req 12:16 --req 15:8
+empl report create --content-file ./weekly.md --on-behalf-of <userId>
+empl report update --id 18 --content-file ./weekly-revised.md --req 12:20
+empl report delete --id 18
+empl report notepad-get
+empl report notepad-set --content "Draft bullets for Friday"
+```
+
 ## HTTP API (AiurProtocol)
 
 Send your personal API key in the `Authorization: Bearer` header:
@@ -191,6 +269,11 @@ API route groups:
 - `/api/v1/ledger` — double-entry accounts, transactions, OCR results, summary, cashflow chart, asset trend, and distribution
 - `/api/v1/payrolls` — personal and managed payrolls CRUD and CSV export
 - `/api/v1/reimbursements` — reimbursement draft/submit/revoke/acknowledge/reimburse/reject workflow
+- `/api/v1/users` — employee search/CRUD, self-profile updates, reporting lines, and promotions
+- `/api/v1/roles` — RBAC roles CRUD and system permission catalog
+- `/api/v1/leaves` — leave balances, applications, withdrawals, approvals, team calendar, and public holidays
+- `/api/v1/contracts` — contracts and folders CRUD, Vault file uploads, OCR inspection/reset, and audit history
+- `/api/v1/weekly-reports` — Sunday-aligned weekly reports, requirement hours, available weeks, and personal notepad
 
 Invalid, expired, or revoked keys return AiurProtocol `Code.WrongKey` JSON, and missing permissions return AiurProtocol `Code.Unauthorized` JSON with `Cache-Control: no-store` (never an HTML login redirect).
 
