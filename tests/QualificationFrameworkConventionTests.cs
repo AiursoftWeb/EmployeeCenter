@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using Aiursoft.EmployeeCenter.Models.QualificationsViewModels;
+using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.UiStack.Layout;
 using Newtonsoft.Json;
 
@@ -52,7 +53,13 @@ public class QualificationFrameworkConventionTests
     [DataRow("zh-CN", true)]
     [DataRow("zh-HK", true)]
     [DataRow("en-US", true)]
-    [DataRow("fr-FR", false)]
+    [DataRow("fr-FR", true)]
+    [DataRow("hr-HR", true)]
+    [DataRow("ar-SA", true)]
+    [DataRow("hi-IN", true)]
+    [DataRow("th-TH", true)]
+    [DataRow("klingon-unsupported", false)]
+    [DataRow("EN-US", false)]
     [DataRow("en", false)]
     [DataRow("", false)]
     [DataRow(null, false)]
@@ -63,6 +70,25 @@ public class QualificationFrameworkConventionTests
         model.WatermarkLanguage = language!;
         var errors = new List<ValidationResult>();
         Assert.AreEqual(valid, Validator.TryValidateObject(model, new ValidationContext(model), errors, validateAllProperties: true));
+    }
+
+    [TestMethod]
+    public void WatermarkLanguageAcceptsAllSupportedCertificateCultures()
+    {
+        foreach (var culture in CertificateLocalizationService.SupportedCultures.Keys)
+        {
+            Assert.IsTrue(QualificationWatermarkService.IsSupportedWatermarkLanguage(culture), culture);
+            var model = new ApplyViewModel
+            {
+                Purpose = "Supplier onboarding",
+                Recipient = "Test recipient",
+                WatermarkLanguage = culture
+            };
+            var errors = new List<ValidationResult>();
+            Assert.IsTrue(
+                Validator.TryValidateObject(model, new ValidationContext(model), errors, validateAllProperties: true),
+                $"Expected watermark language '{culture}' to be valid.");
+        }
     }
 
     [TestMethod]

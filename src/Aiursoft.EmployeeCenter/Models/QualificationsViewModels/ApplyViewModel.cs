@@ -35,8 +35,8 @@ public class ApplyViewModel : UiStackLayoutViewModel
         set => recipient = value?.Trim() ?? string.Empty;
     }
     [Required(ErrorMessage = "Select a supported watermark language.")]
-    [MaxLength(5)]
-    [RegularExpression(@"^(auto|zh-CN|zh-HK|en-US|hr-HR)$", ErrorMessage = "Select a supported watermark language.")]
+    [MaxLength(16)]
+    [SupportedWatermarkLanguage(ErrorMessage = "Select a supported watermark language.")]
     [Display(Name = "Watermark Language")]
     public string WatermarkLanguage { get; set; } = "auto";
 
