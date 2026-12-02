@@ -418,6 +418,7 @@ public class QualificationsTests : TestBase
     [DataRow("en-US", "zh-HK")]
     [DataRow("zh-HK", "zh-CN")]
     [DataRow("en-US", "hr-HR")]
+    [DataRow("en-US", "fr-FR")]
     [DataRow("zh-CN", "auto")]
     public async Task EmployeeCanSelectWatermarkLanguageIndependentlyOfInterface(string uiCulture, string language)
     {
@@ -430,7 +431,7 @@ public class QualificationsTests : TestBase
         Assert.Contains("name=\"WatermarkLanguage\"", pageHtml);
         Assert.Contains("data-valmsg-for=\"WatermarkLanguage\"", pageHtml);
         Assert.IsTrue(Regex.IsMatch(pageHtml, "<option[^>]*selected=\"selected\"[^>]*value=\"auto\"|<option[^>]*value=\"auto\"[^>]*selected=\"selected\""));
-        foreach (var choice in new[] { "auto", "zh-CN", "zh-HK", "en-US", "hr-HR" })
+        foreach (var choice in new[] { "auto" }.Concat(CertificateLocalizationService.SupportedCultures.Keys))
             Assert.Contains($"value=\"{choice}\"", pageHtml);
         var response = await PostForm("/Qualifications/Apply", new()
         {
@@ -466,7 +467,7 @@ public class QualificationsTests : TestBase
         await LoginAsAdmin();
         var qualification = await UploadQualification();
         var applyUrl = $"/Qualifications/Apply/{qualification.Id}";
-        foreach (var language in new[] { "fr-FR", "en", "", "EN-US" })
+        foreach (var language in new[] { "klingon-unsupported", "en", "", "EN-US" })
         {
             var response = await PostForm("/Qualifications/Apply", new()
             {

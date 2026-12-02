@@ -28,14 +28,11 @@ public sealed class QualificationsApiController(
     IAuthorizationService authorizationService,
     ILogger<QualificationsApiController> logger) : ControllerBase
 {
-    private static readonly HashSet<string> SupportedWatermarkLanguages = new(StringComparer.Ordinal)
-    {
+    private static readonly string[] SupportedWatermarkLanguages =
+    [
         "auto",
-        "zh-CN",
-        "zh-HK",
-        "en-US",
-        "hr-HR"
-    };
+        .. CertificateLocalizationService.SupportedCultures.Keys
+    ];
 
     [HttpGet]
     public async Task<IActionResult> List([FromQuery] bool includeRetired = false)
@@ -163,7 +160,7 @@ public sealed class QualificationsApiController(
         var language = string.IsNullOrWhiteSpace(request.WatermarkLanguage)
             ? "auto"
             : request.WatermarkLanguage.Trim();
-        if (!SupportedWatermarkLanguages.Contains(language))
+        if (!QualificationWatermarkService.IsSupportedWatermarkLanguage(language))
         {
             return this.InvalidInput($"Unsupported watermark language '{language}'. Supported values: {string.Join(", ", SupportedWatermarkLanguages)}.");
         }

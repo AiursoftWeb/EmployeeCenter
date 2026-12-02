@@ -536,10 +536,31 @@ public class Phase5RemainingDomainsApiAndCliTests : TestBase
         Assert.AreEqual(0, adminRec.ExitCode, adminRec.StdErr);
         Assert.AreEqual(1, JObject.Parse(adminRec.StdOut)["linkIssues"]!.Count());
 
-        // Employee cannot list all records or run leak detection
+        // Employee can apply with any supported certificate culture and unsupported languages are rejected
         var (empProvider, empClient) = CreateSdkClient(empKey);
         await using (empProvider)
         {
+            var frRecord = await empClient.ApplyQualificationAsync(new ApplyQualificationRequest
+            {
+                QualificationId = qualId,
+                Purpose = "European vendor onboarding",
+                Recipient = "Acme Europe SAS",
+                WatermarkLanguage = "fr-FR"
+            });
+            Assert.AreEqual(Code.JobDone, frRecord.Code);
+            Assert.IsNotNull(frRecord.Record);
+
+            var badLangEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(
+                () => empClient.ApplyQualificationAsync(new ApplyQualificationRequest
+                {
+                    QualificationId = qualId,
+                    Purpose = "Invalid language test",
+                    Recipient = "Acme Cloud Inc.",
+                    WatermarkLanguage = "klingon-unsupported"
+                }));
+            Assert.AreEqual(Code.InvalidInput, badLangEx.Response.Code);
+
+            // Employee cannot list all records or run leak detection
             var allEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(
                 () => empClient.ListQualificationRecordsAsync(all: true));
             Assert.AreEqual(Code.Unauthorized, allEx.Response.Code);

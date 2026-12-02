@@ -106,6 +106,7 @@ public class QualificationWatermarkServiceTests
     [DataRow("zh-HK")]
     [DataRow("zh-TW")]
     [DataRow("fr-FR")]
+    [DataRow("zu-ZA")]
     public void CurrentUiCultureRendersExactLocalizedTextAndPreservesTrace(string culture)
     {
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(culture.StartsWith("zh-", StringComparison.Ordinal) ? "en-GB" : "zh-CN");
@@ -139,7 +140,7 @@ public class QualificationWatermarkServiceTests
             CollectionAssert.AreEqual(new[] { 0x7533, 0x8acb, 0x4eba }, expectedLines[2].EnumerateRunes().Take(3).Select(rune => rune.Value).ToArray());
             CollectionAssert.AreEqual(new[] { 0x8ffd, 0x8e64 }, expectedLines[4].EnumerateRunes().Take(2).Select(rune => rune.Value).ToArray());
         }
-        else
+        else if (culture is "en-GB" or "zu-ZA")
         {
             CollectionAssert.AreEqual(new[]
             {
@@ -169,6 +170,8 @@ public class QualificationWatermarkServiceTests
     [DataRow("zh-HK", "en-US")]
     [DataRow("zh-HK", "auto")]
     [DataRow("en-GB", "auto")]
+    [DataRow("en-US", "fr-FR")]
+    [DataRow("zh-CN", "de-DE")]
     public void SelectedLanguageOverridesOnlyWatermarkLabelsAndPreservesRequestCulture(string uiCulture, string language)
     {
         var originalUiCulture = CultureInfo.GetCultureInfo(uiCulture);
@@ -689,8 +692,10 @@ public class QualificationWatermarkServiceTests
         Assert.IsTrue(visibleText.All(character => character is >= ' ' and <= '~'));
         var service = CreateService(null);
         var resolver = typeof(QualificationWatermarkService)
-            .GetMethod("ResolveTypeface", BindingFlags.NonPublic | BindingFlags.Instance)!;
-        using var typeface = (SKTypeface)resolver.Invoke(service, [visibleText])!;
+            .GetMethod("ResolveTypefaces", BindingFlags.NonPublic | BindingFlags.Instance)!;
+        var typefaces = (List<SKTypeface>)resolver.Invoke(service, [visibleText, "en-GB"])!;
+        Assert.AreEqual(1, typefaces.Count);
+        using var typeface = typefaces[0];
         using var font = new SKFont(typeface);
         Assert.IsTrue(font.ContainsGlyphs(visibleText),
             "The system font must cover English text; CJK glyph coverage is not a prerequisite.");
@@ -700,6 +705,70 @@ public class QualificationWatermarkServiceTests
             "Every visible glyph must be English even when the available system font also supports CJK.");
         using var download = new MemoryStream(output);
         Assert.AreEqual(Request.TraceId, service.Detect(download));
+    }
+
+    [TestMethod]
+    public void MultiFontFallbackSplitsRunsAndRecoversTraceId()
+    {
+        RequireRenderingFont();
+        var splitRuns = typeof(QualificationWatermarkService)
+            .GetMethod("SplitRuns", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var resolveTypefaces = typeof(QualificationWatermarkService)
+            .GetMethod("ResolveTypefaces", BindingFlags.NonPublic | BindingFlags.Instance)!;
+
+        var latinFontPath = new[]
+        {
+            "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+        }.FirstOrDefault(File.Exists);
+
+        if (latinFontPath != null && _fontPath != null)
+        {
+            var mixedService = CreateService(latinFontPath);
+            var mixedRequest = Request with
+            {
+                Purpose = "ID pra\u0107enja / \u4f9b\u5e94\u5546\u5165\u9a7b",
+                Recipient = "Test recipient \u5f20\u4e09",
+                ApplicantName = "\u5f20\u4e09 (\u0106)"
+            };
+            var resolved = (List<SKTypeface>)resolveTypefaces.Invoke(mixedService, [mixedRequest.Purpose + mixedRequest.ApplicantName, "hr-HR"])!;
+            try
+            {
+                Assert.IsTrue(resolved.Count >= 2, "Mixed Croatian and CJK text should resolve multiple fonts when the primary font lacks CJK.");
+                var fonts = resolved.Select(tf => new SKFont(tf, 20f)).ToArray();
+                try
+                {
+                    var runs = (List<(SKFont Font, string Text)>)splitRuns.Invoke(null, [mixedRequest.Purpose, fonts])!;
+                    Assert.IsTrue(runs.Count >= 2, "Mixed-script line should be split across fallback fonts.");
+                    Assert.AreEqual(mixedRequest.Purpose, string.Concat(runs.Select(r => r.Text)));
+                }
+                finally
+                {
+                    foreach (var font in fonts) font.Dispose();
+                }
+            }
+            finally
+            {
+                foreach (var tf in resolved) tf.Dispose();
+            }
+
+            using var source = CreateSource(768, 768, "white");
+            var output = mixedService.Generate(source, mixedRequest);
+            CollectionAssert.AreEqual(output, mixedService.Generate(source, mixedRequest));
+            using var download = new MemoryStream(output);
+            Assert.AreEqual(mixedRequest.TraceId, mixedService.Detect(download));
+        }
+        else
+        {
+            using var tf1 = _fontPath == null
+                ? SKFontManager.Default.MatchFamily("sans-serif")
+                : SKTypeface.FromFile(_fontPath);
+            Assert.IsNotNull(tf1);
+            using var font1 = new SKFont(tf1, 20f);
+            var runs = (List<(SKFont Font, string Text)>)splitRuns.Invoke(null, ["For Qualification review only", new[] { font1 }])!;
+            Assert.AreEqual(1, runs.Count);
+            Assert.AreEqual("For Qualification review only", runs[0].Text);
+        }
     }
 
     [TestMethod]
@@ -796,7 +865,7 @@ public class QualificationWatermarkServiceTests
             .GetMethod("CreatePayload", BindingFlags.NonPublic | BindingFlags.Static)!;
         var embed = typeof(QualificationWatermarkService)
             .GetMethod("Embed", BindingFlags.NonPublic | BindingFlags.Static)!;
-        draw.Invoke(null, [bitmap, typeface, lines]);
+        draw.Invoke(null, [bitmap, new[] { typeface }, lines]);
         embed.Invoke(null, [bitmap, payloadFactory.Invoke(null, [traceId])!]);
         using var image = SKImage.FromBitmap(bitmap);
         using var png = image.Encode(SKEncodedImageFormat.Png, 100);
