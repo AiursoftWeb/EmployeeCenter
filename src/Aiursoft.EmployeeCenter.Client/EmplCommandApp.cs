@@ -20,6 +20,14 @@ public static class EmplCommandApp
             .WithFeature(new RoleHandler(environment))
             .WithFeature(new LeaveHandler(environment))
             .WithFeature(new ContractHandler(environment))
-            .WithFeature(new WeeklyReportHandler(environment));
+            .WithFeature(new WeeklyReportHandler(environment))
+            .WithFeature(new AssetHandler(environment))
+            .WithFeature(new IntangibleAssetHandler(environment))
+            .WithFeature(new ServerHandler(environment))
+            .WithFeature(new ServiceHandler(environment))
+            .WithFeature(new DomainAliasHandler(environment))
+            .WithFeature(new ServiceAuditHandler(environment))
+            .WithFeature(new SshKeyHandler(environment))
+            .WithFeature(new PasswordHandler(environment));
     }
 }

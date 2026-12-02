@@ -251,6 +251,138 @@ empl report notepad-get
 empl report notepad-set --content "Draft bullets for Friday"
 ```
 
+### `empl asset`
+
+Physical asset self-service confirmation/rejection and administrative inventory & catalog management (`/api/v1/assets`). `mine`, `my-get`, `confirm`, and `reject` are available to all authenticated employees for assets assigned to them; inventory CRUD, assignment/return, and master data (`category`, `model`, `location`, `vendor`) require `CanManageAssets`.
+
+```bash
+empl asset mine --json
+empl asset my-get --id <assetGuid>
+empl asset confirm --id <assetGuid>
+empl asset reject --id <assetGuid> --reason "Damaged screen"
+
+empl asset list --status Idle --search "ThinkPad" --json
+empl asset get --id <assetGuid>
+empl asset create --tag LAP-001 --model-id 1 --serial SN12345 --location-id 1 --invoice-file ./invoice.pdf
+empl asset update --id <assetGuid> --location-id 2 --reason "Moved to Beijing office"
+empl asset assign --id <assetGuid> --assignee-id <userId> --notes "New hire laptop"
+empl asset return --id <assetGuid> --location-id 1 --reason "Hardware refresh"
+
+empl asset category list
+empl asset category create --name "Laptops" --code "LAP"
+empl asset category delete --id 3
+empl asset model list
+empl asset model create --category-id 1 --brand "ThinkPad" --model-name "X1 Carbon" --specs "32GB / 1TB"
+empl asset location list
+empl asset location create --name "HQ Storage"
+empl asset vendor list
+empl asset vendor create --name "Lenovo Direct" --contact "sales@lenovo.example"
+```
+
+### `empl intangible`
+
+Intangible assets such as domains, SSL certificates, software licenses, and trademarks (`/api/v1/intangible-assets`). Employees can view assets assigned to them and public company assets via `mine` / `my-get` (stored management passwords are always redacted on employee endpoints). Administrative CRUD, assignment, and explicit `--include-password` retrieval require `CanManageAssets`.
+
+```bash
+empl intangible mine --json
+empl intangible my-get --id <assetGuid>
+
+empl intangible list --type Domain --status Active --json
+empl intangible get --id <assetGuid> --include-password
+empl intangible create --name "example.com" --type Domain --supplier "Cloudflare" --account "ops@example.com" --password "<secret>" --invoice-file ./invoice.pdf --public
+empl intangible update --id <assetGuid> --status Suspended --clear-password
+empl intangible assign --id <assetGuid> --assignee-id <userId>
+empl intangible delete --id <assetGuid>
+```
+
+### `empl server`
+
+Server inventory and hosting providers (`/api/v1/servers`). Reading requires `CanViewInfrastructure`; creating, updating (with optimistic concurrency token protection), soft-retiring (blocked while active services reference the server), and managing providers require `CanManageInfrastructure`.
+
+```bash
+empl server list --include-retired --json
+empl server get --id 1
+empl server create --hostname node-01.example.com --ip 203.0.113.10 --provider-id 1 --location-id 1
+empl server update --id 1 --notes "Upgraded kernel to 6.12"
+empl server retire --id 1
+
+empl server provider list
+empl server provider create --name "Hetzner Cloud"
+empl server provider delete --id 2
+```
+
+### `empl service`
+
+Service registry, summary metrics, infrastructure data-quality scan, and DNS providers (`/api/v1/services`). Viewing (`summary`, `list`, `get`, `dns-provider list`) requires `CanViewInfrastructure`; `data-quality`, CRUD (with FRPS and alternative-service cycle validation), soft-retiring, and DNS provider management require `CanManageInfrastructure`.
+
+```bash
+empl service summary --json
+empl service list --status Running --purpose Global --json
+empl service get --id 10
+empl service data-quality --json
+empl service create --name "Portal" --domain portal.example.com --server-id 1 --dns-provider-id 1 --protocols HTTPS --authentik --self-developed
+empl service update --id 10 --alternative-service-id 11 --cloudflare-proxied true
+empl service retire --id 10
+
+empl service dns-provider list
+empl service dns-provider create --name "Cloudflare" --description "Primary authoritative DNS"
+empl service dns-provider delete --id 2
+```
+
+### `empl domain-alias`
+
+Domain aliases mapping legacy or redirect hostnames to registered services (`/api/v1/domain-aliases`). Listing and inspecting require `CanViewInfrastructure` (audit health is included when the caller also has `CanViewServiceAudit`); creating requires `CanManageInfrastructure` + `CanViewServiceAudit` (the source domain must be a current `UnknownDns` audit finding); updating and deleting require `CanManageInfrastructure`.
+
+```bash
+empl domain-alias list --json
+empl domain-alias get --id 4
+empl domain-alias create --domain legacy.example.com --target-service-id 10 --type HttpRedirect --target-url https://portal.example.com
+empl domain-alias update --id 4 --type Cname
+empl domain-alias delete --id 4
+```
+
+### `empl service-audit`
+
+Service and Cloudflare DNS audit status, scope settings, and manual refresh (`/api/v1/service-audit`). Viewing `status` requires `CanViewServiceAudit`; reading/updating scope `settings` and triggering `refresh` require `CanRunServiceAudit`.
+
+```bash
+empl service-audit status --history-count 20 --json
+empl service-audit settings --json
+empl service-audit set-settings --audit-all-zones false --include-zone example.com --exclude-domain legacy.example.com
+empl service-audit refresh --json
+```
+
+### `empl ssh-key`
+
+Personal SSH public key management (`/api/v1/ssh-keys`, maximum 5 keys per user). Employees manage their own keys; administrators with `CanManageSshKeys` can target any user with `--user-id` and manage their keys.
+
+```bash
+empl ssh-key list --json
+empl ssh-key get --id 3
+empl ssh-key create --name "MacBook Pro" --public-key-file ~/.ssh/id_ed25519.pub
+empl ssh-key update --id 3 --name "Workstation ED25519"
+empl ssh-key delete --id 3
+empl ssh-key list --user-id <userId>
+```
+
+### `empl password`
+
+Encrypted password vault and fine-grained user/role sharing (`/api/v1/passwords`). Secrets and notes are encrypted at rest with ASP.NET Core Data Protection. Creating entries requires `CanAddGlobalPassword`; reading/editing/deleting/sharing obeys ownership, `ReadOnly`/`Editable` user or role shares, and `CanManageAnyPassword` (which also unlocks `list --all`).
+
+```bash
+empl password list --json
+empl password list --all --json
+empl password get --id <passwordGuid> --json
+empl password create --title "Prod Root" --account "root@prod" --secret "<secret>" --note "Breakglass only" --file ./recovery-codes.txt
+empl password update --id <passwordGuid> --secret "<rotated-secret>"
+empl password delete --id <passwordGuid>
+
+empl password share list --password-id <passwordGuid>
+empl password share add --password-id <passwordGuid> --user-id <userId> --permission ReadOnly
+empl password share add --password-id <passwordGuid> --role-id <roleId> --permission Editable
+empl password share remove --password-id <passwordGuid> --share-id <shareGuid>
+```
+
 ## HTTP API (AiurProtocol)
 
 Send your personal API key in the `Authorization: Bearer` header:
@@ -274,6 +406,14 @@ API route groups:
 - `/api/v1/leaves` — leave balances, applications, withdrawals, approvals, team calendar, and public holidays
 - `/api/v1/contracts` — contracts and folders CRUD, Vault file uploads, OCR inspection/reset, and audit history
 - `/api/v1/weekly-reports` — Sunday-aligned weekly reports, requirement hours, available weeks, and personal notepad
+- `/api/v1/assets` — employee asset confirmation/rejection, inventory CRUD, assignment/return, and catalog master data
+- `/api/v1/intangible-assets` — employee read-only view (passwords redacted) and administrative intangible asset CRUD
+- `/api/v1/servers` — server inventory CRUD, optimistic concurrency, soft-retire, and hosting providers
+- `/api/v1/services` — service summary, inventory CRUD, data-quality scan, soft-retire, and DNS providers
+- `/api/v1/domain-aliases` — domain alias CRUD with `UnknownDns` audit verification and redirect/CNAME health
+- `/api/v1/service-audit` — service/DNS audit status, recent runs, scope settings, and manual refresh trigger
+- `/api/v1/ssh-keys` — self-service and administrative SSH public key management (max 5 per user)
+- `/api/v1/passwords` — encrypted password vault CRUD, vault attachments, and user/role sharing
 
 Invalid, expired, or revoked keys return AiurProtocol `Code.WrongKey` JSON, and missing permissions return AiurProtocol `Code.Unauthorized` JSON with `Cache-Control: no-store` (never an HTML login redirect).
 

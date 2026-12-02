@@ -171,18 +171,43 @@ public class LeaveTests
         // 2. Initialize Allocation (Visit Index)
         await _http.GetAsync("/Leave/Index");
 
-        // 3. Apply for FUTURE leave (30 days from now).
-        // Mark the selected date as a work day so the test remains deterministic around public holidays.
-        var thirtyDaysFromNow = DateTime.UtcNow.Date.AddDays(30);
+        // 3. Apply for FUTURE leave within the current calendar year whenever possible (or seed next year balance on Dec 31).
+        // Mark the selected date as a work day so the test remains deterministic around public holidays and year boundaries.
+        var today = DateTime.UtcNow.Date;
+        var yearEnd = new DateTime(today.Year, 12, 31);
+        var futureLeaveDate = today.AddDays(30) <= yearEnd
+            ? today.AddDays(30)
+            : (today.AddDays(14) <= yearEnd ? today.AddDays(14) : today.AddDays(2));
+        var userId = await GetUserIdByEmail(email);
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            db.AdjustedHolidays.Add(new AdjustedHoliday
+            if (futureLeaveDate.Year != today.Year &&
+                !await db.LeaveBalances.AnyAsync(b => b.UserId == userId && b.Year == futureLeaveDate.Year))
             {
-                Date = thirtyDaysFromNow,
-                Type = HolidayType.WorkDay,
-                Reason = "Deterministic work day for leave withdrawal test"
-            });
+                db.LeaveBalances.Add(new LeaveBalance
+                {
+                    UserId = userId,
+                    Year = futureLeaveDate.Year,
+                    AnnualLeaveAllocation = 12,
+                    SickLeaveAllocation = 7
+                });
+            }
+
+            var existingHoliday = await db.AdjustedHolidays.FirstOrDefaultAsync(h => h.Date == futureLeaveDate);
+            if (existingHoliday == null)
+            {
+                db.AdjustedHolidays.Add(new AdjustedHoliday
+                {
+                    Date = futureLeaveDate,
+                    Type = HolidayType.WorkDay,
+                    Reason = "Deterministic work day for leave withdrawal test"
+                });
+            }
+            else
+            {
+                existingHoliday.Type = HolidayType.WorkDay;
+            }
             await db.SaveChangesAsync();
         }
 
@@ -190,8 +215,8 @@ public class LeaveTests
         var applyContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "LeaveType", "AnnualLeave" },
-            { "StartDate", thirtyDaysFromNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) },
-            { "EndDate", thirtyDaysFromNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) },
+            { "StartDate", futureLeaveDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) },
+            { "EndDate", futureLeaveDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) },
             { "Reason", "Vacation" },
             { "__RequestVerificationToken", applyToken }
         });
@@ -199,7 +224,6 @@ public class LeaveTests
         Assert.AreEqual(HttpStatusCode.Found, applyResponse.StatusCode);
 
         // Get Leave ID
-        var userId = await GetUserIdByEmail(email);
         var leaveId = await GetLatestLeaveId(userId);
         Assert.AreNotEqual(0, leaveId);
 
@@ -263,11 +287,13 @@ public class LeaveTests
         }
 
         var applyToken = await GetAntiCsrfToken("/Leave/Apply");
+        var yearEnd = new DateTime(today.Year, 12, 31);
+        var endDate = today.AddDays(14) <= yearEnd ? today.AddDays(14) : yearEnd;
         var applyContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "LeaveType", "AnnualLeave" },
             { "StartDate", today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) },
-            { "EndDate", today.AddDays(14).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) },
+            { "EndDate", endDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) },
             { "Reason", "Sick" },
             { "__RequestVerificationToken", applyToken }
         });

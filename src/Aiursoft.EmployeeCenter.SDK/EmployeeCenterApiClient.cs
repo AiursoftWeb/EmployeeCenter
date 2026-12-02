@@ -9,7 +9,7 @@ using Microsoft.Extensions.Options;
 
 namespace Aiursoft.EmployeeCenter.SDK;
 
-public sealed class EmployeeCenterApiClient(
+public sealed partial class EmployeeCenterApiClient(
     AiurProtocolClient http,
     IHttpClientFactory clientFactory,
     IOptions<EmployeeCenterApiOptions> options,
