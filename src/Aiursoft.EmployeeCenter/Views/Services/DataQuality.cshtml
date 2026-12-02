@@ -41,7 +41,25 @@
             {
                 var badge = issue.Severity == "Error" ? "danger" : issue.Severity == "Warning" ? "warning" : "info";
                 <tr>
-                    <td><span class="badge bg-@badge">@Localizer[issue.Severity]</span></td>
+                    <td>
+                        <span class="badge bg-@badge">
+                            @switch (issue.Severity)
+                            {
+                                case "Error":
+                                    @Localizer["Error"]
+                                    break;
+                                case "Warning":
+                                    @Localizer["Warning"]
+                                    break;
+                                case "Info":
+                                    @Localizer["Info"]
+                                    break;
+                                default:
+                                    @issue.Severity
+                                    break;
+                            }
+                        </span>
+                    </td>
                     <td><code>@issue.ResourceType #@issue.ResourceId</code></td>
                     <td><code>@issue.Code</code></td>
                     <td>@issue.Details</td>

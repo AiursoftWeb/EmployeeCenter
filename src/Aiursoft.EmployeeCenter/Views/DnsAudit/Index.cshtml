@@ -211,7 +211,71 @@ else if (Model.Report != null)
                                     <span class="badge bg-info text-dark">@Localizer["Info"]</span>
                                 }
                             </td>
-                            <td>@Localizer[issue.CheckName]</td>
+                            <td>
+                                @switch (issue.Type)
+                                {
+                                    case DnsAuditIssueType.UnknownDns:
+                                        @Localizer["Unknown DNS record"]
+                                        break;
+                                    case DnsAuditIssueType.MissingDns:
+                                        @Localizer["Missing DNS record"]
+                                        break;
+                                    case DnsAuditIssueType.AddressFamilyMismatch:
+                                        @Localizer["IPv4/IPv6 mismatch"]
+                                        break;
+                                    case DnsAuditIssueType.UnknownServer:
+                                        @Localizer["Unregistered server"]
+                                        break;
+                                    case DnsAuditIssueType.ProxyStatusMismatch:
+                                        @Localizer["Cloudflare proxy status mismatch"]
+                                        break;
+                                    case DnsAuditIssueType.ServerAssignmentMismatch:
+                                        @Localizer["Server assignment mismatch"]
+                                        break;
+                                    case DnsAuditIssueType.OfflineServicePublished:
+                                        @Localizer["Offline service is still published"]
+                                        break;
+                                    case DnsAuditIssueType.DanglingCname:
+                                        @Localizer["Dangling or cyclic CNAME"]
+                                        break;
+                                    case DnsAuditIssueType.MixedProxyStatus:
+                                        @Localizer["Mixed proxy status"]
+                                        break;
+                                    case DnsAuditIssueType.DuplicateServiceRegistration:
+                                        @Localizer["Duplicate service registration"]
+                                        break;
+                                    case DnsAuditIssueType.ServiceOutsideAuditedZone:
+                                        @Localizer["Service audit coverage gap"]
+                                        break;
+                                    case DnsAuditIssueType.UnverifiableDnsTarget:
+                                        @Localizer["Unverifiable DNS target"]
+                                        break;
+                                    case DnsAuditIssueType.MissingServerAssignment:
+                                        @Localizer["Missing server assignment"]
+                                        break;
+                                    case DnsAuditIssueType.WildcardDnsRecord:
+                                        @Localizer["Wildcard DNS record is forbidden"]
+                                        break;
+                                    case DnsAuditIssueType.ManagedDnsOutsideRecordApi:
+                                        @Localizer["Cloudflare-managed DNS target"]
+                                        break;
+                                    case DnsAuditIssueType.MissingFrpsServerAssignment:
+                                        @Localizer["Missing FRPS server assignment"]
+                                        break;
+                                    case DnsAuditIssueType.PublicDnsLookupFailed:
+                                        @Localizer["Public DNS lookup failed"]
+                                        break;
+                                    case DnsAuditIssueType.DomainAliasRedirectMismatch:
+                                        @Localizer["Domain alias verification mismatch"]
+                                        break;
+                                    case DnsAuditIssueType.ServiceUnavailable:
+                                        @Localizer["Public IPv4/IPv6 endpoint check failed"]
+                                        break;
+                                    default:
+                                        @issue.CheckName
+                                        break;
+                                }
+                            </td>
                             <td><code>@issue.Domain</code></td>
                             <td>@issue.Details</td>
                             <td class="text-end">
@@ -267,7 +331,26 @@ else if (Model.Report != null)
                     <tr>
                         <td><span data-utc-time="@run.RequestedAt.ToHtmlDateTime()"></span></td>
                         <td><span data-utc-time="@run.CompletedAt?.ToHtmlDateTime()">@(run.CompletedAt == null ? "-" : "")</span></td>
-                        <td>@Localizer[run.Status.ToString()]</td>
+                        <td>
+                            @switch (run.Status)
+                            {
+                                case ServiceAuditRunStatus.Pending:
+                                    @Localizer["Pending"]
+                                    break;
+                                case ServiceAuditRunStatus.Running:
+                                    @Localizer["Running"]
+                                    break;
+                                case ServiceAuditRunStatus.Succeeded:
+                                    @Localizer["Succeeded"]
+                                    break;
+                                case ServiceAuditRunStatus.Failed:
+                                    @Localizer["Failed"]
+                                    break;
+                                case ServiceAuditRunStatus.NotConfigured:
+                                    @Localizer["Not Configured"]
+                                    break;
+                            }
+                        </td>
                         <td>@run.AuditedHostnameCount</td>
                         <td>@(run.CriticalCount + run.ErrorCount + run.WarningCount + run.InfoCount)</td>
                         <td><code>@(run.RequestedByUserId ?? "scheduled")</code></td>

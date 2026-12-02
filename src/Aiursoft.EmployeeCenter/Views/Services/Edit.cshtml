@@ -145,20 +145,22 @@
                         <div class="col-md-6 mb-3">
                             <label asp-for="Status" class="form-label"></label>
                             <select asp-for="Status" class="form-select">
-                                @foreach (var item in Html.GetEnumSelectList<ServiceStatus>())
-                                {
-                                    <option value="@item.Value" selected="@item.Selected">@Localizer[item.Text]</option>
-                                }
+                                <option value="@((int)ServiceStatus.Running)">@Localizer["Running"]</option>
+                                <option value="@((int)ServiceStatus.Developing)">@Localizer["Developing"]</option>
+                                <option value="@((int)ServiceStatus.Testing)">@Localizer["Testing"]</option>
+                                <option value="@((int)ServiceStatus.Offline)">@Localizer["Offline"]</option>
+                                <option value="@((int)ServiceStatus.Retired)">@Localizer["Retired"]</option>
                             </select>
                             <span asp-validation-for="Status" class="text-danger"></span>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label asp-for="Purpose" class="form-label"></label>
                             <select asp-for="Purpose" class="form-select">
-                                @foreach (var item in Html.GetEnumSelectList<ServicePurpose>())
-                                {
-                                    <option value="@item.Value" selected="@item.Selected">@Localizer[item.Text]</option>
-                                }
+                                <option value="@((int)ServicePurpose.Global)">@Localizer["Global"]</option>
+                                <option value="@((int)ServicePurpose.Domestic)">@Localizer["Domestic"]</option>
+                                <option value="@((int)ServicePurpose.Both)">@Localizer["Both"]</option>
+                                <option value="@((int)ServicePurpose.Internal)">@Localizer["Internal"]</option>
+                                <option value="@((int)ServicePurpose.InternalAndPartners)">@Localizer["Internal and Partners"]</option>
                             </select>
                             <span asp-validation-for="Purpose" class="text-danger"></span>
                         </div>

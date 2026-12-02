@@ -49,9 +49,9 @@ else if (Model.Audio.MediaStatus == AudioMediaStatus.Failed)
             <div class="alert-message">
                 <strong>@Localizer["Media processing failed"]</strong>
                 <div class="mt-1">@Model.Audio.MediaProcessingError</div>
-                <div class="mt-1">@Localizer[Model.HasFailedMediaFile
-                    ? "The original uploaded file is preserved for download and retry."
-                    : "The original uploaded file is no longer available. Replace the recording to continue."]</div>
+                <div class="mt-1">@(Model.HasFailedMediaFile
+                    ? Localizer["The original uploaded file is preserved for download and retry."]
+                    : Localizer["The original uploaded file is no longer available. Replace the recording to continue."])</div>
                 @if (Model.HasFailedMediaFile && Model.CanManageShares)
                 {
                     <form asp-action="RetryMedia" method="post" class="mt-2">
@@ -228,7 +228,7 @@ else if (Model.Audio.MediaProcessingError != null)
                     else
                     {
                         <span class="badge badge-subtle-warning ms-auto">
-                            <i class="align-middle me-1" data-lucide="loader"></i>@Localizer[hasTranscript ? "Generating meeting summary" : "Waiting for speech-to-text"]
+                            <i class="align-middle me-1" data-lucide="loader"></i>@(hasTranscript ? Localizer["Generating meeting summary"] : Localizer["Waiting for speech-to-text"])
                         </span>
                     }
                     @if (hasTranscript && Model.Permission == SharePermission.Editable)
@@ -261,18 +261,18 @@ else if (Model.Audio.MediaProcessingError != null)
                                     <i class="far fa-fw fa-bell" aria-hidden="true"></i>
                                 </div>
                                 <div class="alert-message">
-                                    <strong>@Localizer[hasMeetingMinutes ? "Meeting minutes may be outdated" : "Meeting minutes require manual generation"]</strong>
+                                    <strong>@(hasMeetingMinutes ? Localizer["Meeting minutes may be outdated"] : Localizer["Meeting minutes require manual generation"])</strong>
                                     <div class="mt-1">
-                                        @Localizer[hasMeetingMinutes
-                                            ? "The transcript was edited after these meeting minutes were generated. Review the changes before regenerating."
-                                            : "The transcript was edited. Generate meeting minutes manually when the text is ready."]
+                                        @(hasMeetingMinutes
+                                            ? Localizer["The transcript was edited after these meeting minutes were generated. Review the changes before regenerating."]
+                                            : Localizer["The transcript was edited. Generate meeting minutes manually when the text is ready."])
                                     </div>
                                     @if (Model.Permission == SharePermission.Editable)
                                     {
                                         <form asp-action="RegenerateMeetingMinutes" method="post" class="mt-3" onsubmit="this.querySelector('button[type=submit]').disabled = true;">
                                             <input type="hidden" name="id" value="@Model.Audio.Id" />
                                             <button type="submit" class="btn btn-sm btn-warning">
-                                                <i class="align-middle me-1" data-lucide="refresh-cw"></i> @Localizer[hasMeetingMinutes ? "Regenerate Meeting Minutes" : "Generate Meeting Minutes"]
+                                                <i class="align-middle me-1" data-lucide="refresh-cw"></i> @(hasMeetingMinutes ? Localizer["Regenerate Meeting Minutes"] : Localizer["Generate Meeting Minutes"])
                                             </button>
                                         </form>
                                     }
@@ -409,13 +409,13 @@ else if (Model.Audio.MediaProcessingError != null)
                                 }
                                 else
                                 {
-                                    <strong>@Localizer[isTranscribing ? "Transcribing audio" : "Waiting to transcribe audio"]</strong>
+                                    <strong>@(isTranscribing ? Localizer["Transcribing audio"] : Localizer["Waiting to transcribe audio"])</strong>
                                     <div class="mt-1">
-                                        @Localizer[isTranscribing
-                                            ? "Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready."
-                                            : "The speech-to-text task is queued and will begin shortly."]
+                                        @(isTranscribing
+                                            ? Localizer["Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready."]
+                                            : Localizer["The speech-to-text task is queued and will begin shortly."])
                                     </div>
-                                    <div class="progress mt-3" style="height: 0.4rem;" role="progressbar" aria-label="@Localizer[isTranscribing ? "Transcribing audio" : "Waiting to transcribe audio"]">
+                                    <div class="progress mt-3" style="height: 0.4rem;" role="progressbar" aria-label="@(isTranscribing ? Localizer["Transcribing audio"] : Localizer["Waiting to transcribe audio"])">
                                         <div class="progress-bar @(isTranscribing ? "" : "bg-secondary") progress-bar-striped progress-bar-animated w-100"></div>
                                     </div>
                                 }

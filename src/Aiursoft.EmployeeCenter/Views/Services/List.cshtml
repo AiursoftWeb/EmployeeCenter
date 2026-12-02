@@ -138,7 +138,24 @@
                                 @(s.DnsProvider?.Name ?? "-")
                             </td>
                             <td>
-                                @Localizer[s.Purpose.ToString()]
+                                @switch (s.Purpose)
+                                {
+                                    case ServicePurpose.Global:
+                                        @Localizer["Global"]
+                                        break;
+                                    case ServicePurpose.Domestic:
+                                        @Localizer["Domestic"]
+                                        break;
+                                    case ServicePurpose.Both:
+                                        @Localizer["Both"]
+                                        break;
+                                    case ServicePurpose.Internal:
+                                        @Localizer["Internal"]
+                                        break;
+                                    case ServicePurpose.InternalAndPartners:
+                                        @Localizer["Internal and Partners"]
+                                        break;
+                                }
                             </td>
                             <td data-order="@(s.IsSelfDeveloped ? 1 : 0)">
                                 @if (s.IsSelfDeveloped)
@@ -190,7 +207,21 @@
                                     var healthClass = observation.Health == ObservedServiceHealth.Healthy ? "success" :
                                         observation.Health == ObservedServiceHealth.Degraded ? "warning" : "danger";
                                     <span class="badge bg-@healthClass" title="@observation.Details">
-                                        @Localizer[observation.Health.ToString()]
+                                        @switch (observation.Health)
+                                        {
+                                            case ObservedServiceHealth.Healthy:
+                                                @Localizer["Healthy"]
+                                                break;
+                                            case ObservedServiceHealth.Degraded:
+                                                @Localizer["Degraded"]
+                                                break;
+                                            case ObservedServiceHealth.Unavailable:
+                                                @Localizer["Unavailable"]
+                                                break;
+                                            default:
+                                                @Localizer["Unknown"]
+                                                break;
+                                        }
                                         @if (observation.StatusCode.HasValue)
                                         {
                                             <span>HTTP @observation.StatusCode</span>
