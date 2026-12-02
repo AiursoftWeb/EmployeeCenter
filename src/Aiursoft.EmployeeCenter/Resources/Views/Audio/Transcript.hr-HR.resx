@@ -96,6 +96,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Neuspjelo</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Generiraj zapisnicu sastanka</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Generirano</value>
   </data>
@@ -129,8 +132,14 @@
   <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
     <value>Zapisnici s sastanka nisu mogli biti generirani nakon {0} pokušaja.</value>
   </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Zapisnici sastanka mogu biti zastarjeli</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Regeneracija zapisnika sastanka je dodana u red čekanja.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Zapisnici sastanka zahtijevaju ručno generiranje</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Neuspjela generacija minute</value>
@@ -195,6 +204,9 @@
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>Pretvorba govora u tekst je završena. Sažetak sastanka se sada priprema.</value>
   </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>Pretvorba govora u tekst obrađuje snimku. Transkript će se ovdje automatski pojaviti kada bude spreman.</value>
+  </data>
   <data name="Status Info" xml:space="preserve">
     <value>Informacije o statusu</value>
   </data>
@@ -207,14 +219,29 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>Izvorna otpremljena datoteka više nije dostupna. Zamijenite snimku za nastavak.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>Izvorna poslana datoteka je zadržana za preuzimanje i ponovni pokušaj.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>Snimka se priprema u pozadini. Postojeća snimka ostaje dostupna tijekom zamjene.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>Zadatak za transkripciju govora u tekst je u redu i uskoro će početi.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>Transkript je uređen nakon što su ovi zapisnici sastanka generirani. Pregledajte promjene prije ponovnog generiranja.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>Transkript je uređen. Ručno generirajte zapisnik sastanka kada je tekst spreman.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Transkribirano</value>
   </data>
   <data name="Transcribed Text" xml:space="preserve">
     <value>Transkribirani tekst</value>
+  </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Pretvorba audio zapisa</value>
   </data>
   <data name="Transcript API" xml:space="preserve">
     <value>API prepisa</value>
@@ -228,8 +255,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Prikaži trenutni prepis kao običan tekst</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Čekanje na pretvorbu govora u tekst</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Čekanje na završetak transkripcije govora u tekst</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Čekanje na transkripciju zvuka</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Vaš preglednik ne podržava reprodukciju zvuka.</value>

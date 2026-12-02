@@ -54,8 +54,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Cloudflare API token nije konfiguriran</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Nepodudrbivanje statusa Cloudflare proxyja</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>Cloudflare zoneovi</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Cloudflare-om upravljan DNS cilj</value>
   </data>
   <data name="Completed" xml:space="preserve">
     <value>Završeno</value>
@@ -66,11 +72,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>DNS zapisi</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>Visjeći ili ciklični CNAME</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Detalji</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>Domena</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>Nepodudarnost provjere domenske aliasa</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>Duplicirana registracija usluge</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>Uredi alias</value>
@@ -84,11 +99,17 @@
   <data name="Errors" xml:space="preserve">
     <value>Greške</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Neuspješno</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Pronalasci</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>Generirano u</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>IPv4/IPv6 neskladnost</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Info</value>
@@ -108,8 +129,35 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>Upravljanje aliasima</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>Nedostaje DNS zapisa</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>Nedostaje dodjela FRPS poslužitelja</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>Nedostaje dodjela poslužitelja</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>Mešoviti status proxyja</value>
+  </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>Nisu pronađene nijedne stavke revizije usluge.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Nije konfigurirano</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>Izvanmrežna usluga je i dalje objavljena</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Na čekanju</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>Javno DNS pretraživanje nije uspjelo</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>Neuspjela provjera javne IPv4/IPv6 točke pristupa</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>Registriraj kao alias</value>
@@ -120,8 +168,17 @@
   <data name="Requested by" xml:space="preserve">
     <value>Zatražio</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>U tijeku</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>Nepodudrbivanje dodjele poslužitelja</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>Revizija usluga</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>Nedostatak pokrivenosti auditom usluge</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>Uslužni nadzor se pokreće</value>
@@ -132,17 +189,32 @@
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>Prvo pozadinsko revizije još nije dovršeno. Rezultati će se spremiti u bazu podataka kada se završi.</value>
   </data>
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>Posljednje uspješno keširano revizije prikazano je ispod.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>Nepoznat DNS zapis</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>Neprijavljeni poslužitelj</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>Nevalidirana DNS destinacija</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>Upozorenje</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>Upozorenja</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>Zapis wildcard DNS-a je zabranjen</value>
   </data>
   <data name="hostnames" xml:space="preserve">
     <value>dodatna imena</value>

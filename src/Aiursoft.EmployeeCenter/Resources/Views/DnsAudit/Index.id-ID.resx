@@ -57,8 +57,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Token API Cloudflare belum dikonfigurasi</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Kecocokan status proxy Cloudflare</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>zona Cloudflare</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Target DNS yang dikelola Cloudflare</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>Bandingkan registri layanan EmployeeCenter dengan pengamatan DNS Cloudflare hanya-baca.</value>
@@ -75,11 +81,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>Rekaman DNS</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>CNAME menggantung atau siklik</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Detail</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>Domain</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>Kesalahan verifikasi alias domain</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>Pendaftaran layanan duplikat</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>Edit alias</value>
@@ -93,11 +108,17 @@
   <data name="Errors" xml:space="preserve">
     <value>Kesalahan</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Gagal</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Temuan</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>Dibuat pada</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>Ketidakcocokan IPv4/IPv6</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Info</value>
@@ -117,11 +138,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>Kelola alias</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>Rekam DNS hilang</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>Penugasan server FRPS tidak ada</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>Penugasan server hilang</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>Status proxy campuran</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>Tidak ditemukan masalah audit DNS.</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>Tidak ditemukan masalah audit layanan.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Tidak Dikonfigurasi</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>Layanan offline masih dipublikasikan</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Menunggu</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>Pencarian DNS publik gagal</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>Pemeriksaan endpoint IPv4/IPv6 publik gagal</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>Daftarkan sebagai alias</value>
@@ -135,8 +183,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>Jalankan audit</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>Berjalan</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>Ketidakcocokan penugasan server</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>Audit Layanan</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>Kesenjangan cakupan audit layanan</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>Audit layanan sedang dimulai</value>
@@ -147,17 +204,32 @@
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>Audit latar belakang pertama belum selesai. Hasil akan disimpan di basis data setelah selesai.</value>
   </data>
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>Audit cache terakhir yang berhasil ditampilkan di bawah ini.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>Rekaman DNS tidak dikenal</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>Server tidak terdaftar</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>Target DNS tidak dapat diverifikasi</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>Peringatan</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>Peringatan</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>Rekaman DNS wildcard dilarang</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>Zona</value>

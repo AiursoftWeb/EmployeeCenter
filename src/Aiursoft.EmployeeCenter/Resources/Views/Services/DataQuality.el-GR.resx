@@ -27,8 +27,14 @@
   <data name="Details" xml:space="preserve">
     <value>Λεπτομέρειες</value>
   </data>
+  <data name="Error" xml:space="preserve">
+    <value>Σφάλμα</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Εύρηματα</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Πληροφορίες</value>
   </data>
   <data name="Infrastructure data quality" xml:space="preserve">
     <value>Ποιότητα δεδομένων υποδομής</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="Severity" xml:space="preserve">
     <value>Σοβαρότητα</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Προειδοποίηση</value>
   </data>
 
 </root>

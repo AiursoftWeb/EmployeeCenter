@@ -105,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Не вдалося</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Згенерувати протокол засідання</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Згенеровано</value>
   </data>
@@ -138,8 +141,14 @@
   <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
     <value>Протоколи засідань не могли бути згенеровані після {0} спроб.</value>
   </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Протоколи зустрічі можуть бути застарілими</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Перегенерацію протоколів засідань додано до черги.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Протоколи зустрічей потребують ручного створення</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Не вдалося згенерувати протокол</value>
@@ -219,6 +228,9 @@
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>Розпізнавання мовлення завершено. Зараз готується підсумок засідання.</value>
   </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>Розпізнавання мови обробляє запис. Транскрипт з&apos;явиться тут автоматично, коли буде готовий.</value>
+  </data>
   <data name="Status Info" xml:space="preserve">
     <value>Інформація про статус</value>
   </data>
@@ -231,14 +243,29 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>Оригінальний завантажений файл більше недоступний. Замініть запис, щоб продовжити.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>Оригінальний завантажений файл зберігається для завантаження та повторної спроби.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>Запис готується у фоновому режимі. Існуючий запис залишається доступним під час заміни.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>Завдання розпізнавання мови поставлено в чергу і незабаром буде розпочато.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>Транскрипт було відредаговано після створення цих протоколів засідань. Перегляньте зміни перед повторним створенням.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>Транскрипт було відредаговано. Згенеруйте протокол засідання вручну, коли текст буде готовий.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Транскрибовано</value>
   </data>
   <data name="Transcribed Text" xml:space="preserve">
     <value>Текст транскрипції</value>
+  </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Транскрибування аудіо</value>
   </data>
   <data name="Transcript API" xml:space="preserve">
     <value>API транскрипту</value>
@@ -255,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Переглянути поточний протокол як звичайний текст</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Очікування розпізнавання мовлення</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Очікування завершення розпізнавання мовлення</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Очікування транскрибування аудіо</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Ваш браузер не підтримує відтворення аудіо.</value>

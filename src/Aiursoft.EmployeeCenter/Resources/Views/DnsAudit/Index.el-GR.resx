@@ -57,8 +57,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Το διακριτικό API της Cloudflare δεν έχει ρυθμιστεί</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Μη σύμπτωση κατάστασης αντιπροσώπου Cloudflare</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>Ζώνες Cloudflare</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Στόχος DNS που διαχειρίζεται η Cloudflare</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>Συγκρίνετε το μητρώο υπηρεσιών του EmployeeCenter με τις μονό-αναγνωστικές παρατηρήσεις DNS του Cloudflare.</value>
@@ -75,11 +81,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>Εγγραφές DNS</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>Αναρτημένο ή κυκλικό CNAME</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Λεπτομέρειες</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>Δομάνιο</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>Μη ταιριαστή επαλήθευση αλλήλωσης τομέα</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>Διπλή εγγραφή υπηρεσίας</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>Επεξεργασία ψευδωνύμου</value>
@@ -93,11 +108,17 @@
   <data name="Errors" xml:space="preserve">
     <value>Σφάλματα</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Απέτυχε</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Εύρεσματα</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>Γεννήθηκε στις</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>Μητασύμπτωση IPv4/IPv6</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Πληροφορίες</value>
@@ -117,11 +138,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>Διαχείριση ψευδωνύμων</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>Λείπει εγγραφή DNS</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>Λείπει η ανάθεση διακομιστή FRPS</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>Λείπει η ανάθεση διακομιστή</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>Μεικτό καθεστώς proxy</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>Δεν εντοπίστηκαν προβλήματα ελέγχου DNS.</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>Δεν βρέθηκαν ζητήματα ελέγχου υπηρεσιών.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Μη ρυθμισμένο</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>Το μη διαθέσιμο service εξακολουθεί να είναι δημοσιευμένο</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Εκκρεμής</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>Αποτυχία δημόσιας αναζήτησης DNS</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>Αποτυχία ελέγχου δημόσιου τερματικού σημείου IPv4/IPv6</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>Εγγραφή ως alias</value>
@@ -135,8 +183,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>Εκτέλεση ελέγχου</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>Εκτέλεση</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>Ασυμφωνία ανάθεσης διακομιστή</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>Έλεγχος Υπηρεσιών</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>Κενό κάλυψης ελέγχου υπηρεσίας</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>Η επεξεργασία ελέγχου υπηρεσίας ξεκινά</value>
@@ -147,17 +204,32 @@
   <data name="Status" xml:space="preserve">
     <value>Κατάσταση</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>Ο πρώτος έλεγχος σε παρασκήνιο δεν έχει ολοκληρωθεί ακόμη. Τα αποτελέσματα θα αποθηκευτούν στη βάση δεδομένων μόλις ολοκληρωθεί.</value>
   </data>
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>Παρακάτω εμφανίζεται η τελευταία επιτυχημένη μετρημένη επανεξέταση.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>Άγνωστο εγγραφή DNS</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>Μη καταχωρημένος διακομιστής</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>Μη επαληθεύσιμος στόχος DNS</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>Προειδοποίηση</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>Προειδοποιήσεις</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>Απαγορεύεται εγγραφή DNS με άγριο χαρακτήρα</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>Ζώνες</value>
