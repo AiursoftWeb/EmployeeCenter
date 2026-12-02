@@ -36,11 +36,20 @@
   <data name="Detect Watermark" xml:space="preserve">
     <value>Deteksi Tanda Air</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
   <data name="Each upload is an immutable version. Upload a new version and disable the old one. Disabled qualifications can be re-enabled. Legacy company document links are not automatically migrated; remove any old publicly accessible originals before rollout." xml:space="preserve">
     <value>Setiap unggahan merupakan versi yang tidak dapat diubah. Unggah versi baru dan nonaktifkan versi lama. Kualifikasi yang dinonaktifkan dapat diaktifkan kembali. Tautan dokumen perusahaan lama tidak dimigrasikan secara otomatis; hapus semua dokumen asli lama yang dapat diakses publik sebelum peluncuran.</value>
   </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Aktifkan</value>
+  </data>
   <data name="Enable a qualification to allow employee use. Stop use to block generation, preview and download; existing records are retained." xml:space="preserve">
     <value>Aktifkan kualifikasi agar dapat digunakan oleh karyawan. Hentikan penggunaannya untuk memblokir pembuatan, pratinjau, dan pengunduhan; catatan yang sudah ada tetap disimpan.</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Diaktifkan</value>
   </data>
   <data name="Manage Business Qualifications" xml:space="preserve">
     <value>Kelola Kualifikasi Bisnis</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Stop Use" xml:space="preserve">
+    <value>Hentikan Penggunaan</value>
   </data>
   <data name="Version" xml:space="preserve">
     <value>Versi</value>

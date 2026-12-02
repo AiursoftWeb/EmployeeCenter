@@ -36,11 +36,20 @@
   <data name="Detect Watermark" xml:space="preserve">
     <value>वॉटरमार्क का पता लगाएँ</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>अक्षम</value>
+  </data>
   <data name="Each upload is an immutable version. Upload a new version and disable the old one. Disabled qualifications can be re-enabled. Legacy company document links are not automatically migrated; remove any old publicly accessible originals before rollout." xml:space="preserve">
     <value>हर अपलोड एक अपरिवर्तनीय संस्करण होता है। नया संस्करण अपलोड करें और पुराने संस्करण को निष्क्रिय करें। निष्क्रिय योग्यताओं को फिर से सक्रिय किया जा सकता है। कंपनी के पुराने दस्तावेज़ों के लिंक अपने आप स्थानांतरित नहीं होते; लॉन्च से पहले सार्वजनिक रूप से उपलब्ध पुराने मूल दस्तावेज़ हटा दें।</value>
   </data>
+  <data name="Enable" xml:space="preserve">
+    <value>सक्रिय करें</value>
+  </data>
   <data name="Enable a qualification to allow employee use. Stop use to block generation, preview and download; existing records are retained." xml:space="preserve">
     <value>कर्मचारियों को उपयोग की अनुमति देने के लिए किसी योग्यता को सक्षम करें। दस्तावेज़ बनाना, उसका पूर्वावलोकन और डाउनलोड रोकने के लिए उसका उपयोग बंद करें; मौजूदा रिकॉर्ड सुरक्षित रहेंगे।</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>सक्रिय</value>
   </data>
   <data name="Manage Business Qualifications" xml:space="preserve">
     <value>व्यावसायिक योग्यताओं का प्रबंधन</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>स्थिति</value>
+  </data>
+  <data name="Stop Use" xml:space="preserve">
+    <value>उपयोग बंद करें</value>
   </data>
   <data name="Version" xml:space="preserve">
     <value>संस्करण</value>

@@ -57,8 +57,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Cloudflare API टोकन कॉन्फ़िगर नहीं किया गया है</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Cloudflare प्रॉक्सी स्थिति अमेल-जमेल</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>क्लाउडफ्लेयर ज़ोन</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Cloudflare-प्रबंधित DNS लक्ष्य</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>EmployeeCenter सेवा पंजीकरण को Cloudflare के केवल-पठन DNS अवलोकनों के साथ तुलना करें।</value>
@@ -75,11 +81,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>DNS रिकॉर्ड</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>लंबित या चक्रीय CNAME</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>विवरण</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>डोमेन</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>डोमेन एलियास सत्यापन असंगति</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>डुप्लिकेट सेवा पंजीकरण</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>एलियास संपादित करें</value>
@@ -93,11 +108,17 @@
   <data name="Errors" xml:space="preserve">
     <value>त्रुटियाँ</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>असफल</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>खोज परिणाम</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>जनित समय</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>IPv4/IPv6 असंगति</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>सूचना</value>
@@ -117,11 +138,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>एलियास प्रबंधित करें</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>DNS रिकॉर्ड गायब</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>FRPS सर्वर असाइनमेंट अनुपस्थित</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>सर्वर आवंटन अनुपस्थित</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>मिश्रित प्रॉक्सी स्थिति</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>कोई DNS ऑडिट समस्याएं नहीं मिलीं।</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>कोई सेवा ऑडिट समस्याएं नहीं मिलीं।</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>नाभिक</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>ऑफ़लाइन सेवा अभी भी प्रकाशित है</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>लंबित</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>सार्वजनिक DNS खोज विफल हुई</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>सार्वजनिक IPv4/IPv6 एंडपॉइंट जाँच विफल रही</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>एलियास के रूप में पंजीकृत करें</value>
@@ -135,8 +183,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>ऑडिट चलाएँ</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>सेवर असाइनमेंट असंगति</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>सेवा ऑडिट</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>सेवा ऑडिट कवरेज गैप</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>सेवा ऑडिट शुरू हो रही है</value>
@@ -147,17 +204,32 @@
   <data name="Status" xml:space="preserve">
     <value>स्थिति</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>पहला बैकग्राउंड ऑडिट अभी पूरा नहीं हुआ है। परिणाम तब डेटाबेस में संग्रहीत होंगे जब यह पूरा हो जाएगा।</value>
   </data>
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>अंतिम सफल कैश्ड ऑडिट नीचे दिखाया गया है।</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>अज्ञात DNS रिकॉर्ड</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>अनपंजीकृत सर्वर</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>DNS लक्ष्य की सत्यापन असंभव</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>चेतावनी</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>चेतावनियाँ</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>वाइल्डकार्ड DNS रिकॉर्ड वर्जित है</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>ज़ोन</value>

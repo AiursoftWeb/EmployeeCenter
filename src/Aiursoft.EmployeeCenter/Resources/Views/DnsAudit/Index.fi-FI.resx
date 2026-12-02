@@ -57,8 +57,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Cloudflare API -tokenia ei ole määritetty</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Cloudflare-välityksen tilan epäsuhta</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>Cloudflare-alueet</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Cloudflaren hallitsema DNS-kohde</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>Vertaa EmployeeCenter-palvelurekisteriä luku- Cloudflare DNS-havaintoihin.</value>
@@ -75,11 +81,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>DNS-tallenteet</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>Ripustettu tai syklinen CNAME</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Tiedot</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>Alue</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>Alueen aliasin varmentusvirhe</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>Kaksoisrekisteröity palvelu</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>Muokkaa alias</value>
@@ -93,11 +108,17 @@
   <data name="Errors" xml:space="preserve">
     <value>Virheet</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Epäonnistui</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Havainnot</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>Luotu</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>IPv4/IPv6-epäsuhta</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Tiedot</value>
@@ -117,11 +138,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>Hallitse aliasseja</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>Puuttuva DNS-tallenne</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>FRPS-palvelimen osoitus puuttuu</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>Puuttuva palvelimen osoitus</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>Sekoitettu proxy-tila</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>DNS-tarkastuksessa ei löytynyt ongelmia.</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>Palveluauditissa ei löytynyt ongelmia.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Ei konfiguroitu</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>Poissaoleva palvelu on edelleen julkaistu</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Odottaa</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>Julkinen DNS-haku epäonnistui</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>Julkinen IPv4/IPv6-loppupisteen tarkistus epäonnistui</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>Rekisteröi alias</value>
@@ -135,8 +183,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>Suorita tarkastus</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>Käynnissä</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>Palvelimen osoituskokonaisuus</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>Palvelun tarkistus</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>Palvelun tarkastuksen kattavuusvaje</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>Palvelutarkastus käynnistyy</value>
@@ -147,17 +204,32 @@
   <data name="Status" xml:space="preserve">
     <value>Tila</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>Ensimmäinen taustatilauudistus ei ole vielä valmis. Tulokset tallennetaan tietokantaan, kun se on valmis.</value>
   </data>
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>Viimeisin onnistunut välimuistissa oleva tilintarkastus näytetään alla.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>Tuntematon DNS-tallenne</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>Rekisteröimätön palvelin</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>Varmistamaton DNS-kohde</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>Varoitus</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>Varoitukset</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>Vilkku DNS-tallenne on kielletty</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>Alueet</value>

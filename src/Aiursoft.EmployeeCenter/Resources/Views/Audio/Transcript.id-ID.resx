@@ -105,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Gagal</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Buat Notulen Rapat</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Terdapat</value>
   </data>
@@ -138,8 +141,14 @@
   <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
     <value>Notulen rapat tidak dapat dibuat setelah {0} percobaan.</value>
   </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Notulen rapat mungkin sudah kedaluwarsa</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Regenerasi notulensi rapat telah ditambahkan ke antrean.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Notulen rapat memerlukan pembuatan manual</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Gagal Membuat Notulen</value>
@@ -219,6 +228,9 @@
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>Pengubahan suara menjadi teks telah selesai. Ringkasan rapat sedang disiapkan.</value>
   </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>Speech-to-text sedang memproses rekaman. Transkrip akan muncul di sini secara otomatis saat selesai.</value>
+  </data>
   <data name="Status Info" xml:space="preserve">
     <value>Info Status</value>
   </data>
@@ -231,14 +243,29 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>File asli yang diunggah tidak lagi tersedia. Ganti rekaman untuk melanjutkan.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>File asli yang diunggah disimpan untuk diunduh dan dicoba lagi.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>Rekaman sedang disiapkan di latar belakang. Rekaman yang sudah ada tetap tersedia selama penggantian.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>Tugas speech-to-text sedang dalam antrean dan akan segera dimulai.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>Transkrip telah diedit setelah notulen rapat ini dibuat. Tinjau perubahan sebelum membuat ulang.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>Transkrip telah diedit. Buat notulen rapat secara manual ketika teks sudah siap.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Ditranskripsikan</value>
   </data>
   <data name="Transcribed Text" xml:space="preserve">
     <value>Teks Transkripsi</value>
+  </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Mengtranskripsi audio</value>
   </data>
   <data name="Transcript API" xml:space="preserve">
     <value>API Transkrip</value>
@@ -255,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Lihat transkripsi saat ini sebagai teks polos</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Menunggu speech-to-text</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Menunggu transkripsi suara selesai</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Menunggu transkripsi audio</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Peramban Anda tidak mendukung pemutaran audio.</value>

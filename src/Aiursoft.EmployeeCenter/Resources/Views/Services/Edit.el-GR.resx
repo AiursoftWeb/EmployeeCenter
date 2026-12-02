@@ -21,17 +21,35 @@
       <data name="Basic Information" xml:space="preserve">
     <value>Βασικές Πληροφορίες</value>
   </data>
+  <data name="Both" xml:space="preserve">
+    <value>Και τα δύο</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Ακύρωση</value>
   </data>
   <data name="Cross-Entity Link is used to suggest local/international versions to users." xml:space="preserve">
     <value>Το Cross-Entity Link χρησιμοποιείται για να προτείνει τοπικές/διεθνείς εκδόσεις στους χρήστες.</value>
   </data>
+  <data name="Developing" xml:space="preserve">
+    <value>Σε Ανάπτυξη</value>
+  </data>
   <data name="Domain should be the primary entry point for the service." xml:space="preserve">
     <value>Το Domain πρέπει να είναι η κύρια σημείο εισόδου για την υπηρεσία.</value>
   </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Εσωτερικός</value>
+  </data>
   <data name="Edit Service" xml:space="preserve">
     <value>Επεξεργασία Υπηρεσίας</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Γлоβαλ</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Εσωτερική</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>Εσωτερική και Συνεργάτες</value>
   </data>
   <data name="New" xml:space="preserve">
     <value>Νέο</value>
@@ -39,11 +57,20 @@
   <data name="None" xml:space="preserve">
     <value>Κανένας</value>
   </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Εκτός σύνδεσης</value>
+  </data>
   <data name="Reload" xml:space="preserve">
     <value>Επαναφόρτωση</value>
   </data>
   <data name="Required when Via FRPS is enabled." xml:space="preserve">
     <value>Απαιτείται όταν η διαδρομή μέσω FRPS είναι ενεργοποιημένη.</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Εκτός Υπηρεσίας</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Εν λειτουργία</value>
   </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Αποθήκευση Αλλαγών</value>
@@ -65,6 +92,9 @@
   </data>
   <data name="Select Server (Asset)" xml:space="preserve">
     <value>Επιλογή Διακομιστή (Αγαθό)</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Δοκιμές</value>
   </data>
   <data name="Tips" xml:space="preserve">
     <value>Συμβουλές</value>

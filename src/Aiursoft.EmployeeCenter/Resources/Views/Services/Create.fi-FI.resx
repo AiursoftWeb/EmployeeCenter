@@ -24,14 +24,32 @@
   <data name="Basic Information" xml:space="preserve">
     <value>Perustiedot</value>
   </data>
+  <data name="Both" xml:space="preserve">
+    <value>Molemmat</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Peruuta</value>
   </data>
   <data name="Cross-Entity Link is used to suggest local/international versions to users." xml:space="preserve">
     <value>Cross-Entity Link -vaihtoehto käytetään ehdottamaan paikallisia kansainvälisiä versioita käyttäjille.</value>
   </data>
+  <data name="Developing" xml:space="preserve">
+    <value>Kehitysvaiheessa</value>
+  </data>
   <data name="Domain should be the primary entry point for the service." xml:space="preserve">
     <value>Domain tulee olla palvelun ensisijainen päätepiste.</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Kansallinen</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Globaali</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Sisäinen</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>Sisäinen ja kumppanit</value>
   </data>
   <data name="New" xml:space="preserve">
     <value>Uusi</value>
@@ -39,11 +57,20 @@
   <data name="None" xml:space="preserve">
     <value>Ei mitään</value>
   </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Poissa verkosta</value>
+  </data>
   <data name="Reload" xml:space="preserve">
     <value>Lataa uudelleen</value>
   </data>
   <data name="Required when Via FRPS is enabled." xml:space="preserve">
     <value>Vaaditaan, kun Via FRPS on käytössä.</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Elokaudettu</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Käytössä</value>
   </data>
   <data name="Save Service" xml:space="preserve">
     <value>Tallenna palvelu</value>
@@ -65,6 +92,9 @@
   </data>
   <data name="Select Server (Asset)" xml:space="preserve">
     <value>Valitse palvelin (varasto)</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Testaus</value>
   </data>
   <data name="Tips" xml:space="preserve">
     <value>Vinkit</value>

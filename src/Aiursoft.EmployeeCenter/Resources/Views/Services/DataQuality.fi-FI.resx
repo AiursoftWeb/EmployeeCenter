@@ -27,8 +27,14 @@
   <data name="Details" xml:space="preserve">
     <value>Yksityiskohdat</value>
   </data>
+  <data name="Error" xml:space="preserve">
+    <value>Virhe</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Tulokset</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Tieto</value>
   </data>
   <data name="Infrastructure data quality" xml:space="preserve">
     <value>Infrastruktuurin tietolaatu</value>
@@ -50,6 +56,9 @@
   </data>
   <data name="Severity" xml:space="preserve">
     <value>Vakavuus</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Varoitus</value>
   </data>
 
 </root>

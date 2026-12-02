@@ -105,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Απέτυχε</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Δημιουργία Σημειώσεων Συνεδρίου</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Παραγόμενο</value>
   </data>
@@ -138,8 +141,14 @@
   <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
     <value>Δεν ήταν δυνατή η δημιουργία πρακτικών συνεδρίας μετά από {0} προσπάθειες.</value>
   </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Το πρακτικό της συνάντησης μπορεί να είναι παλιό</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Η αναγέννηση των πρακτικών της συνεδρίας έχει προστεθεί στην ουρά.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Τα πρακτικά της συνάντησης απαιτούν χειροκίνητη δημιουργία</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Αποτυχία δημιουργίας πρακτικού</value>
@@ -219,6 +228,9 @@
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>Η μετατροφή ομιλίας σε κείμενο ολοκληρώθηκε. Το σύνοψη της συνάντησης είναι τώρα σε προετοιμασία.</value>
   </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>Η μετατροπή ομιλίας σε κείμενο επεξεργάζεται την εγγραφή. Το κείμενο της μεταγραφής θα εμφανιστεί εδώ αυτόματα μόλις είναι έτοιμο.</value>
+  </data>
   <data name="Status Info" xml:space="preserve">
     <value>Πληροφορίες Κατάστασης</value>
   </data>
@@ -231,14 +243,29 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>Το αρχικό ανεπιφόρτωτο αρχείο δεν είναι πλέον διαθέσιμο. Αντικαταστήστε την ηχογράφηση για να συνεχίσετε.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>Το αρχικό ανεβασμένο αρχείο διατηρείται για λήψη και επανάληψη.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>Η εγγραφή προετοιμάζεται στο παρασκήνιο. Η υπάρχουσα εγγραφή παραμένει διαθέσιμη κατά την αντικατάσταση.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>Η εργασία μετατροπής ομιλίας σε κείμενο έχει τεθεί στην ουρά και θα ξεκινήσει σύντομα.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>Το πρακτικό διαμορφώθηκε μετά τη δημιουργία των πρακτικών συνεδρίασης αυτών. Εξετάστε τις αλλαγές πριν από τη ξαναδημιουργία.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>Το πρακτικό τροποποιήθηκε. Δημιουργήστε τα πρακτικά της συνάντησης χειροκίνητα όταν το κείμενο είναι έτοιμο.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Μεταγραμμένο</value>
   </data>
   <data name="Transcribed Text" xml:space="preserve">
     <value>Μεταγεγραμμένο Κείμενο</value>
+  </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Γραφή ηχογράφησης</value>
   </data>
   <data name="Transcript API" xml:space="preserve">
     <value>Transcript API</value>
@@ -255,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Προβολή του τρέχοντος μεταγλωττισμένου κειμένου ως απλό κείμενο</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Αναμονή μετατροπής ομιλίας σε κείμενο</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Αναμονή ολοκλήρωσης μετατροφής ομιλίας σε κείμενο</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Αναμονή για μεταγραφή ήχου</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Ο περιηγητής σας δεν υποστηρίζει την αναπαραγωγή ήχου.</value>

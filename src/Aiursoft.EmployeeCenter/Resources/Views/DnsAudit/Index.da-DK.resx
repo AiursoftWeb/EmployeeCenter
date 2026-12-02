@@ -57,8 +57,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Cloudflare API-token er ikke konfigureret</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Cloudflare-proxystatusmismatch</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>Cloudflare-zoner</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Cloudflare-styret DNS-mål</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>Sammenlign EmployeeCenter-tjenesteregistret med læsebeskyttede Cloudflare DNS-observationer.</value>
@@ -75,11 +81,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>DNS-optegnelser</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>Løst eller cyklisk CNAME</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Detaljer</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>Domæne</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>Uoverensstemmelse i verifikation af domænealias</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>Duplikat service-registrering</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>Rediger alias</value>
@@ -93,11 +108,17 @@
   <data name="Errors" xml:space="preserve">
     <value>Fejl</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Fejlet</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Resultater</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>Genereret kl.</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>IPv4/IPv6 uoverensstemmelse</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Info</value>
@@ -117,11 +138,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>Administrér alias&apos;er</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>Manglende DNS-optegnelse</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>Manglende FRPS-servertilordning</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>Manglende servertildeling</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>Blandet proxy-status</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>Der blev ikke fundet nogen DNS-audit-problemer.</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>Der blev ikke fundet problemer med servicesikkerheden.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Ikke konfigureret</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>Offline-tjeneste er stadig publiceret</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Afventer</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>Offentlig DNS-opslagning mislykkedes</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>Offentlig IPv4/IPv6-endpunktcheck fejlede</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>Registrér som alias</value>
@@ -135,8 +183,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>Kør revision</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>Kører</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>Servertilordningsmismatch</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>Serviceaudit</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>Manglende dækning i serviceaudit</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>Serviceaudit starter</value>
@@ -147,6 +204,9 @@
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>Den første baggrundsrevision er ikke fuldført endnu. Resultaterne gemmes i databasen, når den er færdig.</value>
   </data>
@@ -156,11 +216,23 @@
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>Den seneste vellykkede cachede revision vises nedenfor.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>Ukendt DNS-optegnelse</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>Unregistreret server</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>Uverificerbar DNS-mål</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>Advarsel</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>Advarsler</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>Wildcard DNS-opt er forbudt</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>Zoner</value>

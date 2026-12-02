@@ -105,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Epäonnistunut</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Luo kokouksen pöytäkirja</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Luotu</value>
   </data>
@@ -138,8 +141,14 @@
   <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
     <value>Kokouksen pöytäkirjaa ei voitu luoda {0} yrityksen jälkeen.</value>
   </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Kokouksen pöytäkirja voi olla vanhentunut</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Kokouksen pöytäkirjan uudelleenluonti on lisätty jonoon.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Kokouksen pöytäkirja vaatii manuaalisen luomisen</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Minuuttien luonti epäonnistui</value>
@@ -219,6 +228,9 @@
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>Puheentunnistus on valmis. Kokouksen yhteenvetoa valmistelee nyt.</value>
   </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>Puheesta tekstiksi -toiminto käsittelee nauhoitusta. Transkriptio näkyy täällä automaattisesti, kun se on valmis.</value>
+  </data>
   <data name="Status Info" xml:space="preserve">
     <value>Tilaset tiedot</value>
   </data>
@@ -231,14 +243,29 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>Alkuperäistä ladattua tiedostoa ei enää ole käytettävissä. Vaihda tallenne jatkaaksesi.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>Alkuperäinen ladattu tiedosto on säilytetty ladattavaksi ja uudelleenyritystä varten.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>Äänitallennusta valmistellaan taustalla. Olemassa oleva tallenne pysyy käytettävissä vaihdon aikana.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>Puhe-tunnistus-tehtävä on jonossa ja alkaa pian.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>Transkripti on muokattu näiden kokousmuistiinpanojen luonnin jälkeen. Tarkista muutokset ennen uudelleenluontia.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>Transkripti on muokattu. Luo kokouksen pöytäkirja manuaalisesti, kun teksti on valmis.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Transkriptoitu</value>
   </data>
   <data name="Transcribed Text" xml:space="preserve">
     <value>Transkriboitu teksti</value>
+  </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Äänitiedoston transkriptio</value>
   </data>
   <data name="Transcript API" xml:space="preserve">
     <value>Transcript API</value>
@@ -255,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Näytä nykyinen transkripti tasotekstinä</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Odottaa puheen muuntamista tekstillä</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Odotetaan puheen muuntamista tekstiksi</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Odottaa äänen transkription</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Selainesi ei tue äänen toistoa.</value>
