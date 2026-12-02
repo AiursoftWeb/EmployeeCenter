@@ -42,10 +42,16 @@ public sealed class LedgerTransactionDto
     public decimal ConvertedAmount { get; set; }
     public string? InvoicePath { get; set; }
     public string? InvoiceUrl { get; set; }
+    public long? InvoiceSizeBytes { get; set; }
+    public string? InvoiceSha256 { get; set; }
     public string? MT103Path { get; set; }
     public string? MT103Url { get; set; }
+    public long? MT103SizeBytes { get; set; }
+    public string? MT103Sha256 { get; set; }
     public string? PaymentVoucherPath { get; set; }
     public string? PaymentVoucherUrl { get; set; }
+    public long? PaymentVoucherSizeBytes { get; set; }
+    public string? PaymentVoucherSha256 { get; set; }
     public DateTime TransactionTime { get; set; }
     public DateTime CreateTime { get; set; }
     public int OcrAttemptCount { get; set; }
@@ -104,6 +110,9 @@ public sealed class ListLedgerTransactionsResponse : AiurResponse
 {
     public int EntityId { get; set; }
     public string EntityName { get; set; } = string.Empty;
+    public int TotalCount { get; set; }
+    public int Skip { get; set; }
+    public int Take { get; set; }
     public List<LedgerTransactionDto> Transactions { get; set; } = [];
 }
 
@@ -133,16 +142,19 @@ public sealed class SaveLedgerTransactionRequest
     [Range(0.0000001, double.MaxValue)]
     public decimal ExchangeRate { get; set; } = 1;
 
-    [MaxLength(255)]
+    [MaxLength(500)]
     public string? InvoicePath { get; set; }
 
-    [MaxLength(255)]
+    [MaxLength(500)]
     public string? MT103Path { get; set; }
 
-    [MaxLength(255)]
+    [MaxLength(500)]
     public string? PaymentVoucherPath { get; set; }
 
     public DateTime? TransactionTime { get; set; }
+
+    [MaxLength(200)]
+    public string? DedupeKey { get; set; }
 }
 
 public sealed class TransactionOcrResultsResponse : AiurResponse

@@ -182,9 +182,11 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
             private readonly Option<int?> _account = new("--account") { Description = "Filter by source or destination account ID." };
             private readonly Option<int?> _year = new("--year") { Description = "Filter by year (e.g. 2026)." };
             private readonly Option<int?> _month = new("--month") { Description = "Filter by month (1-12; requires --year)." };
+            private readonly Option<string?> _search = new("--search") { Description = "Filter by keyword matching description, notes, or attachment paths." };
+            private readonly Option<int> _skip = new("--skip") { Description = "Number of transactions to skip for pagination (default 0).", DefaultValueFactory = _ => 0 };
             private readonly Option<int> _take = new("--take") { Description = "Maximum number of transactions (1-500, default 100).", DefaultValueFactory = _ => 100 };
 
-            protected override IEnumerable<Option> CommandOptions() => [_entity, _account, _year, _month, _take];
+            protected override IEnumerable<Option> CommandOptions() => [_entity, _account, _year, _month, _search, _skip, _take];
 
             protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context) =>
                 await client.ListLedgerTransactionsAsync(
@@ -192,12 +194,15 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
                     context.GetValue(_account),
                     context.GetValue(_year),
                     context.GetValue(_month),
-                    context.GetValue(_take));
+                    context.GetValue(_take),
+                    context.GetValue(_skip),
+                    context.GetValue(_search));
 
             protected override void WriteHumanOutput(TextWriter output, object result)
             {
                 var response = (ListLedgerTransactionsResponse)result;
-                output.WriteLine($"Transactions for #{CliParsingHelper.FmtInt(response.EntityId)} {response.EntityName}: {CliParsingHelper.FmtInt(response.Transactions.Count)}");
+                output.WriteLine(
+                    $"Transactions for #{CliParsingHelper.FmtInt(response.EntityId)} {response.EntityName}: showing {CliParsingHelper.FmtInt(response.Transactions.Count)} of {CliParsingHelper.FmtInt(response.TotalCount)} (skip {CliParsingHelper.FmtInt(response.Skip)}, take {CliParsingHelper.FmtInt(response.Take)})");
                 foreach (var tx in response.Transactions)
                 {
                     output.WriteLine(
@@ -234,9 +239,12 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
             private readonly Option<int> _from = new("--from") { Description = "Source account ID.", Required = true };
             private readonly Option<int> _to = new("--to") { Description = "Destination account ID.", Required = true };
             private readonly Option<decimal> _amount = new("--amount") { Description = "Amount in source account currency.", Required = true };
-            private readonly Option<decimal> _rate = new("--rate") { Description = "Exchange rate (default: 1).", DefaultValueFactory = _ => 1m };
+            private readonly Option<decimal?> _rate = new("--rate") { Description = "Exchange rate (default: 1; mutually exclusive with --dest-amount)." };
+            private readonly Option<decimal?> _destAmount = new("--dest-amount") { Description = "Destination account currency amount (mutually exclusive with --rate; automatically computes ExchangeRate = destAmount / amount)." };
             private readonly Option<string?> _time = new("--time") { Description = "Transaction date/time in ISO 8601 UTC (defaults to now)." };
             private readonly Option<string?> _notes = new("--notes") { Description = "Optional notes." };
+            private readonly Option<string?> _notesFile = new("--notes-file") { Description = "Read notes text from a local UTF-8 file (mutually exclusive with --notes)." };
+            private readonly Option<string?> _dedupeKey = new("--dedupe-key") { Description = "Optional duplicate-detection key (e.g. bank reference or invoice number) that must appear in description, notes, or attachment path." };
             private readonly Option<string?> _invoicePath = new("--invoice-path") { Description = "Existing remote invoice vault path." };
             private readonly Option<string?> _invoiceFile = new("--invoice-file") { Description = "Local invoice file to upload." };
             private readonly Option<string?> _mt103Path = new("--mt103-path") { Description = "Existing remote MT103 vault path." };
@@ -246,12 +254,25 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
 
             protected override IEnumerable<Option> CommandOptions() =>
             [
-                _entity, _description, _from, _to, _amount, _rate, _time, _notes,
+                _entity, _description, _from, _to, _amount, _rate, _destAmount, _time, _notes, _notesFile, _dedupeKey,
                 _invoicePath, _invoiceFile, _mt103Path, _mt103File, _voucherPath, _voucherFile
             ];
 
             protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context)
             {
+                var amount = context.GetValue(_amount);
+                var exchangeRate = ResolveExchangeRate(amount, context.GetValue(_rate), context.GetValue(_destAmount), defaultRate: 1m);
+                var notesInline = context.GetValue(_notes);
+                var notesFilePath = context.GetValue(_notesFile);
+                if (notesInline != null && !string.IsNullOrWhiteSpace(notesFilePath))
+                {
+                    throw new ArgumentException("Specify either --notes or --notes-file, not both.");
+                }
+
+                var notes = !string.IsNullOrWhiteSpace(notesFilePath)
+                    ? await ReadLocalTextFileAsync(notesFilePath, "--notes-file")
+                    : notesInline;
+
                 var invoicePath = await CliParsingHelper.ResolveUploadedPathAsync(
                     client, "ledger-invoice", context.GetValue(_invoiceFile), context.GetValue(_invoicePath));
                 var mt103Path = await CliParsingHelper.ResolveUploadedPathAsync(
@@ -262,15 +283,16 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
                 var request = new SaveLedgerTransactionRequest
                 {
                     Description = context.GetValue(_description)!,
-                    Notes = context.GetValue(_notes),
+                    Notes = notes,
                     SourceAccountId = context.GetValue(_from),
                     DestinationAccountId = context.GetValue(_to),
-                    Amount = context.GetValue(_amount),
-                    ExchangeRate = context.GetValue(_rate),
+                    Amount = amount,
+                    ExchangeRate = exchangeRate,
                     InvoicePath = invoicePath,
                     MT103Path = mt103Path,
                     PaymentVoucherPath = voucherPath,
-                    TransactionTime = CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_time), "--time")
+                    TransactionTime = CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_time), "--time"),
+                    DedupeKey = context.GetValue(_dedupeKey)
                 };
 
                 return await client.CreateLedgerTransactionAsync(context.GetValue(_entity), request);
@@ -293,9 +315,14 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
             private readonly Option<int?> _from = new("--from") { Description = "Source account ID." };
             private readonly Option<int?> _to = new("--to") { Description = "Destination account ID." };
             private readonly Option<decimal?> _amount = new("--amount") { Description = "Amount in source account currency." };
-            private readonly Option<decimal?> _rate = new("--rate") { Description = "Exchange rate." };
+            private readonly Option<decimal?> _rate = new("--rate") { Description = "Exchange rate (mutually exclusive with --dest-amount)." };
+            private readonly Option<decimal?> _destAmount = new("--dest-amount") { Description = "Destination account currency amount (mutually exclusive with --rate; automatically computes ExchangeRate = destAmount / amount)." };
             private readonly Option<string?> _time = new("--time") { Description = "Transaction date/time in ISO 8601 UTC." };
-            private readonly Option<string?> _notes = new("--notes") { Description = "Optional notes." };
+            private readonly Option<string?> _notes = new("--notes") { Description = "Replace notes text." };
+            private readonly Option<string?> _notesFile = new("--notes-file") { Description = "Replace notes text from a local UTF-8 file." };
+            private readonly Option<string?> _appendNotes = new("--append-notes") { Description = "Append text to existing notes (separated by a blank line)." };
+            private readonly Option<string?> _appendNotesFile = new("--append-notes-file") { Description = "Append UTF-8 file contents to existing notes (separated by a blank line)." };
+            private readonly Option<bool> _clearNotes = new("--clear-notes") { Description = "Clear the notes field." };
             private readonly Option<string?> _invoicePath = new("--invoice-path") { Description = "Existing remote invoice vault path." };
             private readonly Option<string?> _invoiceFile = new("--invoice-file") { Description = "Local invoice file to upload." };
             private readonly Option<bool> _clearInvoice = new("--clear-invoice") { Description = "Remove the invoice attachment." };
@@ -308,7 +335,8 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
 
             protected override IEnumerable<Option> CommandOptions() =>
             [
-                _id, _description, _from, _to, _amount, _rate, _time, _notes,
+                _id, _description, _from, _to, _amount, _rate, _destAmount, _time,
+                _notes, _notesFile, _appendNotes, _appendNotesFile, _clearNotes,
                 _invoicePath, _invoiceFile, _clearInvoice,
                 _mt103Path, _mt103File, _clearMt103,
                 _voucherPath, _voucherFile, _clearVoucher
@@ -316,8 +344,57 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
 
             protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context)
             {
+                var notesInline = context.GetValue(_notes);
+                var notesFilePath = context.GetValue(_notesFile);
+                var appendNotesInline = context.GetValue(_appendNotes);
+                var appendNotesFilePath = context.GetValue(_appendNotesFile);
+                var clearNotes = context.GetValue(_clearNotes);
+
+                var notesModes =
+                    (notesInline != null ? 1 : 0) +
+                    (!string.IsNullOrWhiteSpace(notesFilePath) ? 1 : 0) +
+                    (appendNotesInline != null ? 1 : 0) +
+                    (!string.IsNullOrWhiteSpace(appendNotesFilePath) ? 1 : 0) +
+                    (clearNotes ? 1 : 0);
+                if (notesModes > 1)
+                {
+                    throw new ArgumentException(
+                        "Specify at most one of --notes, --notes-file, --append-notes, --append-notes-file, or --clear-notes.");
+                }
+
                 var id = context.GetValue(_id);
                 var existing = (await client.GetLedgerTransactionAsync(id)).Transaction;
+                var effectiveAmount = context.GetValue(_amount) ?? existing.Amount;
+                var effectiveRate = ResolveExchangeRate(
+                    effectiveAmount,
+                    context.GetValue(_rate),
+                    context.GetValue(_destAmount),
+                    defaultRate: existing.ExchangeRate);
+
+                string? resolvedNotes;
+                if (clearNotes)
+                {
+                    resolvedNotes = null;
+                }
+                else if (notesInline != null)
+                {
+                    resolvedNotes = notesInline;
+                }
+                else if (!string.IsNullOrWhiteSpace(notesFilePath))
+                {
+                    resolvedNotes = await ReadLocalTextFileAsync(notesFilePath, "--notes-file");
+                }
+                else if (appendNotesInline != null || !string.IsNullOrWhiteSpace(appendNotesFilePath))
+                {
+                    var addition = (appendNotesInline ?? await ReadLocalTextFileAsync(appendNotesFilePath!, "--append-notes-file")).Trim();
+                    resolvedNotes = string.IsNullOrWhiteSpace(existing.Notes)
+                        ? addition
+                        : $"{existing.Notes.TrimEnd()}\n\n{addition}";
+                }
+                else
+                {
+                    resolvedNotes = existing.Notes;
+                }
 
                 var invoicePath = await CliParsingHelper.ResolveUploadedPathAsync(
                     client, "ledger-invoice", context.GetValue(_invoiceFile), context.GetValue(_invoicePath),
@@ -332,11 +409,11 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
                 var request = new SaveLedgerTransactionRequest
                 {
                     Description = context.GetValue(_description) ?? existing.Description,
-                    Notes = context.GetValue(_notes) ?? existing.Notes,
+                    Notes = resolvedNotes,
                     SourceAccountId = context.GetValue(_from) ?? existing.SourceAccountId,
                     DestinationAccountId = context.GetValue(_to) ?? existing.DestinationAccountId,
-                    Amount = context.GetValue(_amount) ?? existing.Amount,
-                    ExchangeRate = context.GetValue(_rate) ?? existing.ExchangeRate,
+                    Amount = effectiveAmount,
+                    ExchangeRate = effectiveRate,
                     InvoicePath = invoicePath,
                     MT103Path = mt103Path,
                     PaymentVoucherPath = voucherPath,
@@ -553,17 +630,60 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
 
         if (!string.IsNullOrWhiteSpace(tx.InvoicePath))
         {
-            output.WriteLine($"Invoice:     {tx.InvoicePath} ({tx.InvoiceUrl ?? "-"})");
+            output.WriteLine($"Invoice:     {FormatAttachmentSummary(tx.InvoicePath, tx.InvoiceUrl, tx.InvoiceSizeBytes, tx.InvoiceSha256)}");
         }
 
         if (!string.IsNullOrWhiteSpace(tx.MT103Path))
         {
-            output.WriteLine($"MT103:       {tx.MT103Path} ({tx.MT103Url ?? "-"})");
+            output.WriteLine($"MT103:       {FormatAttachmentSummary(tx.MT103Path, tx.MT103Url, tx.MT103SizeBytes, tx.MT103Sha256)}");
         }
 
         if (!string.IsNullOrWhiteSpace(tx.PaymentVoucherPath))
         {
-            output.WriteLine($"Voucher:     {tx.PaymentVoucherPath} ({tx.PaymentVoucherUrl ?? "-"})");
+            output.WriteLine($"Voucher:     {FormatAttachmentSummary(tx.PaymentVoucherPath, tx.PaymentVoucherUrl, tx.PaymentVoucherSizeBytes, tx.PaymentVoucherSha256)}");
         }
+    }
+
+    private static string FormatAttachmentSummary(string path, string? url, long? sizeBytes, string? sha256)
+    {
+        var meta = sizeBytes.HasValue && !string.IsNullOrWhiteSpace(sha256)
+            ? $" [{sizeBytes.Value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)} bytes, sha256:{sha256}]"
+            : string.Empty;
+        return $"{path}{meta} ({url ?? "-"})";
+    }
+
+    private static decimal ResolveExchangeRate(decimal amount, decimal? explicitRate, decimal? destAmount, decimal defaultRate)
+    {
+        if (explicitRate.HasValue && destAmount.HasValue)
+        {
+            throw new ArgumentException("Specify either --rate or --dest-amount, not both.");
+        }
+
+        if (destAmount.HasValue)
+        {
+            if (destAmount.Value <= 0)
+            {
+                throw new ArgumentException("--dest-amount must be greater than 0.");
+            }
+
+            if (amount <= 0)
+            {
+                throw new ArgumentException("--amount must be greater than 0 when using --dest-amount.");
+            }
+
+            return destAmount.Value / amount;
+        }
+
+        return explicitRate ?? defaultRate;
+    }
+
+    private static async Task<string> ReadLocalTextFileAsync(string filePath, string optionName)
+    {
+        if (!File.Exists(filePath))
+        {
+            throw new ArgumentException($"File for {optionName} does not exist: {filePath}");
+        }
+
+        return await File.ReadAllTextAsync(filePath);
     }
 }

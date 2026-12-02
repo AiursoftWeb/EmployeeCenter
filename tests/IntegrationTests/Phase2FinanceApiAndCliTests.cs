@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text;
 using Aiursoft.AiurProtocol.Exceptions;
 using Aiursoft.AiurProtocol.Models;
@@ -484,6 +485,233 @@ public class Phase2FinanceApiAndCliTests : TestBase
         Assert.AreEqual(0, delRes.ProgramReturn, delRes.StdErr);
         var finalAccounts = await adminClient.ListLedgerAccountsAsync(entity.Id, includeArchived: false);
         Assert.AreEqual(15000m, finalAccounts.Accounts.Single(a => a.Id == assetId).Balance);
+    }
+
+    [TestMethod]
+    public async Task LedgerBookkeepingErgonomicsLegacyPathsSearchDedupeAndHashesEndToEnd()
+    {
+        await LoginAsAdmin();
+        var adminKey = await CreateCurrentUserApiKeyAsync("Admin Ledger Bookkeeping Key");
+        var adminEnv = CreateEnv(adminKey);
+        using var adminSdk = CreateSdkClient(adminKey).Provider;
+        var adminClient = adminSdk.GetRequiredService<EmployeeCenterApiClient>();
+
+        var entity = (await adminClient.CreateCompanyEntityAsync(new SaveCompanyEntityRequest
+        {
+            CompanyName = "HK Bookkeeping Co",
+            EntityCode = "HK-BOOK-001",
+            BaseCurrency = "HKD",
+            CreateLedger = true
+        })).Entity;
+        var entityIdStr = entity.Id.ToString(CultureInfo.InvariantCulture);
+
+        var bankId = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Statrys HKD",
+            AccountType = "Asset",
+            Currency = "HKD",
+            ShowInDashboard = true
+        })).Account.Id;
+        var prepaidUsdId = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Vultr Prepaid USD",
+            AccountType = "Asset",
+            Currency = "USD"
+        })).Account.Id;
+        var feeExpenseId = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Bank Fees",
+            AccountType = "Expense",
+            Currency = "HKD"
+        })).Account.Id;
+
+        // 1. Seed a legacy transaction with a non-ledger attachment path (>255 chars under contract/) to verify update compatibility.
+        var longSubdir = new string('a', 240);
+        var legacyPath = $"contract/sleek-renewal-20261108/{longSubdir}/invoice-inv-hk-58806.pdf";
+        Assert.IsTrue(legacyPath.Length > 255 && legacyPath.Length <= 500);
+        int legacyTxId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var tx = new Transaction
+            {
+                Description = "Sleek secretary and address renewal",
+                Notes = "Original pending note.",
+                SourceAccountId = bankId,
+                DestinationAccountId = feeExpenseId,
+                Amount = 3300m,
+                ExchangeRate = 1m,
+                InvoicePath = legacyPath,
+                TransactionTime = new DateTime(2026, 11, 8, 0, 0, 0, DateTimeKind.Utc)
+            };
+            db.Transactions.Add(tx);
+            await db.SaveChangesAsync();
+            legacyTxId = tx.Id;
+        }
+
+        // Appending notes on a legacy transaction with an unchanged contract/ attachment path must succeed!
+        var appendLegacyRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "update",
+            "--id", legacyTxId.ToString(CultureInfo.InvariantCulture),
+            "--append-notes", "Cleared on 2026-11-09, Ref 000003CP10ND9HA8.",
+            "--json"
+        ]);
+        Assert.AreEqual(0, appendLegacyRes.ProgramReturn, appendLegacyRes.StdErr);
+        var legacyUpdated = JObject.Parse(appendLegacyRes.StdOut)["transaction"]!;
+        Assert.AreEqual(legacyPath, legacyUpdated.Value<string>("invoicePath"));
+        Assert.AreEqual("Original pending note.\n\nCleared on 2026-11-09, Ref 000003CP10ND9HA8.", legacyUpdated.Value<string>("notes"));
+
+        // Changing InvoicePath to a DIFFERENT non-ledger path must still be rejected.
+        var badPathUpdate = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "update",
+            "--id", legacyTxId.ToString(CultureInfo.InvariantCulture),
+            "--invoice-path", "contract/other/evil.pdf"
+        ]);
+        Assert.AreNotEqual(0, badPathUpdate.ProgramReturn);
+
+        // 2. Create cross-currency transaction via --dest-amount, --notes-file, --dedupe-key, and .jpeg attachment upload.
+        var notesFile = Path.Combine(_tempDir, "vultr-notes.txt");
+        await File.WriteAllTextAsync(notesFile, "Vultr Payment ID 41297164\nStatrys Ref: 000003D93RPS1Q9S");
+        var jpegBytes = new byte[] { 0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00, 0x01 };
+        var expectedSha256 = Convert.ToHexStringLower(SHA256.HashData(jpegBytes));
+        var jpegReceipt = Path.Combine(_tempDir, "receipt_41297164.jpeg");
+        await File.WriteAllBytesAsync(jpegReceipt, jpegBytes);
+
+        // Mutual exclusion: --rate and --dest-amount together must fail cleanly.
+        var bothRateAndDest = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "create",
+            "--entity", entityIdStr,
+            "--description", "Vultr top-up",
+            "--from", bankId.ToString(CultureInfo.InvariantCulture),
+            "--to", prepaidUsdId.ToString(CultureInfo.InvariantCulture),
+            "--amount", "1199.16",
+            "--rate", "0.125",
+            "--dest-amount", "150.00"
+        ]);
+        Assert.AreNotEqual(0, bothRateAndDest.ProgramReturn);
+
+        // DedupeKey absent from description/notes/attachment path must be rejected.
+        var invalidDedupe = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "create",
+            "--entity", entityIdStr,
+            "--description", "Vultr top-up",
+            "--from", bankId.ToString(CultureInfo.InvariantCulture),
+            "--to", prepaidUsdId.ToString(CultureInfo.InvariantCulture),
+            "--amount", "1199.16",
+            "--dest-amount", "150.00",
+            "--dedupe-key", "MISSING-REF-999"
+        ]);
+        Assert.AreNotEqual(0, invalidDedupe.ProgramReturn);
+
+        // Valid create with --dest-amount, --notes-file, --dedupe-key, and .jpeg receipt.
+        var createVultrRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "create",
+            "--entity", entityIdStr,
+            "--description", "Vultr credit top-up",
+            "--from", bankId.ToString(CultureInfo.InvariantCulture),
+            "--to", prepaidUsdId.ToString(CultureInfo.InvariantCulture),
+            "--amount", "1199.16",
+            "--dest-amount", "150.00",
+            "--time", "2026-11-29T00:00:00Z",
+            "--notes-file", notesFile,
+            "--dedupe-key", "000003D93RPS1Q9S",
+            "--invoice-file", jpegReceipt,
+            "--json"
+        ]);
+        Assert.AreEqual(0, createVultrRes.ProgramReturn, createVultrRes.StdErr);
+        var vultrTx = JObject.Parse(createVultrRes.StdOut)["transaction"]!;
+        var vultrTxId = vultrTx.Value<int>("id");
+        Assert.AreEqual(150.00m, Math.Round(vultrTx.Value<decimal>("convertedAmount"), 2));
+        Assert.AreEqual(jpegBytes.LongLength, vultrTx.Value<long>("invoiceSizeBytes"));
+        Assert.AreEqual(expectedSha256, vultrTx.Value<string>("invoiceSha256"));
+        StringAssert.Contains(vultrTx.Value<string>("notes")!, "000003D93RPS1Q9S");
+
+        // Re-running with the same --dedupe-key must fail with Code.Conflict and not duplicate the entry!
+        var dupEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            adminClient.CreateLedgerTransactionAsync(entity.Id, new SaveLedgerTransactionRequest
+            {
+                Description = "Vultr credit top-up",
+                Notes = "Duplicate attempt for 000003D93RPS1Q9S",
+                SourceAccountId = bankId,
+                DestinationAccountId = prepaidUsdId,
+                Amount = 1199.16m,
+                ExchangeRate = 150.00m / 1199.16m,
+                DedupeKey = "000003D93RPS1Q9S"
+            }));
+        Assert.AreEqual(Code.Conflict, dupEx.Response.Code);
+
+        // 3. Verify `tx get` prints size & sha256 in human mode, and test --append-notes-file / --clear-notes / --dest-amount on update.
+        var getHuman = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "get", "--id", vultrTxId.ToString(CultureInfo.InvariantCulture)
+        ]);
+        Assert.AreEqual(0, getHuman.ProgramReturn, getHuman.StdErr);
+        StringAssert.Contains(getHuman.StdOut, $"sha256:{expectedSha256}");
+
+        var appendFile = Path.Combine(_tempDir, "append.txt");
+        await File.WriteAllTextAsync(appendFile, "Matched to formal Nov 2026 PDF statement.");
+        var appendFromFileRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "update",
+            "--id", vultrTxId.ToString(CultureInfo.InvariantCulture),
+            "--append-notes-file", appendFile,
+            "--dest-amount", "150.00",
+            "--json"
+        ]);
+        Assert.AreEqual(0, appendFromFileRes.ProgramReturn, appendFromFileRes.StdErr);
+        StringAssert.Contains(
+            JObject.Parse(appendFromFileRes.StdOut)["transaction"]!.Value<string>("notes")!,
+            "Matched to formal Nov 2026 PDF statement.");
+
+        // Mutual exclusion on update notes options must fail cleanly.
+        var conflictingNotesFlags = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "update",
+            "--id", vultrTxId.ToString(CultureInfo.InvariantCulture),
+            "--notes", "abc",
+            "--clear-notes"
+        ]);
+        Assert.AreNotEqual(0, conflictingNotesFlags.ProgramReturn);
+
+        // 4. Verify `tx list` --month without --year rejection, --search, pagination (--skip/--take/totalCount), and no hash overhead in list.
+        var monthWithoutYear = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "list", "--entity", entityIdStr, "--month", "11"
+        ]);
+        Assert.AreNotEqual(0, monthWithoutYear.ProgramReturn);
+
+        var searchRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "list",
+            "--entity", entityIdStr,
+            "--search", "000003D93RPS1Q9S",
+            "--json"
+        ]);
+        Assert.AreEqual(0, searchRes.ProgramReturn, searchRes.StdErr);
+        var searchJson = JObject.Parse(searchRes.StdOut);
+        Assert.AreEqual(1, searchJson.Value<int>("totalCount"));
+        var listedTx = searchJson["transactions"]!.Single();
+        Assert.AreEqual(vultrTxId, listedTx.Value<int>("id"));
+        Assert.IsNull(listedTx["invoiceSha256"]?.Value<string>());
+
+        var pageRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "list",
+            "--entity", entityIdStr,
+            "--skip", "1",
+            "--take", "1",
+            "--json"
+        ]);
+        Assert.AreEqual(0, pageRes.ProgramReturn, pageRes.StdErr);
+        var pageJson = JObject.Parse(pageRes.StdOut);
+        Assert.AreEqual(2, pageJson.Value<int>("totalCount"));
+        Assert.AreEqual(1, pageJson.Value<int>("skip"));
+        Assert.AreEqual(1, pageJson.Value<int>("take"));
+        Assert.AreEqual(1, pageJson["transactions"]!.Count());
+
+        // Clear notes cleanly via --clear-notes.
+        var clearNotesRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "update",
+            "--id", vultrTxId.ToString(CultureInfo.InvariantCulture),
+            "--clear-notes",
+            "--json"
+        ]);
+        Assert.AreEqual(0, clearNotesRes.ProgramReturn, clearNotesRes.StdErr);
+        Assert.IsNull(JObject.Parse(clearNotesRes.StdOut)["transaction"]!["notes"]?.Value<string>());
     }
 
     [TestMethod]

@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
@@ -164,7 +165,9 @@ public sealed class LedgerApiController(
         [FromQuery] int? accountId,
         [FromQuery] int? year,
         [FromQuery] int? month,
-        [FromQuery] int take = 100)
+        [FromQuery] int take = 100,
+        [FromQuery] int skip = 0,
+        [FromQuery] string? search = null)
     {
         var entity = await dbContext.CompanyEntities.AsNoTracking().FirstOrDefaultAsync(e => e.Id == entityId);
         if (entity == null || !entity.CreateLedger)
@@ -176,12 +179,18 @@ public sealed class LedgerApiController(
             });
         }
 
+        if (month.HasValue && !year.HasValue)
+        {
+            return this.InvalidInput("Year is required when Month is specified.");
+        }
+
         if (month.HasValue && (month.Value < 1 || month.Value > 12))
         {
             return this.InvalidInput("Month must be between 1 and 12.");
         }
 
         var clampedTake = Math.Clamp(take, 1, 500);
+        var clampedSkip = Math.Max(0, skip);
         var query = dbContext.Transactions
             .AsNoTracking()
             .Include(t => t.SourceAccount)
@@ -199,9 +208,22 @@ public sealed class LedgerApiController(
             query = query.Where(t => t.TransactionTime >= startTime && t.TransactionTime < endTime);
         }
 
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            query = query.Where(t =>
+                t.Description.Contains(term) ||
+                (t.Notes != null && t.Notes.Contains(term)) ||
+                (t.InvoicePath != null && t.InvoicePath.Contains(term)) ||
+                (t.MT103Path != null && t.MT103Path.Contains(term)) ||
+                (t.PaymentVoucherPath != null && t.PaymentVoucherPath.Contains(term)));
+        }
+
+        var totalCount = await query.CountAsync();
         var transactions = await query
             .OrderByDescending(t => t.TransactionTime)
             .ThenByDescending(t => t.Id)
+            .Skip(clampedSkip)
             .Take(clampedTake)
             .ToListAsync();
 
@@ -211,6 +233,9 @@ public sealed class LedgerApiController(
             Message = "Ledger transactions retrieved.",
             EntityId = entity.Id,
             EntityName = entity.CompanyName,
+            TotalCount = totalCount,
+            Skip = clampedSkip,
+            Take = clampedTake,
             Transactions = transactions.Select(t => ToTransactionDto(t, entityId)).ToList()
         });
     }
@@ -238,7 +263,7 @@ public sealed class LedgerApiController(
         {
             Code = Code.ResultShown,
             Message = "Transaction retrieved.",
-            Transaction = ToTransactionDto(transaction, entityId)
+            Transaction = ToTransactionDto(transaction, entityId, includeAttachmentMetadata: true)
         });
     }
 
@@ -282,17 +307,62 @@ public sealed class LedgerApiController(
             return this.InvalidInput("At least one of the accounts must belong to the specified company entity.");
         }
 
+        var trimmedDescription = request.Description.Trim();
+        var trimmedNotes = TrimOrNull(request.Notes);
+        var trimmedInvoicePath = TrimOrNull(request.InvoicePath);
+        var trimmedMt103Path = TrimOrNull(request.MT103Path);
+        var trimmedVoucherPath = TrimOrNull(request.PaymentVoucherPath);
+        var dedupeKey = TrimOrNull(request.DedupeKey);
+
+        if (dedupeKey != null)
+        {
+            var appearsInPayload =
+                trimmedDescription.Contains(dedupeKey, StringComparison.OrdinalIgnoreCase) ||
+                (trimmedNotes != null && trimmedNotes.Contains(dedupeKey, StringComparison.OrdinalIgnoreCase)) ||
+                (trimmedInvoicePath != null && trimmedInvoicePath.Contains(dedupeKey, StringComparison.OrdinalIgnoreCase)) ||
+                (trimmedMt103Path != null && trimmedMt103Path.Contains(dedupeKey, StringComparison.OrdinalIgnoreCase)) ||
+                (trimmedVoucherPath != null && trimmedVoucherPath.Contains(dedupeKey, StringComparison.OrdinalIgnoreCase));
+
+            if (!appearsInPayload)
+            {
+                return this.InvalidInput(
+                    "DedupeKey must appear in Description, Notes, or an attachment path so subsequent requests can detect duplicates.");
+            }
+
+            var duplicate = await dbContext.Transactions
+                .AsNoTracking()
+                .Where(t => t.SourceAccount!.CompanyEntityId == entityId || t.DestinationAccount!.CompanyEntityId == entityId)
+                .Where(t =>
+                    t.Description.Contains(dedupeKey) ||
+                    (t.Notes != null && t.Notes.Contains(dedupeKey)) ||
+                    (t.InvoicePath != null && t.InvoicePath.Contains(dedupeKey)) ||
+                    (t.MT103Path != null && t.MT103Path.Contains(dedupeKey)) ||
+                    (t.PaymentVoucherPath != null && t.PaymentVoucherPath.Contains(dedupeKey)))
+                .OrderBy(t => t.Id)
+                .Select(t => new { t.Id, t.Description, t.TransactionTime })
+                .FirstOrDefaultAsync();
+
+            if (duplicate != null)
+            {
+                return this.Protocol(new AiurResponse
+                {
+                    Code = Code.Conflict,
+                    Message = $"Duplicate transaction detected for dedupe key '{dedupeKey}': existing transaction #{duplicate.Id} ({duplicate.Description}, {duplicate.TransactionTime:yyyy-MM-dd})."
+                });
+            }
+        }
+
         var transaction = new Transaction
         {
-            Description = request.Description.Trim(),
-            Notes = TrimOrNull(request.Notes),
+            Description = trimmedDescription,
+            Notes = trimmedNotes,
             SourceAccountId = request.SourceAccountId,
             DestinationAccountId = request.DestinationAccountId,
             Amount = request.Amount,
             ExchangeRate = request.ExchangeRate,
-            InvoicePath = TrimOrNull(request.InvoicePath),
-            MT103Path = TrimOrNull(request.MT103Path),
-            PaymentVoucherPath = TrimOrNull(request.PaymentVoucherPath),
+            InvoicePath = trimmedInvoicePath,
+            MT103Path = trimmedMt103Path,
+            PaymentVoucherPath = trimmedVoucherPath,
             TransactionTime = request.TransactionTime ?? DateTime.UtcNow
         };
 
@@ -306,7 +376,7 @@ public sealed class LedgerApiController(
         {
             Code = Code.JobDone,
             Message = $"Transaction #{transaction.Id} created.",
-            Transaction = ToTransactionDto(transaction, entityId)
+            Transaction = ToTransactionDto(transaction, entityId, includeAttachmentMetadata: true)
         });
     }
 
@@ -318,12 +388,6 @@ public sealed class LedgerApiController(
             return this.InvalidInput("SourceAccountId and DestinationAccountId cannot be the same account.");
         }
 
-        var attachmentError = ValidateTransactionAttachments(request);
-        if (attachmentError != null)
-        {
-            return this.InvalidInput(attachmentError);
-        }
-
         var transaction = await dbContext.Transactions.FindAsync(transactionId);
         if (transaction == null)
         {
@@ -332,6 +396,12 @@ public sealed class LedgerApiController(
                 Code = Code.NotFound,
                 Message = $"Transaction #{transactionId} was not found."
             });
+        }
+
+        var attachmentError = ValidateTransactionAttachments(request, existing: transaction);
+        if (attachmentError != null)
+        {
+            return this.InvalidInput(attachmentError);
         }
 
         var sourceAccount = await dbContext.FinanceAccounts.FindAsync(request.SourceAccountId);
@@ -391,7 +461,7 @@ public sealed class LedgerApiController(
         {
             Code = Code.JobDone,
             Message = $"Transaction #{transaction.Id} updated.",
-            Transaction = ToTransactionDto(transaction, sourceAccount.CompanyEntityId)
+            Transaction = ToTransactionDto(transaction, sourceAccount.CompanyEntityId, includeAttachmentMetadata: true)
         });
     }
 
@@ -639,18 +709,24 @@ public sealed class LedgerApiController(
         });
     }
 
-    private string? ValidateTransactionAttachments(SaveLedgerTransactionRequest request)
+    private string? ValidateTransactionAttachments(SaveLedgerTransactionRequest request, Transaction? existing = null)
     {
         var checks = new[]
         {
-            (Path: TrimOrNull(request.InvoicePath), Prefix: "ledger-invoices/", Purpose: "ledger-invoice", Field: nameof(request.InvoicePath)),
-            (Path: TrimOrNull(request.MT103Path), Prefix: "ledger-mt103/", Purpose: "ledger-mt103", Field: nameof(request.MT103Path)),
-            (Path: TrimOrNull(request.PaymentVoucherPath), Prefix: "ledger-vouchers/", Purpose: "ledger-voucher", Field: nameof(request.PaymentVoucherPath))
+            (Path: TrimOrNull(request.InvoicePath), ExistingPath: TrimOrNull(existing?.InvoicePath), Prefix: "ledger-invoices/", Purpose: "ledger-invoice", Field: nameof(request.InvoicePath)),
+            (Path: TrimOrNull(request.MT103Path), ExistingPath: TrimOrNull(existing?.MT103Path), Prefix: "ledger-mt103/", Purpose: "ledger-mt103", Field: nameof(request.MT103Path)),
+            (Path: TrimOrNull(request.PaymentVoucherPath), ExistingPath: TrimOrNull(existing?.PaymentVoucherPath), Prefix: "ledger-vouchers/", Purpose: "ledger-voucher", Field: nameof(request.PaymentVoucherPath))
         };
 
         foreach (var check in checks)
         {
             if (check.Path == null) continue;
+            if (existing != null && string.Equals(check.Path, check.ExistingPath, StringComparison.Ordinal))
+            {
+                // Allow preserving unchanged legacy attachment paths (e.g. contract/...) when editing metadata such as notes.
+                continue;
+            }
+
             if (!check.Path.StartsWith(check.Prefix, StringComparison.Ordinal))
             {
                 return $"{check.Field} must start with '{check.Prefix}'. Upload first using purpose '{check.Purpose}'.";
@@ -698,33 +774,71 @@ public sealed class LedgerApiController(
         CreationTime = account.CreationTime
     };
 
-    private LedgerTransactionDto ToTransactionDto(Transaction transaction, int entityId) => new()
+    private LedgerTransactionDto ToTransactionDto(Transaction transaction, int entityId, bool includeAttachmentMetadata = false)
     {
-        Id = transaction.Id,
-        EntityId = entityId,
-        Description = transaction.Description,
-        Notes = transaction.Notes,
-        SourceAccountId = transaction.SourceAccountId,
-        SourceAccountName = transaction.SourceAccount?.AccountName,
-        SourceCurrency = transaction.SourceAccount?.Currency,
-        DestinationAccountId = transaction.DestinationAccountId,
-        DestinationAccountName = transaction.DestinationAccount?.AccountName,
-        DestinationCurrency = transaction.DestinationAccount?.Currency,
-        Amount = transaction.Amount,
-        ExchangeRate = transaction.ExchangeRate,
-        ConvertedAmount = transaction.Amount * transaction.ExchangeRate,
-        InvoicePath = transaction.InvoicePath,
-        InvoiceUrl = string.IsNullOrWhiteSpace(transaction.InvoicePath) ? null : storageService.RelativePathToInternetUrl(transaction.InvoicePath, isVault: true),
-        MT103Path = transaction.MT103Path,
-        MT103Url = string.IsNullOrWhiteSpace(transaction.MT103Path) ? null : storageService.RelativePathToInternetUrl(transaction.MT103Path, isVault: true),
-        PaymentVoucherPath = transaction.PaymentVoucherPath,
-        PaymentVoucherUrl = string.IsNullOrWhiteSpace(transaction.PaymentVoucherPath) ? null : storageService.RelativePathToInternetUrl(transaction.PaymentVoucherPath, isVault: true),
-        TransactionTime = transaction.TransactionTime,
-        CreateTime = transaction.CreateTime,
-        OcrAttemptCount = transaction.OcrAttemptCount,
-        EmptyResultCount = transaction.EmptyResultCount,
-        LastOcrAttemptTime = transaction.LastOcrAttemptTime
-    };
+        var (invoiceBytes, invoiceSha256) = includeAttachmentMetadata ? TryGetAttachmentMetadata(transaction.InvoicePath) : (null, null);
+        var (mt103Bytes, mt103Sha256) = includeAttachmentMetadata ? TryGetAttachmentMetadata(transaction.MT103Path) : (null, null);
+        var (voucherBytes, voucherSha256) = includeAttachmentMetadata ? TryGetAttachmentMetadata(transaction.PaymentVoucherPath) : (null, null);
+
+        return new LedgerTransactionDto
+        {
+            Id = transaction.Id,
+            EntityId = entityId,
+            Description = transaction.Description,
+            Notes = transaction.Notes,
+            SourceAccountId = transaction.SourceAccountId,
+            SourceAccountName = transaction.SourceAccount?.AccountName,
+            SourceCurrency = transaction.SourceAccount?.Currency,
+            DestinationAccountId = transaction.DestinationAccountId,
+            DestinationAccountName = transaction.DestinationAccount?.AccountName,
+            DestinationCurrency = transaction.DestinationAccount?.Currency,
+            Amount = transaction.Amount,
+            ExchangeRate = transaction.ExchangeRate,
+            ConvertedAmount = transaction.Amount * transaction.ExchangeRate,
+            InvoicePath = transaction.InvoicePath,
+            InvoiceUrl = string.IsNullOrWhiteSpace(transaction.InvoicePath) ? null : storageService.RelativePathToInternetUrl(transaction.InvoicePath, isVault: true),
+            InvoiceSizeBytes = invoiceBytes,
+            InvoiceSha256 = invoiceSha256,
+            MT103Path = transaction.MT103Path,
+            MT103Url = string.IsNullOrWhiteSpace(transaction.MT103Path) ? null : storageService.RelativePathToInternetUrl(transaction.MT103Path, isVault: true),
+            MT103SizeBytes = mt103Bytes,
+            MT103Sha256 = mt103Sha256,
+            PaymentVoucherPath = transaction.PaymentVoucherPath,
+            PaymentVoucherUrl = string.IsNullOrWhiteSpace(transaction.PaymentVoucherPath) ? null : storageService.RelativePathToInternetUrl(transaction.PaymentVoucherPath, isVault: true),
+            PaymentVoucherSizeBytes = voucherBytes,
+            PaymentVoucherSha256 = voucherSha256,
+            TransactionTime = transaction.TransactionTime,
+            CreateTime = transaction.CreateTime,
+            OcrAttemptCount = transaction.OcrAttemptCount,
+            EmptyResultCount = transaction.EmptyResultCount,
+            LastOcrAttemptTime = transaction.LastOcrAttemptTime
+        };
+    }
+
+    private (long? SizeBytes, string? Sha256) TryGetAttachmentMetadata(string? relativePath)
+    {
+        if (string.IsNullOrWhiteSpace(relativePath))
+        {
+            return (null, null);
+        }
+
+        try
+        {
+            var physicalPath = storageService.GetFilePhysicalPath(relativePath, isVault: true);
+            if (!System.IO.File.Exists(physicalPath))
+            {
+                return (null, null);
+            }
+
+            using var stream = System.IO.File.OpenRead(physicalPath);
+            var hash = SHA256.HashData(stream);
+            return (stream.Length, Convert.ToHexStringLower(hash));
+        }
+        catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException)
+        {
+            return (null, null);
+        }
+    }
 
     private static string? TrimOrNull(string? value) =>
         string.IsNullOrWhiteSpace(value) ? null : value.Trim();

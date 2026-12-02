@@ -130,10 +130,10 @@ empl ledger account list --entity 1
 empl ledger account create --entity 1 --name "Operating Cash" --type Asset --currency USD --show-in-dashboard
 empl ledger account update --id 10 --name "Operating Cash" --type Asset --currency USD --show-in-dashboard --archived false
 
-empl ledger tx list --entity 1 --year 2026 --month 12
-empl ledger tx create --entity 1 --from 10 --to 11 --amount 1200.50 --description "Cloud hosting" --invoice-file ./invoice.pdf
+empl ledger tx list --entity 1 --year 2026 --month 12 --search "INV-1001" --skip 0 --take 100
+empl ledger tx create --entity 1 --from 10 --to 11 --amount 1199.16 --dest-amount 150.00 --description "Vultr credit top-up" --notes-file ./notes.txt --dedupe-key "000003D93RPS1Q9S" --invoice-file ./receipt.pdf
 empl ledger tx get --id 42
-empl ledger tx update --id 42 --notes "Reconciled" --voucher-file ./voucher.pdf
+empl ledger tx update --id 42 --append-notes "Cleared on 2026-11-29 statement" --voucher-file ./voucher.pdf
 empl ledger tx ocr --id 42 --json
 empl ledger tx delete --id 42
 
