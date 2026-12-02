@@ -12,7 +12,7 @@
 
 Employee Center is a project for managing employee information, attendance, leaves, and more. It is built with ASP.NET Core and provides a user-friendly interface for both employees and administrators.
 
-![screenshot](./screenshot.png)
+![screenshot](https://raw.githubusercontent.com/aiursoftweb/employeecenter/master/screenshot.png)
 
 Default user name is `admin@default.com` and default password is `Admin@123456!`.
 
@@ -44,14 +44,6 @@ Remove the CLI:
 dotnet tool uninstall --global Aiursoft.EmployeeCenter.Client
 ```
 
-To build the CLI directly from source:
-
-```bash
-dotnet publish src/Aiursoft.EmployeeCenter.Client/Aiursoft.EmployeeCenter.Client.csproj -c Release \
-  --no-self-contained -p:UseAppHost=false -o ./bin/client
-dotnet ./bin/client/empl.dll --help
-```
-
 Set the server URL and your personal API key (or sign in interactively with `empl login`):
 
 ```bash
@@ -60,17 +52,17 @@ export EMPL_API_KEY='<personal-api-key>'
 empl whoami --json
 ```
 
-Available command groups include `login`, `logout`, `whoami`, `file`, `company`, `ledger`, `payroll`, `reimbursement`, `user`, `role`, `leave`, `contract`, `report`, `asset`, `intangible`, `server`, `service`, `domain-alias`, `service-audit`, `ssh-key`, `password`, `collection`, `customer`, `market`, `blueprint`, `requirement`, `qualification`, `onboarding`, `certificate`, `holiday`, `audio`, `ai`, `setting`, `job`, and `system`. Run `empl --help` to explore commands, or see [the CLI guide](docs/cli.md) for authentication, credential precedence, and examples.
+Available command groups include `login`, `logout`, `whoami`, `file`, `company`, `ledger`, `payroll`, `reimbursement`, `user`, `role`, `leave`, `contract`, `report`, `asset`, `intangible`, `server`, `service`, `domain-alias`, `service-audit`, `ssh-key`, `password`, `collection`, `customer`, `market`, `blueprint`, `requirement`, `qualification`, `onboarding`, `certificate`, `holiday`, `audio`, `ai`, `setting`, `job`, and `system`. Run `empl --help` to explore commands, or see [the CLI guide](https://github.com/aiursoftweb/employeecenter/blob/master/docs/cli.md) for authentication, credential precedence, and examples.
 
 ### SDK
 
-Install the `Aiursoft.EmployeeCenter.SDK` NuGet package (source in [`src/Aiursoft.EmployeeCenter.SDK/`](src/Aiursoft.EmployeeCenter.SDK/)):
+Install the `Aiursoft.EmployeeCenter.SDK` NuGet package (source in [`src/Aiursoft.EmployeeCenter.SDK/`](https://github.com/aiursoftweb/employeecenter/tree/master/src/Aiursoft.EmployeeCenter.SDK)):
 
 ```bash
 dotnet add package Aiursoft.EmployeeCenter.SDK
 ```
 
-See [the CLI & SDK guide](docs/cli.md) for initialization and a complete example.
+See [the CLI & SDK guide](https://github.com/aiursoftweb/employeecenter/blob/master/docs/cli.md) for initialization and a complete example.
 
 ## Try
 
@@ -173,7 +165,7 @@ keys; it does not restore deleted data or permission claims.
 
 ## Configuration
 
-The application defaults are defined in [`src/Aiursoft.EmployeeCenter/appsettings.json`](src/Aiursoft.EmployeeCenter/appsettings.json). The Docker image initializes `/data/appsettings.json` on its first start and keeps it for later starts; persist `/data`. Override nested values with double-underscore environment variables, such as `Logging__LogLevel__Default`.
+The application defaults are defined in [`src/Aiursoft.EmployeeCenter/appsettings.json`](https://github.com/aiursoftweb/employeecenter/blob/master/src/Aiursoft.EmployeeCenter/appsettings.json). The Docker image initializes `/data/appsettings.json` on its first start and keeps it for later starts; persist `/data`. Override nested values with double-underscore environment variables, such as `Logging__LogLevel__Default`.
 
 ```jsonc
 {
@@ -272,14 +264,19 @@ The application defaults are defined in [`src/Aiursoft.EmployeeCenter/appsetting
 - `Logging:LogLevel` controls application and framework verbosity. Configure the optional ClickHouse exporter only when its server and credentials are ready.
 - `AllowedHosts` is the ASP.NET Core Host-header allowlist, not a CORS setting.
 
+## Documentation
+
+- [CLI authentication and usage](https://github.com/aiursoftweb/employeecenter/blob/master/docs/cli.md)
+- [User manual](https://github.com/aiursoftweb/employeecenter/blob/master/docs/manual.md)
+
 ## How to contribute
 
 There are many ways to contribute to the project: logging bugs, submitting pull requests, reporting issues, and creating suggestions.
 
-Even if you with push rights on the repository, you should create a personal fork and create feature branches there when you need them. This keeps the main repository clean and your workflow cruft out of sight.
+Even if you have push rights on the repository, you should create a personal fork and create feature branches there when you need them. This keeps the main repository clean and your workflow cruft out of sight.
 
 We're also interested in your feedback on the future of this project. You can submit a suggestion or feature request through the issue tracker. To make this process more effective, we're asking that these include more information to help define them more clearly.
 
 ## License
 
-Licensed under the [MIT License](LICENSE).
+Licensed under the [MIT License](https://github.com/aiursoftweb/employeecenter/blob/master/LICENSE).
