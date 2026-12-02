@@ -18,7 +18,13 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Please select a valid company entity." xml:space="preserve">
+      <data name="A tracking ID matches an issuance record. This result alone is not proof of misuse by the applicant." xml:space="preserve">
+    <value>Mã theo dõi khớp với bản ghi phát hành. Kết quả này đơn thuần không phải là bằng chứng về việc người nộp đơn sử dụng sai.</value>
+  </data>
+  <data name="No verifiable issuance record was found. An unmarked image, image transformations or damage may prevent detection; no match does not establish its origin." xml:space="preserve">
+    <value>Không tìm thấy bản ghi phát hành có thể xác minh. Hình ảnh không có dấu đánh dấu, các biến đổi hình ảnh hoặc hư hỏng có thể ngăn cản việc phát hiện; việc không khớp không xác định được nguồn gốc của nó.</value>
+  </data>
+  <data name="Please select a valid company entity." xml:space="preserve">
     <value>Vui lòng chọn một pháp nhân hợp lệ.</value>
   </data>
   <data name="The image to inspect is invalid or missing. Please upload a PNG or JPEG image again." xml:space="preserve">

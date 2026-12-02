@@ -78,6 +78,9 @@
   <data name="Transaction Time" xml:space="preserve">
     <value>取引時間</value>
   </data>
+  <data name="You are transferring from {0} to {1}. The exchange rate should be: 1 {0} = [Exchange Rate] {1}." xml:space="preserve">
+    <value>{0}から{1}への送金を実行しています。為替レートは次の通りであるべきです：1 {0} = [為替レート] {1}。</value>
+  </data>
   <data name="e.g. Pay Sleek for Professional Fee" xml:space="preserve">
     <value>例：Sleek の専門手数料を支払う</value>
   </data>

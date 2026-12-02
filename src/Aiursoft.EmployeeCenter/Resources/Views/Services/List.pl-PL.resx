@@ -21,11 +21,17 @@
       <data name="Actions" xml:space="preserve">
     <value>Akcje</value>
   </data>
+  <data name="All Services" xml:space="preserve">
+    <value>Wszystkie usługi</value>
+  </data>
   <data name="Are you sure you want to delete this service?" xml:space="preserve">
     <value>Czy na pewno chcesz usunąć tę usługę?</value>
   </data>
   <data name="Are you sure you want to retire this service?" xml:space="preserve">
     <value>Czy na pewno chcesz wycofać tę usługę?</value>
+  </data>
+  <data name="Associated Services" xml:space="preserve">
+    <value>Powiązane usługi</value>
   </data>
   <data name="Audit enabled" xml:space="preserve">
     <value>Audit włączony</value>
@@ -38,6 +44,9 @@
   </data>
   <data name="Back to Servers" xml:space="preserve">
     <value>Powrót do serwerów</value>
+  </data>
+  <data name="Both" xml:space="preserve">
+    <value>Oba</value>
   </data>
   <data name="Close" xml:space="preserve">
     <value>Zamknij</value>
@@ -54,6 +63,9 @@
   <data name="Dashboard" xml:space="preserve">
     <value>Pulpit</value>
   </data>
+  <data name="Degraded" xml:space="preserve">
+    <value>Ograniczona</value>
+  </data>
   <data name="Delete" xml:space="preserve">
     <value>Usuń</value>
   </data>
@@ -63,8 +75,26 @@
   <data name="Domain" xml:space="preserve">
     <value>Domena</value>
   </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Krajowy</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Edytuj</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Globalny</value>
+  </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>Zdrowy</value>
+  </data>
+  <data name="Hide retired" xml:space="preserve">
+    <value>Ukryj wycofane</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Wewnętrzna</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>Wewnętrzny i Partnerzy</value>
   </data>
   <data name="Lifecycle status" xml:space="preserve">
     <value>Status cyklu życia</value>
@@ -129,11 +159,23 @@
   <data name="Services" xml:space="preserve">
     <value>Usługi</value>
   </data>
+  <data name="Services associated with {0}" xml:space="preserve">
+    <value>Usługi powiązane z {0}</value>
+  </data>
+  <data name="Show retired" xml:space="preserve">
+    <value>Pokaż wycofane</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
   <data name="Testing" xml:space="preserve">
     <value>Testowanie</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Niedostępne</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Nieznany</value>
   </data>
   <data name="Via Frps" xml:space="preserve">
     <value>Przez Frps</value>

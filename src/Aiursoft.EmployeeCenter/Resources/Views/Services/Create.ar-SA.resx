@@ -24,14 +24,32 @@
   <data name="Basic Information" xml:space="preserve">
     <value>المعلومات الأساسية</value>
   </data>
+  <data name="Both" xml:space="preserve">
+    <value>كلاهما</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>إلغاء</value>
   </data>
   <data name="Cross-Entity Link is used to suggest local/international versions to users." xml:space="preserve">
     <value>يُستخدم رابط الكيان المتعدد لاقتراح الإصدارات المحلية/الدولية للمستخدمين.</value>
   </data>
+  <data name="Developing" xml:space="preserve">
+    <value>قيد التطوير</value>
+  </data>
   <data name="Domain should be the primary entry point for the service." xml:space="preserve">
     <value>يجب أن يكون المجال النقطة الأساسية للوصول إلى الخدمة.</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>محلي</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>عالمي</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>داخلي</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>داخلي والشركاء</value>
   </data>
   <data name="New" xml:space="preserve">
     <value>جديد</value>
@@ -39,11 +57,20 @@
   <data name="None" xml:space="preserve">
     <value>لا شيء</value>
   </data>
+  <data name="Offline" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
   <data name="Reload" xml:space="preserve">
     <value>إعادة تحميل</value>
   </data>
   <data name="Required when Via FRPS is enabled." xml:space="preserve">
     <value>مطلوب عند تمكين &quot;عبر FRPS&quot;.</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>متقاعد</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>قيد التشغيل</value>
   </data>
   <data name="Save Service" xml:space="preserve">
     <value>حفظ الخدمة</value>
@@ -65,6 +92,9 @@
   </data>
   <data name="Select Server (Asset)" xml:space="preserve">
     <value>اختَر الخادم (العُملة)</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>اختبار</value>
   </data>
   <data name="Tips" xml:space="preserve">
     <value>نصائح</value>

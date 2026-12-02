@@ -21,11 +21,17 @@
       <data name="Actions" xml:space="preserve">
     <value>Действия</value>
   </data>
+  <data name="All Services" xml:space="preserve">
+    <value>Все сервисы</value>
+  </data>
   <data name="Are you sure you want to delete this service?" xml:space="preserve">
     <value>Вы уверены, что хотите удалить эту службу?</value>
   </data>
   <data name="Are you sure you want to retire this service?" xml:space="preserve">
     <value>Вы уверены, что хотите вывести эту службу из эксплуатации?</value>
+  </data>
+  <data name="Associated Services" xml:space="preserve">
+    <value>Связанные службы</value>
   </data>
   <data name="Audit enabled" xml:space="preserve">
     <value>Аудит включён</value>
@@ -38,6 +44,9 @@
   </data>
   <data name="Back to Servers" xml:space="preserve">
     <value>Назад к серверам</value>
+  </data>
+  <data name="Both" xml:space="preserve">
+    <value>Оба</value>
   </data>
   <data name="Close" xml:space="preserve">
     <value>Закрыть</value>
@@ -54,6 +63,9 @@
   <data name="Dashboard" xml:space="preserve">
     <value>Панель управления</value>
   </data>
+  <data name="Degraded" xml:space="preserve">
+    <value>Деградация</value>
+  </data>
   <data name="Delete" xml:space="preserve">
     <value>Удалить</value>
   </data>
@@ -63,8 +75,26 @@
   <data name="Domain" xml:space="preserve">
     <value>Домен</value>
   </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Внутренний</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Редактировать</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Глобальный</value>
+  </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>Здоров</value>
+  </data>
+  <data name="Hide retired" xml:space="preserve">
+    <value>Скрыть отставшие</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Внутренний</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>Внутренние и партнёры</value>
   </data>
   <data name="Lifecycle status" xml:space="preserve">
     <value>Статус жизненного цикла</value>
@@ -129,11 +159,23 @@
   <data name="Services" xml:space="preserve">
     <value>Сервисы</value>
   </data>
+  <data name="Services associated with {0}" xml:space="preserve">
+    <value>Сервисы, связанные с {0}</value>
+  </data>
+  <data name="Show retired" xml:space="preserve">
+    <value>Показать отключенные</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Статус</value>
   </data>
   <data name="Testing" xml:space="preserve">
     <value>Тестирование</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Недоступно</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
   </data>
   <data name="Via Frps" xml:space="preserve">
     <value>Через Frps</value>

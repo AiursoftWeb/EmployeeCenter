@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>ASR voidaan nollata vasta, kun median käsittely on onnistunut.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>ASR-käsittely epäonnistui {0} yrityksen jälkeen. Voit nollata uudelleenyrityslaskurin ja yrittää uudelleen.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>Käytötiedot</value>
   </data>
@@ -132,6 +135,9 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>Keskustelun muistiinpano</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>Kokouksen pöytäkirjaa ei voitu luoda {0} yrityksen jälkeen.</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Kokouksen pöytäkirjan uudelleenluonti on lisätty jonoon.</value>
   </data>
@@ -201,6 +207,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>Yritä kokouksen muistiinpanoja uudelleen</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>Rooli: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>Tallenna näkyvyysalue</value>
   </data>
@@ -236,6 +245,9 @@
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>Tuntematon omistaja</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>Tuntematon rooli</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>Näyttöalue</value>

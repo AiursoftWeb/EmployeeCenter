@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>ASR 只能在媒体处理成功后才能重置。</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>ASR 处理在尝试 {0} 次后失败。您可以重置重试计数器并再次尝试。</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>访问详情</value>
   </data>
@@ -102,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>失败</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>生成会议纪要</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>已生成</value>
   </data>
@@ -138,8 +144,14 @@
   <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
     <value>会议纪要在尝试 {0} 次后仍未能生成。</value>
   </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>会议纪要可能已过时</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>会议纪要重新生成任务已加入队列。</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>会议纪要需要手动生成</value>
   </data>
   <data name="Meeting minutes will be generated after transcription is complete." xml:space="preserve">
     <value>转录完成后将自动生成会议纪要。</value>
@@ -222,6 +234,9 @@
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>语音转文字已完成。会议纪要正在生成中。</value>
   </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>语音转文字正在处理录音。转录完成后，文稿将自动显示在此处。</value>
+  </data>
   <data name="Status Info" xml:space="preserve">
     <value>状态信息</value>
   </data>
@@ -240,14 +255,26 @@
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>录音正在后台准备中。替换期间，现有录音仍可正常访问。</value>
   </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>语音转文本任务已加入队列，即将开始处理。</value>
+  </data>
   <data name="The transcript is complete. Meeting minutes are being generated in the background." xml:space="preserve">
     <value>转录已完成，正在后台生成会议纪要。</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>转录文本在这些会议纪要生成后已被编辑。请在重新生成之前查看所做的更改。</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>转录文本已被编辑。请在文本准备就绪后手动生成会议记录。</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>已转录</value>
   </data>
   <data name="Transcribed Text" xml:space="preserve">
     <value>转录文本</value>
+  </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>正在转录音频</value>
   </data>
   <data name="Transcript API" xml:space="preserve">
     <value>转录文本 API</value>
@@ -264,11 +291,17 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>以纯文本格式查看当前转录文本</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>等待语音转文字</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>等待语音转文字完成</value>
   </data>
   <data name="Waiting for transcript" xml:space="preserve">
     <value>等待转录</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>等待转录音频</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>您的浏览器不支持音频播放。</value>

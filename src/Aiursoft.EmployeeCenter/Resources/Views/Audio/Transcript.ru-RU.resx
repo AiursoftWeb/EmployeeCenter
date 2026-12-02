@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>Сбросить ASR можно только после успешной обработки медиафайла.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>Обработка ASR не удалась после {0} попыток. Вы можете сбросить счётчик повторов и попробовать снова.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>Сведения о доступе</value>
   </data>
@@ -102,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Не удалось</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Сгенерировать протокол совещания</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Сгенерировано</value>
   </data>
@@ -132,8 +138,17 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>Транскрипт встречи</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>Протокол совещания не удалось сгенерировать после {0} попыток.</value>
+  </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Протокол встречи может быть устаревшим</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Повторное формирование протокола совещания поставлено в очередь.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Протокол совещания требует ручного создания</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Не удалось создать протокол</value>
@@ -201,6 +216,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>Повторить создание протокола</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>Роль: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>Сохранить область видимости</value>
   </data>
@@ -209,6 +227,9 @@
   </data>
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>Распознавание речи завершено. Итоги встречи сейчас формируются.</value>
+  </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>Распознавание речи обрабатывает запись. Транскрипт появится здесь автоматически, как только будет готов.</value>
   </data>
   <data name="Status Info" xml:space="preserve">
     <value>Сведения о состоянии</value>
@@ -222,8 +243,20 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>Исходный загруженный файл больше недоступен. Замените запись, чтобы продолжить.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>Исходный загруженный файл сохранён для скачивания и повторной попытки.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>Запись готовится в фоновом режиме. Существующая запись остаётся доступной в процессе замены.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>Задача распознавания речи поставлена в очередь и скоро будет запущена.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>Транскрипт был отредактирован после генерации этих протоколов совещания. Просмотрите изменения перед повторной генерацией.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>Транскрипт был отредактирован. Сгенерируйте протокол совещания вручную, когда текст будет готов.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Распознанный</value>
@@ -231,11 +264,17 @@
   <data name="Transcribed Text" xml:space="preserve">
     <value>Распознанный текст</value>
   </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Распознавание аудио</value>
+  </data>
   <data name="Transcript API" xml:space="preserve">
     <value>API транскрипции</value>
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>Неизвестный владелец</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>Неизвестная роль</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>Область видимости</value>
@@ -243,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Просмотреть текущий транскрипт в виде простого текста</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Ожидание распознавания речи</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Ожидание завершения распознавания речи</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Ожидание транскрибации аудио</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Ваш браузер не поддерживает воспроизведение аудио.</value>

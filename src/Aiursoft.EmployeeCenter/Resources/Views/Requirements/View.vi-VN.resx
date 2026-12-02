@@ -21,6 +21,9 @@
       <data name="Approve" xml:space="preserve">
     <value>Duyệt</value>
   </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Đã được phê duyệt</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Đóng</value>
   </data>
@@ -30,11 +33,17 @@
   <data name="Edit" xml:space="preserve">
     <value>Chỉnh sửa</value>
   </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>Chờ phê duyệt</value>
+  </data>
   <data name="Print" xml:space="preserve">
     <value>In</value>
   </data>
   <data name="Reject" xml:space="preserve">
     <value>Từ chối</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Đã từ chối</value>
   </data>
   <data name="Reply" xml:space="preserve">
     <value>Trả lời</value>

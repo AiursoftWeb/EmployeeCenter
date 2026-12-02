@@ -21,6 +21,9 @@
       <data name="Approve" xml:space="preserve">
     <value>批准</value>
   </data>
+  <data name="Approved" xml:space="preserve">
+    <value>已批准</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>关闭</value>
   </data>
@@ -30,11 +33,17 @@
   <data name="Edit" xml:space="preserve">
     <value>编辑</value>
   </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>待审批</value>
+  </data>
   <data name="Print" xml:space="preserve">
     <value>打印</value>
   </data>
   <data name="Reject" xml:space="preserve">
     <value>拒绝</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>已拒绝</value>
   </data>
   <data name="Reply" xml:space="preserve">
     <value>回复</value>

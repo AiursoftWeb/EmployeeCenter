@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>口座</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>口座名義</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>住所</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>銀行</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>銀行口座</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>口座名義</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>銀行住所</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>銀行コード</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>銀行情報</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>銀行名</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>基本通貨</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>法務代表の氏名</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>法定代理人</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>代表者氏名</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>ロゴ</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>本物の業務費用でなければなりません。偽の領収書は不可。</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>N/A</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>このエンティティと契約した従業員はいません。</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>関連するサーバーがありません。</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>オフィス住所</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>公式印鑑</value>
@@ -149,6 +176,12 @@
   </data>
   <data name="Reg Capital" xml:space="preserve">
     <value>登録資本金</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>登録住所</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
+    <value>登録資本</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
     <value>経費償還カテゴリ</value>
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>ヒント: 事業費または福利厚生費を発生させる際は、領収書の発行を依頼してください。電子領収書を優先してください。元のPDFファイルを保管してください。</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>郵便番号</value>
   </data>
 
 </root>

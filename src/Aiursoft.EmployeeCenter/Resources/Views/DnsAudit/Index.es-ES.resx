@@ -60,8 +60,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>No se ha configurado el token de la API de Cloudflare</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Coincidencia de estado de proxy de Cloudflare</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>Zonas de Cloudflare</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Objetivo DNS gestionado por Cloudflare</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>Compare el registro de servicios de EmployeeCenter con las observaciones de DNS de Cloudflare de solo lectura.</value>
@@ -81,11 +87,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>registros DNS</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>CNAME colgante o cíclico</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Detalles</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>Dominio</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>Coincidencia incorrecta en la verificación del alias de dominio</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>Registro de servicio duplicado</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>Editar alias</value>
@@ -99,11 +114,17 @@
   <data name="Errors" xml:space="preserve">
     <value>Errores</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Fallido</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Hallazgos</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>Generado el</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>Desajuste de IPv4/IPv6</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Info</value>
@@ -123,11 +144,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>Gestionar alias</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>Registro DNS faltante</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>Falta la asignación del servidor FRPS</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>Falta la asignación del servidor</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>Estado de proxy mixto</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>No se encontraron problemas en la auditoría de DNS.</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>No se encontraron problemas en la auditoría del servicio.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>No configurado</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>El servicio sin conexión sigue publicado</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>Fallo en la búsqueda de DNS pública</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>Fallo en la comprobación del extremo IPv4/IPv6 público</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>Registrar como alias</value>
@@ -141,8 +189,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>Ejecutar auditoría</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>En ejecución</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>Incoherencia en la asignación del servidor</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>Auditoría de servicios</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>Hueco en la cobertura de la auditoría del servicio</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>La auditoría del servicio está comenzando</value>
@@ -153,6 +210,9 @@
   <data name="Status" xml:space="preserve">
     <value>Estado</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>La primera auditoría en segundo plano aún no ha finalizado. Los resultados se almacenarán en la base de datos cuando termine.</value>
   </data>
@@ -162,11 +222,23 @@
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>La última auditoría en caché exitosa se muestra a continuación.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>Registro DNS desconocido</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>Servidor no registrado</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>Destino DNS no verificable</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>Advertencia</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>Advertencias</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>Registro DNS comodín prohibido</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>Zonas</value>

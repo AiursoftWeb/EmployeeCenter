@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>Λογαριασμός</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Όνομα Λογαριασμού</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Διεύθυνση</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>Τράπεζα</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Τραπεζικός Λογαριασμός</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>Όνομα Λογαριασμού</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>Διεύθυνση Τράπεζας</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>Κωδικός Τράπεζας</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>Τραπεζικά Στοιχεία</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Όνομα Τράπεζας</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>Βασικό Νομίσμα</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>Όνομα Νομικού Αντιπροσώπου</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>Νομικός Εκπρόσωπος</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>Νόμιμος Εκπρόσωπος - Επίσημο Ονοματεπώνυμο</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Λογότυπο</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>Πρέπει να είναι πραγματικές επιχειρηματικές δαπάνες. Καμία πλαστή τιμολόγηση.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>Δεν διατίθεται</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>Δεν έχουν υπογράψει εργαζόμενοι με αυτή την οντότητα.</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>Δεν υπάρχουν σερβερ δεσμευμένα.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>Διεύθυνση Γραφείου</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>Επίσημο Σφραγίδα</value>
@@ -149,6 +176,12 @@
   </data>
   <data name="Reg Capital" xml:space="preserve">
     <value>Καταχωρημένο Κεφάλαιο</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>Καταχωρημένη Διεύθυνση</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
+    <value>Εγγεγραμμένο Κεφάλαιο</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
     <value>Κατηγορίες Επιστροφής Εξόδων</value>
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>Σημείωση: Όταν πραγματοποιείτε επιχειρηματικές ή επιδόματα δαπάνες, παρακαλώ ζητήστε τιμολόγιο. Προτιμήστε ηλεκτρονικά τιμολόγια. Διατηρήστε το αρχικό PDF.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Ταχυδρομικός Κώδικας</value>
   </data>
 
 </root>

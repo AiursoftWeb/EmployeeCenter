@@ -60,8 +60,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>ไม่ได้กำหนดค่า Cloudflare API token</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>สถานะพร็อกซีของ Cloudflare ไม่ตรงกัน</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>โซนของ Cloudflare</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>เป้าหมาย DNS ที่จัดการโดย Cloudflare</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>เปรียบเทียบทะเบียนบริการของ EmployeeCenter กับข้อมูล DNS ของ Cloudflare แบบอ่านอย่างเดียว</value>
@@ -81,11 +87,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>บันทึก DNS</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>CNAME แบบลอยหรือเป็นวงจร</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>รายละเอียด</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>โดเมน</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>การยืนยันโดเมนเอเลี่ยนไม่ตรงกัน</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>การลงทะเบียนบริการซ้ำ</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>แก้ไข alias</value>
@@ -99,11 +114,17 @@
   <data name="Errors" xml:space="preserve">
     <value>ข้อผิดพลาด</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>ล้มเหลว</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>ผลการตรวจพบ</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>สร้างเมื่อ</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>ความไม่ตรงกันของ IPv4/IPv6</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>ข้อมูล</value>
@@ -123,11 +144,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>จัดการชื่อแทน</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>บันทึก DNS หายไป</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>การกำหนดค่าเซิร์ฟเวอร์ FRPS ไม่พบ</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>การกำหนดค่าเซิร์ฟเวอร์ไม่พบ</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>สถานะพร็อกซีแบบผสม</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>ไม่พบปัญหาการตรวจสอบ DNS</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>ไม่พบปัญหาในการตรวจสอบบริการ</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>ยังไม่ได้กำหนดค่า</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>บริการออฟไลน์ยังคงเผยแพร่อยู่</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>รออนุมัติ</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>การค้นหา DNS สาธารณะล้มเหลว</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>การตรวจสอบปลายทาง IPv4/IPv6 สาธารณะล้มเหลว</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>ลงทะเบียนเป็นชื่อเล่น</value>
@@ -141,8 +189,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>ดำเนินการตรวจสอบ</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>กำลังทำงาน</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>การกำหนดเซิร์ฟเวอร์ไม่ตรงกัน</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>การตรวจสอบบริการ</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>ช่องว่างการครอบคลุมการตรวจสอบบริการ</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>การตรวจสอบบริการกำลังเริ่มต้น</value>
@@ -153,6 +210,9 @@
   <data name="Status" xml:space="preserve">
     <value>สถานะ</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>การตรวจสอบเบื้องหลังครั้งแรกยังไม่เสร็จสมบูรณ์ ผลลัพธ์จะถูกเก็บไว้ในฐานข้อมูลเมื่อเสร็จสิ้น</value>
   </data>
@@ -162,11 +222,23 @@
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>การตรวจสอบล่าสุดที่ประสบความสำเร็จและถูกแคชไว้แสดงไว้ด้านล่าง</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>บันทึก DNS ที่ไม่รู้จัก</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ที่ไม่ได้ลงทะเบียน</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>เป้าหมาย DNS ที่ไม่สามารถตรวจสอบได้</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>คำเตือน</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>คำเตือน</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>ห้ามใช้บันทึก DNS แบบ Wildcard</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>โซน</value>

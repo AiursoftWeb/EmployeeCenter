@@ -27,8 +27,14 @@
   <data name="Details" xml:space="preserve">
     <value>Chi tiết</value>
   </data>
+  <data name="Error" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Kết quả phát hiện</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Thông tin</value>
   </data>
   <data name="Infrastructure data quality" xml:space="preserve">
     <value>Chất lượng dữ liệu hạ tầng</value>
@@ -39,6 +45,9 @@
   <data name="No data-quality issues found." xml:space="preserve">
     <value>Không tìm thấy vấn đề về chất lượng dữ liệu.</value>
   </data>
+  <data name="Read-only migration readiness report generated at &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt;." xml:space="preserve">
+    <value>Báo cáo sẵn sàng di chuyển chỉ đọc được tạo tại &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt;.</value>
+  </data>
   <data name="Resource" xml:space="preserve">
     <value>Tài nguyên</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Severity" xml:space="preserve">
     <value>Mức độ nghiêm trọng</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Cảnh báo</value>
   </data>
 
 </root>

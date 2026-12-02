@@ -21,11 +21,17 @@
       <data name="Actions" xml:space="preserve">
     <value>การดำเนินการ</value>
   </data>
+  <data name="All Services" xml:space="preserve">
+    <value>บริการทั้งหมด</value>
+  </data>
   <data name="Are you sure you want to delete this service?" xml:space="preserve">
     <value>คุณแน่ใจหรือไม่ว่าต้องการลบบริการนี้?</value>
   </data>
   <data name="Are you sure you want to retire this service?" xml:space="preserve">
     <value>คุณแน่ใจหรือไม่ว่าต้องการหยุดให้บริการนี้?</value>
+  </data>
+  <data name="Associated Services" xml:space="preserve">
+    <value>บริการที่เกี่ยวข้อง</value>
   </data>
   <data name="Audit enabled" xml:space="preserve">
     <value>เปิดใช้งานการตรวจสอบ</value>
@@ -38,6 +44,9 @@
   </data>
   <data name="Back to Servers" xml:space="preserve">
     <value>กลับไปที่เซิร์ฟเวอร์</value>
+  </data>
+  <data name="Both" xml:space="preserve">
+    <value>ทั้งสอง</value>
   </data>
   <data name="Close" xml:space="preserve">
     <value>ปิด</value>
@@ -54,6 +63,9 @@
   <data name="Dashboard" xml:space="preserve">
     <value>แดชบอร์ด</value>
   </data>
+  <data name="Degraded" xml:space="preserve">
+    <value>เสื่อมสภาพ</value>
+  </data>
   <data name="Delete" xml:space="preserve">
     <value>ลบ</value>
   </data>
@@ -63,8 +75,26 @@
   <data name="Domain" xml:space="preserve">
     <value>โดเมน</value>
   </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>ภายในประเทศ</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>แก้ไข</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>ทั่วโลก</value>
+  </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>สุขภาพดี</value>
+  </data>
+  <data name="Hide retired" xml:space="preserve">
+    <value>ซ่อนที่เกษียณแล้ว</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>ภายใน</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>ภายในและพันธมิตร</value>
   </data>
   <data name="Lifecycle status" xml:space="preserve">
     <value>สถานะวงจรชีวิต</value>
@@ -129,11 +159,23 @@
   <data name="Services" xml:space="preserve">
     <value>บริการ</value>
   </data>
+  <data name="Services associated with {0}" xml:space="preserve">
+    <value>บริการที่เกี่ยวข้องกับ {0}</value>
+  </data>
+  <data name="Show retired" xml:space="preserve">
+    <value>แสดงที่เลิกใช้แล้ว</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>สถานะ</value>
   </data>
   <data name="Testing" xml:space="preserve">
     <value>ทดสอบ</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>ใช้งานไม่ได้</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>ไม่ทราบ</value>
   </data>
   <data name="Via Frps" xml:space="preserve">
     <value>ผ่าน Frps</value>

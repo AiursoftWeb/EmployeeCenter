@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>Rekening</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Nama Akun</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Alamat</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>Bank</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Rekening Bank</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>Nama Rekening Bank</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>Alamat Bank</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>Kode Bank</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>Informasi Bank</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Nama Bank</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>Mata Uang Dasar</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>Nama Hukum Perwakilan Hukum</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>Perwakilan Hukum</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>Nama Hukum Perwakilan Hukum</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>Harus merupakan pengeluaran bisnis yang nyata. Tidak ada faktur palsu.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>N/A</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>Tidak ada karyawan yang terikat dengan entitas ini.</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>Tidak ada server yang terkait.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>Alamat Kantor</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>Cap Dinas Resmi</value>
@@ -148,6 +175,12 @@
     <value>Lebih Disukai Faktur Elektronik (Sepenuhnya Digital)</value>
   </data>
   <data name="Reg Capital" xml:space="preserve">
+    <value>Modal Terdaftar</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>Alamat Terdaftar</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
     <value>Modal Terdaftar</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>Tips: Saat mengeluarkan pengeluaran bisnis atau kesejahteraan, harap minta faktur. Utamakan faktur elektronik. Simpan PDF asli.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Kode Pos</value>
   </data>
 
 </root>

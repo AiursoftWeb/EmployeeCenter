@@ -18,7 +18,13 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Please select a valid company entity." xml:space="preserve">
+      <data name="A tracking ID matches an issuance record. This result alone is not proof of misuse by the applicant." xml:space="preserve">
+    <value>Un ID de urmărire corespunde unui înregistrare de emitere. Acest rezultat, luat izolat, nu este dovada utilizării abuzive de către solicitant.</value>
+  </data>
+  <data name="No verifiable issuance record was found. An unmarked image, image transformations or damage may prevent detection; no match does not establish its origin." xml:space="preserve">
+    <value>Nu a fost găsit niciun registru de emitere verificabil. O imagine nemarcată, transformări ale imaginii sau deteriorări pot împiedica detectarea; lipsa unei potriviri nu stabilește originea acesteia.</value>
+  </data>
+  <data name="Please select a valid company entity." xml:space="preserve">
     <value>Vă rugăm să selectați o entitate a companiei validă.</value>
   </data>
   <data name="The image to inspect is invalid or missing. Please upload a PNG or JPEG image again." xml:space="preserve">

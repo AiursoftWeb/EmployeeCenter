@@ -57,8 +57,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Cloudflare API belirteci yapılandırılmamış</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Cloudflare proxy durumu uyumsuzluğu</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>Cloudflare bölgeleri</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Cloudflare tarafından yönetilen DNS hedefi</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>EmployeeCenter hizmet kayıt defterini, salt okunur Cloudflare DNS gözlemleriyle karşılaştırın.</value>
@@ -75,11 +81,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>DNS kayıtları</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>Sarkan veya döngüsel CNAME</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Detaylar</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>Alan Adı</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>Alan adı takma ad doğrulama uyumsuzluğu</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>Yinelenen hizmet kaydı</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>Alias düzenle</value>
@@ -93,11 +108,17 @@
   <data name="Errors" xml:space="preserve">
     <value>Hatalar</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Başarısız</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Bulgular</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>Oluşturulma zamanı</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>IPv4/IPv6 uyumsuzluğu</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Bilgi</value>
@@ -117,11 +138,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>Takma adları yönet</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>Eksik DNS kaydı</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>Eksik FRPS sunucu ataması</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>Eksik sunucu ataması</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>Karışık proxy durumu</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>Hiçbir DNS denetim sorunu bulunamadı.</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>Hiçbir hizmet denetimi sorunu bulunamadı.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Yapılandırılmadı</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>Çevrimdışı hizmet hâlâ yayında</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Beklemede</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>Herkese açık DNS sorgulaması başarısız oldu</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>Herkese açık IPv4/IPv6 uç nokta denetimi başarısız oldu</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>Takma ad olarak kaydet</value>
@@ -135,8 +183,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>Denetimi Çalıştır</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>Çalışıyor</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>Sunucu atama uyuşmazlığı</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>Hizmet Denetimi</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>Hizmet denetimi kapsam açığı</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>Hizmet denetimi başlıyor</value>
@@ -147,6 +204,9 @@
   <data name="Status" xml:space="preserve">
     <value>Durum</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>İlk arka plan denetimi henüz tamamlanmadı. Sonuçlar, denetim tamamlandığında veritabanında saklanacaktır.</value>
   </data>
@@ -156,11 +216,23 @@
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>Aşağıda son başarılı önbelleğe alınmış denetim gösterilmektedir.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>Bilinmeyen DNS kaydı</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>Kayıtlı olmayan sunucu</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>Doğrulanamayan DNS hedefi</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>Uyarı</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>Uyarılar</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>Yabani DNS kaydı yasaktır</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>Bölgeler</value>

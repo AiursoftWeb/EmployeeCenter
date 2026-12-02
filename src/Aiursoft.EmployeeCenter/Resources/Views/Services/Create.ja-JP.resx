@@ -24,14 +24,32 @@
   <data name="Basic Information" xml:space="preserve">
     <value>基本情報</value>
   </data>
+  <data name="Both" xml:space="preserve">
+    <value>両方</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
   <data name="Cross-Entity Link is used to suggest local/international versions to users." xml:space="preserve">
     <value>Cross-Entity Link は、ユーザーにローカル／国際版を推奨するために使用されます。</value>
   </data>
+  <data name="Developing" xml:space="preserve">
+    <value>開発中</value>
+  </data>
   <data name="Domain should be the primary entry point for the service." xml:space="preserve">
     <value>ドメインはサービスの主要なエントリーポイントであるべきです。</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>国内</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>グローバル</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>社内</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>社内およびパートナー</value>
   </data>
   <data name="New" xml:space="preserve">
     <value>新規</value>
@@ -39,11 +57,20 @@
   <data name="None" xml:space="preserve">
     <value>なし</value>
   </data>
+  <data name="Offline" xml:space="preserve">
+    <value>オフライン</value>
+  </data>
   <data name="Reload" xml:space="preserve">
     <value>再読み込み</value>
   </data>
   <data name="Required when Via FRPS is enabled." xml:space="preserve">
     <value>Via FRPS が有効な場合に必須です。</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>廃止</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>実行中</value>
   </data>
   <data name="Save Service" xml:space="preserve">
     <value>サービスを保存</value>
@@ -65,6 +92,9 @@
   </data>
   <data name="Select Server (Asset)" xml:space="preserve">
     <value>サーバー (資産) を選択</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>テスト中</value>
   </data>
   <data name="Tips" xml:space="preserve">
     <value>ヒント</value>

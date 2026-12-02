@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>Rekening</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Rekeningnaam</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Adres</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>Bank</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Bankrekening</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>Naam bankrekening</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>Bankadres</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>Bankcode</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>Bankgegevens</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Banknaam</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>Basisvaluta</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>Juridische vertegenwoordiger - volledige naam</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>Wettelijke vertegenwoordiger</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>Juridisch vertegenwoordiger Juridische naam</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>Moeten echte zakelijke uitgaven zijn. Geen valse facturen.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>NVT</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>Geen medewerkers hebben bij deze entiteit getekend.</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>Geen servers gekoppeld.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>Kantooradres</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>Officiële zegel</value>
@@ -149,6 +176,12 @@
   </data>
   <data name="Reg Capital" xml:space="preserve">
     <value>Staatskapitaal</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>Geregistreerd adres</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
+    <value>Geregistreerd kapitaal</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
     <value>Vergoedingcategorieën</value>
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>Tip: Vraag bij het maken van zakelijke of welzijnsuitgaven altijd een factuur aan. Geef voorkeur aan elektronische facturen. Bewaar de originele PDF.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Postcode</value>
   </data>
 
 </root>

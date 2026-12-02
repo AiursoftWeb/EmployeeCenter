@@ -18,7 +18,13 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Please select a valid company entity." xml:space="preserve">
+      <data name="A tracking ID matches an issuance record. This result alone is not proof of misuse by the applicant." xml:space="preserve">
+    <value>يطابق معرّف التتبع سجل إصدار. هذا النتيجة وحدها ليست دليلًا على سوء استخدام من قِبل مقدم الطلب.</value>
+  </data>
+  <data name="No verifiable issuance record was found. An unmarked image, image transformations or damage may prevent detection; no match does not establish its origin." xml:space="preserve">
+    <value>لم يتم العثور على سجل إصدار قابل للتحقق. قد يمنع وجود صورة بدون علامة، أو تحويلات الصورة، أو تلفها عملية الكشف؛ ولا يثبت عدم التطابق أصلها.</value>
+  </data>
+  <data name="Please select a valid company entity." xml:space="preserve">
     <value>يرجى تحديد كيان شركة صالح.</value>
   </data>
   <data name="The image to inspect is invalid or missing. Please upload a PNG or JPEG image again." xml:space="preserve">

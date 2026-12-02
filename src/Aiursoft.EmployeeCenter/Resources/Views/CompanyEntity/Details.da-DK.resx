@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>Konto</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Kontonavn</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Adresse</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>Bank</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Bankkonto</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>Kontonavn</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>Bankadresse</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>Bankkode</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>Bankoplysninger</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Banknavn</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>Basisvaluta</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>Juridisk repræsentant navn</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>Repræsentant</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>Retsliges fulde navn</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>Må være reelle erhvervsaftaler. Ingen fælles fakturaer.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>Ikke tilgængelig</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>Ingen medarbejdere har underskrevet med denne enhed.</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>Ingen servere tilknyttet.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>Kontoradresse</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>Officiel stempel</value>
@@ -149,6 +176,12 @@
   </data>
   <data name="Reg Capital" xml:space="preserve">
     <value>Eget kapital</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>Registreret adresse</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
+    <value>Registreret kapital</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
     <value>Omkostningskategorier</value>
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>Tip: Når du forbruger erhvervs- eller velstandskostnader, bed om en faktura. Foretræk elektroniske fakturaer. Bevar den originale PDF.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Postnummer</value>
   </data>
 
 </root>

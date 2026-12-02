@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>الحساب</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>اسم الحساب</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>العنوان</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>البنك</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>الحساب البنكي</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>اسم الحساب البنكي</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>عنوان البنك</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>كود البنك</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>معلومات البنك</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>اسم البنك</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>العملة الأساسية</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>الاسم القانوني للوكلاء</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>الممثل القانوني</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>الاسم القانوني للممثل القانوني</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>الشعار</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>يجب أن تكون المصروفات التجارية حقيقية. لا تُستخدم فواتير وهمية.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>غير متوفر</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>لا يوجد موظفون موقعون مع هذه الكيان.</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>لا توجد خوادم مرتبطة.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>عنوان المكتب</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>الختم الرسمي</value>
@@ -148,6 +175,12 @@
     <value>يفضل الفواتير الإلكترونية (مُعالجة بالكامل رقميًا)</value>
   </data>
   <data name="Reg Capital" xml:space="preserve">
+    <value>رأس المال المسجل</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>العنوان المسجل</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
     <value>رأس المال المسجل</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>ملاحظة: عند تحمل نفقات تجارية أو اجتماعية، يُرجى طلب فاتورة. يُفضَّل الفواتير الإلكترونية. احتفظ بالملف PDF الأصلي.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>الرمز البريدي</value>
   </data>
 
 </root>

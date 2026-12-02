@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>미디어 처리가 성공한 후에만 ASR을 재설정할 수 있습니다.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>{0}회 시도 후 ASR 처리가 실패했습니다. 재시도 카운터를 초기화하여 다시 시도할 수 있습니다.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>접근 권한 세부 정보</value>
   </data>
@@ -102,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>실패함</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>회의록 생성</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>생성됨</value>
   </data>
@@ -132,8 +138,17 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>회의록</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>{0}회 시도 후 회의록을 생성할 수 없습니다.</value>
+  </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>회의록이 오래되었을 수 있습니다</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>회의록 재생성 작업이 대기열에 추가되었습니다.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>회의록은 수동 생성이 필요합니다</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>회의록 생성 실패</value>
@@ -201,6 +216,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>회의록 다시 생성</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>역할: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>범위 저장</value>
   </data>
@@ -209,6 +227,9 @@
   </data>
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>음성 인식 변환이 완료되었습니다. 회의 요약을 준비하고 있습니다.</value>
+  </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>음성 인식(STT)이 녹음 파일을 처리 중입니다. 처리가 완료되면 자막이 여기에 자동으로 표시됩니다.</value>
   </data>
   <data name="Status Info" xml:space="preserve">
     <value>상태 정보</value>
@@ -222,8 +243,20 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>원래 업로드된 파일은 더 이상 사용할 수 없습니다. 계속하려면 녹음을 교체하세요.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>원본 업로드 파일은 다운로드 및 재시도를 위해 보존됩니다.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>녹음이 백그라운드에서 준비 중입니다. 교체 중에 기존 녹음은 계속 사용할 수 있습니다.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>음성 인식 작업이 대기 중이며 곧 시작됩니다.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>이 회의록이 생성된 후 전사본이 수정되었습니다. 재생성하기 전에 변경 사항을 검토하세요.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>전사본이 수정되었습니다. 텍스트가 준비되면 수동으로 회의록을 생성하세요.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>전사됨</value>
@@ -231,11 +264,17 @@
   <data name="Transcribed Text" xml:space="preserve">
     <value>전사된 텍스트</value>
   </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>오디오 전사 중</value>
+  </data>
   <data name="Transcript API" xml:space="preserve">
     <value>전사 API</value>
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>알 수 없는 소유자</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>알 수 없는 역할</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>보기 범위</value>
@@ -243,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>현재 전사본을 일반 텍스트로 보기</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>음성 인식 대기 중</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>음성 인식 완료 대기 중</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>음성 전사 대기 중</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>사용자의 브라우저는 오디오 재생을 지원하지 않습니다.</value>

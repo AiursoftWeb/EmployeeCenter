@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>Tài khoản</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Tên tài khoản</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Địa chỉ</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>Ngân hàng</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Số tài khoản ngân hàng</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>Tên chủ tài khoản ngân hàng</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>Địa chỉ ngân hàng</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>Mã ngân hàng</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>Thông tin ngân hàng</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Tên ngân hàng</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>Tiền tệ cơ sở</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>Tên pháp lý của đại diện pháp lý</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>Đại diện pháp luật</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>Tên pháp lý của Đại diện pháp luật</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>Phải là chi phí kinh doanh thực tế. Không sử dụng hóa đơn giả mạo.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>N/A</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>Không có nhân viên nào ký kết với thực thể này.</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>Không có máy chủ nào được liên kết.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>Địa chỉ văn phòng</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>Con dấu chính thức</value>
@@ -149,6 +176,12 @@
   </data>
   <data name="Reg Capital" xml:space="preserve">
     <value>Vốn đăng ký</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>Địa chỉ đăng ký</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
+    <value>Vốn điều lệ</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
     <value>Các hạng mục hoàn trả</value>
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>Gợi ý: Khi phát sinh chi phí kinh doanh hoặc phúc lợi, vui lòng yêu cầu hóa đơn. Ưu tiên hóa đơn điện tử. Giữ lại bản PDF gốc.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Mã bưu chính</value>
   </data>
 
 </root>

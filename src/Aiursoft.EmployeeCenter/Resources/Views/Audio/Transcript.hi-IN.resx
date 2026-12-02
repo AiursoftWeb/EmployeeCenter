@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>ASR का रीसेट केवल तभी किया जा सकता है जब मीडिया प्रोसेसिंग सफलतापूर्वक समाप्त हो जाए।</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>{0} प्रयासों के बाद ASR प्रोसेसिंग विफल हो गई है। आप रीट्राई काउंटर रीसेट कर सकते हैं और फिर से प्रयास कर सकते हैं।</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>पहुँच विवरण</value>
   </data>
@@ -132,6 +135,9 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>मीटिंग प्रिंस्क्रिप्ट</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>{0} प्रयासों के बाद बैठक की मिनट्स जनरेट नहीं हो सकीं।</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>मीटिंग मिनट्स पुनर्जनन कतार में जोड़ा गया है।</value>
   </data>
@@ -201,6 +207,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>मीटिंग मिनट्स पुनः प्रयास करें</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>भूमिका: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>स्कोप सहेजें</value>
   </data>
@@ -236,6 +245,9 @@
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>अज्ञात स्वामी</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>अज्ञात भूमिका</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>देखने की सीमा</value>

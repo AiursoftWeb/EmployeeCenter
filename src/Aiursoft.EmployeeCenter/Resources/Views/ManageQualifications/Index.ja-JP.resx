@@ -36,11 +36,20 @@
   <data name="Detect Watermark" xml:space="preserve">
     <value>透かしを検出</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
   <data name="Each upload is an immutable version. Upload a new version and disable the old one. Disabled qualifications can be re-enabled. Legacy company document links are not automatically migrated; remove any old publicly accessible originals before rollout." xml:space="preserve">
     <value>アップロードごとに変更できないバージョンが作成されます。新しいバージョンをアップロードし、古いバージョンを無効にしてください。無効にした資格情報は再度有効にできます。以前の会社文書へのリンクは自動的に移行されません。公開状態でアクセス可能な古い原本がある場合は、公開前に削除してください。</value>
   </data>
+  <data name="Enable" xml:space="preserve">
+    <value>有効化</value>
+  </data>
   <data name="Enable a qualification to allow employee use. Stop use to block generation, preview and download; existing records are retained." xml:space="preserve">
     <value>資格を有効にすると、従業員が使用できるようになります。使用を停止すると、生成、プレビュー、ダウンロードができなくなります。既存の記録は保持されます。</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>有効</value>
   </data>
   <data name="Manage Business Qualifications" xml:space="preserve">
     <value>業務資格の管理</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>ステータス</value>
+  </data>
+  <data name="Stop Use" xml:space="preserve">
+    <value>利用停止</value>
   </data>
   <data name="Version" xml:space="preserve">
     <value>バージョン</value>

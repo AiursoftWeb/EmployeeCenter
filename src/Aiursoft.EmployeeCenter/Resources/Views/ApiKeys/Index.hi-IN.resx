@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Keys" xml:space="preserve">
+    <value>API कुंजियाँ</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API कुंजी रद्द कर दी गई।</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API कुंजी अपडेट की गई।</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API कुंजियों पृष्ठन</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>कार्रवाई</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>सक्रिय</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>सक्रिय कुंजियाँ</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>सभी</value>
+  </data>
+  <data name="An API key dynamically inherits your live account roles and permissions on every request. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>एक API कुंजी प्रत्येक अनुरोध पर आपके लाइव खाते की भूमिकाओं और अनुमतियों को गतिशील रूप से वारसा करती है। इसे Authorization: Bearer का उपयोग करके भेजें। आप बिना secret को रोटेट किए किसी भी कुंजी की समाप्ति समय (100 वर्षों तक) को समायोजित कर सकते हैं।</value>
+  </data>
+  <data name="Automate EmployeeCenter workflows with personal API keys" xml:space="preserve">
+    <value>पर्सनल API कीज़ के साथ EmployeeCenter वर्कफ़्लो को स्वचालित करें</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>फ़िल्टर हटाएं</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>कॉलम सॉर्ट</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>नया कुंजी बनाएं</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>अपनी पहली कुंजी बनाएं</value>
+  </data>
+  <data name="Create a personal API key to authenticate the empl CLI, .NET SDK, or automation agents using your live account permissions." xml:space="preserve">
+    <value>अपने लाइव खाता अनुमतियों का उपयोग करके empl CLI, .NET SDK या ऑटोमेशन एजेंट्स को प्रमाणीकृत करने के लिए एक व्यक्तिगत API कुंजी बनाएं।</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>निर्मित</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>समाप्त</value>
+  </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>समाप्त कुंजियाँ</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>जल्द समाप्त हो रहे</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>जल्द समाप्त होने वाला</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>स्थिति के अनुसार फ़िल्टर करें</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>अंतिम उपयोग</value>
+  </data>
+  <data name="Manage personal credentials for the EmployeeCenter CLI (empl), SDK, and HTTP API." xml:space="preserve">
+    <value>EmployeeCenter CLI (empl), SDK और HTTP API के लिए व्यक्तिगत क्रेडेंशियल्स प्रबंधित करें।</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>सबसे अधिक कॉल</value>
+  </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>नाम / कुंजी</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>कभी नहीं</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>नवीनतम पहले</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>अगला</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>कोई API कुंजी आपके वर्तमान फ़िल्टर से मेल नहीं खाती।</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>पिछला</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>हाल में उपयोग किया गया</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>API कुंजियाँ खोजें</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>नाम या प्रीफिक्स खोजें...</value>
+  </data>
+  <data name="Showing {0}-{1} of {2}" xml:space="preserve">
+    <value>{2} में से {0}-{1} दिखाया जा रहा है</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>API कुंजियों को क्रमबद्ध करें</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>स्थिति / समाप्ति</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>कुल कॉल</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>उपयोग</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>आपके API कुंजियाँ</value>
+  </data>
+
+</root>

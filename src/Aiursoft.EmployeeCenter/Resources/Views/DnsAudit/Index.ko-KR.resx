@@ -60,8 +60,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Cloudflare API 토큰이 구성되지 않았습니다</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Cloudflare 프록시 상태 불일치</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>Cloudflare 영역</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Cloudflare 관리 DNS 대상</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>EmployeeCenter 서비스 레지스트리를 읽기 전용 Cloudflare DNS 관찰 데이터와 비교합니다.</value>
@@ -81,11 +87,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>DNS 레코드</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>유실 또는 순환 CNAME</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>세부 정보</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>도메인</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>도메인 별칭 인증 불일치</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>중복된 서비스 등록</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>별명 편집</value>
@@ -99,11 +114,17 @@
   <data name="Errors" xml:space="preserve">
     <value>오류</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>실패</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>결과</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>생성 시각</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>IPv4/IPv6 불일치</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>정보</value>
@@ -123,11 +144,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>별명 관리</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>누락된 DNS 레코드</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>FRPS 서버 할당 누락</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>서버 할당 누락</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>혼합된 프록시 상태</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>DNS 감사 문제가 발견되지 않았습니다.</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>서비스 감사 문제가 발견되지 않았습니다.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>구성되지 않음</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>오프라인 서비스가 여전히 게시되어 있습니다</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>대기 중</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>공개 DNS 조회 실패</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>공용 IPv4/IPv6 엔드포인트 확인 실패</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>별칭으로 등록</value>
@@ -141,8 +189,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>감사 실행</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>실행 중</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>서버 할당 불일치</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>서비스 감사</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>서비스 감사 범위 누락</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>서비스 감사 시작 중</value>
@@ -153,6 +210,9 @@
   <data name="Status" xml:space="preserve">
     <value>상태</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>첫 번째 백그라운드 감사는 아직 완료되지 않았습니다. 완료되면 결과가 데이터베이스에 저장됩니다.</value>
   </data>
@@ -162,11 +222,23 @@
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>마지막으로 성공한 캐시된 감사 결과가 아래에 표시됩니다.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>알 수 없는 DNS 레코드</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>미등록 서버</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>확인할 수 없는 DNS 대상</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>경고</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>경고</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>와일드카드 DNS 레코드 사용 불가</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>존</value>

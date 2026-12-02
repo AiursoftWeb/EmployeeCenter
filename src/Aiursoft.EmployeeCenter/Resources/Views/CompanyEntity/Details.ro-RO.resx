@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>Cont</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Denumire cont</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Adresă</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>Bancă</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Cont bancar</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>Denumire cont bancar</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>Adresa băncii</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>Cod bancar</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>Informații Bancare</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Numele băncii</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>Monedă de bază</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>Numele legal al reprezentantului</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>Reprezentant legal</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>Numele legal al reprezentantului legal</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>Trebuie să fie cheltuieli reale de business. Nu facturi false.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>N/A</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>Niciun angajat nu a semnat cu această entitate.</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>Fără servere asociate.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>Adresa biroului</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>Sigil oficial</value>
@@ -149,6 +176,12 @@
   </data>
   <data name="Reg Capital" xml:space="preserve">
     <value>Capitalul Registrului</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>Adresa înregistrată</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
+    <value>Capital social</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
     <value>Categorii de Rambursare</value>
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>Sfat: Când efectuați cheltuieli de business sau de bunăstare, vă rugăm să cereți o factură. Preferați facturile electronice. Păstrați copia originală PDF.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Cod poștal</value>
   </data>
 
 </root>

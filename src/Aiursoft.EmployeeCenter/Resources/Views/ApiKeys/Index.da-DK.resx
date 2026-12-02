@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Keys" xml:space="preserve">
+    <value>API-nøgler</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-nøgle er tilbagekaldt.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API-nøgle opdateret.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API-nøgler pagination</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Handling</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktive nøgler</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="An API key dynamically inherits your live account roles and permissions on every request. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>En API-nøgle arver dynamisk rollerne og tilladelserne for din live-konto ved hver anmodning. Send den ved hjælp af Authorization: Bearer. Du kan justere udløbstiden for enhver nøgle (op til 100 år) uden at rotere hemmeligheden.</value>
+  </data>
+  <data name="Automate EmployeeCenter workflows with personal API keys" xml:space="preserve">
+    <value>Automatisér EmployeeCenter-workflows med personlige API-nøgler</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Ryd filtre</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sortering af kolonner</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Opret ny nøgle</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Opret din første nøgle</value>
+  </data>
+  <data name="Create a personal API key to authenticate the empl CLI, .NET SDK, or automation agents using your live account permissions." xml:space="preserve">
+    <value>Opret en personlig API-nøgle til at godkende empl CLI, .NET SDK eller automatiseringsagenter ved hjælp af dine aktive kontoretterretninger.</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Oprettet</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Rediger</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Udløbet</value>
+  </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Udløbte nøgler</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Udløber snart</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Udløber snart</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filtrér efter status</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Sidst brugt</value>
+  </data>
+  <data name="Manage personal credentials for the EmployeeCenter CLI (empl), SDK, and HTTP API." xml:space="preserve">
+    <value>Administrer personlige legitimationsoplysninger for EmployeeCenter CLI (empl), SDK og HTTP API.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Flest opkald</value>
+  </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Navn / Nøgle</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Aldrig</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Nyeste først</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Næste</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Ingen API-nøgler matcher dit aktuelle filter.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Forrige</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Senest anvendt</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Indfrar</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Søg i API-nøgler</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Søg på navn eller præfiks...</value>
+  </data>
+  <data name="Showing {0}-{1} of {2}" xml:space="preserve">
+    <value>Viser {0}-{1} af {2}</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sortér API-nøgler</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Status / Udløber</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Samlede opkald</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Brug</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>Dine API-nøgler</value>
+  </data>
+
+</root>

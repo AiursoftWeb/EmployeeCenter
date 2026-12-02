@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>บัญชี</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>ชื่อผู้ถือบัญชี</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>ที่อยู่</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>ธนาคาร</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>บัญชีธนาคาร</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>ชื่อเจ้าของบัญชีธนาคาร</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>ที่อยู่ธนาคาร</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>รหัสธนาคาร</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>ข้อมูลธนาคาร</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>ชื่อธนาคาร</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>สกุลเงินหลัก</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>ชื่อผู้แทนทางกฎหมาย</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>ผู้แทนทางกฎหมาย</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>ชื่อจริงของตัวแทนตามกฎหมาย</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>โลโก้</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>ต้องเป็นค่าใช้จ่ายทางธุรกิจที่แท้จริง ห้ามใช้ใบแจ้งหนี้ปลอม</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>N/A</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>ไม่มีพนักงานรายใดลงนามกับองค์กรนี้</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>ไม่มีเซิร์ฟเวอร์ที่เกี่ยวข้อง</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>ที่อยู่สำนักงาน</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>ตราประทับราชการ</value>
@@ -148,6 +175,12 @@
     <value>ต้องการใบแจ้งหนี้อิเล็กทรอนิกส์ (ดิจิทัลทั้งหมด)</value>
   </data>
   <data name="Reg Capital" xml:space="preserve">
+    <value>ทุนจดทะเบียน</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>ที่อยู่จดทะเบียน</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
     <value>ทุนจดทะเบียน</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>คำแนะนำ: เมื่อเกิดค่าใช้จ่ายด้านธุรกิจหรือสวัสดิการ โปรดขอใบแจ้งหนี้ ควรใช้ใบแจ้งหนี้อิเล็กทรอนิกส์ จัดเก็บไฟล์ PDF ต้นฉบับไว้</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>รหัสไปรษณีย์</value>
   </data>
 
 </root>

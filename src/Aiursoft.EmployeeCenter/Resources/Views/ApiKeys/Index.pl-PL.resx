@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Keys" xml:space="preserve">
+    <value>Klucze API</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Klucz API odwołany.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Klucz API zaktualizowany.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Paginacja kluczy API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Akcje</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktywna</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktywne klucze</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="An API key dynamically inherits your live account roles and permissions on every request. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Klucz API dynamicznie dziedziczy role i uprawnienia Twojego konta produkcyjnego przy każdym żądaniu. Wyślij go używając nagłówka Authorization: Bearer. Możesz zmienić czas wygaśnięcia dowolnego klucza (do 100 lat) bez rotacji hasła.</value>
+  </data>
+  <data name="Automate EmployeeCenter workflows with personal API keys" xml:space="preserve">
+    <value>Automatyzuj procesy EmployeeCenter za pomocą osobistych kluczy API</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Wyczyść filtry</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sortowanie kolumn</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Utwórz nowy klucz</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Utwórz swoją pierwszą klucz</value>
+  </data>
+  <data name="Create a personal API key to authenticate the empl CLI, .NET SDK, or automation agents using your live account permissions." xml:space="preserve">
+    <value>Utwórz osobisty klucz API, aby uwierzytelnić narzędzie CLI empl, pakiet .NET SDK lub agentów automatyzacji, używając uprawnień swojego aktywnego konta.</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Utworzono</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edytuj</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Wygasłe</value>
+  </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Wygasłe klucze</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Wkrótce wygasające</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Najbliżej wygasające</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filtruj według statusu</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Ostatnio użyta</value>
+  </data>
+  <data name="Manage personal credentials for the EmployeeCenter CLI (empl), SDK, and HTTP API." xml:space="preserve">
+    <value>Zarządzaj osobowymi danymi uwierzytelniającymi dla EmployeeCenter CLI (empl), SDK oraz API HTTP.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Najwięcej wywołań</value>
+  </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Nazwa / Klucz</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Nigdy</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Najnowsze najpierw</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Następny</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Żaden klucz API nie pasuje do bieżącego filtra.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Poprzedni</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Ostatnio używane</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Cofnij</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Szukaj kluczy API</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Szukaj nazwy lub prefiksu...</value>
+  </data>
+  <data name="Showing {0}-{1} of {2}" xml:space="preserve">
+    <value>Wyświetlanie {0}-{1} z {2}</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sortuj klucze API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Status / Wygasa</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Łączna liczba wywołań</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Użycie</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>Twoje klucze API</value>
+  </data>
+
+</root>

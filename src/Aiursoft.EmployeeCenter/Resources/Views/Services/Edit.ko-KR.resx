@@ -21,17 +21,35 @@
       <data name="Basic Information" xml:space="preserve">
     <value>기본 정보</value>
   </data>
+  <data name="Both" xml:space="preserve">
+    <value>양쪽</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>취소</value>
   </data>
   <data name="Cross-Entity Link is used to suggest local/international versions to users." xml:space="preserve">
     <value>Cross-Entity Link은 사용자에게 지역별/국제 버전을 제안하는 데 사용됩니다.</value>
   </data>
+  <data name="Developing" xml:space="preserve">
+    <value>개발 중</value>
+  </data>
   <data name="Domain should be the primary entry point for the service." xml:space="preserve">
     <value>도메인이 서비스의 주 진입점이어야 합니다.</value>
   </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>국내</value>
+  </data>
   <data name="Edit Service" xml:space="preserve">
     <value>서비스 편집</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>글로벌</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>내부</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>내부 및 파트너</value>
   </data>
   <data name="New" xml:space="preserve">
     <value>새로 만들기</value>
@@ -39,11 +57,20 @@
   <data name="None" xml:space="preserve">
     <value>없음</value>
   </data>
+  <data name="Offline" xml:space="preserve">
+    <value>오프라인</value>
+  </data>
   <data name="Reload" xml:space="preserve">
     <value>새로 고침</value>
   </data>
   <data name="Required when Via FRPS is enabled." xml:space="preserve">
     <value>FRPS를 통해 사용할 경우 필수입니다.</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>종료됨</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>실행 중</value>
   </data>
   <data name="Save Changes" xml:space="preserve">
     <value>변경 사항 저장</value>
@@ -65,6 +92,9 @@
   </data>
   <data name="Select Server (Asset)" xml:space="preserve">
     <value>서버 (자산) 선택</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>테스트</value>
   </data>
   <data name="Tips" xml:space="preserve">
     <value>팁</value>

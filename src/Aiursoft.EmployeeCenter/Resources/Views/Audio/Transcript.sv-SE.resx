@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>ASR kan endast återställas efter att mediabearbetningen lyckats.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>ASR-behandlingen misslyckades efter {0} försök. Du kan nollställa återförsöksräknaren och försöka igen.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>Åtkomstdetaljer</value>
   </data>
@@ -102,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Misslyckad</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Generera mötesprotokoll</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Genererad</value>
   </data>
@@ -132,8 +138,17 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>Mötesprotokoll</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>Mötesanteckningar kunde inte genereras efter {0} försök.</value>
+  </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Mötesanteckningar kan vara föråldrade</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Återgenerering av mötesanteckningar har lagts i kön.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Mötesprotokoll kräver manuell generering</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Minuttagning misslyckades</value>
@@ -201,6 +216,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>Försök igen med mötesprotokoll</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>Roll: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>Spara synlighet</value>
   </data>
@@ -209,6 +227,9 @@
   </data>
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>Tal-till-text är slutförd. Sammanfattningen av mötet förbereds nu.</value>
+  </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>Talande till text bearbetar inspelningen. Transkriptet visas här automatiskt när det är klart.</value>
   </data>
   <data name="Status Info" xml:space="preserve">
     <value>Statusinformation</value>
@@ -222,8 +243,20 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>Den ursprungliga uppladdade filen är inte längre tillgänglig. Byt ut inspelningen för att fortsätta.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>Den ursprungliga uppladdade filen bevaras för nedladdning och nytt försök.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>Inspisningen förbereds i bakgrunden. Den befintliga inspelningen förblir tillgänglig under bytet.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>Talsyntesuppgiften är köad och kommer att påbörjas inom kort.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>Transkriptet redigerades efter att dessa mötesprotokoll genererades. Granska ändringarna innan du genererar om.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>Transkriptet har redigerats. Generera mötesprotokoll manuellt när texten är klar.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Transkriberat</value>
@@ -231,11 +264,17 @@
   <data name="Transcribed Text" xml:space="preserve">
     <value>Transkriberat text</value>
   </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Transkriberar ljud</value>
+  </data>
   <data name="Transcript API" xml:space="preserve">
     <value>Transkript-API</value>
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>Okänd ägare</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>Okänd roll</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>Syningsområde</value>
@@ -243,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Visa den aktuella transkriptionen som ren text</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Väntar på tal-till-text</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Väntar på att tal till text ska slutföras</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Väntar på att transkribera ljud</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Din webbläsare stöder inte uppspelning av ljud.</value>

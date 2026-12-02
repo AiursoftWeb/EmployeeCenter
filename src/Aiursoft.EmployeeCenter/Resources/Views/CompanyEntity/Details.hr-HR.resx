@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>Račun</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Ime računa</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Adresa</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>Banka</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Bankovni račun</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>Ime bankovnog računa</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>Adresa banke</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>Banski kod</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>Bankovni podaci</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Naziv banke</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>Osnovna valuta</value>
@@ -114,6 +129,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>Pravno ime pravnog zastupnika</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>Pravni zastupnik</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>Pravno ime punomoćnika</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
   </data>
@@ -123,6 +144,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>Mora se raditi o stvarnim poslovnim troškovima. Zabranjene su lažne fakture.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>N/D</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>Nijedan zaposlenik nije potpisao ugovor s ovom entitetom.</value>
   </data>
@@ -131,6 +155,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>Nema povezanih poslužitelja.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>Adresa ureda</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>Službeni pečat</value>
@@ -146,6 +173,12 @@
   </data>
   <data name="Reg Capital" xml:space="preserve">
     <value>Umetan kapital</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>Registrirana adresa</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
+    <value>Ustatkovani kapital</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
     <value>Kategorije naknade</value>
@@ -173,6 +206,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>Savjet: Pri nastanku poslovnih ili socijalnih troškova, molimo zatražite račun. Poželjni su elektronički računi. Čuvajte originalni PDF.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Poštanski broj</value>
   </data>
 
 </root>

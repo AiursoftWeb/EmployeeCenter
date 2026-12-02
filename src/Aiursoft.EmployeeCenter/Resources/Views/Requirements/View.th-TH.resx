@@ -21,6 +21,9 @@
       <data name="Approve" xml:space="preserve">
     <value>อนุมัติ</value>
   </data>
+  <data name="Approved" xml:space="preserve">
+    <value>อนุมัติแล้ว</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>ปิด</value>
   </data>
@@ -30,11 +33,17 @@
   <data name="Edit" xml:space="preserve">
     <value>แก้ไข</value>
   </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>รออนุมัติ</value>
+  </data>
   <data name="Print" xml:space="preserve">
     <value>พิมพ์</value>
   </data>
   <data name="Reject" xml:space="preserve">
     <value>ปฏิเสธ</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>ถูกปฏิเสธ</value>
   </data>
   <data name="Reply" xml:space="preserve">
     <value>ตอบกลับ</value>

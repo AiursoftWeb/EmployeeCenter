@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Keys" xml:space="preserve">
+    <value>Khóa API</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Đã thu hồi khóa API.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Đã cập nhật khóa API.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Phân trang khóa API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Thao tác</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Đang hoạt động</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Khóa đang hoạt động</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="An API key dynamically inherits your live account roles and permissions on every request. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Khóa API động kế thừa các vai trò và quyền hạn của tài khoản trực tiếp của bạn trong mỗi yêu cầu. Gửi khóa này bằng cách sử dụng Authorization: Bearer. Bạn có thể điều chỉnh thời gian hết hạn của bất kỳ khóa nào (tối đa 100 năm) mà không cần xoay vòng bí mật.</value>
+  </data>
+  <data name="Automate EmployeeCenter workflows with personal API keys" xml:space="preserve">
+    <value>Tự động hóa quy trình làm việc của EmployeeCenter bằng khóa API cá nhân</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sắp xếp cột</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Tạo Khóa Mới</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Tạo Chìa Khóa Đầu Tiên Của Bạn</value>
+  </data>
+  <data name="Create a personal API key to authenticate the empl CLI, .NET SDK, or automation agents using your live account permissions." xml:space="preserve">
+    <value>Tạo một khóa API cá nhân để xác thực CLI empl, .NET SDK hoặc các tác tử tự động hóa bằng quyền tài khoản trực tiếp của bạn.</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Đã tạo</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Chỉnh sửa</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Đã hết hạn</value>
+  </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Khóa đã hết hạn</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Sắp hết hạn</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Sắp hết hạn nhất</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Lọc theo trạng thái</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Lần sử dụng cuối</value>
+  </data>
+  <data name="Manage personal credentials for the EmployeeCenter CLI (empl), SDK, and HTTP API." xml:space="preserve">
+    <value>Quản lý thông tin xác thực cá nhân cho EmployeeCenter CLI (empl), SDK và HTTP API.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Nhiều cuộc gọi nhất</value>
+  </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Tên / Khóa</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Chưa bao giờ</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Mới nhất trước</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Tiếp theo</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Không có khóa API nào khớp với bộ lọc hiện tại của bạn.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Trước</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Sử dụng gần đây</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Thu hồi</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Tìm kiếm khóa API</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Tìm kiếm tên hoặc tiền tố...</value>
+  </data>
+  <data name="Showing {0}-{1} of {2}" xml:space="preserve">
+    <value>Hiển thị {0}-{1} trên {2}</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sắp xếp khóa API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Trạng thái / Hết hạn</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Tổng số cuộc gọi</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Lượt sử dụng</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>API Keys của bạn</value>
+  </data>
+
+</root>

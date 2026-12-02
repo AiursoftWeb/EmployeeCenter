@@ -21,6 +21,9 @@
       <data name="Acknowledge" xml:space="preserve">
     <value>승인</value>
   </data>
+  <data name="Acknowledged (Wait for Payment) ({0})" xml:space="preserve">
+    <value>확인됨 (결제 대기) ({0})</value>
+  </data>
   <data name="Acknowledged At" xml:space="preserve">
     <value>승인된 시간</value>
   </data>
@@ -38,6 +41,9 @@
   </data>
   <data name="No pending requests." xml:space="preserve">
     <value>진행 중인 요청이 없습니다.</value>
+  </data>
+  <data name="Pending Requests ({0})" xml:space="preserve">
+    <value>보류 중인 요청 ({0})</value>
   </data>
   <data name="Process" xml:space="preserve">
     <value>처리</value>

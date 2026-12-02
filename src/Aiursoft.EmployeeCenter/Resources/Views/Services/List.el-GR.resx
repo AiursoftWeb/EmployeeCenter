@@ -21,8 +21,14 @@
       <data name="Actions" xml:space="preserve">
     <value>Ενέργειες</value>
   </data>
+  <data name="All Services" xml:space="preserve">
+    <value>Όλες οι Υπηρεσίες</value>
+  </data>
   <data name="Are you sure you want to retire this service?" xml:space="preserve">
     <value>Είστε σίγουροι ότι θέλετε να σταματήσετε αυτή την υπηρεσία;</value>
+  </data>
+  <data name="Associated Services" xml:space="preserve">
+    <value>Συνδεδεμένες Υπηρεσίες</value>
   </data>
   <data name="Audit enabled" xml:space="preserve">
     <value>Ενεργοποίηση ελέγχου</value>
@@ -53,6 +59,9 @@
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Επεξεργασία</value>
+  </data>
+  <data name="Hide retired" xml:space="preserve">
+    <value>Απόκρυψη αποσυρμένων</value>
   </data>
   <data name="Lifecycle status" xml:space="preserve">
     <value>Κατάσταση κύκλου ζωής</value>
@@ -116,6 +125,12 @@
   </data>
   <data name="Services" xml:space="preserve">
     <value>Υπηρεσίες</value>
+  </data>
+  <data name="Services associated with {0}" xml:space="preserve">
+    <value>Υπηρεσίες σχετιζόμενες με {0}</value>
+  </data>
+  <data name="Show retired" xml:space="preserve">
+    <value>Εμφάνιση αποσύρτων</value>
   </data>
   <data name="Testing" xml:space="preserve">
     <value>Δοκιμές</value>

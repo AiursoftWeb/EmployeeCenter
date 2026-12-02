@@ -279,6 +279,11 @@ public class ViewModelArgsInjector(
         _ = localizer["Edit Meeting Minutes"];
     
         _ = localizer["Watermarked Qualification Download"];
+        _ = localizer["API Key Usage"];
+        _ = localizer["API Keys"];
+        _ = localizer["Create API Key"];
+        _ = localizer["Edit API Key"];
+        _ = localizer["Revoke API Key"];
     }
 
     public void InjectSimple(

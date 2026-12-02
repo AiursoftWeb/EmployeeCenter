@@ -21,17 +21,35 @@
       <data name="Basic Information" xml:space="preserve">
     <value>Temel Bilgiler</value>
   </data>
+  <data name="Both" xml:space="preserve">
+    <value>Her İkisi</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>İptal</value>
   </data>
   <data name="Cross-Entity Link is used to suggest local/international versions to users." xml:space="preserve">
     <value>Çapraz-Varlık Bağlantısı, kullanıcıların yerel/yabancı sürümleri önermek için kullanılır.</value>
   </data>
+  <data name="Developing" xml:space="preserve">
+    <value>Geliştiriliyor</value>
+  </data>
   <data name="Domain should be the primary entry point for the service." xml:space="preserve">
     <value>Alan adı hizmet için ilk giriş noktası olmalıdır.</value>
   </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Yerel</value>
+  </data>
   <data name="Edit Service" xml:space="preserve">
     <value>Hizmeti Düzenle</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Küresel</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Dahili</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>İç ve Ortaklar</value>
   </data>
   <data name="New" xml:space="preserve">
     <value>Yeni</value>
@@ -39,11 +57,20 @@
   <data name="None" xml:space="preserve">
     <value>Hiçbiri</value>
   </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Çevrimdışı</value>
+  </data>
   <data name="Reload" xml:space="preserve">
     <value>Yeniden Yükle</value>
   </data>
   <data name="Required when Via FRPS is enabled." xml:space="preserve">
     <value>FRPS üzerinden etkinleştirildiğinde zorunludur.</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Emekli</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Çalışıyor</value>
   </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Değişiklikleri Kaydet</value>
@@ -65,6 +92,9 @@
   </data>
   <data name="Select Server (Asset)" xml:space="preserve">
     <value>Sunucuyu Seç (Varlık)</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Test Ediliyor</value>
   </data>
   <data name="Tips" xml:space="preserve">
     <value>İpuçları</value>

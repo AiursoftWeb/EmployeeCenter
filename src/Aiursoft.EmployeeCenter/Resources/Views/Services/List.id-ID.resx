@@ -21,8 +21,14 @@
       <data name="Actions" xml:space="preserve">
     <value>Aksi</value>
   </data>
+  <data name="All Services" xml:space="preserve">
+    <value>Semua Layanan</value>
+  </data>
   <data name="Are you sure you want to retire this service?" xml:space="preserve">
     <value>Apakah Anda yakin ingin memensiunkan layanan ini?</value>
+  </data>
+  <data name="Associated Services" xml:space="preserve">
+    <value>Layanan Terkait</value>
   </data>
   <data name="Audit enabled" xml:space="preserve">
     <value>Audit diaktifkan</value>
@@ -53,6 +59,9 @@
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Ubah</value>
+  </data>
+  <data name="Hide retired" xml:space="preserve">
+    <value>Sembunyikan yang sudah pensiun</value>
   </data>
   <data name="Lifecycle status" xml:space="preserve">
     <value>Status siklus hidup</value>
@@ -116,6 +125,12 @@
   </data>
   <data name="Services" xml:space="preserve">
     <value>Layanan</value>
+  </data>
+  <data name="Services associated with {0}" xml:space="preserve">
+    <value>Layanan terkait dengan {0}</value>
+  </data>
+  <data name="Show retired" xml:space="preserve">
+    <value>Tampilkan yang telah pensiun</value>
   </data>
   <data name="Testing" xml:space="preserve">
     <value>Pengujian</value>

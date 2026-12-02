@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>لا يمكن إعادة تعيين ASR إلا بعد نجاح معالجة الوسائط.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>فشل معالجة ASR بعد {0} محاولات. يمكنك إعادة تعيين عداد إعادة المحاولة والمحاولة مرة أخرى.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>تفاصيل الوصول</value>
   </data>
@@ -102,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>فشل</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>إنشاء محضر الاجتماع</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>تم إنشاؤها</value>
   </data>
@@ -132,8 +138,17 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>نص الاجتماع</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>تعذر إنشاء محضر الاجتماع بعد {0} محاولات.</value>
+  </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>قد تكون محضر الاجتماع قديمًا</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>تمت إضافة إعادة توليد محضر الاجتماع إلى قائمة الانتظار.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>يتطلب إنشاء محاضر الاجتماعات توليدًا يدويًا</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>فشل إنشاء الدقائق</value>
@@ -201,6 +216,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>إعادة محاولة تذكير الاجتماع</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>الدور: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>حفظ النطاق</value>
   </data>
@@ -209,6 +227,9 @@
   </data>
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>اكتمل تحويل الصوت إلى نص. جارٍ إعداد ملخص الاجتماع الآن.</value>
+  </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>يقوم تحويل الصوت إلى نص بمعالجة التسجيل. ستظهر المحادثة هنا تلقائيًا عند جاهزيتها.</value>
   </data>
   <data name="Status Info" xml:space="preserve">
     <value>معلومات الحالة</value>
@@ -222,8 +243,20 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>لم يعد الملف الأصلي المرفوع متاحًا. استبدّل التسجيل للمتابعة.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>يُحفظ الملف الأصلي المرفوع للتنزيل وإعادة المحاولة.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>جارٍ تجهيز التسجيل في الخلفية. يظل التسجيل الحالي متاحًا أثناء الاستبدال.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>مهمة تحويل الكلام إلى نص في قائمة الانتظار وستبدأ قريبًا.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>تم تحرير النص بعد إنشاء هذه المحاضر. راجع التغييرات قبل إعادة الإنشاء.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>تم تعديل النص. قم بإنشاء محاضر الاجتماع يدويًا عندما يكون النص جاهزًا.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>مسجَّل</value>
@@ -231,11 +264,17 @@
   <data name="Transcribed Text" xml:space="preserve">
     <value>النص المحول</value>
   </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>جارٍ تحويل الصوت إلى نص</value>
+  </data>
   <data name="Transcript API" xml:space="preserve">
     <value>واجهة برمجة النسخ</value>
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>مالك غير معروف</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>دور غير معروف</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>نطاق العرض</value>
@@ -243,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>عرض النص المحوّل الحالي كنص عادي</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>بانتظار تحويل الكلام إلى نص</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>بانتظار اكتمال تحويل الكلام إلى نص</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>بانتظار نسخ الصوت</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>متصفحك لا يدعم تشغيل الصوت.</value>

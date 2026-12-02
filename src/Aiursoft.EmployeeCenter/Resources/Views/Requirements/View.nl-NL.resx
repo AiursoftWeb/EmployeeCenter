@@ -21,6 +21,9 @@
       <data name="Approve" xml:space="preserve">
     <value>Goedkeuren</value>
   </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Goedgekeurd</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Sluiten</value>
   </data>
@@ -30,11 +33,17 @@
   <data name="Edit" xml:space="preserve">
     <value>Bewerken</value>
   </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>In afwachting van goedkeuring</value>
+  </data>
   <data name="Print" xml:space="preserve">
     <value>Afdrukken</value>
   </data>
   <data name="Reject" xml:space="preserve">
     <value>Afwijzen</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Afgewezen</value>
   </data>
   <data name="Reply" xml:space="preserve">
     <value>Antwoord</value>

@@ -60,8 +60,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Cloudflare API-token is niet geconfigureerd</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Cloudflare-proxystatusonvolledigheid</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>Cloudflare-zones</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Door Cloudflare beheerd DNS-doel</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>Vergelijk het EmployeeCenter-servicesregister met de alleen-lezen Cloudflare DNS-waarnemingen.</value>
@@ -81,11 +87,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>DNS-records</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>Hangende of cyclische CNAME</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Details</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>Domein</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>Verificatiemismatch van domeinalias</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>Dubbele service registratie</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>Alias bewerken</value>
@@ -99,11 +114,17 @@
   <data name="Errors" xml:space="preserve">
     <value>Fouten</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Mislukt</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Vaststellingen</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>Gegenereerd op</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>IPv4/IPv6-mismatch</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Info</value>
@@ -123,11 +144,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>Beheer aliassen</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>Ontbrekend DNS-record</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>Ontbrekende FRPS-servertoewijzing</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>Ontbrekende servertoewijzing</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>Gemengde proxystatus</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>Er zijn geen DNS-auditproblemen gevonden.</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>Er werden geen service-auditproblemen gevonden.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Niet geconfigureerd</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>Offline-service wordt nog steeds gepubliceerd</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>In afwachting</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>Openbare DNS-opzoekactie mislukt</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>Openbare IPv4/IPv6-endpoincheck mislukt</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>Registreren als alias</value>
@@ -141,8 +189,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>Audit uitvoeren</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>Bezig</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>Servertoewijzingsmismatch</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>Serviceaudit</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>Audit dekkingsgap voor service</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>Serviceaudit wordt gestart</value>
@@ -153,6 +210,9 @@
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>De eerste achtergrondaudit is nog niet afgerond. De resultaten worden in de database opgeslagen zodra deze is voltooid.</value>
   </data>
@@ -162,11 +222,23 @@
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>De laatste succesvolle gecachte audit wordt hieronder weergegeven.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>Onbekend DNS-record</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>Ongeïnschreven server</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>Onverifieerbaar DNS-doel</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>Waarschuwing</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>Waarschuwingen</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>Wildcard-DNS-record is verboden</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>Zones</value>
