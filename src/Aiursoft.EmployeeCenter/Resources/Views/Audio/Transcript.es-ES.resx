@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>ASR solo se puede restablecer después de que el procesamiento de medios sea correcto.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>El procesamiento ASR ha fallado tras {0} intentos. Puede restablecer el contador de reintentos e intentarlo de nuevo.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>Detalles de acceso</value>
   </data>
@@ -102,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Error</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Generar actas de reunión</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Generado</value>
   </data>
@@ -132,8 +138,17 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>Transcripción de la reunión</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>No se pudieron generar las actas de la reunión tras {0} intentos.</value>
+  </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Las actas de la reunión pueden estar desactualizadas</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Se ha encolado la regeneración de las actas de la reunión.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Las actas de la reunión requieren generación manual</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Error al generar las actas</value>
@@ -201,6 +216,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>Reintentar acta de la reunión</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>Rol: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>Guardar ámbito</value>
   </data>
@@ -209,6 +227,9 @@
   </data>
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>La transcripción de voz a texto ha finalizado. El resumen de la reunión se está preparando ahora.</value>
+  </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>El reconocimiento de voz está procesando la grabación. La transcripción aparecerá aquí automáticamente cuando esté lista.</value>
   </data>
   <data name="Status Info" xml:space="preserve">
     <value>Información del estado</value>
@@ -222,8 +243,20 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>El archivo original cargado ya no está disponible. Reemplace la grabación para continuar.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>El archivo original cargado se conserva para su descarga y reintento.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>La grabación se está preparando en segundo plano. La grabación existente sigue estando disponible durante el reemplazo.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>La tarea de conversión de voz a texto está en cola y comenzará en breve.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>La transcripción se editó después de que se generaran estas actas de la reunión. Revise los cambios antes de regenerarlas.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>La transcripción fue editada. Genere las actas de la reunión manualmente cuando el texto esté listo.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Transcrito</value>
@@ -231,11 +264,17 @@
   <data name="Transcribed Text" xml:space="preserve">
     <value>Texto transcrito</value>
   </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Transcribiendo audio</value>
+  </data>
   <data name="Transcript API" xml:space="preserve">
     <value>API de transcripción</value>
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>Propietario desconocido</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>Rol desconocido</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>Ámbito de visualización</value>
@@ -243,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Ver la transcripción actual como texto plano</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Esperando la transcripción de voz a texto</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Esperando a que la transcripción de voz a texto finalice</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Esperando para transcribir el audio</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Su navegador no es compatible con la reproducción de audio.</value>

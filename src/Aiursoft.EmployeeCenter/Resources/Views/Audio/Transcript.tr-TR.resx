@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>ASR yalnızca medya işleme başarılı olduktan sonra sıfırlanabilir.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>ASR işleme {0} denemeden sonra başarısız oldu. Yeniden deneme sayacını sıfırlayıp tekrar deneyebilirsiniz.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>Erişim Detayları</value>
   </data>
@@ -102,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Başarısız</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Toplantı Tutanaklarını Oluştur</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Oluşturuldu</value>
   </data>
@@ -132,8 +138,17 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>Toplantı Transkripti</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>{0} denemeden sonra toplantı tutanağı oluşturulamadı.</value>
+  </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Toplantı tutanakları güncel olmayabilir</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Toplantı notları yeniden oluşturma işlemi kuyruğa alındı.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Toplantı notları manuel olarak oluşturulmalıdır</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Tutanak Oluşturma Başarısız</value>
@@ -201,6 +216,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>Toplantı Notlarını Tekrar Dene</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>Rol: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>Etki Alanını Kaydet</value>
   </data>
@@ -209,6 +227,9 @@
   </data>
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>Konuşmadan metne dönüştürme tamamlandı. Toplantı özeti hazırlanıyor.</value>
+  </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>Ses metne çevirme kaydı işliyor. Transkript hazır olduğunda burada otomatik olarak görünecektir.</value>
   </data>
   <data name="Status Info" xml:space="preserve">
     <value>Durum Bilgisi</value>
@@ -222,8 +243,20 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>Yüklenen orijinal dosya artık kullanılamıyor. Devam etmek için kaydı değiştirin.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>Yüklenen orijinal dosya, indirme ve yeniden deneme için saklanmıştır.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>Kayıt arka planda hazırlanıyor. Değiştirme sırasında mevcut kayıt kullanılabilir durumda kalmaya devam eder.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>Ses metne çevirme görevi kuyruğa alındı ve kısa süre içinde başlayacak.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>Bu toplantı notları oluşturulduktan sonra transkript düzenlendi. Yeniden oluşturmadan önce değişiklikleri gözden geçirin.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>Transkript düzenlendi. Metin hazır olduğunda toplantı tutanaklarını manuel olarak oluşturun.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Transkribe Edildi</value>
@@ -231,11 +264,17 @@
   <data name="Transcribed Text" xml:space="preserve">
     <value>Dışarı Aktarılan Metin</value>
   </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Ses transkripsiyonu yapılıyor</value>
+  </data>
   <data name="Transcript API" xml:space="preserve">
     <value>Transkript API</value>
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>Bilinmeyen Sahip</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>Bilinmeyen Rol</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>Görüntüleme Kapsamı</value>
@@ -243,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Mevcut transkripti düz metin olarak görüntüle</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Konuşmadan metne dönüşüm bekleniyor</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Konuşmadan metne dönüştürme işleminin bitmesini bekleniyor</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Sesin transkribe edilmesi bekleniyor</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Tarayıcınız ses çalmayı desteklemiyor.</value>

@@ -21,11 +21,17 @@
       <data name="Actions" xml:space="preserve">
     <value>Дії</value>
   </data>
+  <data name="All Services" xml:space="preserve">
+    <value>Усі служби</value>
+  </data>
   <data name="Are you sure you want to delete this service?" xml:space="preserve">
     <value>Ви впевнені, що хочете видалити цей сервіс?</value>
   </data>
   <data name="Are you sure you want to retire this service?" xml:space="preserve">
     <value>Ви впевнені, що хочете вивести цю службу з експлуатації?</value>
+  </data>
+  <data name="Associated Services" xml:space="preserve">
+    <value>Асоційовані служби</value>
   </data>
   <data name="Audit enabled" xml:space="preserve">
     <value>Аудит увімкнено</value>
@@ -65,6 +71,9 @@
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Редагувати</value>
+  </data>
+  <data name="Hide retired" xml:space="preserve">
+    <value>Сховати виведені з експлуатації</value>
   </data>
   <data name="Lifecycle status" xml:space="preserve">
     <value>Статус життєвого циклу</value>
@@ -128,6 +137,12 @@
   </data>
   <data name="Services" xml:space="preserve">
     <value>Сервіси</value>
+  </data>
+  <data name="Services associated with {0}" xml:space="preserve">
+    <value>Сервіси, пов&apos;язані з {0}</value>
+  </data>
+  <data name="Show retired" xml:space="preserve">
+    <value>Показати зняті з експлуатації</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Стан</value>

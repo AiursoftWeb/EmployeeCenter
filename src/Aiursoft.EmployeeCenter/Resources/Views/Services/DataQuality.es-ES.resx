@@ -27,8 +27,14 @@
   <data name="Details" xml:space="preserve">
     <value>Detalles</value>
   </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Hallazgos</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Información</value>
   </data>
   <data name="Infrastructure data quality" xml:space="preserve">
     <value>Calidad de los datos de infraestructura</value>
@@ -39,6 +45,9 @@
   <data name="No data-quality issues found." xml:space="preserve">
     <value>No se encontraron problemas de calidad de datos.</value>
   </data>
+  <data name="Read-only migration readiness report generated at &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt;." xml:space="preserve">
+    <value>Informe de preparación de migración de solo lectura generado el &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt;.</value>
+  </data>
   <data name="Resource" xml:space="preserve">
     <value>Recurso</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Severity" xml:space="preserve">
     <value>Gravedad</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Advertencia</value>
   </data>
 
 </root>

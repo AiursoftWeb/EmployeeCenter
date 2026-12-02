@@ -21,6 +21,9 @@
       <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>ASR se može resetirati tek nakon uspješne obrade medija.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>ASR obrada nije uspjela nakon {0} pokušaja. Možete resetirati brojač ponovnih pokušaja i pokušati ponovno.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>Detalji pristupa</value>
   </data>
@@ -123,6 +126,9 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>Transkript sastanka</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>Zapisnici s sastanka nisu mogli biti generirani nakon {0} pokušaja.</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Regeneracija zapisnika sastanka je dodana u red čekanja.</value>
   </data>
@@ -180,6 +186,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>Ponovi zapisnik sastanka</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>Uloga: {0}</value>
+  </data>
   <data name="Sharing" xml:space="preserve">
     <value>Dijeljenje</value>
   </data>
@@ -212,6 +221,9 @@
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>Nepoznati vlasnik</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>Nepoznata uloga</value>
   </data>
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Prikaži trenutni prepis kao običan tekst</value>

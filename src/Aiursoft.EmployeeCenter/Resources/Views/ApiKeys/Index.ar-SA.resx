@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Keys" xml:space="preserve">
+    <value>مفاتيح واجهة برمجة التطبيقات</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>تم إلغاء مفتاح API.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>تم تحديث مفتاح API.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>ترقيم صفحات مفاتيح API</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>إجراءات</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>نشطة</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>المفاتيح النشطة</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="An API key dynamically inherits your live account roles and permissions on every request. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>تورث مفتاح API أدوار وصلاحيات حسابك الفعلي ديناميكيًا في كل طلب. أرسله باستخدام Authorization: Bearer. يمكنك تعديل وقت انتهاء صلاحية أي مفتاح (حتى 100 سنة) دون الحاجة إلى تدوير السر.</value>
+  </data>
+  <data name="Automate EmployeeCenter workflows with personal API keys" xml:space="preserve">
+    <value>أتمتة سير عمل EmployeeCenter باستخدام مفاتيح API شخصية</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>مسح عوامل التصفية</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>فرز الأعمدة</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>إنشاء مفتاح جديد</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>أنشئ مفتاحك الأول</value>
+  </data>
+  <data name="Create a personal API key to authenticate the empl CLI, .NET SDK, or automation agents using your live account permissions." xml:space="preserve">
+    <value>أنشئ مفتاح API شخصيًا للمصادقة على واجهة empl سطر الأوامر، أو .NET SDK، أو وكلاء الأتمتة باستخدام صلاحيات حسابك النشط.</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>تم الإنشاء</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>منتهية</value>
+  </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>المفاتيح المنتهية</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>قريب الانتهاء</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>الأقرب انتهاءً</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>تصفية حسب الحالة</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>آخر استخدام</value>
+  </data>
+  <data name="Manage personal credentials for the EmployeeCenter CLI (empl), SDK, and HTTP API." xml:space="preserve">
+    <value>إدارة بيانات الاعتماد الشخصية لـ EmployeeCenter CLI (empl) وSDK وHTTP API.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>أكثر استدعاءات</value>
+  </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>الاسم / المفتاح</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>أبدًا</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>الأحدث أولاً</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>لا تطابق أي مفاتيح API فلترك الحالي.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>استُخدمت مؤخراً</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>البحث في مفاتيح API</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>ابحث عن الاسم أو البادئة...</value>
+  </data>
+  <data name="Showing {0}-{1} of {2}" xml:space="preserve">
+    <value>عرض {0}-{1} من {2}</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>ترتيب مفاتيح API</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>الحالة / انتهاء الصلاحية</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>إجمالي المكالمات</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>استخدام</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>مفاتيح API الخاصة بك</value>
+  </data>
+
+</root>

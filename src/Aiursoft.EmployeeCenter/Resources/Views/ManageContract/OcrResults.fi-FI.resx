@@ -45,6 +45,9 @@
   <data name="OCR Results" xml:space="preserve">
     <value>OCR-tulokset</value>
   </data>
+  <data name="OCR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>OCR-käsittely epäonnistui {0} yrityksen jälkeen. Voit nollata uudelleenyrityslaskurin ja yrittää uudelleen.</value>
+  </data>
   <data name="Plain Text" xml:space="preserve">
     <value>Pelkkä teksti</value>
   </data>

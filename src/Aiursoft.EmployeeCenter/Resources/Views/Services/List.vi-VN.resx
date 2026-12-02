@@ -21,11 +21,17 @@
       <data name="Actions" xml:space="preserve">
     <value>Thao tác</value>
   </data>
+  <data name="All Services" xml:space="preserve">
+    <value>Tất cả dịch vụ</value>
+  </data>
   <data name="Are you sure you want to delete this service?" xml:space="preserve">
     <value>Bạn có chắc chắn muốn xóa dịch vụ này không?</value>
   </data>
   <data name="Are you sure you want to retire this service?" xml:space="preserve">
     <value>Bạn có chắc chắn muốn ngừng sử dụng dịch vụ này không?</value>
+  </data>
+  <data name="Associated Services" xml:space="preserve">
+    <value>Dịch vụ liên quan</value>
   </data>
   <data name="Audit enabled" xml:space="preserve">
     <value>Đã bật kiểm toán</value>
@@ -38,6 +44,9 @@
   </data>
   <data name="Back to Servers" xml:space="preserve">
     <value>Quay lại Máy chủ</value>
+  </data>
+  <data name="Both" xml:space="preserve">
+    <value>Cả hai</value>
   </data>
   <data name="Close" xml:space="preserve">
     <value>Đóng</value>
@@ -54,6 +63,9 @@
   <data name="Dashboard" xml:space="preserve">
     <value>Bảng điều khiển</value>
   </data>
+  <data name="Degraded" xml:space="preserve">
+    <value>Giảm</value>
+  </data>
   <data name="Delete" xml:space="preserve">
     <value>Xóa</value>
   </data>
@@ -63,8 +75,26 @@
   <data name="Domain" xml:space="preserve">
     <value>Tên miền</value>
   </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Nội địa</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Chỉnh sửa</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Toàn cầu</value>
+  </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>Khỏe mạnh</value>
+  </data>
+  <data name="Hide retired" xml:space="preserve">
+    <value>Ẩn đã nghỉ</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Nội bộ</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>Nội bộ và Đối tác</value>
   </data>
   <data name="Lifecycle status" xml:space="preserve">
     <value>Trạng thái vòng đời</value>
@@ -129,11 +159,23 @@
   <data name="Services" xml:space="preserve">
     <value>Dịch vụ</value>
   </data>
+  <data name="Services associated with {0}" xml:space="preserve">
+    <value>Dịch vụ liên quan đến {0}</value>
+  </data>
+  <data name="Show retired" xml:space="preserve">
+    <value>Hiển thị đã ngừng hoạt động</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Trạng thái</value>
   </data>
   <data name="Testing" xml:space="preserve">
     <value>Đang kiểm thử</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Không khả dụng</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Không xác định</value>
   </data>
   <data name="Via Frps" xml:space="preserve">
     <value>Thông qua Frps</value>

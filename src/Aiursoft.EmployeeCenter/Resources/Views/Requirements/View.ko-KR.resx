@@ -21,6 +21,9 @@
       <data name="Approve" xml:space="preserve">
     <value>승인</value>
   </data>
+  <data name="Approved" xml:space="preserve">
+    <value>승인됨</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>닫기</value>
   </data>
@@ -30,11 +33,17 @@
   <data name="Edit" xml:space="preserve">
     <value>수정</value>
   </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>승인 대기</value>
+  </data>
   <data name="Print" xml:space="preserve">
     <value>인쇄</value>
   </data>
   <data name="Reject" xml:space="preserve">
     <value>거부</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>거절됨</value>
   </data>
   <data name="Reply" xml:space="preserve">
     <value>답글</value>

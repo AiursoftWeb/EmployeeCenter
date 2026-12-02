@@ -21,7 +21,6 @@
   <ItemGroup>
     <ProjectReference Include="..\src\Aiursoft.EmployeeCenter\Aiursoft.EmployeeCenter.csproj" />
     <ProjectReference Include="..\src\Aiursoft.EmployeeCenter.Client\Aiursoft.EmployeeCenter.Client.csproj" />
-    <ProjectReference Include="..\src\Aiursoft.EmployeeCenter.SDK\Aiursoft.EmployeeCenter.SDK.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../src/Aiursoft.EmployeeCenter/wwwroot/scripts/uploader.js" TargetPath="wwwroot/scripts/uploader.js" CopyToOutputDirectory="PreserveNewest" />

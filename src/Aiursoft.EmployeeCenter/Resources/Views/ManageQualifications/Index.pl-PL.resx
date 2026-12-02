@@ -36,11 +36,20 @@
   <data name="Detect Watermark" xml:space="preserve">
     <value>Wykryj znak wodny</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Wyłączona</value>
+  </data>
   <data name="Each upload is an immutable version. Upload a new version and disable the old one. Disabled qualifications can be re-enabled. Legacy company document links are not automatically migrated; remove any old publicly accessible originals before rollout." xml:space="preserve">
     <value>Każde przesłanie tworzy niezmienną wersję. Prześlij nową wersję i wyłącz starą. Wyłączone uprawnienia można ponownie włączyć. Linki do starszych dokumentów firmowych nie są migrowane automatycznie; przed wdrożeniem usuń wszystkie stare, publicznie dostępne oryginały.</value>
   </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
   <data name="Enable a qualification to allow employee use. Stop use to block generation, preview and download; existing records are retained." xml:space="preserve">
     <value>Włącz kwalifikację, aby umożliwić jej używanie przez pracowników. Wyłącz ją, aby zablokować generowanie, podgląd i pobieranie; istniejące rekordy zostaną zachowane.</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Włączona</value>
   </data>
   <data name="Manage Business Qualifications" xml:space="preserve">
     <value>Zarządzanie kwalifikacjami firmy</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Stop Use" xml:space="preserve">
+    <value>Zatrzymaj użycie</value>
   </data>
   <data name="Version" xml:space="preserve">
     <value>Wersja</value>

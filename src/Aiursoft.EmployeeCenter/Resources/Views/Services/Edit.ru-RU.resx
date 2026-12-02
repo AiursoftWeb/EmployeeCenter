@@ -21,17 +21,35 @@
       <data name="Basic Information" xml:space="preserve">
     <value>Основная информация</value>
   </data>
+  <data name="Both" xml:space="preserve">
+    <value>Оба</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>
   <data name="Cross-Entity Link is used to suggest local/international versions to users." xml:space="preserve">
     <value>Ссылка между сущностями используется для предложения пользователям локальных/международных версий.</value>
   </data>
+  <data name="Developing" xml:space="preserve">
+    <value>Разработка</value>
+  </data>
   <data name="Domain should be the primary entry point for the service." xml:space="preserve">
     <value>Домен должен быть основной точкой входа для сервиса.</value>
   </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Внутренний</value>
+  </data>
   <data name="Edit Service" xml:space="preserve">
     <value>Редактировать службу</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Глобальный</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Внутренний</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>Внутренние и партнёры</value>
   </data>
   <data name="New" xml:space="preserve">
     <value>Новый</value>
@@ -39,11 +57,20 @@
   <data name="None" xml:space="preserve">
     <value>Нет</value>
   </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Недоступно</value>
+  </data>
   <data name="Reload" xml:space="preserve">
     <value>Обновить</value>
   </data>
   <data name="Required when Via FRPS is enabled." xml:space="preserve">
     <value>Обязательно, если включено использование через FRPS.</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Выведен из эксплуатации</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Работает</value>
   </data>
   <data name="Save Changes" xml:space="preserve">
     <value>Сохранить изменения</value>
@@ -65,6 +92,9 @@
   </data>
   <data name="Select Server (Asset)" xml:space="preserve">
     <value>Выберите сервер (актив)</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Тестирование</value>
   </data>
   <data name="Tips" xml:space="preserve">
     <value>Советы</value>

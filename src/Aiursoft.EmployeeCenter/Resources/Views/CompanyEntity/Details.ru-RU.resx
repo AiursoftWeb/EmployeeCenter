@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>Счет</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Название счёта</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Адрес</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>Банк</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Банковский счёт</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>Название банковского счёта</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>Адрес банка</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>Код банка</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>Сведения о банке</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Название банка</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>Базовая валюта</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>Юридическое лицо (ФИО)</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>Юридический представитель</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>Юридическое имя представителя</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Логотип</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>Должно быть реальное деловое расходование. Нет поддельных счетов-фактур.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>Н/Д</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>Сотрудники, подписавшие соглашение с этой организацией, отсутствуют.</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>Серверы не связаны.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>Адрес офиса</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>Официальная печать</value>
@@ -148,6 +175,12 @@
     <value>Предпочитайте электронные счета-фактуры (полностью цифровые)</value>
   </data>
   <data name="Reg Capital" xml:space="preserve">
+    <value>Уставный капитал</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>Регистрационный адрес</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
     <value>Уставный капитал</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>Совет: при возникновении деловых или социальных расходов, пожалуйста, запросите счет-фактуру. Предпочтение отдавайте электронным счетам-фактурам. Сохраните исходный PDF.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Почтовый индекс</value>
   </data>
 
 </root>

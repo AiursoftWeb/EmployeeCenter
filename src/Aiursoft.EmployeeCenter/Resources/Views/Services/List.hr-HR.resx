@@ -21,8 +21,14 @@
       <data name="Actions" xml:space="preserve">
     <value>Radnje</value>
   </data>
+  <data name="All Services" xml:space="preserve">
+    <value>Sve usluge</value>
+  </data>
   <data name="Are you sure you want to retire this service?" xml:space="preserve">
     <value>Jeste li sigurni da želite povući ovu uslugu?</value>
+  </data>
+  <data name="Associated Services" xml:space="preserve">
+    <value>Povezane usluge</value>
   </data>
   <data name="Audit enabled" xml:space="preserve">
     <value>Uključeno revizija</value>
@@ -53,6 +59,9 @@
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Uredi</value>
+  </data>
+  <data name="Hide retired" xml:space="preserve">
+    <value>Sakrij povučene</value>
   </data>
   <data name="Lifecycle status" xml:space="preserve">
     <value>Status životnog ciklusa</value>
@@ -116,6 +125,12 @@
   </data>
   <data name="Services" xml:space="preserve">
     <value>Usluge</value>
+  </data>
+  <data name="Services associated with {0}" xml:space="preserve">
+    <value>Usluge povezane s {0}</value>
+  </data>
+  <data name="Show retired" xml:space="preserve">
+    <value>Prikaži povučene</value>
   </data>
   <data name="Testing" xml:space="preserve">
     <value>Testiranje</value>

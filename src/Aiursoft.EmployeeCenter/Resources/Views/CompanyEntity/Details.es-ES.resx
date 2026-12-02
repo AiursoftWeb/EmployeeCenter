@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>Cuenta</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Titular de la cuenta</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Dirección</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>Banco</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Cuenta bancaria</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>Titular de la cuenta bancaria</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>Dirección del banco</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>Código del banco</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>Información del banco</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Nombre del banco</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>Moneda base</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>Nombre legal del representante legal</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>Representante legal</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>Nombre legal del representante legal</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logotipo</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>Debe tratarse de gastos empresariales reales. No facturas falsas.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>N/D</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>No hay empleados firmados con esta entidad.</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>Sin servidores asociados.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>Dirección de la oficina</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>Sello oficial</value>
@@ -149,6 +176,12 @@
   </data>
   <data name="Reg Capital" xml:space="preserve">
     <value>Capital registrado</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>Domicilio social</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
+    <value>Capital social</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
     <value>Categorías de reembolso</value>
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>Consejo: Al incurrir gastos empresariales o de bienestar, por favor solicite una factura. Prefiera facturas electrónicas. Guarde la versión PDF original.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Código postal</value>
   </data>
 
 </root>

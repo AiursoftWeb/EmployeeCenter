@@ -21,6 +21,9 @@
       <data name="Actions" xml:space="preserve">
     <value>작업</value>
   </data>
+  <data name="Approved" xml:space="preserve">
+    <value>승인됨</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>닫기</value>
   </data>
@@ -35,6 +38,15 @@
   </data>
   <data name="No requirements found." xml:space="preserve">
     <value>요구사항을 찾지 못했습니다.</value>
+  </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>승인 대기</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>거절됨</value>
+  </data>
+  <data name="Request Changes" xml:space="preserve">
+    <value>변경 요청</value>
   </data>
   <data name="Requirements" xml:space="preserve">
     <value>요구사항</value>

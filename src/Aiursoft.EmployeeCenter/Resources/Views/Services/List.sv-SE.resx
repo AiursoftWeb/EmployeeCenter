@@ -21,11 +21,17 @@
       <data name="Actions" xml:space="preserve">
     <value>Åtgärder</value>
   </data>
+  <data name="All Services" xml:space="preserve">
+    <value>Alla tjänster</value>
+  </data>
   <data name="Are you sure you want to delete this service?" xml:space="preserve">
     <value>Är du säker på att du vill ta bort den här tjänsten?</value>
   </data>
   <data name="Are you sure you want to retire this service?" xml:space="preserve">
     <value>Är du säker på att du vill ta bort denna tjänst?</value>
+  </data>
+  <data name="Associated Services" xml:space="preserve">
+    <value>Associerade tjänster</value>
   </data>
   <data name="Audit enabled" xml:space="preserve">
     <value>Aktuell</value>
@@ -38,6 +44,9 @@
   </data>
   <data name="Back to Servers" xml:space="preserve">
     <value>Tillbaka till serverar</value>
+  </data>
+  <data name="Both" xml:space="preserve">
+    <value>Båda</value>
   </data>
   <data name="Close" xml:space="preserve">
     <value>Stäng</value>
@@ -54,6 +63,9 @@
   <data name="Dashboard" xml:space="preserve">
     <value>Översikt</value>
   </data>
+  <data name="Degraded" xml:space="preserve">
+    <value>Nedsatt</value>
+  </data>
   <data name="Delete" xml:space="preserve">
     <value>Ta bort</value>
   </data>
@@ -63,8 +75,26 @@
   <data name="Domain" xml:space="preserve">
     <value>Domän</value>
   </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Inrikes</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Redigera</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>Frisk</value>
+  </data>
+  <data name="Hide retired" xml:space="preserve">
+    <value>Dölj avställda</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Intern</value>
+  </data>
+  <data name="Internal and Partners" xml:space="preserve">
+    <value>Intern och partners</value>
   </data>
   <data name="Lifecycle status" xml:space="preserve">
     <value>Livscykelstatus</value>
@@ -129,11 +159,23 @@
   <data name="Services" xml:space="preserve">
     <value>Tjänster</value>
   </data>
+  <data name="Services associated with {0}" xml:space="preserve">
+    <value>Tjänster associerade med {0}</value>
+  </data>
+  <data name="Show retired" xml:space="preserve">
+    <value>Visa pensionerade</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
   <data name="Testing" xml:space="preserve">
     <value>Testas</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Otillgänglig</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Okänd</value>
   </data>
   <data name="Via Frps" xml:space="preserve">
     <value>Via Frps</value>

@@ -27,8 +27,14 @@
   <data name="Details" xml:space="preserve">
     <value>详情</value>
   </data>
+  <data name="Error" xml:space="preserve">
+    <value>错误</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>检测结果</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>信息</value>
   </data>
   <data name="Infrastructure data quality" xml:space="preserve">
     <value>基础设施数据质量</value>
@@ -39,6 +45,9 @@
   <data name="No data-quality issues found." xml:space="preserve">
     <value>未找到数据质量问题。</value>
   </data>
+  <data name="Read-only migration readiness report generated at &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt;." xml:space="preserve">
+    <value>只读迁移就绪报告生成于 &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt;。</value>
+  </data>
   <data name="Resource" xml:space="preserve">
     <value>资源</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Severity" xml:space="preserve">
     <value>严重程度</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>警告</value>
   </data>
 
 </root>

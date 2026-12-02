@@ -18,7 +18,13 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Please select a valid company entity." xml:space="preserve">
+      <data name="A tracking ID matches an issuance record. This result alone is not proof of misuse by the applicant." xml:space="preserve">
+    <value>Un ID de seguimiento coincide con un registro de emisión. Este resultado por sí solo no es prueba de un uso indebido por parte del solicitante.</value>
+  </data>
+  <data name="No verifiable issuance record was found. An unmarked image, image transformations or damage may prevent detection; no match does not establish its origin." xml:space="preserve">
+    <value>No se encontró ningún registro de emisión verificable. Una imagen sin marca, transformaciones de imagen o daños pueden impedir la detección; la ausencia de coincidencia no establece su origen.</value>
+  </data>
+  <data name="Please select a valid company entity." xml:space="preserve">
     <value>Seleccione una entidad empresarial válida.</value>
   </data>
   <data name="The image to inspect is invalid or missing. Please upload a PNG or JPEG image again." xml:space="preserve">

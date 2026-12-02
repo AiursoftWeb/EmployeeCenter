@@ -27,8 +27,14 @@
   <data name="Details" xml:space="preserve">
     <value>รายละเอียด</value>
   </data>
+  <data name="Error" xml:space="preserve">
+    <value>ข้อผิดพลาด</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>ข้อค้นพบ</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>ข้อมูล</value>
   </data>
   <data name="Infrastructure data quality" xml:space="preserve">
     <value>คุณภาพข้อมูลโครงสร้างพื้นฐาน</value>
@@ -39,6 +45,9 @@
   <data name="No data-quality issues found." xml:space="preserve">
     <value>ไม่พบปัญหาคุณภาพข้อมูล</value>
   </data>
+  <data name="Read-only migration readiness report generated at &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt;." xml:space="preserve">
+    <value>รายงานความพร้อมสำหรับการย้ายข้อมูลแบบอ่านอย่างเดียว สร้างเมื่อ &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt;.</value>
+  </data>
   <data name="Resource" xml:space="preserve">
     <value>ทรัพยากร</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Severity" xml:space="preserve">
     <value>ความรุนแรง</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>คำเตือน</value>
   </data>
 
 </root>

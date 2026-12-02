@@ -60,8 +60,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Cloudflare API 權杖尚未設定</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Cloudflare 代理狀態不符</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>Cloudflare 區域</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Cloudflare 管理的 DNS 目標</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>將 EmployeeCenter 服務註冊表與唯讀的 Cloudflare DNS 觀察結果進行比較。</value>
@@ -81,11 +87,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>DNS 記錄</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>懸空或循環 CNAME</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>詳細資訊</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>網域</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>網域別名校驗不一致</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>重複的服務註冊</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>編輯別名</value>
@@ -99,11 +114,17 @@
   <data name="Errors" xml:space="preserve">
     <value>錯誤</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>發現項目</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>產生於</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>IPv4/IPv6 不相符</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>資訊</value>
@@ -123,11 +144,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>管理別名</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>缺少 DNS 記錄</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>缺少 FRPS 伺服器指派</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>缺少伺服器指派</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>混合代理狀態</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>未發現 DNS 稽核問題。</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>未發現任何服務稽核問題。</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>未設定</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>離線服務仍已發布</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>待處理</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>公用 DNS 查詢失敗</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>公用 IPv4/IPv6 端點檢查失敗</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>註冊別名</value>
@@ -141,8 +189,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>執行稽核</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>執行中</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>伺服器指派不符</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>服務稽核</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>服務稽核覆蓋範圍缺口</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>服務稽核正在啟動</value>
@@ -153,6 +210,9 @@
   <data name="Status" xml:space="preserve">
     <value>狀態</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>首次背景稽核尚未完成。完成後，結果將儲存至資料庫中。</value>
   </data>
@@ -162,11 +222,23 @@
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>以下顯示的是最近一次成功快取的稽核結果。</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>未知的 DNS 記錄</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>未註冊的伺服器</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>無法驗證的 DNS 目標</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>警告</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>警告</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>禁止使用萬用字元 DNS 記錄</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>區域</value>

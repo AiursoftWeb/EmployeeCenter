@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Keys" xml:space="preserve">
+    <value>API Anahtarları</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API anahtarı iptal edildi.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API anahtarı güncellendi.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API anahtarları sayfalama</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktif Anahtarlar</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="An API key dynamically inherits your live account roles and permissions on every request. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>Bir API anahtarı, her istekte canlı hesabınızdaki rolleri ve izinleri dinamik olarak devralır. Bunu Authorization: Bearer başlığıyla gönderin. Gizli anahtarı döndürmeden herhangi bir anahtarın son kullanma süresini (en fazla 100 yıl) ayarlayabilirsiniz.</value>
+  </data>
+  <data name="Automate EmployeeCenter workflows with personal API keys" xml:space="preserve">
+    <value>Kişisel API anahtarlarıyla EmployeeCenter iş akışlarını otomatikleştirin</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Filtreleri Temizle</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sütun Sıralaması</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Yeni Anahtar Oluştur</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>İlk Anahtarınızı Oluşturun</value>
+  </data>
+  <data name="Create a personal API key to authenticate the empl CLI, .NET SDK, or automation agents using your live account permissions." xml:space="preserve">
+    <value>Canlı hesap izinlerinizi kullanarak empl CLI, .NET SDK veya otomasyon ajanlarını kimlik doğrulamak için kişisel bir API anahtarı oluşturun.</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Oluşturuldu</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Süresi Dolan</value>
+  </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Süresi Dolmuş Anahtarlar</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Yakında Süresi Dolacak</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>En Yakında Süresi Dolacak</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Duruma göre filtrele</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Son Kullanım</value>
+  </data>
+  <data name="Manage personal credentials for the EmployeeCenter CLI (empl), SDK, and HTTP API." xml:space="preserve">
+    <value>EmployeeCenter CLI (empl), SDK ve HTTP API için kişisel kimlik bilgilerini yönetin.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>En Çok Çağrı</value>
+  </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Ad / Anahtar</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Asla</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>En Yeniler Önce</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Mevcut filtrenizle eşleşen API anahtarı yok.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Son Kullanılan</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>İptal Et</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>API anahtarlarını ara</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>İsim veya önek ara...</value>
+  </data>
+  <data name="Showing {0}-{1} of {2}" xml:space="preserve">
+    <value>{0}-{1} gösteriliyor / {2}</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>API anahtarlarını sırala</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Durum / Son Kullanma</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Toplam Çağrılar</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Kullanım</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>API Anahtarlarınız</value>
+  </data>
+
+</root>

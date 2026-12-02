@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>只有媒體處理成功後，才能重置 ASR。</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>ASR 處理在嘗試 {0} 次後失敗。您可以重設重試計數器並再試一次。</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>存取詳情</value>
   </data>
@@ -102,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>失敗</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>產生會議記錄</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>已生成</value>
   </data>
@@ -132,8 +138,17 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>會議記錄</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>會議記錄在嘗試 {0} 次後仍未能生成。</value>
+  </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>會議記錄可能已過時</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>會議記錄重新生成已加入佇列。</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>會議記錄需手動生成</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>會議記錄生成失敗</value>
@@ -201,6 +216,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>重試會議記錄</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>角色：{0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>儲存範圍</value>
   </data>
@@ -209,6 +227,9 @@
   </data>
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>語音轉文字已完成。會議摘要正在準備中。</value>
+  </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>語音轉文字功能正在處理錄音。文字稿完成後會自動顯示於此處。</value>
   </data>
   <data name="Status Info" xml:space="preserve">
     <value>狀態資訊</value>
@@ -228,11 +249,23 @@
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>錄音正在背景中準備。在替換期間，現有錄音仍可繼續使用。</value>
   </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>語音轉文字任務已加入佇列，將稍後開始。</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>會議記錄產生後，文字記錄已被編輯。請在重新產生前查看變更。</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>文字記錄已被編輯。文字準備好後，請手動生成會議紀要。</value>
+  </data>
   <data name="Transcribed" xml:space="preserve">
     <value>已轉錄</value>
   </data>
   <data name="Transcribed Text" xml:space="preserve">
     <value>文字稿</value>
+  </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>正在轉錄音訊</value>
   </data>
   <data name="Transcript API" xml:space="preserve">
     <value>文字記錄 API</value>
@@ -240,14 +273,23 @@
   <data name="Unknown Owner" xml:space="preserve">
     <value>未知擁有者</value>
   </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>未知角色</value>
+  </data>
   <data name="View Scope" xml:space="preserve">
     <value>查看範圍</value>
   </data>
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>以純文字檢視目前轉錄稿</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>等待語音轉文字</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>等待語音轉文字完成</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>等待轉錄音訊</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>你的瀏覽器不支持音頻播放。</value>

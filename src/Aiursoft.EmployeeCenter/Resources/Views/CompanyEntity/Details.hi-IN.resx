@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>खाता</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>खाता नाम</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>पता</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>बैंक</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>बैंक खाता</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>बैंक खाता नाम</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>बैंक पता</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>बैंक कोड</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>बैंक जानकारी</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>बैंक का नाम</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>बेस मुद्रा</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>कानूनी प्रतिनिधि का कानूनी नाम</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>कानूनी प्रतिनिधि</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>कानूनी प्रतिनिधि कानूनी नाम</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>लोगो</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>वास्तविक व्यापारिक व्यय होने चाहिए। कृपया नकली इन्वॉइस न भेजें।</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>उपलब्ध नहीं</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>इस संस्था के साथ कोई कर्मचारी साइन नहीं किया।</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>कोई सर्वर संबंधित नहीं है।</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>कार्यालय पता</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>आधिकारिक मुहर</value>
@@ -149,6 +176,12 @@
   </data>
   <data name="Reg Capital" xml:space="preserve">
     <value>निर्गत पूंजी</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>पंजीकृत पता</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
+    <value>पंजीकृत पूँजी</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
     <value>प्रतिपूर्ति श्रेणियाँ</value>
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>टिप: व्यापार या कल्याण खर्च में आने पर, कृपया एक इन्वॉइस मांगें। इलेक्ट्रॉनिक इन्वॉइस को प्राथमिकता दें। मूल PDF रखें।</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>पिन कोड</value>
   </data>
 
 </root>

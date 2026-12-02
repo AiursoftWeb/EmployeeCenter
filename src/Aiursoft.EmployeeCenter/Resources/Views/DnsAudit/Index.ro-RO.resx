@@ -57,8 +57,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>Token-ul API Cloudflare nu este configurat</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>Dezaccord de status proxy Cloudflare</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>Zone Cloudflare</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>Țintă DNS gestionată de Cloudflare</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>Comparați registrul de servicii EmployeeCenter cu observațiile DNS Cloudflare în mod de doar-citire.</value>
@@ -75,11 +81,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>înregistrări DNS</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>CNAME orizontal sau ciclic</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Detalii</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>Domeniu</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>Inconcordanță la verificarea aliasului de domeniu</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>Înregistrare dublă a serviciului</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>Modifică alias</value>
@@ -93,11 +108,17 @@
   <data name="Errors" xml:space="preserve">
     <value>Erori</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Eșuat</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Constatări</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>Generat la</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>Dezacord IPv4/IPv6</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Informații</value>
@@ -117,11 +138,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>Gestionează alias-urile</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>Înregistrare DNS lipsă</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>Lipsă atribuire server FRPS</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>Lipsă atribuire server</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>Status de proxy mixt</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>Nu s-au găsit probleme în auditul DNS.</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>Nu au fost găsite probleme de audit al serviciului.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>Necreat</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>Serviciul offline este încă publicat</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>În așteptare</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>Căutarea DNS publică a eșuat</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>Verificarea punctului de acces IPv4/IPv6 public a eșuat</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>Înregistrare ca alias</value>
@@ -135,8 +183,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>Rulează auditul</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>În curs de executare</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>Incongruență a atribuirii serverului</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>Audit de servicii</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>Lacună de acoperire a auditului serviciului</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>Auditul serviciului este în curs de pornire</value>
@@ -147,6 +204,9 @@
   <data name="Status" xml:space="preserve">
     <value>Stare</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>Prima auditare în fundal nu s-a finalizat încă. Rezultatele vor fi stocate în baza de date odată ce se va încheia.</value>
   </data>
@@ -156,11 +216,23 @@
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>Ultima verificare reușită din memoria cache este afișată mai jos.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>Înregistrare DNS necunoscută</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>Server neregistrat</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>Țintă DNS nverificabilă</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>Avertisment</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>Avertismente</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>Înregistrarea DNS wildcard este interzisă</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>Zone</value>

@@ -27,8 +27,14 @@
   <data name="Details" xml:space="preserve">
     <value>詳細</value>
   </data>
+  <data name="Error" xml:space="preserve">
+    <value>エラー</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>検出結果</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>情報</value>
   </data>
   <data name="Infrastructure data quality" xml:space="preserve">
     <value>インフラデータ品質</value>
@@ -39,6 +45,9 @@
   <data name="No data-quality issues found." xml:space="preserve">
     <value>データ品質の問題は見つかりませんでした。</value>
   </data>
+  <data name="Read-only migration readiness report generated at &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt;." xml:space="preserve">
+    <value>&lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt; 時点で生成された読み取り専用の移行準備状況レポート。</value>
+  </data>
   <data name="Resource" xml:space="preserve">
     <value>リソース</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Severity" xml:space="preserve">
     <value>重大度</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>警告</value>
   </data>
 
 </root>

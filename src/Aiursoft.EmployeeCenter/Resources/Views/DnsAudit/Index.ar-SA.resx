@@ -60,8 +60,14 @@
   <data name="Cloudflare API token is not configured" xml:space="preserve">
     <value>لم يتم تكوين رمز API الخاص بـ Cloudflare</value>
   </data>
+  <data name="Cloudflare proxy status mismatch" xml:space="preserve">
+    <value>عدم تطابق حالة وكيل Cloudflare</value>
+  </data>
   <data name="Cloudflare zones" xml:space="preserve">
     <value>مناطق Cloudflare</value>
+  </data>
+  <data name="Cloudflare-managed DNS target" xml:space="preserve">
+    <value>هدف DNS المُدار بواسطة Cloudflare</value>
   </data>
   <data name="Compare the EmployeeCenter service registry with read-only Cloudflare DNS observations." xml:space="preserve">
     <value>قارن سجل خدمة EmployeeCenter بملاحظات Cloudflare DNS للقراءة فقط.</value>
@@ -81,11 +87,20 @@
   <data name="DNS records" xml:space="preserve">
     <value>سجلات DNS</value>
   </data>
+  <data name="Dangling or cyclic CNAME" xml:space="preserve">
+    <value>CNAME معلّق أو دوري</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>التفاصيل</value>
   </data>
   <data name="Domain" xml:space="preserve">
     <value>النطاق</value>
+  </data>
+  <data name="Domain alias verification mismatch" xml:space="preserve">
+    <value>عدم تطابق التحقق من مستعار النطاق</value>
+  </data>
+  <data name="Duplicate service registration" xml:space="preserve">
+    <value>تسجيل خدمة مكرر</value>
   </data>
   <data name="Edit alias" xml:space="preserve">
     <value>تعديل الاسم المستعار</value>
@@ -99,11 +114,17 @@
   <data name="Errors" xml:space="preserve">
     <value>الأخطاء</value>
   </data>
+  <data name="Failed" xml:space="preserve">
+    <value>فشل</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>النتائج</value>
   </data>
   <data name="Generated at" xml:space="preserve">
     <value>تم الإنشاء في</value>
+  </data>
+  <data name="IPv4/IPv6 mismatch" xml:space="preserve">
+    <value>عدم تطابق IPv4/IPv6</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>معلومات</value>
@@ -123,11 +144,38 @@
   <data name="Manage aliases" xml:space="preserve">
     <value>إدارة المستعرات</value>
   </data>
+  <data name="Missing DNS record" xml:space="preserve">
+    <value>سجل DNS مفقود</value>
+  </data>
+  <data name="Missing FRPS server assignment" xml:space="preserve">
+    <value>عدم تعيين خادم FRPS</value>
+  </data>
+  <data name="Missing server assignment" xml:space="preserve">
+    <value>عدم تعيين الخادم</value>
+  </data>
+  <data name="Mixed proxy status" xml:space="preserve">
+    <value>حالة وكيل مختلطة</value>
+  </data>
   <data name="No DNS audit issues were found." xml:space="preserve">
     <value>لم يتم العثور على أي مشاكل في تدقيق DNS.</value>
   </data>
   <data name="No service audit issues were found." xml:space="preserve">
     <value>لم يتم العثور على أي مشاكل في تدقيق الخدمة.</value>
+  </data>
+  <data name="Not Configured" xml:space="preserve">
+    <value>غير مُهيّأ</value>
+  </data>
+  <data name="Offline service is still published" xml:space="preserve">
+    <value>لا يزال الخادم غير المتصل منشورًا</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="Public DNS lookup failed" xml:space="preserve">
+    <value>فشل البحث في DNS العام</value>
+  </data>
+  <data name="Public IPv4/IPv6 endpoint check failed" xml:space="preserve">
+    <value>فشل فحص نقطة النهاية العامة IPv4/IPv6</value>
   </data>
   <data name="Register as alias" xml:space="preserve">
     <value>تسجيل كـاسم مستعار</value>
@@ -141,8 +189,17 @@
   <data name="Run audit" xml:space="preserve">
     <value>تنفيذ التدقيق</value>
   </data>
+  <data name="Running" xml:space="preserve">
+    <value>جارٍ التشغيل</value>
+  </data>
+  <data name="Server assignment mismatch" xml:space="preserve">
+    <value>عدم تطابق إسناد الخادم</value>
+  </data>
   <data name="Service Audit" xml:space="preserve">
     <value>تدقيق الخدمة</value>
+  </data>
+  <data name="Service audit coverage gap" xml:space="preserve">
+    <value>فجوة في تغطية تدقيق الخدمة</value>
   </data>
   <data name="Service audit is starting" xml:space="preserve">
     <value>بدء تدقيق الخدمة</value>
@@ -153,6 +210,9 @@
   <data name="Status" xml:space="preserve">
     <value>الحالة</value>
   </data>
+  <data name="Succeeded" xml:space="preserve">
+    <value>Succeeded</value>
+  </data>
   <data name="The first background audit has not completed yet. Results will be stored in the database when it finishes." xml:space="preserve">
     <value>لم تكتمل المراجعة الخلفية الأولى بعد. سيتم حفظ النتائج في قاعدة البيانات عند اكتمالها.</value>
   </data>
@@ -162,11 +222,23 @@
   <data name="The last successful cached audit is shown below." xml:space="preserve">
     <value>يُعرض آخر تدقيق ناجح مخزّن مؤقتًا أدناه.</value>
   </data>
+  <data name="Unknown DNS record" xml:space="preserve">
+    <value>سجل DNS غير معروف</value>
+  </data>
+  <data name="Unregistered server" xml:space="preserve">
+    <value>خادم غير مسجل</value>
+  </data>
+  <data name="Unverifiable DNS target" xml:space="preserve">
+    <value>هدف DNS غير قابل للتحقق</value>
+  </data>
   <data name="Warning" xml:space="preserve">
     <value>تحذير</value>
   </data>
   <data name="Warnings" xml:space="preserve">
     <value>تحذيرات</value>
+  </data>
+  <data name="Wildcard DNS record is forbidden" xml:space="preserve">
+    <value>سجل DNS البرجي محظور</value>
   </data>
   <data name="Zones" xml:space="preserve">
     <value>المناطق</value>

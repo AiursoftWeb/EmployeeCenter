@@ -36,11 +36,20 @@
   <data name="Detect Watermark" xml:space="preserve">
     <value>Upptäck vattenstämpel</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Inaktiverad</value>
+  </data>
   <data name="Each upload is an immutable version. Upload a new version and disable the old one. Disabled qualifications can be re-enabled. Legacy company document links are not automatically migrated; remove any old publicly accessible originals before rollout." xml:space="preserve">
     <value>Varje uppladdning är en oföränderlig version. Ladda upp en ny version och inaktivera den gamla. Inaktiverade behörigheter kan aktiveras igen. Äldre länkar till företagsdokument migreras inte automatiskt; ta bort eventuella gamla original som är offentligt tillgängliga innan lanseringen.</value>
   </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Aktivera</value>
+  </data>
   <data name="Enable a qualification to allow employee use. Stop use to block generation, preview and download; existing records are retained." xml:space="preserve">
     <value>Aktivera en kvalifikation för att tillåta anställda att använda den. Inaktivera den för att blockera generering, förhandsvisning och nedladdning; befintliga poster behålls.</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Aktiverad</value>
   </data>
   <data name="Manage Business Qualifications" xml:space="preserve">
     <value>Hantera företagsbehörigheter</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Stop Use" xml:space="preserve">
+    <value>Stoppa användning</value>
   </data>
   <data name="Version" xml:space="preserve">
     <value>Version</value>

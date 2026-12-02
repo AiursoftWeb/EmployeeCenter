@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Key Created!" xml:space="preserve">
+    <value>Chave da API criada!</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Ativa</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>Voltar às Chaves de API</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>Chamar a API HTTP com curl</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Copiado.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>A cópia falhou. Copie o comando selecionado manualmente.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Expirado</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>Expira</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>A expirar em breve</value>
+  </data>
+  <data name="Key Prefix" xml:space="preserve">
+    <value>Prefixo da Chave</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Última utilização</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Nunca</value>
+  </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Por favor, copie a sua nova chave de API agora. Não a poderá ver novamente!</value>
+  </data>
+  <data name="Save your endpoint and personal API key to ~/.empl/auth.json (0600 permissions), then run empl whoami." xml:space="preserve">
+    <value>Guarde o seu endpoint e a chave de API pessoal em ~/.empl/auth.json (permissões 0600) e, em seguida, execute empl whoami.</value>
+  </data>
+  <data name="Send the personal API key in the Authorization: Bearer header for any /api/v1 endpoint." xml:space="preserve">
+    <value>Envie a chave de API pessoal no cabeçalho Authorization: Bearer para qualquer endpoint /api/v1.</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Mostrada Uma Vez</value>
+  </data>
+  <data name="Sign in with EmployeeCenter CLI (Recommended)" xml:space="preserve">
+    <value>Iniciar sessão com EmployeeCenter CLI (Recomendado)</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>Guarde a chave como um segredo de CI mascarado, em vez de a commitar no controlo de código-fonte.</value>
+  </data>
+  <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
+    <value>Guarde este segredo no seu gestor de palavras-passe ou no cofre de segredos do CI.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Total de Chamadas</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>Utilizar em CI / Variáveis de Ambiente</value>
+  </data>
+  <data name="Use this key to authenticate the empl CLI, .NET SDK, or HTTP API requests with your live account permissions." xml:space="preserve">
+    <value>Utilize esta chave para autenticar as solicitações da CLI empl, do SDK .NET ou da API HTTP com as permissões da sua conta ativa.</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>A Sua Nova Chave de API</value>
+  </data>
+
+</root>

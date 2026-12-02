@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>Το ASR μπορεί να επαναφερθεί μόνο μετά την επιτυχημένη επεξεργασία μέσων.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>Η επεξεργασία ASR απέτυχε μετά από {0} προσπάθειες. Μπορείτε να επαναφέρετε τον μετρητή επανάληψης και να ξαναδοκιμάσετε.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>Λεπτομέρειες Πρόσβασης</value>
   </data>
@@ -132,6 +135,9 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>Μεταγραφή Συνάντησης</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>Δεν ήταν δυνατή η δημιουργία πρακτικών συνεδρίας μετά από {0} προσπάθειες.</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Η αναγέννηση των πρακτικών της συνεδρίας έχει προστεθεί στην ουρά.</value>
   </data>
@@ -201,6 +207,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>Επανάληψη Πρακτικών Συνεδρίας</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>Ρόλος: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>Αποθήκευση Εύρους Προβολής</value>
   </data>
@@ -236,6 +245,9 @@
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>Άγνωστος Ιδιοκτήτης</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>Άγνωστος Ρόλος</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>Εμβέλεια προβολής</value>

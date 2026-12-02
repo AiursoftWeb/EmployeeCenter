@@ -36,11 +36,20 @@
   <data name="Detect Watermark" xml:space="preserve">
     <value>偵測浮水印</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已停用</value>
+  </data>
   <data name="Each upload is an immutable version. Upload a new version and disable the old one. Disabled qualifications can be re-enabled. Legacy company document links are not automatically migrated; remove any old publicly accessible originals before rollout." xml:space="preserve">
     <value>每次上傳都會建立一個不可變更的版本。請上傳新版本並停用舊版本。停用的資格文件可以重新啟用。舊有的公司文件連結不會自動遷移；在正式推出前，請移除任何舊的、可公開存取的原始文件。</value>
   </data>
+  <data name="Enable" xml:space="preserve">
+    <value>啟用</value>
+  </data>
   <data name="Enable a qualification to allow employee use. Stop use to block generation, preview and download; existing records are retained." xml:space="preserve">
     <value>啟用資格項目後，員工即可使用。停用後將無法產生、預覽或下載，但會保留現有記錄。</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>已啟用</value>
   </data>
   <data name="Manage Business Qualifications" xml:space="preserve">
     <value>管理企業資格</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>狀態</value>
+  </data>
+  <data name="Stop Use" xml:space="preserve">
+    <value>停用</value>
   </data>
   <data name="Version" xml:space="preserve">
     <value>版本</value>

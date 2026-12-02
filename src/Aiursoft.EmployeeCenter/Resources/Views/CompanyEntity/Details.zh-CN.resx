@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>银行账号</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>账户名称</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>地址</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>开户银行</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>银行账号</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>银行账户名称</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>银行地址</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>银行代码</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>银行信息</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>银行名称</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>基准货币</value>
@@ -132,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>注意：必须是真实发生的费用，严禁虚假虚开（如购买购物卡开成办公用品等），这是红线。</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>不适用</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>无员工与此实体签约。</value>
   </data>
@@ -140,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>暂无关联服务器。</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>办公地址</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>官方印章</value>
@@ -154,6 +175,12 @@
     <value>首选全电发票 (数电票)</value>
   </data>
   <data name="Reg Capital" xml:space="preserve">
+    <value>注册资本</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>注册地址</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
     <value>注册资本</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
@@ -185,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>大家外出如果产生业务相关或符合福利政策的费用（餐饮、差旅、采购等），请务必开具发票。优先要电子发票，抬头信息见上文。记得把PDF原件留好，不要只截图。</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>邮政编码</value>
   </data>
 
 </root>

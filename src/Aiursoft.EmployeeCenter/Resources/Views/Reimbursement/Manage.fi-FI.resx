@@ -21,6 +21,9 @@
       <data name="Acknowledge" xml:space="preserve">
     <value>Hyväksy</value>
   </data>
+  <data name="Acknowledged (Wait for Payment) ({0})" xml:space="preserve">
+    <value>Vahvistettu (Odottaa maksua) ({0})</value>
+  </data>
   <data name="Acknowledged At" xml:space="preserve">
     <value>Hyväksytty</value>
   </data>
@@ -38,6 +41,9 @@
   </data>
   <data name="No pending requests." xml:space="preserve">
     <value>Ei odottavia pyyntöjä.</value>
+  </data>
+  <data name="Pending Requests ({0})" xml:space="preserve">
+    <value>Odottavat pyynnöt ({0})</value>
   </data>
   <data name="Process" xml:space="preserve">
     <value>Suorita</value>

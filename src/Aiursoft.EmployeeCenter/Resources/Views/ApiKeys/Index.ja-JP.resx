@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Keys" xml:space="preserve">
+    <value>API キー</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>APIキーが失効しました。</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>APIキーが更新されました。</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>APIキーのページネーション</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>有効なキー</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="An API key dynamically inherits your live account roles and permissions on every request. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>APIキーは、リクエストごとにライブアカウントのロールと権限を動的に継承します。Authorization: Bearer を使用して送信してください。シークレットをローテーションすることなく、任意のキーの有効期限（最大100年）を調整できます。</value>
+  </data>
+  <data name="Automate EmployeeCenter workflows with personal API keys" xml:space="preserve">
+    <value>個人用APIキーでEmployeeCenterのワークフローを自動化</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>カラムの並び替え</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>新しいキーを作成</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>最初のキーを作成する</value>
+  </data>
+  <data name="Create a personal API key to authenticate the empl CLI, .NET SDK, or automation agents using your live account permissions." xml:space="preserve">
+    <value>ライブアカウントの権限を使用して、empl CLI、.NET SDK、または自動化エージェントを認証するための個人用 API キーを作成します。</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>期限切れ</value>
+  </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>期限切れのキー</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>まもなく期限切れ</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>最も近い期限</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>ステータスでフィルタリング</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>最終使用</value>
+  </data>
+  <data name="Manage personal credentials for the EmployeeCenter CLI (empl), SDK, and HTTP API." xml:space="preserve">
+    <value>EmployeeCenter CLI（empl）、SDK、HTTP API 用の個人認証情報を管理します。</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>最多呼び出し</value>
+  </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>名前 / キー</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>最新順</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>現在のフィルターに一致するAPIキーがありません。</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>前へ</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>最近使用</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>無効化</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>APIキーを検索</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>名前またはプレフィックスを検索...</value>
+  </data>
+  <data name="Showing {0}-{1} of {2}" xml:space="preserve">
+    <value>{2}件中{0}〜{1}件を表示</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>APIキーを並び替える</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>ステータス / 有効期限</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>総呼び出し数</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>APIキー</value>
+  </data>
+
+</root>

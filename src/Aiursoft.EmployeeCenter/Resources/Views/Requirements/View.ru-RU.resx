@@ -21,6 +21,9 @@
       <data name="Approve" xml:space="preserve">
     <value>Одобрить</value>
   </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Утверждено</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Закрыть</value>
   </data>
@@ -30,11 +33,17 @@
   <data name="Edit" xml:space="preserve">
     <value>Редактировать</value>
   </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>Ожидает одобрения</value>
+  </data>
   <data name="Print" xml:space="preserve">
     <value>Печать</value>
   </data>
   <data name="Reject" xml:space="preserve">
     <value>Отклонить</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Отклонено</value>
   </data>
   <data name="Reply" xml:space="preserve">
     <value>Ответить</value>

@@ -21,6 +21,9 @@
       <data name="Approve" xml:space="preserve">
     <value>موافقة</value>
   </data>
+  <data name="Approved" xml:space="preserve">
+    <value>معتمد</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>إغلاق</value>
   </data>
@@ -30,11 +33,17 @@
   <data name="Edit" xml:space="preserve">
     <value>تحرير</value>
   </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>بانتظار الموافقة</value>
+  </data>
   <data name="Print" xml:space="preserve">
     <value>طباعة</value>
   </data>
   <data name="Reject" xml:space="preserve">
     <value>رفض</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>مرفوض</value>
   </data>
   <data name="Reply" xml:space="preserve">
     <value>رد</value>

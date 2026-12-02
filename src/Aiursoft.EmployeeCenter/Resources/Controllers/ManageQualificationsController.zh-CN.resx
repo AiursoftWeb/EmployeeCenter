@@ -18,7 +18,13 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Please select a valid company entity." xml:space="preserve">
+      <data name="A tracking ID matches an issuance record. This result alone is not proof of misuse by the applicant." xml:space="preserve">
+    <value>追踪 ID 与签发记录匹配。仅凭此结果不足以证明申请人存在滥用行为。</value>
+  </data>
+  <data name="No verifiable issuance record was found. An unmarked image, image transformations or damage may prevent detection; no match does not establish its origin." xml:space="preserve">
+    <value>未找到可验证的签发记录。未标记的图像、图像变换或损坏可能导致无法检测；未匹配结果不能证明其来源。</value>
+  </data>
+  <data name="Please select a valid company entity." xml:space="preserve">
     <value>请选择有效的公司主体。</value>
   </data>
   <data name="The image to inspect is invalid or missing. Please upload a PNG or JPEG image again." xml:space="preserve">

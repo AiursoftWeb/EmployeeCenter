@@ -78,6 +78,9 @@
   <data name="Transaction Time" xml:space="preserve">
     <value>거래 시간</value>
   </data>
+  <data name="You are transferring from {0} to {1}. The exchange rate should be: 1 {0} = [Exchange Rate] {1}." xml:space="preserve">
+    <value>{0}에서 {1}(으)로 이체 중입니다. 환율은 다음과 같아야 합니다: 1 {0} = [Exchange Rate] {1}.</value>
+  </data>
   <data name="e.g. Pay Sleek for Professional Fee" xml:space="preserve">
     <value>예: Sleek 에 대한 전문 수수료 지급</value>
   </data>

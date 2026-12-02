@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>ASR poate fi resetat doar după ce procesarea media reușește.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>Procesarea ASR a eșuat după {0} încercări. Puteți reseta contorul de reîncercare și încerca din nou.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>Detalii de acces</value>
   </data>
@@ -102,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Eșuat</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Generează procesul-verbal al ședinței</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Generat</value>
   </data>
@@ -132,8 +138,17 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>Transcriptul ședinței</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>Procesul-verbal al ședinței nu a putut fi generat după {0} încercări.</value>
+  </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Procesele-verbale ale ședinței pot fi învechite</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>Regenerarea minutelor de ședință a fost pusă în coadă.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Procesele-verbale necesită generare manuală</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Generarea procesului-verbal a eșuat</value>
@@ -201,6 +216,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>Reîncearcă procesul-verbal</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>Rol: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>Salvează vizibilitatea</value>
   </data>
@@ -209,6 +227,9 @@
   </data>
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>Transcrierea vorbirii în text este finalizată. Rezumatul ședinței este acum în pregătire.</value>
+  </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>Recunoașterea vorbirii procesează înregistrarea. Transcrierea va apărea automat aici când va fi gata.</value>
   </data>
   <data name="Status Info" xml:space="preserve">
     <value>Informații stare</value>
@@ -222,8 +243,20 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>Fișierul încărcat inițial nu mai este disponibil. Înlocuiți înregistrarea pentru a continua.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>Fișierul încărcat original este păstrat pentru descărcare și reîncercare.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>Înregistrarea este pregătită în fundal. Înregistrarea existentă rămâne disponibilă în timpul înlocuirii.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>Sarcina de transcriere vocală este în coadă și va începe în curând.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>Transcrierea a fost editată după generarea acestor minute de ședință. Verificați modificările înainte de a regenera.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>Transcrierea a fost editată. Generați manual procesul-verbal al ședinței când textul este gata.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Transcris</value>
@@ -231,11 +264,17 @@
   <data name="Transcribed Text" xml:space="preserve">
     <value>Text transcris</value>
   </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Transcrierea audio</value>
+  </data>
   <data name="Transcript API" xml:space="preserve">
     <value>API Transcripție</value>
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>Proprietar necunoscut</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>Rol necunoscut</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>Domeniu de vizualizare</value>
@@ -243,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Vizualizați transcrierea curentă ca text simplu</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Așteptare transcriere vorbire în text</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Așteptare pentru finalizarea conversiei vorbirii în text</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Se așteaptă transcrierea audio</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Browser-ul dvs. nu suportă redarea audio.</value>

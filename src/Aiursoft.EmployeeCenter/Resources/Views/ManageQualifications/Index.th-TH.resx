@@ -36,11 +36,20 @@
   <data name="Detect Watermark" xml:space="preserve">
     <value>ตรวจหาลายน้ำ</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>ปิดใช้งาน</value>
+  </data>
   <data name="Each upload is an immutable version. Upload a new version and disable the old one. Disabled qualifications can be re-enabled. Legacy company document links are not automatically migrated; remove any old publicly accessible originals before rollout." xml:space="preserve">
     <value>การอัปโหลดแต่ละครั้งจะเป็นเวอร์ชันที่แก้ไขไม่ได้ หากต้องการเปลี่ยนแปลง ให้อัปโหลดเวอร์ชันใหม่และปิดใช้งานเวอร์ชันเดิม คุณสามารถเปิดใช้งานคุณสมบัติที่ปิดใช้งานแล้วได้อีกครั้ง ลิงก์เอกสารบริษัทแบบเดิมจะไม่ถูกย้ายข้อมูลโดยอัตโนมัติ โปรดลบไฟล์ต้นฉบับเก่าที่เข้าถึงได้แบบสาธารณะทั้งหมดก่อนเริ่มใช้งาน</value>
   </data>
+  <data name="Enable" xml:space="preserve">
+    <value>เปิดใช้งาน</value>
+  </data>
   <data name="Enable a qualification to allow employee use. Stop use to block generation, preview and download; existing records are retained." xml:space="preserve">
     <value>เปิดใช้งานคุณสมบัติเพื่อให้พนักงานใช้งานได้ ปิดใช้งานเพื่อระงับการสร้าง การแสดงตัวอย่าง และการดาวน์โหลด โดยยังคงเก็บบันทึกที่มีอยู่ไว้</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>เปิดใช้งาน</value>
   </data>
   <data name="Manage Business Qualifications" xml:space="preserve">
     <value>จัดการคุณสมบัติทางธุรกิจ</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>สถานะ</value>
+  </data>
+  <data name="Stop Use" xml:space="preserve">
+    <value>หยุดใช้งาน</value>
   </data>
   <data name="Version" xml:space="preserve">
     <value>เวอร์ชัน</value>

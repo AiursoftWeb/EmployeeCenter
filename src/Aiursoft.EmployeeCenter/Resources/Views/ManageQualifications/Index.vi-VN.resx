@@ -36,11 +36,20 @@
   <data name="Detect Watermark" xml:space="preserve">
     <value>Phát hiện hình mờ</value>
   </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Đã tắt</value>
+  </data>
   <data name="Each upload is an immutable version. Upload a new version and disable the old one. Disabled qualifications can be re-enabled. Legacy company document links are not automatically migrated; remove any old publicly accessible originals before rollout." xml:space="preserve">
     <value>Mỗi lần tải lên tạo thành một phiên bản không thể thay đổi. Hãy tải lên phiên bản mới và vô hiệu hóa phiên bản cũ. Có thể kích hoạt lại các chứng chỉ đã bị vô hiệu hóa. Các liên kết tài liệu công ty cũ sẽ không được tự động chuyển đổi; hãy xóa mọi bản gốc cũ có thể truy cập công khai trước khi triển khai.</value>
   </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Bật</value>
+  </data>
   <data name="Enable a qualification to allow employee use. Stop use to block generation, preview and download; existing records are retained." xml:space="preserve">
     <value>Bật một chứng nhận để nhân viên có thể sử dụng. Ngừng sử dụng để chặn việc tạo, xem trước và tải xuống; các hồ sơ hiện có vẫn được giữ lại.</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Đã bật</value>
   </data>
   <data name="Manage Business Qualifications" xml:space="preserve">
     <value>Quản lý văn bằng doanh nghiệp</value>
@@ -53,6 +62,9 @@
   </data>
   <data name="Status" xml:space="preserve">
     <value>Trạng thái</value>
+  </data>
+  <data name="Stop Use" xml:space="preserve">
+    <value>Dừng sử dụng</value>
   </data>
   <data name="Version" xml:space="preserve">
     <value>Phiên bản</value>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Keys" xml:space="preserve">
+    <value>API-avaimet</value>
+  </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-avain kumottu.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API-avain päivitetty.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API-avainten sivutus</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Toiminnot</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiivinen</value>
+  </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktiiviset avaimet</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Kaikki</value>
+  </data>
+  <data name="An API key dynamically inherits your live account roles and permissions on every request. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without rotating the secret." xml:space="preserve">
+    <value>API-avain perii dynaamisesti live-tilisi roolit ja oikeudet jokaisessa pyynnössä. Lähetä se käyttäen Authorization: Bearer -otsiketta. Voit muuttaa minkä tahansa avaimen voimassaoloajan (enintään 100 vuotta) ilman, että salaisuutta vaihdetaan.</value>
+  </data>
+  <data name="Automate EmployeeCenter workflows with personal API keys" xml:space="preserve">
+    <value>Automaatisoi EmployeeCenterin työvirrat henkilökohtaisilla API-avaimilla</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Tyhjennä suodattimet</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sarakkeen järjestys</value>
+  </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Luo uusi avain</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Luo ensimmäinen avaimesi</value>
+  </data>
+  <data name="Create a personal API key to authenticate the empl CLI, .NET SDK, or automation agents using your live account permissions." xml:space="preserve">
+    <value>Luo henkilökohtainen API-avain todentamaan empl CLI -työkalun, .NET SDK:n tai automaatioagentit käyttäen live-tililläsi olevia luvituksia.</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Luotu</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Muokkaa</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Vanhentunut</value>
+  </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Vanhentuneet avaimet</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Päätyy pian</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Päättyy ensimmäisenä</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Suodata tilan mukaan</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Viimeksi käytetty</value>
+  </data>
+  <data name="Manage personal credentials for the EmployeeCenter CLI (empl), SDK, and HTTP API." xml:space="preserve">
+    <value>Hallinnoi henkilökohtaisia tunnuksia EmployeeCenter CLI:lle (empl), SDK:lle ja HTTP API:lle.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Eniten kutsuja</value>
+  </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Nimi / Avain</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ei koskaan</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Uusimmat ensin</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Yhtään API-avainta ei vastaa nykyistä suodatintasi.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Edellinen</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Viimeksi käytetty</value>
+  </data>
+  <data name="Revoke" xml:space="preserve">
+    <value>Kumoa</value>
+  </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Hae API-avaimia</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Hae nimeä tai etuliitettä...</value>
+  </data>
+  <data name="Showing {0}-{1} of {2}" xml:space="preserve">
+    <value>Näytetään {0}–{1} / {2}</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Järjestä API-avaimet</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Tila / Vanhentuminen</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Yhteensä kutsuja</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Käyttö</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>API-avaimesi</value>
+  </data>
+
+</root>

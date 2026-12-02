@@ -24,6 +24,9 @@
   <data name="Account" xml:space="preserve">
     <value>Hesap</value>
   </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Hesap Adı</value>
+  </data>
   <data name="Address" xml:space="preserve">
     <value>Adres</value>
   </data>
@@ -45,11 +48,23 @@
   <data name="Bank" xml:space="preserve">
     <value>Banka</value>
   </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Banka Hesabı</value>
+  </data>
+  <data name="Bank Account Name" xml:space="preserve">
+    <value>Hesap Sahibi Adı</value>
+  </data>
+  <data name="Bank Address" xml:space="preserve">
+    <value>Banka Adresi</value>
+  </data>
   <data name="Bank Code" xml:space="preserve">
     <value>Bank Kodu</value>
   </data>
   <data name="Bank Info" xml:space="preserve">
     <value>Bank Bilgisi</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Banka Adı</value>
   </data>
   <data name="Base Currency" xml:space="preserve">
     <value>Temel Para Birimi</value>
@@ -117,6 +132,12 @@
   <data name="Legal Rep Legal Name" xml:space="preserve">
     <value>Yasal Temsilci Resmi İsmi</value>
   </data>
+  <data name="Legal Representative" xml:space="preserve">
+    <value>Yasal Temsilci</value>
+  </data>
+  <data name="Legal Representative Legal Name" xml:space="preserve">
+    <value>Yasal Temsilci Yasal Adı</value>
+  </data>
   <data name="Logo" xml:space="preserve">
     <value>Logo</value>
   </data>
@@ -126,6 +147,9 @@
   <data name="Must be real business expenses. No fake invoices." xml:space="preserve">
     <value>Gerçek iş giderleri olmalıdır. Sahte faturalar olmamalıdır.</value>
   </data>
+  <data name="N/A" xml:space="preserve">
+    <value>Yok</value>
+  </data>
   <data name="No employees signed with this entity." xml:space="preserve">
     <value>Bu varlıkla sözleşme imzalayan çalışan bulunmamaktadır.</value>
   </data>
@@ -134,6 +158,9 @@
   </data>
   <data name="No servers associated." xml:space="preserve">
     <value>Bağlı sunucu yok.</value>
+  </data>
+  <data name="Office Address" xml:space="preserve">
+    <value>Ofis Adresi</value>
   </data>
   <data name="Official Seal" xml:space="preserve">
     <value>Resmi Damga</value>
@@ -149,6 +176,12 @@
   </data>
   <data name="Reg Capital" xml:space="preserve">
     <value>Kayıt Kapitali</value>
+  </data>
+  <data name="Registered Address" xml:space="preserve">
+    <value>Tescil Adresi</value>
+  </data>
+  <data name="Registered Capital" xml:space="preserve">
+    <value>Kayıtlı Sermaye</value>
   </data>
   <data name="Reimbursement Categories" xml:space="preserve">
     <value>Geri Ödeme Kategorileri</value>
@@ -179,6 +212,9 @@
   </data>
   <data name="Tip: When incurring business or welfare expenses, please request an invoice. Prefer electronic invoices. Keep the original PDF." xml:space="preserve">
     <value>İpucu: İş veya sosyal ihtiyaç harcamaları yaparken lütfen fatura isteyin. Elektronik faturaları tercih edin. Orijinal PDF dosyasını saklayın.</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Posta Kodu</value>
   </data>
 
 </root>

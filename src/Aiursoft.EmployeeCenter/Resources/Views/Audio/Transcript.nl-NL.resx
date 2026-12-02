@@ -24,6 +24,9 @@
   <data name="ASR can only be reset after media processing succeeds." xml:space="preserve">
     <value>ASR kan alleen worden gereset nadat de media-verwerking is geslaagd.</value>
   </data>
+  <data name="ASR processing has failed after {0} attempts. You can reset the retry counter and try again." xml:space="preserve">
+    <value>ASR-verwerking is mislukt na {0} pogingen. U kunt de opnieuw-proberen-teller terugzetten en het opnieuw proberen.</value>
+  </data>
   <data name="Access Details" xml:space="preserve">
     <value>Toegangsgegevens</value>
   </data>
@@ -102,6 +105,9 @@
   <data name="Failed" xml:space="preserve">
     <value>Mislukt</value>
   </data>
+  <data name="Generate Meeting Minutes" xml:space="preserve">
+    <value>Genereer vergadernotities</value>
+  </data>
   <data name="Generated" xml:space="preserve">
     <value>Gegenereerd</value>
   </data>
@@ -132,8 +138,17 @@
   <data name="Meeting Transcript" xml:space="preserve">
     <value>Vergadertranscriptie</value>
   </data>
+  <data name="Meeting minutes could not be generated after {0} attempts." xml:space="preserve">
+    <value>Notulen konden niet worden gegenereerd na {0} pogingen.</value>
+  </data>
+  <data name="Meeting minutes may be outdated" xml:space="preserve">
+    <value>Notulen kunnen verouderd zijn</value>
+  </data>
   <data name="Meeting minutes regeneration has been queued." xml:space="preserve">
     <value>De regeneratie van de vergadernotulen is in de wachtrij geplaatst.</value>
+  </data>
+  <data name="Meeting minutes require manual generation" xml:space="preserve">
+    <value>Notulen vereisen handmatige generatie</value>
   </data>
   <data name="Minutes Generation Failed" xml:space="preserve">
     <value>Genen van notulen mislukt</value>
@@ -201,6 +216,9 @@
   <data name="Retry Meeting Minutes" xml:space="preserve">
     <value>Opnieuw proberen: notulen</value>
   </data>
+  <data name="Role: {0}" xml:space="preserve">
+    <value>Rol: {0}</value>
+  </data>
   <data name="Save Scope" xml:space="preserve">
     <value>Bereik opslaan</value>
   </data>
@@ -209,6 +227,9 @@
   </data>
   <data name="Speech-to-text is complete. The meeting summary is now being prepared." xml:space="preserve">
     <value>Spraak-naar-tekst is voltooid. De vergaderingssamenvatting wordt nu voorbereid.</value>
+  </data>
+  <data name="Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready." xml:space="preserve">
+    <value>Speech-to-text verwerkt de opname. Het transcript verschijnt hier automatisch zodra het klaar is.</value>
   </data>
   <data name="Status Info" xml:space="preserve">
     <value>Statusinformatie</value>
@@ -222,8 +243,20 @@
   <data name="The original uploaded file is no longer available. Replace the recording to continue." xml:space="preserve">
     <value>Het oorspronkelijke geüploade bestand is niet langer beschikbaar. Vervang de opname om door te gaan.</value>
   </data>
+  <data name="The original uploaded file is preserved for download and retry." xml:space="preserve">
+    <value>Het oorspronkelijke geüploade bestand wordt bewaard voor download en opnieuw proberen.</value>
+  </data>
   <data name="The recording is being prepared in the background. The existing recording remains available during replacement." xml:space="preserve">
     <value>De opname wordt op de achtergrond voorbereid. De bestaande opname blijft beschikbaar tijdens de vervanging.</value>
+  </data>
+  <data name="The speech-to-text task is queued and will begin shortly." xml:space="preserve">
+    <value>De spraak-naar-teksttaak staat in de wachtrij en begint over enkele ogenblikken.</value>
+  </data>
+  <data name="The transcript was edited after these meeting minutes were generated. Review the changes before regenerating." xml:space="preserve">
+    <value>Het transcript is bewerkt nadat deze notulen zijn gegenereerd. Controleer de wijzigingen voordat u opnieuw genereert.</value>
+  </data>
+  <data name="The transcript was edited. Generate meeting minutes manually when the text is ready." xml:space="preserve">
+    <value>Het transcript is bewerkt. Genereer de vergadernotities handmatig zodra de tekst gereed is.</value>
   </data>
   <data name="Transcribed" xml:space="preserve">
     <value>Getranscribeerd</value>
@@ -231,11 +264,17 @@
   <data name="Transcribed Text" xml:space="preserve">
     <value>Getranscribeerde tekst</value>
   </data>
+  <data name="Transcribing audio" xml:space="preserve">
+    <value>Audio wordt getranscribeerd</value>
+  </data>
   <data name="Transcript API" xml:space="preserve">
     <value>Transcript API</value>
   </data>
   <data name="Unknown Owner" xml:space="preserve">
     <value>Onbekende eigenaar</value>
+  </data>
+  <data name="Unknown Role" xml:space="preserve">
+    <value>Onbekende rol</value>
   </data>
   <data name="View Scope" xml:space="preserve">
     <value>Bereik van weergave</value>
@@ -243,8 +282,14 @@
   <data name="View the current transcript as plain text" xml:space="preserve">
     <value>Bekijk de huidige transcript als platte tekst</value>
   </data>
+  <data name="Waiting for speech-to-text" xml:space="preserve">
+    <value>Wachten op spraak-naar-tekst</value>
+  </data>
   <data name="Waiting for speech-to-text to finish" xml:space="preserve">
     <value>Wachten tot spraak-naar-tekst is voltooid</value>
+  </data>
+  <data name="Waiting to transcribe audio" xml:space="preserve">
+    <value>Wachten op transcriberen van audio</value>
   </data>
   <data name="Your browser does not support audio playback." xml:space="preserve">
     <value>Uw browser ondersteunt geen audioweergave.</value>

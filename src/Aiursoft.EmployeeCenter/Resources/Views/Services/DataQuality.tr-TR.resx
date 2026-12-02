@@ -27,8 +27,14 @@
   <data name="Details" xml:space="preserve">
     <value>Ayrıntılar</value>
   </data>
+  <data name="Error" xml:space="preserve">
+    <value>Hata</value>
+  </data>
   <data name="Findings" xml:space="preserve">
     <value>Bulgular</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Bilgi</value>
   </data>
   <data name="Infrastructure data quality" xml:space="preserve">
     <value>Altyapı veri kalitesi</value>
@@ -39,6 +45,9 @@
   <data name="No data-quality issues found." xml:space="preserve">
     <value>Veri kalitesi sorunu bulunamadı.</value>
   </data>
+  <data name="Read-only migration readiness report generated at &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt;." xml:space="preserve">
+    <value>Salt okunur geçiş hazırlık raporu &lt;span data-utc-time=&apos;{0}&apos;&gt;&lt;/span&gt; tarihinde oluşturuldu.</value>
+  </data>
   <data name="Resource" xml:space="preserve">
     <value>Kaynak</value>
   </data>
@@ -47,6 +56,9 @@
   </data>
   <data name="Severity" xml:space="preserve">
     <value>Önem Derecesi</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Uyarı</value>
   </data>
 
 </root>
