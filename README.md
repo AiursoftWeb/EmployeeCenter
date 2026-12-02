@@ -60,7 +60,7 @@ export EMPL_API_KEY='<personal-api-key>'
 empl whoami --json
 ```
 
-Available command groups include `login`, `logout`, `whoami`, `file`, `company`, `ledger`, `payroll`, `reimbursement`, `user`, `role`, `leave`, `contract`, `report`, `asset`, `intangible`, `server`, `service`, `domain-alias`, `service-audit`, `ssh-key`, and `password`. Run `empl --help` to explore commands, or see [the CLI guide](docs/cli.md) for authentication, credential precedence, and examples.
+Available command groups include `login`, `logout`, `whoami`, `file`, `company`, `ledger`, `payroll`, `reimbursement`, `user`, `role`, `leave`, `contract`, `report`, `asset`, `intangible`, `server`, `service`, `domain-alias`, `service-audit`, `ssh-key`, `password`, `collection`, `customer`, `market`, `blueprint`, `requirement`, `qualification`, `onboarding`, `certificate`, `holiday`, `audio`, `ai`, `setting`, `job`, and `system`. Run `empl --help` to explore commands, or see [the CLI guide](docs/cli.md) for authentication, credential precedence, and examples.
 
 ### SDK
 

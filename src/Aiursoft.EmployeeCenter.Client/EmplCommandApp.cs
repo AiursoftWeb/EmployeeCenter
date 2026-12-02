@@ -28,6 +28,20 @@ public static class EmplCommandApp
             .WithFeature(new DomainAliasHandler(environment))
             .WithFeature(new ServiceAuditHandler(environment))
             .WithFeature(new SshKeyHandler(environment))
-            .WithFeature(new PasswordHandler(environment));
+            .WithFeature(new PasswordHandler(environment))
+            .WithFeature(new CollectionHandler(environment))
+            .WithFeature(new CustomerHandler(environment))
+            .WithFeature(new MarketHandler(environment))
+            .WithFeature(new BlueprintHandler(environment))
+            .WithFeature(new RequirementHandler(environment))
+            .WithFeature(new QualificationHandler(environment))
+            .WithFeature(new OnboardingHandler(environment))
+            .WithFeature(new CertificateHandler(environment))
+            .WithFeature(new HolidayHandler(environment))
+            .WithFeature(new AudioHandler(environment))
+            .WithFeature(new AiHandler(environment))
+            .WithFeature(new SettingHandler(environment))
+            .WithFeature(new JobHandler(environment))
+            .WithFeature(new SystemHandler(environment));
     }
 }

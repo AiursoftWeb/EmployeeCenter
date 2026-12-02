@@ -1,8 +1,10 @@
+using System.Security.Claims;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.EmployeeCenter.Authorization;
 using Aiursoft.EmployeeCenter.SDK.Models;
+using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.Authentication;
 using Aiursoft.EmployeeCenter.Services.FileStorage;
 using Aiursoft.WebTools.Attributes;
@@ -23,7 +25,7 @@ public sealed class FilesApiController(
 {
     private sealed record UploadPurposeSpec(
         string CanonicalName,
-        Func<string> SubfolderFactory,
+        Func<string, string> SubfolderFactory,
         bool IsVault,
         int MaxSizeInMb,
         string? AllowedExtensions,
@@ -34,119 +36,133 @@ public sealed class FilesApiController(
         {
             ["avatar"] = new(
                 "avatar",
-                () => "avatar",
+                _ => "avatar",
                 IsVault: false,
                 MaxSizeInMb: 10,
                 AllowedExtensions: "png bmp jpg",
                 RequiredPolicy: null),
             ["markdown-image"] = new(
                 "markdown-image",
-                () => $"markdown-images/{Guid.NewGuid():N}",
+                _ => $"markdown-images/{Guid.NewGuid():N}",
                 IsVault: false,
                 MaxSizeInMb: 10,
                 AllowedExtensions: "bmp gif jpeg jpg png webp",
                 RequiredPolicy: null),
             ["reimbursement"] = new(
                 "reimbursement",
-                () => "reimbursement",
+                _ => "reimbursement",
                 IsVault: true,
                 MaxSizeInMb: 20,
                 AllowedExtensions: "pdf docx jpg jpeg png zip rar 7z",
                 RequiredPolicy: AppPermissionNames.CanSubmitReimbursement),
             ["ledger-invoice"] = new(
                 "ledger-invoice",
-                () => "ledger-invoices",
+                _ => "ledger-invoices",
                 IsVault: true,
                 MaxSizeInMb: 10,
-                AllowedExtensions: "jpg png pdf",
+                AllowedExtensions: "jpg jpeg png pdf",
                 RequiredPolicy: AppPermissionNames.CanManageLedger),
             ["ledger-mt103"] = new(
                 "ledger-mt103",
-                () => "ledger-mt103",
+                _ => "ledger-mt103",
                 IsVault: true,
                 MaxSizeInMb: 10,
-                AllowedExtensions: "jpg png pdf",
+                AllowedExtensions: "jpg jpeg png pdf",
                 RequiredPolicy: AppPermissionNames.CanManageLedger),
             ["ledger-voucher"] = new(
                 "ledger-voucher",
-                () => "ledger-vouchers",
+                _ => "ledger-vouchers",
                 IsVault: true,
                 MaxSizeInMb: 10,
-                AllowedExtensions: "jpg png pdf",
+                AllowedExtensions: "jpg jpeg png pdf",
                 RequiredPolicy: AppPermissionNames.CanManageLedger),
             ["contract"] = new(
                 "contract",
-                () => "contract",
+                _ => "contract",
                 IsVault: true,
                 MaxSizeInMb: 20,
                 AllowedExtensions: "pdf jpg png docx zip",
                 RequiredPolicy: AppPermissionNames.CanCreateContract),
             ["collection"] = new(
                 "collection",
-                () => "collection-record",
+                _ => "collection-record",
                 IsVault: true,
                 MaxSizeInMb: 20,
                 AllowedExtensions: "pdf docx doc jpg jpeg png zip rar",
                 RequiredPolicy: AppPermissionNames.CanManageCollectionChannels),
             ["asset-invoice"] = new(
                 "asset-invoice",
-                () => "asset-invoices",
+                _ => "asset-invoices",
                 IsVault: true,
                 MaxSizeInMb: 10,
                 AllowedExtensions: "pdf jpg png",
                 RequiredPolicy: AppPermissionNames.CanManageAssets),
             ["intangible-invoice"] = new(
                 "intangible-invoice",
-                () => "intangible-asset-invoices",
+                _ => "intangible-asset-invoices",
                 IsVault: true,
                 MaxSizeInMb: 10,
                 AllowedExtensions: "pdf jpg png",
                 RequiredPolicy: AppPermissionNames.CanManageAssets),
             ["intangible-certificate"] = new(
                 "intangible-certificate",
-                () => "intangible-asset-certificates",
+                _ => "intangible-asset-certificates",
                 IsVault: true,
                 MaxSizeInMb: 10,
                 AllowedExtensions: "pdf jpg png",
                 RequiredPolicy: AppPermissionNames.CanManageAssets),
             ["intangible-trademark"] = new(
                 "intangible-trademark",
-                () => "intangible-assets/trademark-images",
+                _ => "intangible-assets/trademark-images",
                 IsVault: false,
                 MaxSizeInMb: 10,
                 AllowedExtensions: "jpg png",
                 RequiredPolicy: AppPermissionNames.CanManageAssets),
             ["company-file"] = new(
                 "company-file",
-                () => "companyfiles",
+                _ => "companyfiles",
                 IsVault: false,
                 MaxSizeInMb: 10,
                 AllowedExtensions: "jpg png svg",
                 RequiredPolicy: AppPermissionNames.CanManageCompanyEntities),
             ["company-cert"] = new(
                 "company-cert",
-                () => "company-certs",
+                _ => "company-certs",
                 IsVault: true,
                 MaxSizeInMb: 10,
                 AllowedExtensions: "jpg png pdf",
                 RequiredPolicy: AppPermissionNames.CanManageCompanyEntities),
             ["qualification"] = new(
                 "qualification",
-                () => $"qualifications-upload/{Guid.NewGuid():N}",
+                userId => QualificationFileService.UploadSubfolder(userId, detection: false, unique: true),
+                IsVault: true,
+                MaxSizeInMb: 20,
+                AllowedExtensions: "png jpg jpeg",
+                RequiredPolicy: AppPermissionNames.CanManageQualifications),
+            ["qualification-detection"] = new(
+                "qualification-detection",
+                userId => QualificationFileService.UploadSubfolder(userId, detection: true, unique: true),
                 IsVault: true,
                 MaxSizeInMb: 20,
                 AllowedExtensions: "png jpg jpeg",
                 RequiredPolicy: AppPermissionNames.CanManageQualifications),
             ["password-attachment"] = new(
                 "password-attachment",
-                () => "password-attachments",
+                _ => "password-attachments",
                 IsVault: true,
                 MaxSizeInMb: 20,
                 AllowedExtensions: null,
                 RequiredPolicy: AppPermissionNames.CanAddGlobalPassword),
+            ["project-logo"] = new(
+                "project-logo",
+                _ => "project-logo",
+                IsVault: false,
+                MaxSizeInMb: 5,
+                AllowedExtensions: "jpg png svg",
+                RequiredPolicy: AppPermissionNames.CanManageGlobalSettings),
             ["audio"] = new(
                 "audio",
-                () => "audio",
+                _ => "audio",
                 IsVault: true,
                 MaxSizeInMb: 200,
                 AllowedExtensions: "mp3 wav m4a ogg flac aac webm amr mp4 mov mkv avi",
@@ -175,7 +191,8 @@ public sealed class FilesApiController(
             }
         }
 
-        var subfolder = spec.SubfolderFactory();
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+        var subfolder = spec.SubfolderFactory(userId);
         var uploadUrl = storage.GetUploadUrl(
             subfolder,
             isVault: spec.IsVault,
@@ -191,13 +208,13 @@ public sealed class FilesApiController(
         return this.Protocol(new FileUploadGrantResponse
         {
             Code = Code.ResultShown,
-            Message = "File upload grant created.",
+            Message = "Successfully generated file upload grant.",
             Purpose = spec.CanonicalName,
-            UploadUrl = uploadUrl,
             Subfolder = subfolder,
             IsVault = spec.IsVault,
             MaxSizeInMb = spec.MaxSizeInMb,
-            AllowedExtensions = extensions
+            AllowedExtensions = extensions,
+            UploadUrl = uploadUrl
         });
     }
 }

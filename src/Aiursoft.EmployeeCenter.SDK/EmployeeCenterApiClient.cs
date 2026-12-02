@@ -240,9 +240,11 @@ public sealed partial class EmployeeCenterApiClient(
         int? year = null,
         int? month = null,
         int take = 100,
+        int skip = 0,
+        string? search = null,
         CancellationToken cancellationToken = default) =>
         await http.Get<ListLedgerTransactionsResponse>(
-            Endpoint($"/api/v1/ledger/entities/{entityId}/transactions", new { accountId, year, month, take }),
+            Endpoint($"/api/v1/ledger/entities/{entityId}/transactions", new { accountId, year, month, take, skip, search }),
             headers: await AuthorizationHeadersAsync(cancellationToken));
 
     public async Task<LedgerTransactionResponse> GetLedgerTransactionAsync(
