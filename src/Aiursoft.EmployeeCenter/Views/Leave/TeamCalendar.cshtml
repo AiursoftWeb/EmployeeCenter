@@ -161,7 +161,26 @@
                                 </div>
                                     </td>
                                     <td>
-                                        <span class="badge text-bg-light border">@Localizer[member.Relation]</span>
+                                        <span class="badge text-bg-light border">
+                                            @switch (member.Relation)
+                                            {
+                                                case "Me":
+                                                    @Localizer["Me"]
+                                                    break;
+                                                case "Boss":
+                                                    @Localizer["Boss"]
+                                                    break;
+                                                case "Direct Report":
+                                                    @Localizer["Direct Report"]
+                                                    break;
+                                                case "Colleague":
+                                                    @Localizer["Colleague"]
+                                                    break;
+                                                default:
+                                                    @member.Relation
+                                                    break;
+                                            }
+                                        </span>
                                     </td>
                                     <td>
                                         @if (member.Leaves.Count == 0)

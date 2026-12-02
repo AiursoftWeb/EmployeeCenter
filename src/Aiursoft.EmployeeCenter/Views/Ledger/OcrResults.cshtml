@@ -37,7 +37,18 @@ else
                     <div class="card-header">
                         <h5 class="card-title mb-0">
                             <i class="align-middle" data-lucide="file-text"></i>
-                            @Localizer[result.AttachmentType.ToString()]
+                            @switch (result.AttachmentType)
+                            {
+                                case TransactionAttachmentType.Invoice:
+                                    @Localizer["Invoice"]
+                                    break;
+                                case TransactionAttachmentType.MT103:
+                                    @Localizer["MT103"]
+                                    break;
+                                case TransactionAttachmentType.PaymentVoucher:
+                                    @Localizer["Payment Voucher"]
+                                    break;
+                            }
                         </h5>
                     </div>
                     <div class="card-body">

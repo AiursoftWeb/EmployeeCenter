@@ -59,7 +59,23 @@
                     _ => "bg-info"
                 };
             }
-            <span class="badge @badgeClass ms-2">@Localizer[Model.Requirement.Status.ToString()]</span>
+            <span class="badge @badgeClass ms-2">
+                @switch (Model.Requirement.Status)
+                {
+                    case RequirementStatus.PendingApproval:
+                        @Localizer["Pending Approval"]
+                        break;
+                    case RequirementStatus.RequestChanges:
+                        @Localizer["Request Changes"]
+                        break;
+                    case RequirementStatus.Approved:
+                        @Localizer["Approved"]
+                        break;
+                    case RequirementStatus.Rejected:
+                        @Localizer["Rejected"]
+                        break;
+                }
+            </span>
         </div>
     </div>
     <div class="card-body">

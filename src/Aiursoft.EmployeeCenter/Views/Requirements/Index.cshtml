@@ -80,7 +80,23 @@
                                     _ => "bg-info"
                                 };
                             }
-                            <span class="badge @badgeClass">@Localizer[req.Status.ToString()]</span>
+                            <span class="badge @badgeClass">
+                                @switch (req.Status)
+                                {
+                                    case RequirementStatus.PendingApproval:
+                                        @Localizer["Pending Approval"]
+                                        break;
+                                    case RequirementStatus.RequestChanges:
+                                        @Localizer["Request Changes"]
+                                        break;
+                                    case RequirementStatus.Approved:
+                                        @Localizer["Approved"]
+                                        break;
+                                    case RequirementStatus.Rejected:
+                                        @Localizer["Rejected"]
+                                        break;
+                                }
+                            </span>
                         </td>
                         <td>
                             <label class="text-muted" data-utc-time="@req.CreationTime.ToHtmlDateTime()"></label>

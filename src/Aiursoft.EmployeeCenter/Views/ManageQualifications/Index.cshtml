@@ -37,10 +37,10 @@
             {
                 <tr>
                     <td>@item.CompanyEntity.CompanyName</td><td>@item.Name</td><td>@item.Version</td>
-                    <td>@Localizer[item.IsActive ? "Enabled" : "Disabled"]</td>
+                    <td>@(item.IsActive ? Localizer["Enabled"] : Localizer["Disabled"])</td>
                     <td>
                         <form asp-action="@(item.IsActive ? "Retire" : "Enable")" asp-route-id="@item.Id" method="post" class="d-inline">
-                            <button type="submit" class="btn @(item.IsActive ? "btn-warning" : "btn-success") btn-sm">@Localizer[item.IsActive ? "Stop Use" : "Enable"]</button>
+                            <button type="submit" class="btn @(item.IsActive ? "btn-warning" : "btn-success") btn-sm">@(item.IsActive ? Localizer["Stop Use"] : Localizer["Enable"])</button>
                         </form>
                     </td>
                 </tr>

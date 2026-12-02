@@ -159,8 +159,8 @@ public class ManageQualificationsController(
             model.Record = trace.HasValue ? await db.QualificationDownloads.AsNoTracking()
                 .FirstOrDefaultAsync(d => d.Id == trace.Value) : null;
             model.Message = model.Record is not null
-                ? "A tracking ID matches an issuance record. This result alone is not proof of misuse by the applicant."
-                : "No verifiable issuance record was found. An unmarked image, image transformations or damage may prevent detection; no match does not establish its origin.";
+                ? localizer["A tracking ID matches an issuance record. This result alone is not proof of misuse by the applicant."]
+                : localizer["No verifiable issuance record was found. An unmarked image, image transformations or damage may prevent detection; no match does not establish its origin."];
             ModelState.Remove(nameof(model.ImagePath));
             model.ImagePath = null;
         }
