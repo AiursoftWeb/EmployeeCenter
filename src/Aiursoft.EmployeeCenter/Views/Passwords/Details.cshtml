@@ -1,3 +1,4 @@
+@using System.Globalization
 @using Aiursoft.EmployeeCenter.Authorization
 @using Aiursoft.EmployeeCenter.Services.FileStorage
 @using Microsoft.AspNetCore.Authorization
@@ -66,6 +67,32 @@
                         <button class="btn btn-outline-secondary copy-btn" type="button" data-target="secret-input">
                             <i class="align-middle" data-lucide="copy"></i>
                         </button>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted">@Localizer["Expiration Date"]</label>
+                    <div>
+                        @if (Model.Password.ExpirationDate.HasValue)
+                        {
+                            var daysRemaining = (Model.Password.ExpirationDate.Value.Date - DateTime.UtcNow.Date).Days;
+                            <span>@Model.Password.ExpirationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</span>
+                            @if (daysRemaining <= 1)
+                            {
+                                <span class="badge bg-danger ms-1">@(daysRemaining < 0 ? Localizer["Expired"] : Localizer["Expiring Soon"])</span>
+                            }
+                            else if (daysRemaining <= 7)
+                            {
+                                <span class="badge bg-warning text-dark ms-1">@Localizer["Expiring Soon"]</span>
+                            }
+                            else if (daysRemaining <= 30)
+                            {
+                                <span class="badge bg-info ms-1">@Localizer["Expiring Soon"]</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">@Localizer["Never expires"]</span>
+                        }
                     </div>
                 </div>
                 <div class="mb-3">

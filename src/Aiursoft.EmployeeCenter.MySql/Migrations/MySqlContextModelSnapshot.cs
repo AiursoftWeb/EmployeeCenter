@@ -1743,6 +1743,9 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)");
 
+                    b.Property<DateTime?>("ExpirationDate")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<string>("FilePath")
                         .HasMaxLength(500)
                         .HasColumnType("varchar(500)");

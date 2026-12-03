@@ -167,6 +167,7 @@ public sealed class PasswordsApiController(
             Secret = passwordSecretService.ProtectPlaintext(request.Secret),
             Note = passwordSecretService.ProtectNote(request.Note),
             FilePath = filePath,
+            ExpirationDate = request.ExpirationDate,
             CreatorId = user.Id,
             CreationTime = DateTime.UtcNow
         };
@@ -225,6 +226,7 @@ public sealed class PasswordsApiController(
         password.Secret = passwordSecretService.ProtectPlaintext(request.Secret);
         password.Note = passwordSecretService.ProtectNote(request.Note);
         password.FilePath = newFilePath;
+        password.ExpirationDate = request.ExpirationDate;
 
         await context.SaveChangesAsync();
 
@@ -555,6 +557,7 @@ public sealed class PasswordsApiController(
         CreatorId = password.CreatorId,
         CreatorDisplayName = password.Creator?.DisplayName,
         Permission = permission.ToString(),
+        ExpirationDate = password.ExpirationDate,
         CreationTime = password.CreationTime
     };
 
@@ -573,6 +576,7 @@ public sealed class PasswordsApiController(
         CreatorDisplayName = password.Creator?.DisplayName,
         Permission = permission.ToString(),
         CanManageShares = canManageShares,
+        ExpirationDate = password.ExpirationDate,
         CreationTime = password.CreationTime
     };
 

@@ -12,6 +12,7 @@ public sealed class PasswordSummaryDto
     public string CreatorId { get; set; } = string.Empty;
     public string? CreatorDisplayName { get; set; }
     public string Permission { get; set; } = string.Empty;
+    public DateTime? ExpirationDate { get; set; }
     public DateTime CreationTime { get; set; }
 }
 
@@ -40,6 +41,7 @@ public sealed class PasswordDetailDto
     public string? CreatorDisplayName { get; set; }
     public string Permission { get; set; } = string.Empty;
     public bool CanManageShares { get; set; }
+    public DateTime? ExpirationDate { get; set; }
     public DateTime CreationTime { get; set; }
 }
 
@@ -85,6 +87,8 @@ public sealed class CreatePasswordRequest
 
     [MaxLength(500)]
     public string? FilePath { get; set; }
+
+    public DateTime? ExpirationDate { get; set; }
 }
 
 public sealed class UpdatePasswordRequest
@@ -105,6 +109,8 @@ public sealed class UpdatePasswordRequest
 
     [MaxLength(500)]
     public string? FilePath { get; set; }
+
+    public DateTime? ExpirationDate { get; set; }
 }
 
 public sealed class AddPasswordShareRequest

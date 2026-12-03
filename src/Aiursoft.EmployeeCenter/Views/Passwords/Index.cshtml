@@ -1,3 +1,4 @@
+@using System.Globalization
 @using Aiursoft.EmployeeCenter.Authorization
 @using Microsoft.AspNetCore.Authorization
 @model Aiursoft.EmployeeCenter.Models.PasswordsViewModels.IndexViewModel
@@ -59,6 +60,7 @@
                         <tr>
                             <th>@Localizer["Title"]</th>
                             <th>@Localizer["Account"]</th>
+                            <th>@Localizer["Expiration Date"]</th>
                             <th class="text-end">@Localizer["Actions"]</th>
                         </tr>
                         </thead>
@@ -68,6 +70,29 @@
                             <tr>
                                 <td><strong>@item.Title</strong></td>
                                 <td>@item.Account</td>
+                                <td>
+                                    @if (item.ExpirationDate.HasValue)
+                                    {
+                                        var daysRemaining = (item.ExpirationDate.Value.Date - DateTime.UtcNow.Date).Days;
+                                        <span>@item.ExpirationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</span>
+                                        @if (daysRemaining <= 1)
+                                        {
+                                            <span class="badge bg-danger ms-1">@(daysRemaining < 0 ? Localizer["Expired"] : Localizer["Expiring Soon"])</span>
+                                        }
+                                        else if (daysRemaining <= 7)
+                                        {
+                                            <span class="badge bg-warning text-dark ms-1">@Localizer["Expiring Soon"]</span>
+                                        }
+                                        else if (daysRemaining <= 30)
+                                        {
+                                            <span class="badge bg-info ms-1">@Localizer["Expiring Soon"]</span>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">@Localizer["N/A"]</span>
+                                    }
+                                </td>
                                 <td class="text-end">
                                     <div class="btn-group">
                                         <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" title="@Localizer["Details"]">
@@ -123,6 +148,7 @@
                             <th>@Localizer["Title"]</th>
                             <th>@Localizer["Owner"]</th>
                             <th>@Localizer["Permission"]</th>
+                            <th>@Localizer["Expiration Date"]</th>
                             <th class="text-end">@Localizer["Actions"]</th>
                         </tr>
                         </thead>
@@ -143,6 +169,29 @@
                                     else
                                     {
                                         <span class="badge bg-secondary">@Localizer["Read Only"]</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (share.Password.ExpirationDate.HasValue)
+                                    {
+                                        var daysRemaining = (share.Password.ExpirationDate.Value.Date - DateTime.UtcNow.Date).Days;
+                                        <span>@share.Password.ExpirationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</span>
+                                        @if (daysRemaining <= 1)
+                                        {
+                                            <span class="badge bg-danger ms-1">@(daysRemaining < 0 ? Localizer["Expired"] : Localizer["Expiring Soon"])</span>
+                                        }
+                                        else if (daysRemaining <= 7)
+                                        {
+                                            <span class="badge bg-warning text-dark ms-1">@Localizer["Expiring Soon"]</span>
+                                        }
+                                        else if (daysRemaining <= 30)
+                                        {
+                                            <span class="badge bg-info ms-1">@Localizer["Expiring Soon"]</span>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">@Localizer["N/A"]</span>
                                     }
                                 </td>
                                 <td class="text-end">

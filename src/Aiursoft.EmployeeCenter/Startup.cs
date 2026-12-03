@@ -137,6 +137,7 @@ public class Startup : IWebStartup
         services.AddScoped<Services.DnsAudit.IAuditIncidentClient, Services.DnsAudit.AuditIncidentClient>();
         services.AddScoped<Services.DnsAudit.AuditIncidentSyncService>();
         services.AddScoped<Services.BackgroundJobs.ExportJobIncidentService>();
+        services.AddScoped<Services.BackgroundJobs.AssetExpirationAlertSyncService>();
 
         // Background job queue
         services.AddTaskQueueEngine();
@@ -177,6 +178,13 @@ public class Startup : IWebStartup
             registration: dnsAuditJob,
             period: TimeSpan.FromMinutes(1),
             startDelay: EntryExtends.IsInUnitTests() ? TimeSpan.FromDays(1) : TimeSpan.Zero,
+            skipIfStacked: true);
+
+        var assetExpirationCheckJob = services.RegisterBackgroundJob<Services.BackgroundJobs.AssetExpirationCheckJob>();
+        services.RegisterScheduledTask(
+            registration: assetExpirationCheckJob,
+            period: TimeSpan.FromHours(6),
+            startDelay: EntryExtends.IsInUnitTests() ? TimeSpan.FromDays(1) : TimeSpan.FromMinutes(2),
             skipIfStacked: true);
 
         services.AddHttpClient();

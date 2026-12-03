@@ -36,6 +36,8 @@ public class Password
     [MaxLength(500)]
     public string? FilePath { get; set; }
 
+    public DateTime? ExpirationDate { get; set; }
+
     [MaxLength(255)]
     public required string CreatorId { get; set; }
 

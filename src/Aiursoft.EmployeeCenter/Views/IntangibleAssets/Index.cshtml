@@ -78,7 +78,32 @@
                             @Localizer["N/A"]
                         }
                     </td>
-                    <td>@(item.ExpirationDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? Localizer["N/A"].Value)</td>
+                    <td>
+                        @if (item.ExpirationDate.HasValue)
+                        {
+                            <span>@item.ExpirationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</span>
+                            @if (item.Status is IntangibleAssetStatus.Active or IntangibleAssetStatus.Running)
+                            {
+                                var daysRemaining = (item.ExpirationDate.Value.Date - DateTime.UtcNow.Date).Days;
+                                @if (daysRemaining <= 1)
+                                {
+                                    <span class="badge bg-danger ms-1">@(daysRemaining < 0 ? Localizer["Expired"] : Localizer["Expiring Soon"])</span>
+                                }
+                                else if (daysRemaining <= 7)
+                                {
+                                    <span class="badge bg-warning text-dark ms-1">@Localizer["Expiring Soon"]</span>
+                                }
+                                else if (daysRemaining <= 30)
+                                {
+                                    <span class="badge bg-info ms-1">@Localizer["Expiring Soon"]</span>
+                                }
+                            }
+                        }
+                        else
+                        {
+                            @Localizer["N/A"]
+                        }
+                    </td>
                     <td class="text-end">
                         <div class="btn-group">
                             <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" title="@Localizer["Details"]">

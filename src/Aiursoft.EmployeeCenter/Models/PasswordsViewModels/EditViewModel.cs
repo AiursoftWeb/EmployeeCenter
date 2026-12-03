@@ -36,4 +36,7 @@ public class EditViewModel : UiStackLayoutViewModel
     [RegularExpression(@"^password-attachments/.*", ErrorMessage = "Please upload a valid file.")]
     [Display(Name = "Attachment")]
     public string? FilePath { get; set; }
+
+    [Display(Name = "Expiration Date")]
+    public DateTime? ExpirationDate { get; set; }
 }

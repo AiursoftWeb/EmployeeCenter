@@ -1680,6 +1680,9 @@ namespace Aiursoft.EmployeeCenter.Sqlite.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("ExpirationDate")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("FilePath")
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");

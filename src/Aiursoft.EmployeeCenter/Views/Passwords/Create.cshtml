@@ -28,6 +28,11 @@
                         <span asp-validation-for="Secret" class="text-danger"></span>
                     </div>
                     <div class="mb-3">
+                        <label asp-for="ExpirationDate" class="form-label">@Localizer["Expiration Date"]</label>
+                        <input asp-for="ExpirationDate" type="date" class="form-control" />
+                        <span asp-validation-for="ExpirationDate" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
                         <label asp-for="Note" class="form-label">@Localizer["Note"]</label>
                         <textarea asp-for="Note" class="form-control" rows="3"></textarea>
                         <span asp-validation-for="Note" class="text-danger"></span>

@@ -73,7 +73,8 @@ public sealed class PasswordHandler(EmplCliEnvironment env) : NavigationCommandH
         private readonly Option<string?> _note = new("--note") { Description = "Optional note." };
         private readonly Option<string?> _file = new("--file") { Description = "Local attachment file to upload to password-attachments vault." };
         private readonly Option<string?> _filePath = new("--file-path") { Description = "Already uploaded vault attachment path." };
-        protected override IEnumerable<Option> CommandOptions() => [_title, _account, _secret, _note, _file, _filePath];
+        private readonly Option<string?> _expirationDate = new("--expiration-date") { Description = "Optional expiration date (ISO 8601)." };
+        protected override IEnumerable<Option> CommandOptions() => [_title, _account, _secret, _note, _file, _filePath, _expirationDate];
 
         protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context)
         {
@@ -86,7 +87,8 @@ public sealed class PasswordHandler(EmplCliEnvironment env) : NavigationCommandH
                 Account = context.GetValue(_account),
                 Secret = context.GetValue(_secret)!,
                 Note = context.GetValue(_note),
-                FilePath = attachmentPath
+                FilePath = attachmentPath,
+                ExpirationDate = CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_expirationDate), "--expiration-date")
             });
         }
 
@@ -107,7 +109,9 @@ public sealed class PasswordHandler(EmplCliEnvironment env) : NavigationCommandH
         private readonly Option<string?> _file = new("--file") { Description = "Local attachment file to upload." };
         private readonly Option<string?> _filePath = new("--file-path") { Description = "Remote vault attachment path." };
         private readonly Option<bool> _clearFile = new("--clear-file") { Description = "Remove attachment." };
-        protected override IEnumerable<Option> CommandOptions() => [_id, _title, _account, _secret, _note, _file, _filePath, _clearFile];
+        private readonly Option<string?> _expirationDate = new("--expiration-date") { Description = "Optional expiration date (ISO 8601)." };
+        private readonly Option<bool> _clearExpirationDate = new("--clear-expiration-date") { Description = "Remove expiration date." };
+        protected override IEnumerable<Option> CommandOptions() => [_id, _title, _account, _secret, _note, _file, _filePath, _clearFile, _expirationDate, _clearExpirationDate];
 
         protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context)
         {
@@ -121,13 +125,20 @@ public sealed class PasswordHandler(EmplCliEnvironment env) : NavigationCommandH
                 existing.FilePath,
                 context.GetValue(_clearFile));
 
+            var expirationDate = context.GetValue(_clearExpirationDate)
+                ? (DateTime?)null
+                : context.GetValue(_expirationDate) != null
+                    ? CliParsingHelper.ParseUtcDateTime(context.GetValue(_expirationDate)!, "--expiration-date")
+                    : existing.ExpirationDate;
+
             return await client.UpdatePasswordAsync(id, new UpdatePasswordRequest
             {
                 Title = context.GetValue(_title) ?? existing.Title,
                 Account = context.GetValue(_account) ?? existing.Account,
                 Secret = context.GetValue(_secret) ?? existing.Secret,
                 Note = context.GetValue(_note) ?? existing.Note,
-                FilePath = attachmentPath
+                FilePath = attachmentPath,
+                ExpirationDate = expirationDate
             });
         }
 
@@ -246,7 +257,7 @@ public sealed class PasswordHandler(EmplCliEnvironment env) : NavigationCommandH
 
         foreach (var p in items)
         {
-            output.WriteLine($"  {p.Id}  [{p.Permission}] {p.Title} | Account: {p.Account ?? "-"} | Creator: {p.CreatorDisplayName ?? "-"}");
+            output.WriteLine($"  {p.Id}  [{p.Permission}] {p.Title} | Account: {p.Account ?? "-"} | Creator: {p.CreatorDisplayName ?? "-"} | Exp: {(p.ExpirationDate.HasValue ? CliParsingHelper.FmtDate(p.ExpirationDate.Value) : "-")}");
         }
     }
 
@@ -255,6 +266,7 @@ public sealed class PasswordHandler(EmplCliEnvironment env) : NavigationCommandH
         output.WriteLine($"Password: {p.Title} ({p.Id})");
         output.WriteLine($"Account: {p.Account ?? "-"}");
         output.WriteLine($"Secret: {p.Secret}");
+        if (p.ExpirationDate.HasValue) output.WriteLine($"Expiration: {CliParsingHelper.FmtDate(p.ExpirationDate.Value)}");
         if (!string.IsNullOrWhiteSpace(p.Note)) output.WriteLine($"Note: {p.Note}");
         if (!string.IsNullOrWhiteSpace(p.DownloadUrl)) output.WriteLine($"Attachment URL: {p.DownloadUrl}");
         output.WriteLine($"Permission: {p.Permission} | CanManageShares: {p.CanManageShares} | Creator: {p.CreatorDisplayName ?? p.CreatorId}");

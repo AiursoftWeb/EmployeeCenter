@@ -100,6 +100,7 @@ public class PasswordsController(
                 Secret = passwordSecretService.ProtectPlaintext(model.Secret!),
                 Note = passwordSecretService.ProtectNote(model.Note),
                 FilePath = model.FilePath,
+                ExpirationDate = model.ExpirationDate,
                 CreatorId = user!.Id
             };
             context.Passwords.Add(password);
@@ -149,7 +150,8 @@ public class PasswordsController(
             Account = password.Account,
             Secret = passwordSecretService.UnprotectStoredValue(password.Secret),
             Note = passwordSecretService.UnprotectStoredNote(password.Note),
-            FilePath = password.FilePath
+            FilePath = password.FilePath,
+            ExpirationDate = password.ExpirationDate
         });
     }
 
@@ -207,6 +209,7 @@ public class PasswordsController(
             password.Secret = passwordSecretService.ProtectPlaintext(model.Secret!);
             password.Note = passwordSecretService.ProtectNote(model.Note);
             password.FilePath = model.FilePath;
+            password.ExpirationDate = model.ExpirationDate;
 
             await context.SaveChangesAsync();
             return RedirectToAction(nameof(Details), new { id = password.Id });
