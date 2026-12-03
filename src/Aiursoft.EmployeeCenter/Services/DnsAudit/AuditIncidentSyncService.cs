@@ -63,6 +63,7 @@ public sealed class AuditIncidentSyncService(
                         Level = level,
                         OccurredAtUtc = new DateTimeOffset(DateTime.SpecifyKind(report.GeneratedAt, DateTimeKind.Utc)),
                         InvestigateUrl = $"{settings.PublicBaseUrl.TrimEnd('/')}/ServiceAudit",
+                        ReferenceUrl = "https://worknote.aiursoft.com/AlertRunbooks/EmployeeCenterServiceAudit.html",
                         Context = new JObject
                         {
                             ["source"] = Source, ["checkType"] = identity.Type.ToString(),
