@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using System.Security.Cryptography;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
@@ -9,6 +10,7 @@ using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.Authentication;
 using Aiursoft.EmployeeCenter.Services.FileStorage;
 using Aiursoft.WebTools.Attributes;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -26,7 +28,8 @@ public sealed class LedgerApiController(
     StorageService storageService,
     LedgerBalanceService balanceService,
     LedgerExchangeRateService exchangeRateService,
-    LedgerStatisticsService statisticsService) : ControllerBase
+    LedgerStatisticsService statisticsService,
+    ILogger<LedgerApiController> logger) : ControllerBase
 {
     [HttpGet("entities")]
     public async Task<IActionResult> ListEntities()
@@ -114,6 +117,20 @@ public sealed class LedgerApiController(
         dbContext.FinanceAccounts.Add(account);
         await dbContext.SaveChangesAsync();
 
+        var audit = await GetOperatorAuditContextAsync();
+        logger.LogInformation(
+            "Ledger API audit: {Action} account #{AccountId} ('{AccountName}', {AccountType}, {Currency}) for entity #{EntityId} by user '{UserName}' ({UserId}, ApiKeyId: {ApiKeyId}) at {TimestampUtc:O}",
+            "CreateAccount",
+            account.Id,
+            account.AccountName,
+            account.AccountType,
+            account.Currency,
+            account.CompanyEntityId,
+            audit.UserName,
+            audit.UserId,
+            audit.ApiKeyId,
+            audit.TimestampUtc);
+
         return this.Protocol(new LedgerAccountResponse
         {
             Code = Code.JobDone,
@@ -147,6 +164,21 @@ public sealed class LedgerApiController(
         account.ShowInDashboard = request.ShowInDashboard;
         account.IsArchived = request.IsArchived;
         await dbContext.SaveChangesAsync();
+
+        var audit = await GetOperatorAuditContextAsync();
+        logger.LogInformation(
+            "Ledger API audit: {Action} account #{AccountId} ('{AccountName}', {AccountType}, {Currency}, Archived: {IsArchived}) for entity #{EntityId} by user '{UserName}' ({UserId}, ApiKeyId: {ApiKeyId}) at {TimestampUtc:O}",
+            "UpdateAccount",
+            account.Id,
+            account.AccountName,
+            account.AccountType,
+            account.Currency,
+            account.IsArchived,
+            account.CompanyEntityId,
+            audit.UserName,
+            audit.UserId,
+            audit.ApiKeyId,
+            audit.TimestampUtc);
 
         var balances = await balanceService.GetAllAccountBalancesAsync(account.CompanyEntityId);
         var balance = balances.FirstOrDefault(b => b.Account.Id == account.Id)?.Balance ?? 0;
@@ -369,6 +401,22 @@ public sealed class LedgerApiController(
         dbContext.Transactions.Add(transaction);
         await dbContext.SaveChangesAsync();
 
+        var audit = await GetOperatorAuditContextAsync();
+        logger.LogInformation(
+            "Ledger API audit: {Action} transaction #{TransactionId} for entity #{EntityId} (from account #{SourceAccountId} to #{DestinationAccountId}, amount {Amount}, rate {ExchangeRate}, txTime {TransactionTime:O}) by user '{UserName}' ({UserId}, ApiKeyId: {ApiKeyId}) at {TimestampUtc:O}",
+            "CreateTransaction",
+            transaction.Id,
+            entityId,
+            transaction.SourceAccountId,
+            transaction.DestinationAccountId,
+            transaction.Amount,
+            transaction.ExchangeRate,
+            transaction.TransactionTime,
+            audit.UserName,
+            audit.UserId,
+            audit.ApiKeyId,
+            audit.TimestampUtc);
+
         transaction.SourceAccount = sourceAccount;
         transaction.DestinationAccount = destinationAccount;
 
@@ -454,6 +502,22 @@ public sealed class LedgerApiController(
 
         await dbContext.SaveChangesAsync();
 
+        var audit = await GetOperatorAuditContextAsync();
+        logger.LogInformation(
+            "Ledger API audit: {Action} transaction #{TransactionId} for entity #{EntityId} (from account #{SourceAccountId} to #{DestinationAccountId}, amount {Amount}, rate {ExchangeRate}, txTime {TransactionTime:O}) by user '{UserName}' ({UserId}, ApiKeyId: {ApiKeyId}) at {TimestampUtc:O}",
+            "UpdateTransaction",
+            transaction.Id,
+            sourceAccount.CompanyEntityId,
+            transaction.SourceAccountId,
+            transaction.DestinationAccountId,
+            transaction.Amount,
+            transaction.ExchangeRate,
+            transaction.TransactionTime,
+            audit.UserName,
+            audit.UserId,
+            audit.ApiKeyId,
+            audit.TimestampUtc);
+
         transaction.SourceAccount = sourceAccount;
         transaction.DestinationAccount = destinationAccount;
 
@@ -468,7 +532,10 @@ public sealed class LedgerApiController(
     [HttpDelete("transactions/{transactionId:int}")]
     public async Task<IActionResult> DeleteTransaction(int transactionId)
     {
-        var transaction = await dbContext.Transactions.FindAsync(transactionId);
+        var transaction = await dbContext.Transactions
+            .Include(t => t.SourceAccount)
+            .Include(t => t.DestinationAccount)
+            .FirstOrDefaultAsync(t => t.Id == transactionId);
         if (transaction == null)
         {
             return this.Protocol(new AiurResponse
@@ -478,8 +545,31 @@ public sealed class LedgerApiController(
             });
         }
 
+        var entityId = transaction.SourceAccount?.CompanyEntityId ?? transaction.DestinationAccount?.CompanyEntityId ?? 0;
+        var sourceAccountId = transaction.SourceAccountId;
+        var destinationAccountId = transaction.DestinationAccountId;
+        var amount = transaction.Amount;
+        var exchangeRate = transaction.ExchangeRate;
+        var transactionTime = transaction.TransactionTime;
+
         dbContext.Transactions.Remove(transaction);
         await dbContext.SaveChangesAsync();
+
+        var audit = await GetOperatorAuditContextAsync();
+        logger.LogInformation(
+            "Ledger API audit: {Action} transaction #{TransactionId} for entity #{EntityId} (from account #{SourceAccountId} to #{DestinationAccountId}, amount {Amount}, rate {ExchangeRate}, txTime {TransactionTime:O}) by user '{UserName}' ({UserId}, ApiKeyId: {ApiKeyId}) at {TimestampUtc:O}",
+            "DeleteTransaction",
+            transactionId,
+            entityId,
+            sourceAccountId,
+            destinationAccountId,
+            amount,
+            exchangeRate,
+            transactionTime,
+            audit.UserName,
+            audit.UserId,
+            audit.ApiKeyId,
+            audit.TimestampUtc);
 
         return this.Protocol(new AiurResponse
         {
@@ -838,6 +928,25 @@ public sealed class LedgerApiController(
         {
             return (null, null);
         }
+    }
+
+    private async Task<(string UserId, string UserName, int? ApiKeyId, DateTime TimestampUtc)> GetOperatorAuditContextAsync()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "unknown";
+        var userName = User.Identity?.Name ?? "unknown";
+        int? apiKeyId = null;
+
+        if (HttpContext.RequestServices.GetService<IAuthenticationService>() != null)
+        {
+            var authResult = await HttpContext.AuthenticateAsync(ApiKeyAuthenticationHandler.SchemeName);
+            if (authResult.Properties?.Items.TryGetValue(ApiKeyAuthenticationHandler.PersonalKeyIdProperty, out var rawKeyId) == true &&
+                int.TryParse(rawKeyId, out var parsedKeyId))
+            {
+                apiKeyId = parsedKeyId;
+            }
+        }
+
+        return (userId, userName, apiKeyId, DateTime.UtcNow);
     }
 
     private static string? TrimOrNull(string? value) =>
