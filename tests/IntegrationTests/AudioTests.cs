@@ -3,6 +3,7 @@ using Aiursoft.EmployeeCenter.Authorization;
 using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.BackgroundJobs;
 using Aiursoft.EmployeeCenter.Services.FileStorage;
+using System.Collections.Concurrent;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -506,6 +507,15 @@ public class AudioTests : TestBase
         File.Delete(oldPhysicalPath);
     }
 
+    private sealed class CaptureLogger<T> : ILogger<T>
+    {
+        public ConcurrentQueue<LogLevel> Levels { get; } = new();
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+            => Levels.Enqueue(logLevel);
+    }
+
     [TestMethod]
     public async Task AudioAsrJobReportsFailedAudioProcessing()
     {
@@ -522,18 +532,20 @@ public class AudioTests : TestBase
         var mediaProcessor = new AsrMediaProcessor(
             options,
             NullLogger<AsrMediaProcessor>.Instance);
+        var asrLogger = new CaptureLogger<AsrService>();
+        var jobLogger = new CaptureLogger<AudioAsrJob>();
         var asrService = new AsrService(
             new HttpClient(),
             options,
             db,
             storage,
             mediaProcessor,
-            NullLogger<AsrService>.Instance);
+            asrLogger);
         var job = new AudioAsrJob(
             db,
             asrService,
             options,
-            NullLogger<AudioAsrJob>.Instance);
+            jobLogger);
         db.Audios.Add(new Audio
         {
             Name = "Missing ASR Media",
@@ -544,6 +556,9 @@ public class AudioTests : TestBase
         var exception = await Assert.ThrowsExactlyAsync<InvalidOperationException>(job.ExecuteAsync);
 
         StringAssert.Contains(exception.Message, "ASR processing failed for audio IDs");
+        Assert.IsTrue(jobLogger.Levels.Contains(LogLevel.Warning));
+        Assert.IsFalse(asrLogger.Levels.Any(level => level >= LogLevel.Error));
+        Assert.IsFalse(jobLogger.Levels.Any(level => level >= LogLevel.Error));
     }
 
     [TestMethod]

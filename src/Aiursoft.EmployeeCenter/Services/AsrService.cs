@@ -60,7 +60,7 @@ public class AsrService(
         }
         if (!File.Exists(filePath))
         {
-            logger.LogError("File not found at {FilePath}", filePath);
+            logger.LogWarning("File not found at {FilePath}", filePath);
             return null;
         }
 
@@ -154,7 +154,7 @@ public class AsrService(
             .ToListAsync();
         if (completedSegments.Count != windows.Count)
         {
-            logger.LogError(
+            logger.LogWarning(
                 "ASR segment count mismatch for audio {AudioId}. Expected {ExpectedCount}, found {ActualCount}.",
                 audio.Id,
                 windows.Count,
@@ -316,7 +316,7 @@ public class AsrService(
             var transcriptSegments = SelectTranscriptSegments(response.Segments, window, allowTextFallback, response.Text);
             if (transcriptSegments == null)
             {
-                logger.LogError(
+                logger.LogWarning(
                     "ASR response for audio {AudioId} segment {SegmentIndex} did not contain timestamps.",
                     audio.Id,
                     window.Index);
@@ -343,7 +343,7 @@ public class AsrService(
         }
         catch (Exception ex)
         {
-            logger.LogError(
+            logger.LogWarning(
                 ex,
                 "ASR request failed for audio {AudioId} segment {SegmentIndex}.",
                 audio.Id,
@@ -446,14 +446,14 @@ public class AsrService(
         var content = await response.Content.ReadAsStringAsync(cancellationToken);
         if (!response.IsSuccessStatusCode)
         {
-            logger.LogError("ASR API request failed with status {StatusCode}: {Content}", response.StatusCode, content);
+            logger.LogWarning("ASR API request failed with status {StatusCode}: {Content}", response.StatusCode, content);
             return null;
         }
 
         var asrResponse = JsonConvert.DeserializeObject<AsrResponse>(content);
         if (!string.IsNullOrEmpty(asrResponse?.Error))
         {
-            logger.LogError("ASR API returned error: {Error}", asrResponse.Error);
+            logger.LogWarning("ASR API returned error: {Error}", asrResponse.Error);
             return null;
         }
         return asrResponse ?? new AsrResponse();
@@ -605,11 +605,7 @@ public class AsrService(
             }
             logger.LogError(ex, "ASR media for audio {AudioId} cannot fit within the upload limit.", audioId);
         }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "An error occurred while processing ASR for audio {AudioId}", audioId);
-            throw;
-        }
+
     }
 
     public async Task<string?> GetAsrResultByAudioIdAsync(int audioId)
