@@ -1,9 +1,11 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using Aiursoft.AiurProtocol.Exceptions;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.EmployeeCenter.Authorization;
+using Aiursoft.EmployeeCenter.Controllers.Api;
 using Aiursoft.EmployeeCenter.Client;
 using Aiursoft.EmployeeCenter.SDK;
 using Aiursoft.EmployeeCenter.SDK.Models;
@@ -979,6 +981,213 @@ public class Phase2FinanceApiAndCliTests : TestBase
         var filteredItems = JObject.Parse(mineFiltered.StdOut)["reimbursements"]!;
         Assert.AreEqual(1, filteredItems.Count());
         Assert.AreEqual(claimId, filteredItems[0]!.Value<int>("id"));
+    }
+
+    [TestMethod]
+    public async Task LedgerWriteOperationsEmitStructuredAuditLogsWithOperatorAndTimestamp()
+    {
+        await LoginAsAdmin();
+        var adminKey = await CreateCurrentUserApiKeyAsync("Admin Entity Seed Key");
+        using var adminSdk = CreateSdkClient(adminKey).Provider;
+        var adminClient = adminSdk.GetRequiredService<EmployeeCenterApiClient>();
+
+        var entity = (await adminClient.CreateCompanyEntityAsync(new SaveCompanyEntityRequest
+        {
+            CompanyName = "Audit Log Ledger Corp",
+            EntityCode = "LEDGER-AUDIT-001",
+            BaseCurrency = "HKD",
+            CreateLedger = true
+        })).Entity;
+
+        var (operatorUserId, operatorEmail, operatorKey) = await RegisterUserWithApiKeyAsync(
+            "Finance Audit Operator Key",
+            AppPermissionNames.CanManageLedger);
+
+        int operatorApiKeyId;
+        string operatorUserName;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var keyRecord = await db.PersonalApiKeys.SingleAsync(k => k.UserId == operatorUserId && k.Name == "Finance Audit Operator Key");
+            operatorApiKeyId = keyRecord.Id;
+            var userRecord = await db.Users.SingleAsync(u => u.Id == operatorUserId);
+            operatorUserName = userRecord.UserName ?? operatorEmail;
+        }
+
+        var logProvider = new CaptureLoggerProvider();
+        Server!.Services.GetRequiredService<ILoggerFactory>().AddProvider(logProvider);
+
+        using var operatorSdk = CreateSdkClient(operatorKey).Provider;
+        var operatorClient = operatorSdk.GetRequiredService<EmployeeCenterApiClient>();
+
+        var beforeUtc = DateTime.UtcNow.AddSeconds(-1);
+
+        // Read-only calls should not produce write audit entries.
+        await operatorClient.ListLedgerAccountsAsync(entity.Id);
+        await operatorClient.ListLedgerTransactionsAsync(entity.Id);
+
+        // 1. CreateAccount x2
+        var bankAccount = (await operatorClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Audit Bank HKD",
+            AccountType = "Asset",
+            Currency = "HKD",
+            ShowInDashboard = true
+        })).Account;
+
+        var expenseAccount = (await operatorClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Audit Cloud Expense",
+            AccountType = "Expense",
+            Currency = "USD",
+            ShowInDashboard = true
+        })).Account;
+
+        // Failed write should not emit an audit entry.
+        await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            operatorClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+            {
+                AccountName = "Invalid Type Account",
+                AccountType = "NotAType",
+                Currency = "HKD"
+            }));
+
+        // 2. UpdateAccount
+        await operatorClient.UpdateLedgerAccountAsync(expenseAccount.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Audit Cloud Expense Updated",
+            AccountType = "Expense",
+            Currency = "USD",
+            ShowInDashboard = false,
+            IsArchived = true
+        });
+
+        // 3. CreateTransaction
+        var txTime = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+        var createdTx = (await operatorClient.CreateLedgerTransactionAsync(entity.Id, new SaveLedgerTransactionRequest
+        {
+            Description = "Audit test cloud charge",
+            SourceAccountId = bankAccount.Id,
+            DestinationAccountId = expenseAccount.Id,
+            Amount = 780.00m,
+            ExchangeRate = 0.1282m,
+            TransactionTime = txTime
+        })).Transaction;
+
+        // 4. UpdateTransaction
+        await operatorClient.UpdateLedgerTransactionAsync(createdTx.Id, new SaveLedgerTransactionRequest
+        {
+            Description = "Audit test cloud charge adjusted",
+            SourceAccountId = bankAccount.Id,
+            DestinationAccountId = expenseAccount.Id,
+            Amount = 785.50m,
+            ExchangeRate = 0.1282m,
+            TransactionTime = txTime
+        });
+
+        // 5. DeleteTransaction (+ failed delete on missing ID)
+        await operatorClient.DeleteLedgerTransactionAsync(createdTx.Id);
+        await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            operatorClient.DeleteLedgerTransactionAsync(createdTx.Id));
+
+        var afterUtc = DateTime.UtcNow.AddSeconds(1);
+
+        var ledgerCategory = typeof(LedgerApiController).FullName!;
+        var auditEntries = logProvider.Entries
+            .Where(e => e.Category == ledgerCategory && e.Message.StartsWith("Ledger API audit:", StringComparison.Ordinal))
+            .ToList();
+
+        Assert.AreEqual(6, auditEntries.Count, string.Join(Environment.NewLine, auditEntries.Select(e => e.Message)));
+        Assert.IsTrue(auditEntries.All(e => e.Level == LogLevel.Information));
+
+        void AssertCommonAuditProperties(CapturedLogEntry entry, string expectedAction, int expectedEntityId)
+        {
+            Assert.AreEqual(expectedAction, entry.Properties["Action"]);
+            Assert.AreEqual(expectedEntityId, entry.Properties["EntityId"]);
+            Assert.AreEqual(operatorUserName, entry.Properties["UserName"]);
+            Assert.AreEqual(operatorUserId, entry.Properties["UserId"]);
+            Assert.AreEqual(operatorApiKeyId, entry.Properties["ApiKeyId"]);
+            var loggedUtc = (DateTime)entry.Properties["TimestampUtc"]!;
+            Assert.AreEqual(DateTimeKind.Utc, loggedUtc.Kind);
+            Assert.IsTrue(loggedUtc >= beforeUtc && loggedUtc <= afterUtc, $"Logged UTC {loggedUtc:O} outside [{beforeUtc:O}, {afterUtc:O}]");
+            StringAssert.Contains(entry.Message, operatorUserName);
+            StringAssert.Contains(entry.Message, operatorUserId);
+            StringAssert.Contains(entry.Message, $"ApiKeyId: {operatorApiKeyId}");
+        }
+
+        AssertCommonAuditProperties(auditEntries[0], "CreateAccount", entity.Id);
+        Assert.AreEqual(bankAccount.Id, auditEntries[0].Properties["AccountId"]);
+
+        AssertCommonAuditProperties(auditEntries[1], "CreateAccount", entity.Id);
+        Assert.AreEqual(expenseAccount.Id, auditEntries[1].Properties["AccountId"]);
+
+        AssertCommonAuditProperties(auditEntries[2], "UpdateAccount", entity.Id);
+        Assert.AreEqual(expenseAccount.Id, auditEntries[2].Properties["AccountId"]);
+        Assert.AreEqual(true, auditEntries[2].Properties["IsArchived"]);
+
+        AssertCommonAuditProperties(auditEntries[3], "CreateTransaction", entity.Id);
+        Assert.AreEqual(createdTx.Id, auditEntries[3].Properties["TransactionId"]);
+        Assert.AreEqual(780.00m, auditEntries[3].Properties["Amount"]);
+
+        AssertCommonAuditProperties(auditEntries[4], "UpdateTransaction", entity.Id);
+        Assert.AreEqual(createdTx.Id, auditEntries[4].Properties["TransactionId"]);
+        Assert.AreEqual(785.50m, auditEntries[4].Properties["Amount"]);
+
+        AssertCommonAuditProperties(auditEntries[5], "DeleteTransaction", entity.Id);
+        Assert.AreEqual(createdTx.Id, auditEntries[5].Properties["TransactionId"]);
+        Assert.AreEqual(785.50m, auditEntries[5].Properties["Amount"]);
+
+        // Calling HttpContext.AuthenticateAsync for audit context must reuse the cached ticket and never double-count API key uses.
+        // Total authenticated calls made above: 2 reads + 2 create accounts + 1 invalid create + 1 update account + 1 create tx + 1 update tx + 1 delete tx + 1 missing delete = 10.
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var keyRecord = await db.PersonalApiKeys.AsNoTracking().SingleAsync(k => k.Id == operatorApiKeyId);
+            Assert.AreEqual(10, keyRecord.TotalUses);
+        }
+    }
+
+    private sealed record CapturedLogEntry(
+        string Category,
+        LogLevel Level,
+        string Message,
+        IReadOnlyDictionary<string, object?> Properties);
+
+    private sealed class CaptureLoggerProvider : ILoggerProvider
+    {
+        public ConcurrentQueue<CapturedLogEntry> Entries { get; } = new();
+
+        public ILogger CreateLogger(string categoryName) => new CaptureLogger(categoryName, Entries);
+
+        public void Dispose()
+        {
+        }
+
+        private sealed class CaptureLogger(string categoryName, ConcurrentQueue<CapturedLogEntry> entries) : ILogger
+        {
+            public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+            public bool IsEnabled(LogLevel logLevel) => true;
+
+            public void Log<TState>(
+                LogLevel logLevel,
+                EventId eventId,
+                TState state,
+                Exception? exception,
+                Func<TState, Exception?, string> formatter)
+            {
+                var props = new Dictionary<string, object?>(StringComparer.Ordinal);
+                if (state is IEnumerable<KeyValuePair<string, object?>> kvps)
+                {
+                    foreach (var kv in kvps)
+                    {
+                        props[kv.Key] = kv.Value;
+                    }
+                }
+
+                entries.Enqueue(new CapturedLogEntry(categoryName, logLevel, formatter(state, exception), props));
+            }
+        }
     }
 
     private sealed class StaticTokenProvider(string key) : IEmployeeCenterAccessTokenProvider
