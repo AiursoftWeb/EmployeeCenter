@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <Version>10.4.1</Version>
+    <Version>10.4.2</Version>
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>empl</AssemblyName>
     <RootNamespace>Aiursoft.EmployeeCenter.Client</RootNamespace>
@@ -24,7 +24,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Aiursoft.CommandFramework" Version="10.0.19" />
+    <PackageReference Include="Aiursoft.CommandFramework" Version="10.0.20" />
     <ProjectReference Include="../Aiursoft.EmployeeCenter.SDK/Aiursoft.EmployeeCenter.SDK.csproj" />
     <None Include="../../README.md" Pack="true" PackagePath="." />
   </ItemGroup>
