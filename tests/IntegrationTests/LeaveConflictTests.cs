@@ -89,10 +89,23 @@ public class LeaveConflictTests
         // 2. Initialize Allocation (Visit Index)
         await _http.GetAsync("/Leave/Index");
 
-        // 3. Apply for first leave (e.g., next Monday to next Friday)
-        var startDate1 = DateTime.UtcNow.Date.AddDays(7);
+        // 3. Apply for first leave within the valid window [today - 7 days, Dec 31 of current year]
+        // so the range never crosses into next year near the end of December.
+        var today = DateTime.UtcNow.Date;
+        var minDate = today.AddDays(-7);
+        var maxDate = new DateTime(today.Year, 12, 31);
+
+        var startDate1 = today.AddDays(7);
         while (startDate1.DayOfWeek != DayOfWeek.Monday) startDate1 = startDate1.AddDays(1);
         var endDate1 = startDate1.AddDays(4); // Friday
+
+        if (endDate1 > maxDate)
+        {
+            var latestMonday = maxDate.AddDays(-4);
+            while (latestMonday.DayOfWeek != DayOfWeek.Monday) latestMonday = latestMonday.AddDays(-1);
+            startDate1 = latestMonday >= minDate ? latestMonday : maxDate.AddDays(-4);
+            endDate1 = startDate1.AddDays(4);
+        }
 
         var applyToken = await GetAntiCsrfToken("/Leave/Apply");
         var applyContent1 = new FormUrlEncodedContent(new Dictionary<string, string>
