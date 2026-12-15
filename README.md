@@ -172,7 +172,7 @@ The application defaults are defined in [`src/Aiursoft.EmployeeCenter/appsetting
   "ConnectionStrings": {
     "AllowCache": "True",
     "DbType": "Sqlite",
-    "DefaultConnection": "DataSource=app.db;Cache=Shared"
+    "DefaultConnection": "DataSource=app.db"
     // sudo docker run -d --name db -e MYSQL_RANDOM_ROOT_PASSWORD=true -e MYSQL_DATABASE=employeecenter -e MYSQL_USER=employeecenter -e MYSQL_PASSWORD=employeecenter_password -p 3306:3306 hub.aiursoft.com/mysql
     //"DbType": "MySql",
     //"DefaultConnection": "Server=localhost;Database=employeecenter;Uid=employeecenter;Pwd=employeecenter_password;"
