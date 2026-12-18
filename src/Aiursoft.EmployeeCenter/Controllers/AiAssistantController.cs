@@ -209,7 +209,7 @@ public class AiAssistantController(
 
         var history = (request.History ?? [])
             .Where(h => h is not null)
-            .Select(h => new EmployeeAgentHistoryEntry(h.Role, h.Content))
+            .Select(h => new EmployeeAgentHistoryEntry(h!.Role, h.Content))
             .ToArray();
 
         var admission = await conversationService.StartLegacyTaskAsync(
@@ -317,5 +317,5 @@ public class AskRequest
     public required string Question { get; set; }
 
     [JsonProperty("history")]
-    public ChatMessage[]? History { get; set; } = [];
+    public ChatMessage?[]? History { get; set; } = [];
 }

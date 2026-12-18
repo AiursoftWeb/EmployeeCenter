@@ -172,7 +172,7 @@ public sealed class SearchBlueprintsAgentTool(
         return JToken.FromObject(new
         {
             Folders = folders,
-            Count = matches.Count,
+            matches.Count,
             Blueprints = matches.Select(b => new
             {
                 b.Id,
@@ -233,7 +233,7 @@ public sealed class ReadBlueprintAgentTool(
             return ErrorResult($"Blueprint #{blueprintId.Value} was not found.");
         }
 
-        var fullText = blueprint.Content ?? string.Empty;
+        var fullText = blueprint.Content;
         var offset = Math.Clamp(ReadInt(arguments, "offset") ?? 0, 0, fullText.Length);
         var length = Math.Min(ChunkSize, fullText.Length - offset);
         var chunk = fullText.Substring(offset, length);
@@ -276,7 +276,7 @@ public sealed class SearchQualificationsAgentTool(
     {
         var keyword = ReadString(arguments, "keyword");
         var companyEntityId = ReadInt(arguments, "companyEntityId");
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.BusinessQualifications
             .AsNoTracking()
@@ -292,7 +292,7 @@ public sealed class SearchQualificationsAgentTool(
             query = query.Where(q =>
                 q.Name.Contains(keyword) ||
                 q.Version.Contains(keyword) ||
-                (q.CompanyEntity != null && q.CompanyEntity.CompanyName.Contains(keyword)));
+                q.CompanyEntity.CompanyName.Contains(keyword));
         }
 
         var items = await query
@@ -304,7 +304,7 @@ public sealed class SearchQualificationsAgentTool(
                 q.Name,
                 q.Version,
                 q.CompanyEntityId,
-                CompanyEntityName = q.CompanyEntity != null ? q.CompanyEntity.CompanyName : null,
+                CompanyEntityName = q.CompanyEntity.CompanyName,
                 CreatedAtUtc = q.CreatedAt.ToString("yyyy-MM-dd"),
                 ApplyUrl = $"/Qualifications/Apply/{q.Id}"
             })
@@ -312,7 +312,7 @@ public sealed class SearchQualificationsAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = items.Count,
+            items.Count,
             Qualifications = items
         });
     }

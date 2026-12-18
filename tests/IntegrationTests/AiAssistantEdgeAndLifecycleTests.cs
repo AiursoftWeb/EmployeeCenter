@@ -2,15 +2,13 @@ using System.Collections.Concurrent;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using Aiursoft.AiurProtocol.Models;
 using Aiursoft.EmployeeCenter.Authorization;
 using Aiursoft.EmployeeCenter.Configuration;
 using Aiursoft.EmployeeCenter.SDK.Models;
 using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.Agent.Tools;
 using Aiursoft.EmployeeCenter.Services.Authentication;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -124,6 +122,7 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
             Assert.AreEqual("Idle", snap2.RootElement.GetProperty("State").GetString());
             Assert.AreEqual(4, snap2.RootElement.GetProperty("Messages").GetArrayLength());
             StringAssert.Contains(snap2.RootElement.GetProperty("Messages")[3].GetProperty("Content").GetString(), "Follow-up saw");
+            Assert.IsGreaterThanOrEqualTo(3, capturedBodies.Count, "Expected upstream calls for Turn 1 (2 calls) + Turn 2 (1 call).");
 
             // Delete conversation -> subsequent Status must return 404
             var delReq = new HttpRequestMessage(HttpMethod.Post, $"/AiAssistant/Delete?conversationId={turn1Id:D}");
@@ -358,7 +357,7 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
                 $"POST /api/v1/ai/ask with history=null returned {(int)apiNullHistRes.StatusCode}: {await apiNullHistRes.Content.ReadAsStringAsync()}");
             var apiParsed = await apiNullHistRes.Content.ReadFromJsonAsync<AskAiResponse>();
             Assert.IsNotNull(apiParsed);
-            Assert.AreEqual(Aiursoft.AiurProtocol.Models.Code.JobDone, apiParsed.Code);
+            Assert.AreEqual(Code.JobDone, apiParsed.Code);
             Assert.IsFalse(string.IsNullOrWhiteSpace(apiParsed.TaskId));
         }
         finally

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Claims;
 using System.Text;
 using Aiursoft.AgentKit;
@@ -16,12 +17,14 @@ public enum EmployeeAgentTurnStatus
     Unauthorized
 }
 
+// ReSharper disable NotAccessedPositionalProperty.Global
 public sealed record EmployeeAgentTurnResult(
     EmployeeAgentTurnStatus Status,
     string Answer,
     IReadOnlyList<TranscriptMessage> Transcript,
     IReadOnlyList<string> RegisteredToolNames,
     string? ErrorCode = null);
+// ReSharper restore NotAccessedPositionalProperty.Global
 
 public sealed record EmployeeAgentHistoryEntry(string Role, string Content);
 
@@ -277,7 +280,7 @@ public sealed class EmployeeCenterAgentService(
             sb.Append("Company / Brand: ").Append(brandName.Trim()).Append('\n');
         }
         sb.Append("Signed-in Employee Display Name: ").Append(actor.DisplayName).Append('\n');
-        sb.Append("Current UTC Date: ").Append(DateTime.UtcNow.ToString("yyyy-MM-dd")).Append('\n');
+        sb.Append("Current UTC Date: ").Append(DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)).Append('\n');
         if (!string.IsNullOrWhiteSpace(preferredLanguage))
         {
             sb.Append("Requested Response Language: ").Append(preferredLanguage.Trim()).Append('\n');

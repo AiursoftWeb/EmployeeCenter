@@ -1,3 +1,4 @@
+using System.Globalization;
 using Aiursoft.AgentKit;
 using Aiursoft.EmployeeCenter.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -63,7 +64,7 @@ public sealed class GetMyProfileAgentTool(
             user.Email,
             user.Title,
             user.JobLevel,
-            JoinedAtUtc = user.CreationTime.ToString("yyyy-MM-dd"),
+            JoinedAtUtc = user.CreationTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
             user.SigningEntityName,
             user.Manager,
             DirectReportsCount = directReports.Count,
@@ -92,7 +93,7 @@ public sealed class GetMyLeaveStatusAgentTool(
     {
         var currentUserId = Actor.UserId;
         var year = Math.Clamp(ReadInt(arguments, "year") ?? DateTime.UtcNow.Year, 2000, 2100);
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var (carriedRemaining, currentRemaining) = await leaveBalanceService.GetRemainingByTypeAsync(currentUserId, year);
         var remainingSick = await leaveBalanceService.GetRemainingSickLeaveAsync(currentUserId, year);
@@ -257,7 +258,7 @@ public sealed class GetMyPayrollsAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = sanitized.Count,
+            sanitized.Count,
             Payrolls = sanitized
         });
     }
@@ -286,7 +287,7 @@ public sealed class GetMyReimbursementsAgentTool(
         var statusRaw = ReadString(arguments, "status");
         var keyword = ReadString(arguments, "keyword");
         var year = ReadInt(arguments, "year");
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.Reimbursements
             .AsNoTracking()
@@ -331,7 +332,7 @@ public sealed class GetMyReimbursementsAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = items.Count,
+            items.Count,
             Reimbursements = items
         });
     }
@@ -387,7 +388,7 @@ public sealed class GetMyWeeklyReportsAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = reports.Count,
+            reports.Count,
             Reports = reports.Select(r => new
             {
                 r.Id,
@@ -458,8 +459,8 @@ public sealed class GetMyOnboardingTasksAgentTool(
                 t.StartLink,
                 ExpectedDurationMinutes = Math.Round(t.ExpectedDurationSeconds / 60.0, 1),
                 Status = status,
-                StartedAtUtc = log?.StartTime.ToString("yyyy-MM-dd HH:mm"),
-                CompletedAtUtc = log?.CompletionTime?.ToString("yyyy-MM-dd HH:mm")
+                StartedAtUtc = log?.StartTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture),
+                CompletedAtUtc = log?.CompletionTime?.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
             };
         }).ToList();
 
@@ -497,10 +498,10 @@ public sealed class GetMyAssetsAgentTool(
                 a.AssetTag,
                 a.SerialNumber,
                 Status = a.Status.ToString(),
-                Category = a.Model != null ? a.Model.Category.Name : null,
-                Brand = a.Model != null ? a.Model.Brand : null,
-                ModelName = a.Model != null ? a.Model.ModelName : null,
-                Specs = a.Model != null ? a.Model.Specs : null,
+                Category = a.Model.Category.Name,
+                a.Model.Brand,
+                a.Model.ModelName,
+                a.Model.Specs,
                 Location = a.Location != null ? a.Location.Name : null,
                 CompanyEntity = a.CompanyEntity != null ? a.CompanyEntity.CompanyName : null,
                 PurchaseDate = a.PurchaseDate.HasValue ? a.PurchaseDate.Value.ToString("yyyy-MM-dd") : null,
@@ -510,7 +511,7 @@ public sealed class GetMyAssetsAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = assets.Count,
+            assets.Count,
             Assets = assets
         });
     }

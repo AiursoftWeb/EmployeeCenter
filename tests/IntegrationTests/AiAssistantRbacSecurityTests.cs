@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using Aiursoft.AgentKit;
 using Aiursoft.EmployeeCenter.Authorization;
 using Aiursoft.EmployeeCenter.Configuration;
 using Aiursoft.EmployeeCenter.SDK.Models;
@@ -9,9 +10,6 @@ using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.Agent;
 using Aiursoft.EmployeeCenter.Services.Agent.Tools;
 using Aiursoft.EmployeeCenter.Services.Authentication;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json.Linq;
 
 namespace Aiursoft.EmployeeCenter.Tests.IntegrationTests;
@@ -98,7 +96,7 @@ public class AiAssistantRbacSecurityTests : TestBase
             permissions: [AppPermissionNames.CanChatWithAi],
             roleIds: []);
 
-        var forbiddenTools = new Aiursoft.AgentKit.IAgentTool[]
+        var forbiddenTools = new IAgentTool[]
         {
             new ListFinanceAccountsAgentTool(regularActor, db, ledgerBalance),
             new SearchTransactionsAgentTool(regularActor, db),

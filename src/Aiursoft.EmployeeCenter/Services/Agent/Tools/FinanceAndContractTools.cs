@@ -108,7 +108,7 @@ public sealed class SearchTransactionsAgentTool(
         var fromDate = ReadUtcDate(arguments, "fromDate");
         var toDate = ReadUtcDate(arguments, "toDate");
         var page = ReadPage(arguments);
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.Transactions.AsNoTracking();
 
@@ -158,13 +158,13 @@ public sealed class SearchTransactionsAgentTool(
                 t.Id,
                 TransactionTimeUtc = t.TransactionTime.ToString("yyyy-MM-dd"),
                 t.Description,
-                Notes = t.Notes,
+                t.Notes,
                 t.Amount,
                 t.ExchangeRate,
-                SourceAccountId = t.SourceAccountId,
+                t.SourceAccountId,
                 SourceAccount = t.SourceAccount != null ? t.SourceAccount.AccountName : null,
                 SourceCurrency = t.SourceAccount != null ? t.SourceAccount.Currency : null,
-                DestinationAccountId = t.DestinationAccountId,
+                t.DestinationAccountId,
                 DestinationAccount = t.DestinationAccount != null ? t.DestinationAccount.AccountName : null,
                 DestinationCurrency = t.DestinationAccount != null ? t.DestinationAccount.Currency : null,
                 CompanyEntity = t.SourceAccount != null && t.SourceAccount.CompanyEntity != null
@@ -304,7 +304,7 @@ public sealed class SearchContractsAgentTool(
         var queryText = ReadString(arguments, "query");
         var statusRaw = ReadString(arguments, "status");
         var folderId = ReadInt(arguments, "folderId");
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var folders = await dbContext.ContractFolders
             .AsNoTracking()
@@ -353,7 +353,7 @@ public sealed class SearchContractsAgentTool(
             })
             .ToListAsync(cancellationToken);
 
-        var contractIds = contracts.Select(c => c.Id).ToArray();
+        var contractIds = contracts.Select(c => c.Id).ToList();
         var ocrSnippets = await dbContext.ContractOcrResults
             .AsNoTracking()
             .Where(o => contractIds.Contains(o.ContractId))
@@ -363,7 +363,7 @@ public sealed class SearchContractsAgentTool(
         return JToken.FromObject(new
         {
             Folders = folders,
-            Count = contracts.Count,
+            contracts.Count,
             Contracts = contracts.Select(c => new
             {
                 c.Id,

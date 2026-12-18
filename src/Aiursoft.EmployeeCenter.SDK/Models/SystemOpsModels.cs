@@ -19,7 +19,7 @@ public sealed class AskAiRequest
     [Required]
     public string Question { get; set; } = string.Empty;
 
-    public List<AiChatMessageDto>? History { get; set; } = [];
+    public List<AiChatMessageDto?>? History { get; set; } = [];
 
     [MaxLength(64)]
     public string? Language { get; set; }

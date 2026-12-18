@@ -1,3 +1,4 @@
+using System.Globalization;
 using Aiursoft.AgentKit;
 using Aiursoft.EmployeeCenter.Authorization;
 using Aiursoft.EmployeeCenter.Entities;
@@ -28,7 +29,7 @@ public sealed class SearchAssetsAgentTool(
     {
         var keyword = ReadString(arguments, "keyword");
         var statusRaw = ReadString(arguments, "status");
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.Assets.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(statusRaw) &&
@@ -42,7 +43,8 @@ public sealed class SearchAssetsAgentTool(
             query = query.Where(a =>
                 a.AssetTag.Contains(keyword) ||
                 (a.SerialNumber != null && a.SerialNumber.Contains(keyword)) ||
-                (a.Model != null && (a.Model.Brand.Contains(keyword) || a.Model.ModelName.Contains(keyword))) ||
+                a.Model.Brand.Contains(keyword) ||
+                a.Model.ModelName.Contains(keyword) ||
                 (a.Assignee != null && a.Assignee.DisplayName.Contains(keyword)));
         }
 
@@ -55,9 +57,9 @@ public sealed class SearchAssetsAgentTool(
                 a.AssetTag,
                 a.SerialNumber,
                 Status = a.Status.ToString(),
-                Category = a.Model != null ? a.Model.Category.Name : null,
-                Brand = a.Model != null ? a.Model.Brand : null,
-                ModelName = a.Model != null ? a.Model.ModelName : null,
+                Category = a.Model.Category.Name,
+                a.Model.Brand,
+                a.Model.ModelName,
                 Assignee = a.Assignee != null ? a.Assignee.DisplayName : null,
                 Location = a.Location != null ? a.Location.Name : null,
                 CompanyEntity = a.CompanyEntity != null ? a.CompanyEntity.CompanyName : null,
@@ -69,7 +71,7 @@ public sealed class SearchAssetsAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = items.Count,
+            items.Count,
             Assets = items
         });
     }
@@ -97,7 +99,7 @@ public sealed class SearchIntangibleAssetsAgentTool(
     {
         var keyword = ReadString(arguments, "keyword");
         var statusRaw = ReadString(arguments, "status");
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.IntangibleAssets.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(statusRaw) &&
@@ -136,13 +138,13 @@ public sealed class SearchIntangibleAssetsAgentTool(
                 a.Currency,
                 CompanyEntity = a.CompanyEntity != null ? a.CompanyEntity.CompanyName : null,
                 Assignee = a.Assignee != null ? a.Assignee.DisplayName : null,
-                Description = a.Description
+                a.Description
             })
             .ToListAsync(cancellationToken);
 
         return JToken.FromObject(new
         {
-            Count = items.Count,
+            items.Count,
             IntangibleAssets = items.Select(a => new
             {
                 a.Id,
@@ -188,7 +190,7 @@ public sealed class SearchServersAgentTool(
     {
         var keyword = ReadString(arguments, "keyword");
         var includeRetired = ReadBool(arguments, "includeRetired") ?? false;
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.Servers.AsNoTracking();
         if (!includeRetired)
@@ -227,7 +229,7 @@ public sealed class SearchServersAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = servers.Count,
+            servers.Count,
             Servers = servers.Select(s => new
             {
                 s.Id,
@@ -267,7 +269,7 @@ public sealed class SearchServicesAgentTool(
     {
         var keyword = ReadString(arguments, "keyword");
         var includeRetired = ReadBool(arguments, "includeRetired") ?? false;
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.Services.AsNoTracking();
         if (!includeRetired)
@@ -311,7 +313,7 @@ public sealed class SearchServicesAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = services.Count,
+            services.Count,
             Services = services.Select(s => new
             {
                 s.Id,
@@ -357,7 +359,7 @@ public sealed class GetServiceAuditIssuesAgentTool(
     {
         var severity = ReadString(arguments, "severity");
         var domain = ReadString(arguments, "domain");
-        var limit = ReadLimit(arguments, 30, 50);
+        var limit = ReadLimit(arguments, 30);
 
         var latestRun = await dbContext.ServiceAuditRuns
             .AsNoTracking()
@@ -407,7 +409,7 @@ public sealed class GetServiceAuditIssuesAgentTool(
             HasRun = true,
             RunId = latestRun.Id,
             RunStatus = latestRun.Status.ToString(),
-            CompletedAtUtc = latestRun.CompletedAt?.ToString("yyyy-MM-dd HH:mm"),
+            CompletedAtUtc = latestRun.CompletedAt?.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture),
             IssueCount = issues.Count,
             Issues = issues
         });
@@ -435,7 +437,7 @@ public sealed class SearchCustomersAgentTool(
     protected override async Task<JToken> ExecuteAuthorizedAsync(JObject arguments, CancellationToken cancellationToken)
     {
         var keyword = ReadString(arguments, "keyword");
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.CustomerRelationships.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(keyword))
@@ -467,7 +469,7 @@ public sealed class SearchCustomersAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = customers.Count,
+            customers.Count,
             Customers = customers.Select(c => new
             {
                 c.Id,
@@ -505,7 +507,7 @@ public sealed class SearchMarketChannelsAgentTool(
     protected override async Task<JToken> ExecuteAuthorizedAsync(JObject arguments, CancellationToken cancellationToken)
     {
         var keyword = ReadString(arguments, "keyword");
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.MarketChannels.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(keyword))
@@ -533,7 +535,7 @@ public sealed class SearchMarketChannelsAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = channels.Count,
+            channels.Count,
             MarketChannels = channels.Select(m => new
             {
                 m.Id,
@@ -606,7 +608,7 @@ public sealed class ListCompanyEntitiesAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = entities.Count,
+            entities.Count,
             CompanyEntities = entities
         });
     }
@@ -632,7 +634,7 @@ public sealed class SearchEmployeesAgentTool(
     protected override async Task<JToken> ExecuteAuthorizedAsync(JObject arguments, CancellationToken cancellationToken)
     {
         var keyword = ReadString(arguments, "keyword");
-        var limit = ReadLimit(arguments, 25, 50);
+        var limit = ReadLimit(arguments, 25);
 
         var query = dbContext.Users.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(keyword))
@@ -664,7 +666,7 @@ public sealed class SearchEmployeesAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = users.Count,
+            users.Count,
             Employees = users
         });
     }
@@ -714,7 +716,7 @@ public sealed class GetOrgChartAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = nodes.Count,
+            nodes.Count,
             Members = nodes
         });
     }

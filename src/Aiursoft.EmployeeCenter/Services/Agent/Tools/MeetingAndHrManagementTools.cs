@@ -67,7 +67,7 @@ public sealed class SearchMeetingTranscriptsAgentTool(
         return JToken.FromObject(new
         {
             Scope = isAudioManager ? "AllRecordings" : "OwnedOrSharedWithMe",
-            Count = rows.Count,
+            rows.Count,
             Meetings = rows.Select(r => new
             {
                 r.Id,
@@ -206,9 +206,8 @@ public sealed class SearchTeamWeeklyReportsAgentTool(
         if (!string.IsNullOrWhiteSpace(employeeName))
         {
             query = query.Where(w =>
-                w.User != null && (
-                    w.User.DisplayName.Contains(employeeName) ||
-                    (w.User.UserName != null && w.User.UserName.Contains(employeeName))));
+                w.User.DisplayName.Contains(employeeName) ||
+                (w.User.UserName != null && w.User.UserName.Contains(employeeName)));
         }
 
         if (!string.IsNullOrWhiteSpace(keyword))
@@ -233,7 +232,7 @@ public sealed class SearchTeamWeeklyReportsAgentTool(
             .Select(w => new
             {
                 w.Id,
-                EmployeeName = w.User != null ? w.User.DisplayName : null,
+                EmployeeName = w.User.DisplayName,
                 WeekStartDate = w.WeekStartDate.ToString("yyyy-MM-dd"),
                 w.Content,
                 Requirements = w.WeeklyReportRequirements.Select(r => new
@@ -247,7 +246,7 @@ public sealed class SearchTeamWeeklyReportsAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = rows.Count,
+            rows.Count,
             Reports = rows.Select(r => new
             {
                 r.Id,
@@ -284,12 +283,12 @@ public sealed class SearchLeaveApplicationsAgentTool(
         var employeeName = ReadString(arguments, "employeeName");
         var status = ReadString(arguments, "status");
         var year = ReadInt(arguments, "year");
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.LeaveApplications.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(employeeName))
         {
-            query = query.Where(la => la.User != null && la.User.DisplayName.Contains(employeeName));
+            query = query.Where(la => la.User.DisplayName.Contains(employeeName));
         }
 
         if (year.HasValue)
@@ -315,7 +314,7 @@ public sealed class SearchLeaveApplicationsAgentTool(
             .Select(la => new
             {
                 la.Id,
-                EmployeeName = la.User != null ? la.User.DisplayName : null,
+                EmployeeName = la.User.DisplayName,
                 LeaveType = la.LeaveType.ToString(),
                 StartDate = la.StartDate.ToString("yyyy-MM-dd"),
                 EndDate = la.EndDate.ToString("yyyy-MM-dd"),
@@ -329,7 +328,7 @@ public sealed class SearchLeaveApplicationsAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = applications.Count,
+            applications.Count,
             Applications = applications
         });
     }
@@ -359,12 +358,12 @@ public sealed class SearchReimbursementsAgentTool(
         var employeeName = ReadString(arguments, "employeeName");
         var statusRaw = ReadString(arguments, "status");
         var keyword = ReadString(arguments, "keyword");
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.Reimbursements.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(employeeName))
         {
-            query = query.Where(r => r.Submitter != null && r.Submitter.DisplayName.Contains(employeeName));
+            query = query.Where(r => r.Submitter.DisplayName.Contains(employeeName));
         }
 
         if (!string.IsNullOrWhiteSpace(statusRaw) &&
@@ -384,7 +383,7 @@ public sealed class SearchReimbursementsAgentTool(
             .Select(r => new
             {
                 r.Id,
-                SubmitterName = r.Submitter != null ? r.Submitter.DisplayName : null,
+                SubmitterName = r.Submitter.DisplayName,
                 ExpenseDate = r.ExpenseTime.ToString("yyyy-MM-dd"),
                 SubmittedAtUtc = r.SubmittedAt.ToString("yyyy-MM-dd"),
                 r.Category,
@@ -399,7 +398,7 @@ public sealed class SearchReimbursementsAgentTool(
 
         return JToken.FromObject(new
         {
-            Count = items.Count,
+            items.Count,
             Reimbursements = items
         });
     }
@@ -431,7 +430,7 @@ public sealed class QueryPayrollSummaryAgentTool(
         var month = ReadInt(arguments, "month");
         var employeeName = ReadString(arguments, "employeeName");
         var page = ReadPage(arguments);
-        var limit = ReadLimit(arguments, 20, 50);
+        var limit = ReadLimit(arguments);
 
         var query = dbContext.Payrolls.AsNoTracking();
         if (year.HasValue)
@@ -446,7 +445,7 @@ public sealed class QueryPayrollSummaryAgentTool(
 
         if (!string.IsNullOrWhiteSpace(employeeName))
         {
-            query = query.Where(p => p.Owner != null && p.Owner.DisplayName.Contains(employeeName));
+            query = query.Where(p => p.Owner.DisplayName.Contains(employeeName));
         }
 
         var totalCount = await query.CountAsync(cancellationToken);
@@ -470,7 +469,7 @@ public sealed class QueryPayrollSummaryAgentTool(
             .Select(p => new
             {
                 p.Id,
-                EmployeeName = p.Owner != null ? p.Owner.DisplayName : null,
+                EmployeeName = p.Owner.DisplayName,
                 TargetMonth = p.TargetMonth.ToString("yyyy-MM"),
                 p.Currency,
                 p.TotalAmount,

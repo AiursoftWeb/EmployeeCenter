@@ -14,7 +14,6 @@ using Aiursoft.EmployeeCenter.Sqlite;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -674,7 +673,7 @@ public class AgentAssistantUnitTests
         var actor = new EmployeeCenterAgentActor("u-max", "Max Iter", "max@aiursoft.com", [AppPermissionNames.CanChatWithAi], []);
 
         var callIndex = 0;
-        var fakeModel = new DelegateAgentModelClient((req, _) =>
+        var fakeModel = new DelegateAgentModelClient((_, _) =>
         {
             callIndex++;
             // First 6 iterations: always call get_my_profile -> hits MaxIterations (6)
@@ -695,8 +694,7 @@ public class AgentAssistantUnitTests
             }
 
             return ValueTask.FromResult(new AgentModelResponse(
-                [new TextBlock("Follow-up succeeded cleanly.")],
-                AgentFinishReason.Stop));
+                [new TextBlock("Follow-up succeeded cleanly.")]));
         });
 
         var service = CreateAgentService(db, settings, fakeModel);
@@ -722,7 +720,7 @@ public class AgentAssistantUnitTests
         var lifetime = new StubHostApplicationLifetime();
 
         var fakeModel = new DelegateAgentModelClient((_, _) =>
-            ValueTask.FromResult(new AgentModelResponse([new TextBlock("OK")], AgentFinishReason.Stop)));
+            ValueTask.FromResult(new AgentModelResponse([new TextBlock("OK")])));
 
         using var scopeFactory = new SingleServiceScopeFactory(CreateAgentService(db, settings, fakeModel));
         using var conversations = new EmployeeCenterConversationService(
@@ -775,7 +773,7 @@ public class AgentAssistantUnitTests
         var lifetime = new StubHostApplicationLifetime();
 
         var fakeModel = new DelegateAgentModelClient((_, _) =>
-            ValueTask.FromResult(new AgentModelResponse([new TextBlock("Done")], AgentFinishReason.Stop)));
+            ValueTask.FromResult(new AgentModelResponse([new TextBlock("Done")])));
 
         using var scopeFactory = new SingleServiceScopeFactory(CreateAgentService(db, settings, fakeModel));
         using var conversations = new EmployeeCenterConversationService(

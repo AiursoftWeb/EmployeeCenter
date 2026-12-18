@@ -48,7 +48,7 @@ public abstract class EmployeeCenterAgentToolBase(EmployeeCenterAgentActor actor
 
         if (required is { Length: > 0 })
         {
-            schema["required"] = new JArray(required);
+            schema["required"] = JArray.FromObject(required);
         }
 
         return schema;

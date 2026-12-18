@@ -427,7 +427,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
 
     public bool Delete(string ownerUserId, Guid conversationId)
     {
-        ActiveRun? toCancel = null;
+        ActiveRun? toCancel;
         lock (_sync)
         {
             Cleanup();
