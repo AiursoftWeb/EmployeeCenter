@@ -93,7 +93,10 @@ public sealed class OpenAiCompatibleAgentModelClient(
 
             foreach (var call in choice.Message.ToolCalls ?? [])
             {
-                if (string.IsNullOrWhiteSpace(call.Id) || string.IsNullOrWhiteSpace(call.Function.Name))
+                if (call is null ||
+                    string.IsNullOrWhiteSpace(call.Id) ||
+                    call.Function is null ||
+                    string.IsNullOrWhiteSpace(call.Function.Name))
                 {
                     throw Fail("InvalidToolCall", endpointAuthority, model);
                 }
@@ -210,7 +213,7 @@ public sealed class OpenAiCompatibleAgentModelClient(
 
     private sealed record WireTool(string Type, WireFunction Function);
     private sealed record WireFunction(string Name, string Description, JToken Parameters);
-    private sealed record WireToolCall(string Id, WireFunctionCall Function, string Type = "function");
+    private sealed record WireToolCall(string Id, WireFunctionCall? Function, string Type = "function");
     // ReSharper restore NotAccessedPositionalProperty.Local
     private sealed record WireFunctionCall(string Name, string Arguments);
     private sealed record ChatResponse(List<Choice>? Choices);

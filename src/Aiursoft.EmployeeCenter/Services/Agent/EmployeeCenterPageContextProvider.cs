@@ -26,6 +26,11 @@ public sealed class EmployeeCenterPageContextProvider(EmployeeCenterDbContext db
         }
 
         var trimmed = rawPath.Trim();
+        if (trimmed.Any(char.IsControl))
+        {
+            return null;
+        }
+
         var queryIndex = trimmed.IndexOfAny(['?', '#']);
         if (queryIndex >= 0)
         {

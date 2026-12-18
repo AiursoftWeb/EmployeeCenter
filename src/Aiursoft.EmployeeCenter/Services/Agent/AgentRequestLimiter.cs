@@ -26,7 +26,7 @@ public sealed class AgentRequestLimiter(TimeProvider? timeProvider = null)
     private readonly TimeProvider _clock = timeProvider ?? TimeProvider.System;
     private readonly object _sync = new();
     private readonly HashSet<string> _inFlightUsers = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, Queue<DateTimeOffset>> _userStarts = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, LinkedList<DateTimeOffset>> _userStarts = new(StringComparer.Ordinal);
     private int _active;
 
     public ValueTask<AgentLimitResult> AcquireAsync(string userId, CancellationToken cancellationToken = default)
@@ -49,22 +49,22 @@ public sealed class AgentRequestLimiter(TimeProvider? timeProvider = null)
                 return ValueTask.FromResult(new AgentLimitResult(
                     AgentLimitStatus.RateLimited,
                     null,
-                    ComputeRetryAfter(now, starts.Peek(), RateLimitWindow)));
+                    ComputeRetryAfter(now, starts.First!.Value, RateLimitWindow)));
             }
 
             if (starts is null)
             {
-                starts = new Queue<DateTimeOffset>();
+                starts = new LinkedList<DateTimeOffset>();
                 _userStarts[userId] = starts;
             }
 
-            starts.Enqueue(now);
+            var startNode = starts.AddLast(now);
             _inFlightUsers.Add(userId);
             _active++;
 
             return ValueTask.FromResult(new AgentLimitResult(
                 AgentLimitStatus.Acquired,
-                new Lease(() => Release(userId))));
+                new Lease(() => Release(userId), () => Refund(userId, startNode))));
         }
     }
 
@@ -85,9 +85,9 @@ public sealed class AgentRequestLimiter(TimeProvider? timeProvider = null)
     {
         foreach (var pair in _userStarts.ToArray())
         {
-            while (pair.Value.TryPeek(out var started) && now - started >= RateLimitWindow)
+            while (pair.Value.First is { } first && now - first.Value >= RateLimitWindow)
             {
-                pair.Value.Dequeue();
+                pair.Value.RemoveFirst();
             }
 
             if (pair.Value.Count == 0)
@@ -114,7 +114,27 @@ public sealed class AgentRequestLimiter(TimeProvider? timeProvider = null)
         }
     }
 
-    public sealed class Lease(Action release) : IDisposable
+    private void Refund(string userId, LinkedListNode<DateTimeOffset> startNode)
+    {
+        lock (_sync)
+        {
+            if (_inFlightUsers.Remove(userId))
+            {
+                _active = Math.Max(0, _active - 1);
+            }
+
+            if (_userStarts.TryGetValue(userId, out var starts) && startNode.List == starts)
+            {
+                starts.Remove(startNode);
+                if (starts.Count == 0)
+                {
+                    _userStarts.Remove(userId);
+                }
+            }
+        }
+    }
+
+    public sealed class Lease(Action release, Action? refund = null) : IDisposable
     {
         private int _disposed;
 
@@ -123,6 +143,14 @@ public sealed class AgentRequestLimiter(TimeProvider? timeProvider = null)
             if (Interlocked.Exchange(ref _disposed, 1) == 0)
             {
                 release();
+            }
+        }
+
+        public void CancelAndRefund()
+        {
+            if (Interlocked.Exchange(ref _disposed, 1) == 0)
+            {
+                (refund ?? release)();
             }
         }
     }

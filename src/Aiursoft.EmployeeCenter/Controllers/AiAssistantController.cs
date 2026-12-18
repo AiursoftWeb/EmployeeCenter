@@ -207,7 +207,8 @@ public class AiAssistantController(
             return Challenge();
         }
 
-        var history = request.History
+        var history = (request.History ?? [])
+            .Where(h => h is not null)
             .Select(h => new EmployeeAgentHistoryEntry(h.Role, h.Content))
             .ToArray();
 
@@ -316,5 +317,5 @@ public class AskRequest
     public required string Question { get; set; }
 
     [JsonProperty("history")]
-    public ChatMessage[] History { get; set; } = [];
+    public ChatMessage[]? History { get; set; } = [];
 }

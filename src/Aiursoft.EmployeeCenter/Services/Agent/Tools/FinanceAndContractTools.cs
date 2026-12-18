@@ -129,7 +129,7 @@ public sealed class SearchTransactionsAgentTool(
             query = query.Where(t => t.TransactionTime >= fromDate.Value);
         }
 
-        if (toDate.HasValue)
+        if (toDate.HasValue && toDate.Value.Date < DateTime.MaxValue.Date)
         {
             var endExclusive = toDate.Value.Date.AddDays(1);
             query = query.Where(t => t.TransactionTime < endExclusive);

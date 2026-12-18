@@ -428,10 +428,18 @@ public sealed class GetMyOnboardingTasksAgentTool(
             })
             .ToListAsync(cancellationToken);
 
-        var logs = await dbContext.OnboardingTaskLogs
+        var userLogs = await dbContext.OnboardingTaskLogs
             .AsNoTracking()
             .Where(l => l.UserId == currentUserId)
-            .ToDictionaryAsync(l => l.TaskId, cancellationToken);
+            .ToListAsync(cancellationToken);
+
+        var logs = userLogs
+            .GroupBy(l => l.TaskId)
+            .ToDictionary(
+                g => g.Key,
+                g => g.OrderByDescending(l => l.CompletionTime.HasValue)
+                    .ThenByDescending(l => l.CompletionTime ?? l.StartTime)
+                    .First());
 
         var items = tasks.Select(t =>
         {

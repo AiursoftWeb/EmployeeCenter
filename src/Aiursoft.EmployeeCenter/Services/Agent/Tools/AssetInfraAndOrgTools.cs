@@ -361,7 +361,9 @@ public sealed class GetServiceAuditIssuesAgentTool(
 
         var latestRun = await dbContext.ServiceAuditRuns
             .AsNoTracking()
+            .Where(r => r.Status == ServiceAuditRunStatus.Succeeded)
             .OrderByDescending(r => r.CompletedAt ?? r.RequestedAt)
+            .ThenByDescending(r => r.Id)
             .Select(r => new { r.Id, r.Status, r.RequestedAt, r.CompletedAt })
             .FirstOrDefaultAsync(cancellationToken);
 

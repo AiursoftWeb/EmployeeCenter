@@ -37,7 +37,8 @@ public sealed class AiAssistantApiController(
         var language = string.IsNullOrWhiteSpace(request.Language)
             ? CultureInfo.CurrentUICulture.NativeName
             : request.Language.Trim();
-        var history = request.History
+        var history = (request.History ?? [])
+            .Where(h => h is not null)
             .Select(h => new EmployeeAgentHistoryEntry(h.Role, h.Content))
             .ToArray();
 

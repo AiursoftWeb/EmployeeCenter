@@ -84,7 +84,8 @@
                     document.body.getAttribute('data-theme') === 'dark';
                 window.AiursoftMarkdownUi.initializeMarkdownReader({
                     container: target,
-                    mermaidTheme: isDark ? 'dark' : 'default'
+                    mermaidTheme: isDark ? 'dark' : 'default',
+                    openLinksInNewTab: false
                 }).catch(() => {});
             }
         } catch {
@@ -450,15 +451,17 @@
             }
         }
 
-        async function sendPrompt(text) {
+        async function sendPrompt(text, retriedAfterReset = false) {
             const trimmed = (text || '').trim();
-            if (!trimmed || isBusy) return;
+            if (!trimmed || (isBusy && !retriedAfterReset)) return;
 
             showStatusError('');
             setBusy(true);
             setLive(true, ds.thinking || 'Analyzing...');
-            input.value = '';
-            input.style.height = 'auto';
+            if (!retriedAfterReset) {
+                input.value = '';
+                input.style.height = 'auto';
+            }
 
             try {
                 const res = await fetch(ds.send, {
@@ -474,6 +477,23 @@
                         CurrentPath: isFloating ? window.location.pathname : null
                     })
                 });
+
+                if (res.status === 404 && currentConversationId) {
+                    stopPolling();
+                    currentConversationId = null;
+                    lastVersion = -1;
+                    writeState({ conversationId: null });
+                    syncFullscreenHref();
+                    if (!retriedAfterReset) {
+                        await sendPrompt(trimmed, true);
+                        return;
+                    }
+                    setBusy(false);
+                    setLive(false);
+                    showStatusError(ds.lost || 'Conversation expired.');
+                    await loadConversations();
+                    return;
+                }
 
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) {

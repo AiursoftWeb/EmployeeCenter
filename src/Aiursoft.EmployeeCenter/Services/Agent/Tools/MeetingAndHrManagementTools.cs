@@ -221,9 +221,10 @@ public sealed class SearchTeamWeeklyReportsAgentTool(
             query = query.Where(w => w.WeekStartDate >= fromDate.Value);
         }
 
-        if (toDate.HasValue)
+        if (toDate.HasValue && toDate.Value.Date < DateTime.MaxValue.Date)
         {
-            query = query.Where(w => w.WeekStartDate <= toDate.Value);
+            var endExclusive = toDate.Value.Date.AddDays(1);
+            query = query.Where(w => w.WeekStartDate < endExclusive);
         }
 
         var rows = await query

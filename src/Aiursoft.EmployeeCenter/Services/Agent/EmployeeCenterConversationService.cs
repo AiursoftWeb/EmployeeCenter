@@ -105,11 +105,24 @@ public sealed class EmployeeCenterConversationService : IDisposable
         {
             if (_stopping) return new AgentConversationAdmission(null, "Stopping");
             Cleanup();
-            if (conversationId.HasValue &&
-                (!_conversations.TryGetValue(conversationId.Value, out var existing) ||
-                 !string.Equals(existing.OwnerUserId, actor.UserId, StringComparison.Ordinal)))
+            if (conversationId.HasValue)
             {
-                return new AgentConversationAdmission(null, "NotFound");
+                if (!_conversations.TryGetValue(conversationId.Value, out var existing) ||
+                    !string.Equals(existing.OwnerUserId, actor.UserId, StringComparison.Ordinal))
+                {
+                    return new AgentConversationAdmission(null, "NotFound");
+                }
+
+                if (existing.Active)
+                {
+                    return new AgentConversationAdmission(null, "Busy");
+                }
+
+                if (existing.Turns >= MaxTurnsPerConversation ||
+                    EstimateHistoryLength(existing.History) >= MaxHistoryCharacters)
+                {
+                    return new AgentConversationAdmission(null, "Capacity");
+                }
             }
         }
 
@@ -130,7 +143,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
         {
             if (_stopping)
             {
-                lease.Dispose();
+                lease.CancelAndRefund();
                 return new AgentConversationAdmission(null, "Stopping");
             }
 
@@ -141,13 +154,13 @@ public sealed class EmployeeCenterConversationService : IDisposable
                 if (!_conversations.TryGetValue(conversationId.Value, out conversation!) ||
                     !string.Equals(conversation.OwnerUserId, actor.UserId, StringComparison.Ordinal))
                 {
-                    lease.Dispose();
+                    lease.CancelAndRefund();
                     return new AgentConversationAdmission(null, "NotFound");
                 }
 
                 if (conversation.Active)
                 {
-                    lease.Dispose();
+                    lease.CancelAndRefund();
                     return new AgentConversationAdmission(null, "Busy");
                 }
             }
@@ -180,7 +193,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
                 if (_conversations.Count >= MaxGlobalConversations ||
                     _conversations.Values.Count(c => c.OwnerUserId == actor.UserId) >= MaxConversationsPerUser)
                 {
-                    lease.Dispose();
+                    lease.CancelAndRefund();
                     return new AgentConversationAdmission(null, "Capacity");
                 }
 
@@ -191,7 +204,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
             if (conversation.Turns >= MaxTurnsPerConversation ||
                 EstimateHistoryLength(conversation.History) >= MaxHistoryCharacters)
             {
-                lease.Dispose();
+                lease.CancelAndRefund();
                 return new AgentConversationAdmission(null, "Capacity");
             }
 

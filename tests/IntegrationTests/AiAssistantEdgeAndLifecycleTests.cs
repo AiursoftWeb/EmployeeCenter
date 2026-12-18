@@ -347,17 +347,18 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
                 await Task.Delay(50);
             }
 
-            // API /api/v1/ai/ask with explicit null history must return 200 JobDone (not 500 ArgumentNullException)
+            // API /api/v1/ai/ask with explicit null history must succeed with 201 Created / Code.JobDone (not 500 ArgumentNullException or 400)
             var apiNullHistReq = new HttpRequestMessage(HttpMethod.Post, "/api/v1/ai/ask")
             {
                 Content = new StringContent("{\"question\":\"CLI hello with null history\",\"history\":null}", Encoding.UTF8, "application/json")
             };
             apiNullHistReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
             var apiNullHistRes = await Http.SendAsync(apiNullHistReq);
-            Assert.AreEqual(HttpStatusCode.OK, apiNullHistRes.StatusCode,
+            Assert.AreEqual(HttpStatusCode.Created, apiNullHistRes.StatusCode,
                 $"POST /api/v1/ai/ask with history=null returned {(int)apiNullHistRes.StatusCode}: {await apiNullHistRes.Content.ReadAsStringAsync()}");
             var apiParsed = await apiNullHistRes.Content.ReadFromJsonAsync<AskAiResponse>();
             Assert.IsNotNull(apiParsed);
+            Assert.AreEqual(Aiursoft.AiurProtocol.Models.Code.JobDone, apiParsed.Code);
             Assert.IsFalse(string.IsNullOrWhiteSpace(apiParsed.TaskId));
         }
         finally
