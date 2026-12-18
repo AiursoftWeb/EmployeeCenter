@@ -262,52 +262,74 @@ public class AiAssistantRbacSecurityTests : TestBase
             CompletionTime = DateTime.UtcNow.AddDays(-1)
         });
 
-        db.Assets.AddRange(
+        var assets = new[]
+        {
             new Asset { AssetTag = "ASSET-ALICE-01", ModelId = model.Id, AssigneeId = userA.Id, Status = AssetStatus.InUse },
-            new Asset { AssetTag = "ASSET-BOB-99", ModelId = model.Id, AssigneeId = userB.Id, Status = AssetStatus.InUse });
+            new Asset { AssetTag = "ASSET-BOB-99", ModelId = model.Id, AssigneeId = userB.Id, Status = AssetStatus.InUse }
+        };
+        db.Assets.AddRange(assets);
 
         await db.SaveChangesAsync();
 
-        var actorA = new EmployeeCenterAgentActor(
-            userA.Id,
-            userA.DisplayName,
-            userA.Email,
-            [AppPermissionNames.CanChatWithAi],
-            []);
+        try
+        {
+            var actorA = new EmployeeCenterAgentActor(
+                userA.Id,
+                userA.DisplayName,
+                userA.Email,
+                [AppPermissionNames.CanChatWithAi],
+                []);
 
-        // Even if an attacker/model tries to pass userB's ID as an extra argument, tools ignore it.
-        var injectedArgs = new JObject { ["userId"] = userB.Id, ["year"] = 2026 };
+            // Even if an attacker/model tries to pass userB's ID as an extra argument, tools ignore it.
+            var injectedArgs = new JObject { ["userId"] = userB.Id, ["year"] = 2026 };
 
-        var profileJson = (await new GetMyProfileAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
-        StringAssert.Contains(profileJson, "Alice Isolation");
-        Assert.IsFalse(profileJson.Contains("Bob Isolation"));
-        Assert.IsFalse(profileJson.Contains("6222000011112222"));
+            var profileJson = (await new GetMyProfileAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
+            StringAssert.Contains(profileJson, "Alice Isolation");
+            Assert.IsFalse(profileJson.Contains("Bob Isolation"));
+            Assert.IsFalse(profileJson.Contains("6222000011112222"));
 
-        var payrollJson = (await new GetMyPayrollsAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
-        StringAssert.Contains(payrollJson, "ALICE_PAYROLL_SECRET");
-        StringAssert.Contains(payrollJson, "****2222");
-        Assert.IsFalse(payrollJson.Contains("6222000011112222"), "Full bank account must be masked.");
-        Assert.IsFalse(payrollJson.Contains("BOB_PAYROLL_SECRET_99999"));
+            var payrollJson = (await new GetMyPayrollsAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
+            StringAssert.Contains(payrollJson, "ALICE_PAYROLL_SECRET");
+            StringAssert.Contains(payrollJson, "****2222");
+            Assert.IsFalse(payrollJson.Contains("6222000011112222"), "Full bank account must be masked.");
+            Assert.IsFalse(payrollJson.Contains("BOB_PAYROLL_SECRET_99999"));
 
-        var reimbJson = (await new GetMyReimbursementsAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
-        StringAssert.Contains(reimbJson, "ALICE_TRIP");
-        Assert.IsFalse(reimbJson.Contains("BOB_CONFIDENTIAL_EXPENSE"));
+            var reimbJson = (await new GetMyReimbursementsAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
+            StringAssert.Contains(reimbJson, "ALICE_TRIP");
+            Assert.IsFalse(reimbJson.Contains("BOB_CONFIDENTIAL_EXPENSE"));
 
-        var leaveJson = (await new GetMyLeaveStatusAgentTool(actorA, db, leaveBalanceService).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
-        StringAssert.Contains(leaveJson, "ALICE_VACATION");
-        Assert.IsFalse(leaveJson.Contains("BOB_PRIVATE_MEDICAL_REASON"));
+            var leaveJson = (await new GetMyLeaveStatusAgentTool(actorA, db, leaveBalanceService).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
+            StringAssert.Contains(leaveJson, "ALICE_VACATION");
+            Assert.IsFalse(leaveJson.Contains("BOB_PRIVATE_MEDICAL_REASON"));
 
-        var weeklyJson = (await new GetMyWeeklyReportsAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
-        StringAssert.Contains(weeklyJson, "ALICE_WEEKLY_CONTENT");
-        Assert.IsFalse(weeklyJson.Contains("BOB_SECRET_WEEKLY_CONTENT"));
+            var weeklyJson = (await new GetMyWeeklyReportsAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
+            StringAssert.Contains(weeklyJson, "ALICE_WEEKLY_CONTENT");
+            Assert.IsFalse(weeklyJson.Contains("BOB_SECRET_WEEKLY_CONTENT"));
 
-        var onboardingToken = await new GetMyOnboardingTasksAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None);
-        var completedCount = (onboardingToken["completedCount"] ?? onboardingToken["CompletedCount"])?.Value<int>();
-        Assert.AreEqual(0, completedCount);
+            var onboardingToken = await new GetMyOnboardingTasksAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None);
+            var completedCount = (onboardingToken["completedCount"] ?? onboardingToken["CompletedCount"])?.Value<int>();
+            Assert.AreEqual(0, completedCount);
 
-        var assetsJson = (await new GetMyAssetsAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
-        StringAssert.Contains(assetsJson, "ASSET-ALICE-01");
-        Assert.IsFalse(assetsJson.Contains("ASSET-BOB-99"));
+            var assetsJson = (await new GetMyAssetsAgentTool(actorA, db).ExecuteAsync(injectedArgs, CancellationToken.None)).ToString();
+            StringAssert.Contains(assetsJson, "ASSET-ALICE-01");
+            Assert.IsFalse(assetsJson.Contains("ASSET-BOB-99"));
+        }
+        finally
+        {
+            db.Assets.RemoveRange(assets);
+            db.OnboardingTaskLogs.RemoveRange(db.OnboardingTaskLogs.Where(l => l.TaskId == onboardingTask.Id));
+            db.OnboardingTasks.Remove(onboardingTask);
+            db.AssetModels.Remove(model);
+            db.AssetCategories.Remove(category);
+            db.Payrolls.RemoveRange(db.Payrolls.Where(p => p.OwnerId == userA.Id || p.OwnerId == userB.Id));
+            db.Reimbursements.RemoveRange(db.Reimbursements.Where(r => r.SubmitterId == userA.Id || r.SubmitterId == userB.Id));
+            db.LeaveApplications.RemoveRange(db.LeaveApplications.Where(l => l.UserId == userA.Id || l.UserId == userB.Id));
+            db.LeaveBalances.RemoveRange(db.LeaveBalances.Where(l => l.UserId == userA.Id || l.UserId == userB.Id));
+            db.WeeklyReports.RemoveRange(db.WeeklyReports.Where(w => w.UserId == userA.Id || w.UserId == userB.Id));
+            await db.SaveChangesAsync();
+            await userManager.DeleteAsync(userA);
+            await userManager.DeleteAsync(userB);
+        }
     }
 
     [TestMethod]
@@ -342,35 +364,49 @@ public class AiAssistantRbacSecurityTests : TestBase
             new AudioShare { AudioId = roleSharedAudio.Id, SharedWithRoleId = sharedRole.Id, Permission = SharePermission.ReadOnly });
         await db.SaveChangesAsync();
 
-        var viewerActor = new EmployeeCenterAgentActor(
-            viewer.Id, viewer.DisplayName, viewer.Email,
-            [AppPermissionNames.CanChatWithAi],
-            [sharedRole.Id]);
+        try
+        {
+            var viewerActor = new EmployeeCenterAgentActor(
+                viewer.Id, viewer.DisplayName, viewer.Email,
+                [AppPermissionNames.CanChatWithAi],
+                [sharedRole.Id]);
 
-        var searchTool = new SearchMeetingTranscriptsAgentTool(viewerActor, db);
-        var searchJson = (await searchTool.ExecuteAsync(new JObject(), CancellationToken.None)).ToString();
-        StringAssert.Contains(searchJson, "Direct Shared Standup");
-        StringAssert.Contains(searchJson, "Role Shared Planning");
-        Assert.IsFalse(searchJson.Contains("Board Secret Meeting"));
-        Assert.IsFalse(searchJson.Contains("TOP_SECRET_BOARD_TEXT"));
+            var searchTool = new SearchMeetingTranscriptsAgentTool(viewerActor, db);
+            var searchJson = (await searchTool.ExecuteAsync(new JObject(), CancellationToken.None)).ToString();
+            StringAssert.Contains(searchJson, "Direct Shared Standup");
+            StringAssert.Contains(searchJson, "Role Shared Planning");
+            Assert.IsFalse(searchJson.Contains("Board Secret Meeting"));
+            Assert.IsFalse(searchJson.Contains("TOP_SECRET_BOARD_TEXT"));
 
-        var readTool = new ReadMeetingMinutesAgentTool(viewerActor, db);
-        var deniedRead = (await readTool.ExecuteAsync(new JObject { ["audioId"] = privateAudio.Id, ["includeTranscript"] = true }, CancellationToken.None)).ToString();
-        Assert.IsFalse(deniedRead.Contains("TOP_SECRET_BOARD_TEXT"));
-        StringAssert.Contains(deniedRead, "not found or you do not have permission");
+            var readTool = new ReadMeetingMinutesAgentTool(viewerActor, db);
+            var deniedRead = (await readTool.ExecuteAsync(new JObject { ["audioId"] = privateAudio.Id, ["includeTranscript"] = true }, CancellationToken.None)).ToString();
+            Assert.IsFalse(deniedRead.Contains("TOP_SECRET_BOARD_TEXT"));
+            StringAssert.Contains(deniedRead, "not found or you do not have permission");
 
-        var allowedRead = (await readTool.ExecuteAsync(new JObject { ["audioId"] = roleSharedAudio.Id, ["includeTranscript"] = true }, CancellationToken.None)).ToString();
-        StringAssert.Contains(allowedRead, "ROLE_SHARED_MINUTES");
-        StringAssert.Contains(allowedRead, "ROLE_SHARED_TEXT");
+            var allowedRead = (await readTool.ExecuteAsync(new JObject { ["audioId"] = roleSharedAudio.Id, ["includeTranscript"] = true }, CancellationToken.None)).ToString();
+            StringAssert.Contains(allowedRead, "ROLE_SHARED_MINUTES");
+            StringAssert.Contains(allowedRead, "ROLE_SHARED_TEXT");
 
-        // Manager with CanManageAudio can read all recordings
-        var managerActor = new EmployeeCenterAgentActor(
-            viewer.Id, viewer.DisplayName, viewer.Email,
-            [AppPermissionNames.CanChatWithAi, AppPermissionNames.CanManageAudio],
-            []);
-        var managerRead = (await new ReadMeetingMinutesAgentTool(managerActor, db)
-            .ExecuteAsync(new JObject { ["audioId"] = privateAudio.Id, ["includeTranscript"] = true }, CancellationToken.None)).ToString();
-        StringAssert.Contains(managerRead, "TOP_SECRET_MINUTES");
+            // Manager with CanManageAudio can read all recordings
+            var managerActor = new EmployeeCenterAgentActor(
+                viewer.Id, viewer.DisplayName, viewer.Email,
+                [AppPermissionNames.CanChatWithAi, AppPermissionNames.CanManageAudio],
+                []);
+            var managerRead = (await new ReadMeetingMinutesAgentTool(managerActor, db)
+                .ExecuteAsync(new JObject { ["audioId"] = privateAudio.Id, ["includeTranscript"] = true }, CancellationToken.None)).ToString();
+            StringAssert.Contains(managerRead, "TOP_SECRET_MINUTES");
+        }
+        finally
+        {
+            var audioIds = new List<int> { privateAudio.Id, directSharedAudio.Id, roleSharedAudio.Id };
+            db.AudioShares.RemoveRange(db.AudioShares.Where(s => audioIds.Contains(s.AudioId)));
+            db.AudioAsrResults.RemoveRange(db.AudioAsrResults.Where(r => audioIds.Contains(r.AudioId)));
+            db.Audios.RemoveRange(privateAudio, directSharedAudio, roleSharedAudio);
+            await db.SaveChangesAsync();
+            await userManager.DeleteAsync(owner);
+            await userManager.DeleteAsync(viewer);
+            await roleManager.DeleteAsync(sharedRole);
+        }
     }
 
     [TestMethod]
@@ -410,32 +446,43 @@ public class AiAssistantRbacSecurityTests : TestBase
         });
         await db.SaveChangesAsync();
 
-        var financeActor = new EmployeeCenterAgentActor(
-            "finance-user-1",
-            "Finance Officer",
-            "finance@aiursoft.com",
-            [AppPermissionNames.CanChatWithAi, AppPermissionNames.CanManageLedger],
-            []);
+        try
+        {
+            var financeActor = new EmployeeCenterAgentActor(
+                "finance-user-1",
+                "Finance Officer",
+                "finance@aiursoft.com",
+                [AppPermissionNames.CanChatWithAi, AppPermissionNames.CanManageLedger],
+                []);
 
-        var tools = await catalog.BuildToolsAsync(financeActor);
-        var toolNames = tools.Select(t => t.Definition.Name).ToHashSet(StringComparer.Ordinal);
-        Assert.IsTrue(toolNames.Contains(ListFinanceAccountsAgentTool.ToolName));
-        Assert.IsTrue(toolNames.Contains(SearchTransactionsAgentTool.ToolName));
-        Assert.IsTrue(toolNames.Contains(GetTransactionDetailAgentTool.ToolName));
-        Assert.IsFalse(toolNames.Contains(SearchContractsAgentTool.ToolName), "Finance role without CanViewContractHistory must not get contract tools.");
+            var tools = await catalog.BuildToolsAsync(financeActor);
+            var toolNames = tools.Select(t => t.Definition.Name).ToHashSet(StringComparer.Ordinal);
+            Assert.IsTrue(toolNames.Contains(ListFinanceAccountsAgentTool.ToolName));
+            Assert.IsTrue(toolNames.Contains(SearchTransactionsAgentTool.ToolName));
+            Assert.IsTrue(toolNames.Contains(GetTransactionDetailAgentTool.ToolName));
+            Assert.IsFalse(toolNames.Contains(SearchContractsAgentTool.ToolName), "Finance role without CanViewContractHistory must not get contract tools.");
 
-        var accountsJson = (await new ListFinanceAccountsAgentTool(financeActor, db, ledgerBalance)
-            .ExecuteAsync(new JObject { ["companyEntityId"] = entity.Id }, CancellationToken.None)).ToString();
-        StringAssert.Contains(accountsJson, "Main Bank USD");
-        StringAssert.Contains(accountsJson, "50000");
+            var accountsJson = (await new ListFinanceAccountsAgentTool(financeActor, db, ledgerBalance)
+                .ExecuteAsync(new JObject { ["companyEntityId"] = entity.Id }, CancellationToken.None)).ToString();
+            StringAssert.Contains(accountsJson, "Main Bank USD");
+            StringAssert.Contains(accountsJson, "50000");
 
-        var txListJson = (await new SearchTransactionsAgentTool(financeActor, db)
-            .ExecuteAsync(new JObject { ["keyword"] = "Q4 Enterprise" }, CancellationToken.None)).ToString();
-        StringAssert.Contains(txListJson, "Q4 Enterprise License");
+            var txListJson = (await new SearchTransactionsAgentTool(financeActor, db)
+                .ExecuteAsync(new JObject { ["keyword"] = "Q4 Enterprise" }, CancellationToken.None)).ToString();
+            StringAssert.Contains(txListJson, "Q4 Enterprise License");
 
-        var txDetailJson = (await new GetTransactionDetailAgentTool(financeActor, db)
-            .ExecuteAsync(new JObject { ["transactionId"] = tx.Id }, CancellationToken.None)).ToString();
-        StringAssert.Contains(txDetailJson, "INVOICE-998877-Q4-ENTERPRISE");
+            var txDetailJson = (await new GetTransactionDetailAgentTool(financeActor, db)
+                .ExecuteAsync(new JObject { ["transactionId"] = tx.Id }, CancellationToken.None)).ToString();
+            StringAssert.Contains(txDetailJson, "INVOICE-998877-Q4-ENTERPRISE");
+        }
+        finally
+        {
+            db.TransactionOcrResults.RemoveRange(db.TransactionOcrResults.Where(o => o.TransactionId == tx.Id));
+            db.Transactions.Remove(tx);
+            db.FinanceAccounts.RemoveRange(bank, revenue);
+            db.CompanyEntities.Remove(entity);
+            await db.SaveChangesAsync();
+        }
     }
 
     [TestMethod]
@@ -446,6 +493,10 @@ public class AiAssistantRbacSecurityTests : TestBase
         var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
         var catalog = scope.ServiceProvider.GetRequiredService<EmployeeCenterAgentToolCatalog>();
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+
+        var originalCloudflare = await settings.GetSettingValueAsync(SettingsMap.CloudflareApiToken);
+        var originalAlertCenter = await settings.GetSettingValueAsync(SettingsMap.AlertCenterApiKey);
+        var originalAgentToken = await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentApiToken);
 
         await settings.UpdateSettingAsync(SettingsMap.CloudflareApiToken, "CF_SUPER_SECRET_TOKEN_XYZ");
         await settings.UpdateSettingAsync(SettingsMap.AlertCenterApiKey, "ALERT_SUPER_SECRET_KEY_XYZ");
@@ -463,51 +514,64 @@ public class AiAssistantRbacSecurityTests : TestBase
         };
         Assert.IsTrue((await userManager.CreateAsync(targetUser, "Test-Pass-123!")).Succeeded);
 
-        db.IntangibleAssets.Add(new IntangibleAsset
+        var intangible = new IntangibleAsset
         {
             Name = "Primary Domain Registrar",
             Type = IntangibleAssetType.Domain,
             Status = IntangibleAssetStatus.Active,
             Account = "admin@registrar.example",
             Password = "INTANGIBLE_PLAIN_PASSWORD_999"
-        });
+        };
+        db.IntangibleAssets.Add(intangible);
         await db.SaveChangesAsync();
 
-        var allPermissions = AppPermissions.GetAllPermissions().Select(p => p.Key).ToArray();
-        var superAdminActor = new EmployeeCenterAgentActor(
-            targetUser.Id,
-            "Super Admin",
-            targetUser.Email,
-            allPermissions,
-            []);
+        try
+        {
+            var allPermissions = AppPermissions.GetAllPermissions().Select(p => p.Key).ToArray();
+            var superAdminActor = new EmployeeCenterAgentActor(
+                targetUser.Id,
+                "Super Admin",
+                targetUser.Email,
+                allPermissions,
+                []);
 
-        var tools = await catalog.BuildToolsAsync(superAdminActor);
-        var names = tools.Select(t => t.Definition.Name).ToArray();
+            var tools = await catalog.BuildToolsAsync(superAdminActor);
+            var names = tools.Select(t => t.Definition.Name).ToArray();
 
-        // No blacklisted data tools exist at all
-        Assert.IsFalse(names.Any(n => n.Contains("password", StringComparison.OrdinalIgnoreCase)));
-        Assert.IsFalse(names.Any(n => n.Contains("api_key", StringComparison.OrdinalIgnoreCase)));
-        Assert.IsFalse(names.Any(n => n.Contains("ssh", StringComparison.OrdinalIgnoreCase)));
-        Assert.IsFalse(names.Any(n => n.Contains("bank_card", StringComparison.OrdinalIgnoreCase)));
+            // No blacklisted data tools exist at all
+            Assert.IsFalse(names.Any(n => n.Contains("password", StringComparison.OrdinalIgnoreCase)));
+            Assert.IsFalse(names.Any(n => n.Contains("api_key", StringComparison.OrdinalIgnoreCase)));
+            Assert.IsFalse(names.Any(n => n.Contains("ssh", StringComparison.OrdinalIgnoreCase)));
+            Assert.IsFalse(names.Any(n => n.Contains("bank_card", StringComparison.OrdinalIgnoreCase)));
 
-        var policiesJson = (await new SearchCompanyPoliciesAgentTool(superAdminActor, db, settings)
-            .ExecuteAsync(new JObject(), CancellationToken.None)).ToString();
-        Assert.IsFalse(policiesJson.Contains("CF_SUPER_SECRET_TOKEN_XYZ"));
-        Assert.IsFalse(policiesJson.Contains("ALERT_SUPER_SECRET_KEY_XYZ"));
-        Assert.IsFalse(policiesJson.Contains("AGENT_SUPER_SECRET_BEARER_XYZ"));
+            var policiesJson = (await new SearchCompanyPoliciesAgentTool(superAdminActor, db, settings)
+                .ExecuteAsync(new JObject(), CancellationToken.None)).ToString();
+            Assert.IsFalse(policiesJson.Contains("CF_SUPER_SECRET_TOKEN_XYZ"));
+            Assert.IsFalse(policiesJson.Contains("ALERT_SUPER_SECRET_KEY_XYZ"));
+            Assert.IsFalse(policiesJson.Contains("AGENT_SUPER_SECRET_BEARER_XYZ"));
 
-        var employeesJson = (await new SearchEmployeesAgentTool(superAdminActor, db)
-            .ExecuteAsync(new JObject { ["keyword"] = "Exec Sensitive" }, CancellationToken.None)).ToString();
-        StringAssert.Contains(employeesJson, "Exec Sensitive");
-        Assert.IsFalse(employeesJson.Contains("777777"));
-        Assert.IsFalse(employeesJson.Contains("6222111122223333"));
-        Assert.IsFalse(employeesJson.Contains("PasswordHash"));
-        Assert.IsFalse(employeesJson.Contains("SecurityStamp"));
+            var employeesJson = (await new SearchEmployeesAgentTool(superAdminActor, db)
+                .ExecuteAsync(new JObject { ["keyword"] = "Exec Sensitive" }, CancellationToken.None)).ToString();
+            StringAssert.Contains(employeesJson, "Exec Sensitive");
+            Assert.IsFalse(employeesJson.Contains("777777"));
+            Assert.IsFalse(employeesJson.Contains("6222111122223333"));
+            Assert.IsFalse(employeesJson.Contains("PasswordHash"));
+            Assert.IsFalse(employeesJson.Contains("SecurityStamp"));
 
-        var intangibleJson = (await new SearchIntangibleAssetsAgentTool(superAdminActor, db)
-            .ExecuteAsync(new JObject { ["keyword"] = "Registrar" }, CancellationToken.None)).ToString();
-        StringAssert.Contains(intangibleJson, "Primary Domain Registrar");
-        Assert.IsFalse(intangibleJson.Contains("INTANGIBLE_PLAIN_PASSWORD_999"), "IntangibleAsset.Password must never be exposed.");
+            var intangibleJson = (await new SearchIntangibleAssetsAgentTool(superAdminActor, db)
+                .ExecuteAsync(new JObject { ["keyword"] = "Registrar" }, CancellationToken.None)).ToString();
+            StringAssert.Contains(intangibleJson, "Primary Domain Registrar");
+            Assert.IsFalse(intangibleJson.Contains("INTANGIBLE_PLAIN_PASSWORD_999"), "IntangibleAsset.Password must never be exposed.");
+        }
+        finally
+        {
+            db.IntangibleAssets.Remove(intangible);
+            await db.SaveChangesAsync();
+            await userManager.DeleteAsync(targetUser);
+            await settings.UpdateSettingAsync(SettingsMap.CloudflareApiToken, originalCloudflare);
+            await settings.UpdateSettingAsync(SettingsMap.AlertCenterApiKey, originalAlertCenter);
+            await settings.UpdateSettingAsync(SettingsMap.OpenAiAgentApiToken, originalAgentToken);
+        }
     }
 
     [TestMethod]
@@ -523,19 +587,28 @@ public class AiAssistantRbacSecurityTests : TestBase
         db.Servers.Add(server);
         await db.SaveChangesAsync();
 
-        var regularActor = new EmployeeCenterAgentActor("u-reg", "Reg", null, [AppPermissionNames.CanChatWithAi], []);
-        var ledgerCtx = await provider.ResolveAsync(regularActor, $"/Ledger/Dashboard/{entity.Id}");
-        Assert.IsNotNull(ledgerCtx);
-        Assert.IsNull(ledgerCtx.EntitySummary, "Regular user must not receive entity details for restricted Ledger path.");
+        try
+        {
+            var regularActor = new EmployeeCenterAgentActor("u-reg", "Reg", null, [AppPermissionNames.CanChatWithAi], []);
+            var ledgerCtx = await provider.ResolveAsync(regularActor, $"/Ledger/Dashboard/{entity.Id}");
+            Assert.IsNotNull(ledgerCtx);
+            Assert.IsNull(ledgerCtx.EntitySummary, "Regular user must not receive entity details for restricted Ledger path.");
 
-        var serverCtx = await provider.ResolveAsync(regularActor, $"/Servers/Details/{server.Id}");
-        Assert.IsNotNull(serverCtx);
-        Assert.IsNull(serverCtx.EntitySummary, "Regular user must not receive entity details for restricted Server path.");
+            var serverCtx = await provider.ResolveAsync(regularActor, $"/Servers/Details/{server.Id}");
+            Assert.IsNotNull(serverCtx);
+            Assert.IsNull(serverCtx.EntitySummary, "Regular user must not receive entity details for restricted Server path.");
 
-        var infraActor = new EmployeeCenterAgentActor("u-ops", "Ops", null, [AppPermissionNames.CanChatWithAi, AppPermissionNames.CanViewInfrastructure], []);
-        var allowedServerCtx = await provider.ResolveAsync(infraActor, $"/Servers/Details/{server.Id}");
-        Assert.IsNotNull(allowedServerCtx?.EntitySummary);
-        StringAssert.Contains(allowedServerCtx.EntitySummary, "prod-secret-01.internal");
+            var infraActor = new EmployeeCenterAgentActor("u-ops", "Ops", null, [AppPermissionNames.CanChatWithAi, AppPermissionNames.CanViewInfrastructure], []);
+            var allowedServerCtx = await provider.ResolveAsync(infraActor, $"/Servers/Details/{server.Id}");
+            Assert.IsNotNull(allowedServerCtx?.EntitySummary);
+            StringAssert.Contains(allowedServerCtx.EntitySummary, "prod-secret-01.internal");
+        }
+        finally
+        {
+            db.Servers.Remove(server);
+            db.CompanyEntities.Remove(entity);
+            await db.SaveChangesAsync();
+        }
     }
 
     [TestMethod]
@@ -546,6 +619,8 @@ public class AiAssistantRbacSecurityTests : TestBase
 
         string originalEndpoint;
         string originalToken;
+        int createdEntityId;
+        int createdAccountId;
         using (var scope = Server!.Services.CreateScope())
         {
             var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
@@ -559,14 +634,17 @@ public class AiAssistantRbacSecurityTests : TestBase
             var entity = new CompanyEntity { CompanyName = "Cli Ledger Corp", EntityCode = "CLI-01", BaseCurrency = "CNY", CreateLedger = true };
             db.CompanyEntities.Add(entity);
             await db.SaveChangesAsync();
-            db.FinanceAccounts.Add(new FinanceAccount
+            createdEntityId = entity.Id;
+            var account = new FinanceAccount
             {
                 AccountName = "CLI Secret Vault Account",
                 AccountType = FinanceAccountType.Asset,
                 CompanyEntityId = entity.Id,
                 Currency = "CNY"
-            });
+            };
+            db.FinanceAccounts.Add(account);
             await db.SaveChangesAsync();
+            createdAccountId = account.Id;
         }
 
         try
@@ -665,6 +743,13 @@ public class AiAssistantRbacSecurityTests : TestBase
             var restoreSettings = restoreScope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
             await restoreSettings.UpdateSettingAsync(SettingsMap.OpenAiAgentInstance, originalEndpoint);
             await restoreSettings.UpdateSettingAsync(SettingsMap.OpenAiAgentApiToken, originalToken);
+
+            var restoreDb = restoreScope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var createdAccount = await restoreDb.FinanceAccounts.FindAsync(createdAccountId);
+            if (createdAccount is not null) restoreDb.FinanceAccounts.Remove(createdAccount);
+            var createdEntity = await restoreDb.CompanyEntities.FindAsync(createdEntityId);
+            if (createdEntity is not null) restoreDb.CompanyEntities.Remove(createdEntity);
+            await restoreDb.SaveChangesAsync();
         }
     }
 

@@ -466,6 +466,14 @@ public class LeaveTests
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var existingInRange = await db.AdjustedHolidays
+                .Where(h => h.Date >= startDate && h.Date <= endDate)
+                .ToListAsync();
+            if (existingInRange.Count > 0)
+            {
+                db.AdjustedHolidays.RemoveRange(existingInRange);
+            }
+
             db.AdjustedHolidays.AddRange(
                 new AdjustedHoliday
                 {

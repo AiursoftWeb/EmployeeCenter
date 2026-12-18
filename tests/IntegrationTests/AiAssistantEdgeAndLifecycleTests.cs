@@ -384,17 +384,20 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
         string[] editorUrls = ["/Blueprint/Create", "/Requirements/Create", $"/Servers/Edit/{serverId}"];
 
         // 1. With floating widget enabled (default configured AI endpoint)
-        foreach (var url in editorUrls)
-        {
-            var html = await GetHtmlAsync(url);
-            AssertMarkdownUiLoadedOnceBeforeMonaco(html, url);
-            StringAssert.Contains(html, "employee-assistant-widget", $"Expected floating widget on {url}.");
-        }
-
-        // 2. With AI unconfigured -> floating widget hidden, yet editors MUST still load markdown-ui once before Monaco!
         var original = await SetOpenAiConfigAsync("invalid-endpoint", "", "");
         try
         {
+            // Restore default configured values for first pass
+            await RestoreOpenAiConfigAsync(original);
+            foreach (var url in editorUrls)
+            {
+                var html = await GetHtmlAsync(url);
+                AssertMarkdownUiLoadedOnceBeforeMonaco(html, url);
+                StringAssert.Contains(html, "employee-assistant-widget", $"Expected floating widget on {url}.");
+            }
+
+            // 2. With AI unconfigured -> floating widget hidden, yet editors MUST still load markdown-ui once before Monaco!
+            await SetOpenAiConfigAsync("invalid-endpoint", "", "");
             foreach (var url in editorUrls)
             {
                 var html = await GetHtmlAsync(url);
@@ -406,6 +409,14 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
         finally
         {
             await RestoreOpenAiConfigAsync(original);
+            using var cleanupScope = Server!.Services.CreateScope();
+            var cleanupDb = cleanupScope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var createdServer = await cleanupDb.Servers.FindAsync(serverId);
+            if (createdServer is not null)
+            {
+                cleanupDb.Servers.Remove(createdServer);
+                await cleanupDb.SaveChangesAsync();
+            }
         }
     }
 
