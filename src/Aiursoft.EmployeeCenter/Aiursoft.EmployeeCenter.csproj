@@ -19,6 +19,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Aiursoft.AgentKit.AgentRunner" Version="10.1.0" />
     <PackageReference Include="Aiursoft.AiurProtocol.Server" Version="10.0.45" />
     <PackageReference Include="Aiursoft.AlertCenter.SDK" Version="10.14.1" />
     <PackageReference Include="Aiursoft.Canon.ScheduledTasks" Version="10.0.22" />

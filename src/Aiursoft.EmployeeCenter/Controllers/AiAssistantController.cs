@@ -1,26 +1,26 @@
+using System.Globalization;
+using System.Security.Claims;
 using Aiursoft.EmployeeCenter.Authorization;
-using Aiursoft.EmployeeCenter.Configuration;
 using Aiursoft.EmployeeCenter.Models.AiAssistantViewModels;
 using Aiursoft.EmployeeCenter.Services;
+using Aiursoft.EmployeeCenter.Services.Agent;
 using Aiursoft.UiStack.Navigation;
+using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Caching.Memory;
-using System.Globalization;
-using System.Text;
+using Microsoft.Extensions.Localization;
 using Newtonsoft.Json;
-using System.Text.Json.Serialization;
+using Newtonsoft.Json.Serialization;
 
 namespace Aiursoft.EmployeeCenter.Controllers;
 
 [Authorize(Policy = AppPermissionNames.CanChatWithAi)]
 public class AiAssistantController(
-    IOptions<AppSettings> appSettings,
-    IHttpClientFactory httpClientFactory,
-    IServiceScopeFactory scopeFactory,
-    IMemoryCache cache) : Controller
+    EmployeeCenterAgentService agentService,
+    EmployeeCenterConversationService conversationService,
+    IStringLocalizer<AiAssistantController> localizer) : Controller
 {
+    [HttpGet]
     [RenderInNavBar(
         NavGroupName = "AI",
         NavGroupOrder = 0,
@@ -29,110 +29,274 @@ public class AiAssistantController(
         CascadedLinksOrder = 1,
         LinkText = "Company Info Consultation",
         LinkOrder = 1)]
-    public IActionResult Index()
+    public async Task<IActionResult> Index(Guid? conversationId = null)
     {
-        return this.StackView(new IndexViewModel());
+        var configured = await agentService.IsConfiguredAsync();
+        return this.StackView(new IndexViewModel
+        {
+            Configured = configured,
+            InitialConversationId = conversationId
+        });
+    }
+
+    public sealed record SendMessageRequest(
+        string Message,
+        Guid? ConversationId = null,
+        string? CurrentPath = null);
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [LimitPerMin(60)]
+    public async Task<IActionResult> SendMessage(
+        [FromBody] SendMessageRequest? input,
+        CancellationToken cancellationToken)
+    {
+        if (input is null || string.IsNullOrWhiteSpace(input.Message) || input.Message.Length > 4000)
+        {
+            return ConversationJson(
+                new { ErrorMessage = localizer["Please enter a question of at most 4000 characters."].Value },
+                StatusCodes.Status400BadRequest);
+        }
+
+        if (!await agentService.IsConfiguredAsync())
+        {
+            return ConversationJson(
+                new { ErrorMessage = localizer["The AI assistant is not configured."].Value },
+                StatusCodes.Status400BadRequest);
+        }
+
+        var actor = await agentService.BuildActorAsync(User, cancellationToken);
+        if (actor is null)
+        {
+            return Challenge();
+        }
+
+        var admission = await conversationService.SendAsync(
+            actor,
+            input.Message,
+            input.ConversationId,
+            CultureInfo.CurrentUICulture.NativeName,
+            input.CurrentPath,
+            cancellationToken);
+
+        if (admission.Error == "NotFound")
+        {
+            return NotFound();
+        }
+
+        if (admission.Error is not null)
+        {
+            int? retryAfterSeconds = null;
+            if (admission.RetryAfter is { } retryAfter)
+            {
+                retryAfterSeconds = Math.Max(1, (int)Math.Ceiling(retryAfter.TotalSeconds));
+                Response.Headers.RetryAfter = retryAfterSeconds.Value.ToString(CultureInfo.InvariantCulture);
+            }
+
+            var isRateOrBusy = admission.Error is "Busy" or "RateLimited";
+            var errorMessage = admission.Error switch
+            {
+                "RateLimited" => string.Format(
+                    localizer["You can ask up to 20 questions every 15 minutes. Try again in {0} min."].Value,
+                    FormatRetryMinutes(admission.RetryAfter)),
+                "Busy" => localizer["The assistant is busy or you already have a question in progress. Please try again shortly."].Value,
+                "Capacity" => localizer["This conversation reached its limit. Start a new conversation to continue."].Value,
+                _ => localizer["The request could not be started. Wait a moment or start a new conversation."].Value
+            };
+
+            return ConversationJson(
+                new
+                {
+                    ErrorMessage = errorMessage,
+                    Code = admission.Error,
+                    RetryAfterSeconds = retryAfterSeconds
+                },
+                isRateOrBusy ? StatusCodes.Status429TooManyRequests : StatusCodes.Status400BadRequest);
+        }
+
+        return ConversationJson(new { admission.ConversationId });
+    }
+
+    [HttpGet]
+    [LimitPerMin(60)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public IActionResult Conversations()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Challenge();
+        }
+
+        return ConversationJson(new { Conversations = conversationService.ListConversations(userId) });
+    }
+
+    [HttpGet]
+    [LimitPerMin(240)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public IActionResult Status(Guid conversationId)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Challenge();
+        }
+
+        var snapshot = conversationService.GetStatus(userId, conversationId);
+        if (snapshot is null)
+        {
+            return NotFound();
+        }
+
+        return ConversationJson(snapshot with
+        {
+            ErrorMessage = snapshot.ErrorMessage switch
+            {
+                "MaxIterations" => localizer["The assistant reached its step limit before completing this answer. Send a follow-up message to continue."].Value,
+                null => null,
+                _ => localizer["The assistant could not complete this turn. Please try again or start a new conversation."].Value
+            }
+        });
     }
 
     [HttpPost]
-    public IActionResult Ask([FromBody] AskRequest request)
+    [ValidateAntiForgeryToken]
+    [LimitPerMin(60)]
+    public IActionResult Cancel(Guid conversationId)
     {
-        var ip = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-        var rateLimitCacheKey = $"ai-assistant-rate-limit-{ip}";
-        if (!cache.TryGetValue(rateLimitCacheKey, out int count))
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
         {
-            count = 0;
+            return Challenge();
         }
 
-        if (count >= 5)
+        return conversationService.Cancel(userId, conversationId)
+            ? ConversationJson(new { Success = true })
+            : NotFound();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [LimitPerMin(60)]
+    public IActionResult Delete(Guid conversationId)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
         {
-            return BadRequest(new { error = "Too many requests. Please try again in a minute." });
+            return Challenge();
         }
-        cache.Set(rateLimitCacheKey, count + 1, TimeSpan.FromMinutes(1));
 
-        var taskId = Guid.NewGuid().ToString();
-        var status = new TaskStatus { Status = "Processing", TaskId = taskId };
-        cache.Set($"ai-task-{taskId}", status, TimeSpan.FromMinutes(30));
+        return ConversationJson(new { Deleted = conversationService.Delete(userId, conversationId) });
+    }
 
-        // Start background task
-        _ = Task.Run(async () =>
+    // Legacy single-shot async endpoint preserved for backwards compatibility, backed by the same RBAC AgentService
+    // and per-user rate limiter (20 requests per 15 minutes).
+    [HttpPost]
+    public async Task<IActionResult> Ask([FromBody] AskRequest? request, CancellationToken cancellationToken)
+    {
+        if (request is null || string.IsNullOrWhiteSpace(request.Question) || request.Question.Length > 4000)
         {
-            try
+            return CamelCaseJson(
+                new { error = localizer["Please enter a question of at most 4000 characters."].Value },
+                StatusCodes.Status400BadRequest);
+        }
+
+        var actor = await agentService.BuildActorAsync(User, cancellationToken);
+        if (actor is null)
+        {
+            return Challenge();
+        }
+
+        var history = request.History
+            .Select(h => new EmployeeAgentHistoryEntry(h.Role, h.Content))
+            .ToArray();
+
+        var admission = await conversationService.StartLegacyTaskAsync(
+            actor,
+            request.Question,
+            history,
+            CultureInfo.CurrentUICulture.NativeName,
+            cancellationToken);
+
+        if (admission.Error is not null)
+        {
+            if (admission.RetryAfter is { } retryAfter)
             {
-                using var scope = scopeFactory.CreateScope();
-                var scopedGlobalSettingsService = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
-
-                var systemPrompt = await scopedGlobalSettingsService.GetSettingValueAsync(SettingsMap.AiAssistantSystemPrompt);
-                var currentCulture = CultureInfo.CurrentUICulture.NativeName;
-                systemPrompt = systemPrompt.Replace("{{LANG}}", currentCulture);
-
-                // Construct full question with history
-                var fullQuestionBuilder = new StringBuilder();
-                if (request.History.Any())
-                {
-                    fullQuestionBuilder.AppendLine("Previous conversation history:");
-                    foreach (var msg in request.History)
-                    {
-                        fullQuestionBuilder.AppendLine($"{(msg.Role == "user" ? "User" : "Assistant")}: {msg.Content}");
-                    }
-                    fullQuestionBuilder.AppendLine("\nCurrent Question:");
-                }
-                fullQuestionBuilder.Append(request.Question);
-
-                var client = httpClientFactory.CreateClient();
-                client.Timeout = TimeSpan.FromMinutes(10);
-                var response = await client.PostAsJsonAsync(appSettings.Value.Agent.Endpoint, new
-                {
-                    system_prompt = systemPrompt,
-                    question = fullQuestionBuilder.ToString()
-                });
-
-                if (!response.IsSuccessStatusCode)
-                {
-                    status.Status = "Error";
-                    status.ErrorMessage = "Agent is not responding.";
-                    cache.Set($"ai-task-{taskId}", status, TimeSpan.FromMinutes(30));
-                    return;
-                }
-
-                var result = await response.Content.ReadFromJsonAsync<AgentResponse>();
-                status.Answer = result?.Answer ?? "No answer received.";
-                status.Status = "Completed";
-                cache.Set($"ai-task-{taskId}", status, TimeSpan.FromMinutes(30));
+                Response.Headers.RetryAfter = Math.Max(1, (int)Math.Ceiling(retryAfter.TotalSeconds))
+                    .ToString(CultureInfo.InvariantCulture);
             }
-            catch (Exception ex)
-            {
-                status.Status = "Error";
-                status.ErrorMessage = $"Agent failed to respond: {ex.Message}";
-                cache.Set($"ai-task-{taskId}", status, TimeSpan.FromMinutes(30));
-            }
-        });
 
-        return Json(new { taskId });
+            var message = admission.Error == "RateLimited"
+                ? string.Format(
+                    localizer["You can ask up to 20 questions every 15 minutes. Try again in {0} min."].Value,
+                    FormatRetryMinutes(admission.RetryAfter))
+                : localizer["The assistant is busy or you already have a question in progress. Please try again shortly."].Value;
+
+            return CamelCaseJson(new { error = message }, StatusCodes.Status429TooManyRequests);
+        }
+
+        return CamelCaseJson(new { taskId = admission.TaskId });
     }
 
     [HttpGet]
     public IActionResult CheckStatus(string taskId)
     {
-        if (cache.TryGetValue($"ai-task-{taskId}", out TaskStatus? status))
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
         {
-            return Json(status);
+            return Challenge();
         }
-        return NotFound();
+
+        var task = conversationService.GetLegacyTask(userId, taskId);
+        if (task is null)
+        {
+            return NotFound();
+        }
+
+        return CamelCaseJson(new TaskStatus
+        {
+            TaskId = task.TaskId,
+            Status = task.Status,
+            Answer = task.Answer,
+            ErrorMessage = task.ErrorMessage
+        });
     }
+
+    private static int FormatRetryMinutes(TimeSpan? retryAfter) =>
+        Math.Max(1, (int)Math.Ceiling((retryAfter ?? TimeSpan.FromMinutes(1)).TotalMinutes));
+
+    private static JsonResult ConversationJson(object value, int statusCode = StatusCodes.Status200OK) => new(
+        value,
+        new JsonSerializerSettings
+        {
+            ContractResolver = new DefaultContractResolver()
+        })
+    {
+        StatusCode = statusCode
+    };
+
+    private static JsonResult CamelCaseJson(object value, int statusCode = StatusCodes.Status200OK) => new(
+        value,
+        new JsonSerializerSettings
+        {
+            ContractResolver = new CamelCasePropertyNamesContractResolver()
+        })
+    {
+        StatusCode = statusCode
+    };
 }
 
 public class TaskStatus
 {
     [JsonProperty("taskId")]
     public required string TaskId { get; set; }
-    
+
     [JsonProperty("status")]
     public required string Status { get; set; } // Processing, Completed, Error
-    
+
     [JsonProperty("answer")]
     public string? Answer { get; set; }
-    
+
     [JsonProperty("errorMessage")]
     public string? ErrorMessage { get; set; }
 }
@@ -152,12 +316,5 @@ public class AskRequest
     public required string Question { get; set; }
 
     [JsonProperty("history")]
-    public ChatMessage[] History { get; set; } = Array.Empty<ChatMessage>();
+    public ChatMessage[] History { get; set; } = [];
 }
-
-public class AgentResponse
-{
-    [JsonPropertyName("answer")]
-    public string? Answer { get; set; }
-}
-

@@ -1,3 +1,5 @@
+using Aiursoft.AgentKit;
+using Aiursoft.AgentKit.AgentRunner;
 using Aiursoft.CSTools.Tools;
 using Aiursoft.AiurProtocol;
 using Aiursoft.AiurProtocol.Server;
@@ -7,6 +9,7 @@ using Aiursoft.EmployeeCenter.Configuration;
 using Aiursoft.WebTools.Abstractions.Models;
 using Aiursoft.EmployeeCenter.InMemory;
 using Aiursoft.EmployeeCenter.MySql;
+using Aiursoft.EmployeeCenter.Services.Agent;
 using Aiursoft.EmployeeCenter.Services.Authentication;
 using Aiursoft.EmployeeCenter.Sqlite;
 using Aiursoft.UiStack.Layout;
@@ -86,6 +89,22 @@ public class Startup : IWebStartup
         services.AddScoped<Services.LedgerExchangeRateService>();
         services.AddScoped<Services.LedgerBalanceService>();
         services.AddScoped<Services.LedgerStatisticsService>();
+
+        // In-process RBAC AI Assistant (Aiursoft.AgentKit.AgentRunner 10.1.0)
+        services.AddSingleton(TimeProvider.System);
+        services.AddHttpClient(OpenAiCompatibleAgentModelClient.HttpClientName, client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(60);
+        });
+        services.AddScoped<OpenAiCompatibleAgentModelClient>();
+        services.AddScoped<IAgentModelClient>(sp => sp.GetRequiredService<OpenAiCompatibleAgentModelClient>());
+        services.AddScoped<IResumableAgentRunner>(sp => AgentRunnerFactory.CreateBounded(sp.GetRequiredService<IAgentModelClient>()));
+        services.AddScoped<IAgentRunner>(sp => sp.GetRequiredService<IResumableAgentRunner>());
+        services.AddScoped<EmployeeCenterAgentToolCatalog>();
+        services.AddScoped<EmployeeCenterPageContextProvider>();
+        services.AddScoped<EmployeeCenterAgentService>();
+        services.AddSingleton<AgentRequestLimiter>();
+        services.AddSingleton<EmployeeCenterConversationService>();
 
         // Background Jobs (handled by scheduled task engine below)
         services.AddAssemblyDependencies(typeof(Startup).Assembly);

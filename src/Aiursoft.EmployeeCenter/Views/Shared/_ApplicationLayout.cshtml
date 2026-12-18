@@ -1,0 +1,61 @@
+@using Aiursoft.EmployeeCenter.Authorization
+@using Aiursoft.EmployeeCenter.Configuration
+@using Aiursoft.EmployeeCenter.Services
+@using Aiursoft.EmployeeCenter.Services.Agent
+@using Microsoft.AspNetCore.Authorization
+@inject GlobalSettingsService GlobalSettings
+@inject IAuthorizationService AuthorizationService
+@{
+    // ReSharper disable once Razor.LayoutNotResolved
+    Layout = "~/Layout/UiStackLayout.cshtml";
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var isStandaloneAssistantPage = string.Equals(currentController, "AiAssistant", StringComparison.OrdinalIgnoreCase);
+
+    var showFloatingAssistant = false;
+    if (!isStandaloneAssistantPage && User.Identity?.IsAuthenticated == true)
+    {
+        var canChat = (await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanChatWithAi)).Succeeded;
+        if (canChat)
+        {
+            var agentEndpoint = await GlobalSettings.GetSettingValueAsync(SettingsMap.OpenAiAgentInstance);
+            var agentModel = await GlobalSettings.GetSettingValueAsync(SettingsMap.OpenAiAgentModel);
+            showFloatingAssistant = EmployeeCenterAgentService.IsAgentConfigured(agentEndpoint, agentModel);
+        }
+    }
+
+    if (showFloatingAssistant)
+    {
+        Context.Items["MarkdownUiLoaded"] = true;
+    }
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section head {
+    @await RenderSectionAsync("head", required: false)
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section styles {
+    @await RenderSectionAsync("styles", required: false)
+    @if (showFloatingAssistant)
+    {
+        <link rel="stylesheet" href="~/styles/agent-widget.css" asp-append-version="true" />
+    }
+}
+@RenderBody()
+@if (showFloatingAssistant)
+{
+    <partial name="_EmployeeAssistantWidget" />
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    @if (showFloatingAssistant)
+    {
+        @* Load before page scripts so Monaco's AMD loader never hijacks window.AiursoftMarkdownUi *@
+        <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+    }
+    @await RenderSectionAsync("scripts", required: false)
+    @if (showFloatingAssistant)
+    {
+        <script src="~/scripts/agent-widget.js" asp-append-version="true"></script>
+    }
+}
