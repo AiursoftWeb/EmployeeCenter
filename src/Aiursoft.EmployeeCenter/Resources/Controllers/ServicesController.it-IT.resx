@@ -18,8 +18,35 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Infrastructure data quality" xml:space="preserve">
+      <data name="Both" xml:space="preserve">
+    <value>Entrambi</value>
+  </data>
+  <data name="Developing" xml:space="preserve">
+    <value>In sviluppo</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Nazionale</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Globale</value>
+  </data>
+  <data name="Infrastructure data quality" xml:space="preserve">
     <value>Qualità dei dati dell&apos;infrastruttura</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Interno</value>
+  </data>
+  <data name="InternalAndPartners" xml:space="preserve">
+    <value>Interno e partner</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Ritirato</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>In esecuzione</value>
   </data>
   <data name="Services" xml:space="preserve">
     <value>Servizi</value>
@@ -29,6 +56,9 @@
   </data>
   <data name="Services associated with {0}" xml:space="preserve">
     <value>Servizi associati a {0}</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>In test</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>Non assegnato</value>
