@@ -18,8 +18,35 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Infrastructure data quality" xml:space="preserve">
+      <data name="Both" xml:space="preserve">
+    <value>Cả hai</value>
+  </data>
+  <data name="Developing" xml:space="preserve">
+    <value>Đang phát triển</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Nội địa</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Toàn cầu</value>
+  </data>
+  <data name="Infrastructure data quality" xml:space="preserve">
     <value>Chất lượng dữ liệu hạ tầng</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Nội bộ</value>
+  </data>
+  <data name="InternalAndPartners" xml:space="preserve">
+    <value>Nội bộ và Đối tác</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Ngoại tuyến</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Đã nghỉ hưu</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Đang chạy</value>
   </data>
   <data name="Services" xml:space="preserve">
     <value>Dịch vụ</value>
@@ -29,6 +56,9 @@
   </data>
   <data name="Services associated with {0}" xml:space="preserve">
     <value>Dịch vụ liên quan đến {0}</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Đang kiểm thử</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>Chưa gán</value>

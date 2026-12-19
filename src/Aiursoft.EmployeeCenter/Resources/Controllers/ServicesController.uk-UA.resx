@@ -18,8 +18,35 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Infrastructure data quality" xml:space="preserve">
+      <data name="Both" xml:space="preserve">
+    <value>Обидва</value>
+  </data>
+  <data name="Developing" xml:space="preserve">
+    <value>Розробка</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Внутрішній</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Глобальний</value>
+  </data>
+  <data name="Infrastructure data quality" xml:space="preserve">
     <value>Якість інфраструктурних даних</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Внутрішній</value>
+  </data>
+  <data name="InternalAndPartners" xml:space="preserve">
+    <value>Внутрішні та партнерські</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Не в мережі</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Виведений</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Працює</value>
   </data>
   <data name="Services" xml:space="preserve">
     <value>Послуги</value>
@@ -29,6 +56,9 @@
   </data>
   <data name="Services associated with {0}" xml:space="preserve">
     <value>Сервіси, пов&apos;язані з {0}</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Тестування</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>Непризначений</value>

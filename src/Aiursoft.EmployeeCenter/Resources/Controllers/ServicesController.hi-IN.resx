@@ -18,8 +18,35 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Infrastructure data quality" xml:space="preserve">
+      <data name="Both" xml:space="preserve">
+    <value>दोनों</value>
+  </data>
+  <data name="Developing" xml:space="preserve">
+    <value>विकास</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>गृह</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>वैश्विक</value>
+  </data>
+  <data name="Infrastructure data quality" xml:space="preserve">
     <value>इन्फ्रास्ट्रक्चर डेटा गुणवत्ता</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>आंतरिक</value>
+  </data>
+  <data name="InternalAndPartners" xml:space="preserve">
+    <value>आंतरिक और साझेदार</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>ऑफ़लाइन</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>सेवानिवृत्त</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>चल रहा है</value>
   </data>
   <data name="Services" xml:space="preserve">
     <value>सेवाएँ</value>
@@ -29,6 +56,9 @@
   </data>
   <data name="Services associated with {0}" xml:space="preserve">
     <value>{0} से जुड़े सेवाएं</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>परीक्षण</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>अनुदिष्ट</value>
