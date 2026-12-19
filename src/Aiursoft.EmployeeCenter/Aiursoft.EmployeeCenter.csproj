@@ -19,6 +19,10 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Aiursoft.Dotlang.Analyzers" Version="10.0.79">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Aiursoft.AiurProtocol.Server" Version="10.0.45" />
     <PackageReference Include="Aiursoft.AlertCenter.SDK" Version="10.14.1" />
     <PackageReference Include="Aiursoft.Canon.ScheduledTasks" Version="10.0.22" />
