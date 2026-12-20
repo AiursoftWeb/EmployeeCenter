@@ -24,6 +24,18 @@
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>서비스 감사에 사용되는 읽기 전용 Cloudflare API 토큰입니다. 모든 계정에 대해 DNS 설정:읽기(DNS Settings:Read) 권한과 모든 존에 대해 DNS:읽기(DNS:Read) 권한을 부여하십시오.</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>AI 어시스턴트 API 토큰</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>AI 어시스턴트 사용자 정의 지침</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>AI 어시스턴트 엔드포인트</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>AI 어시스턴트 모델</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>AI 어시스턴트 시스템 프롬프트</value>
   </data>
@@ -44,6 +56,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>연간 연차 일수</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>백그라운드 AI API 토큰</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>백그라운드 AI 엔드포인트</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>백그라운드 AI 모델</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>브랜드 홈 URL</value>
@@ -72,6 +93,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>회의록 시스템 프롬프트</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>백그라운드 AI 작업(회의록 등)에 사용되는 선택적 OpenAI 호환 채팅 완성 엔드포인트입니다. 비워 두면 AI 어시스턴트 엔드포인트를 재사용합니다.</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>AI 어시스턴트에 대한 선택적인 관리자 스타일 또는 도메인 가이드. 읽기 전용, 권한 또는 데이터 프라이버시 규칙을 재정의할 수 없습니다.</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>백그라운드 AI 작업을 위한 선택적 bearer 토큰입니다. 비워 두면 AI 어시스턴트 API 토큰을 재사용합니다.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>프로젝트 로고</value>
   </data>
@@ -96,8 +126,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>중국 본토 사용자를 위한 ICP 라이선스 번호입니다. 숨기려면 비워 두세요.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>AI 어시스턴트에서 사용하는 OpenAI 호환 채팅 completions 엔드포인트입니다. /v1/chat/completions을 포함해야 하는 전체 URL이어야 합니다.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>회사 또는 프로젝트의 URL입니다. 예: https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>AI 어시스턴트 엔드포인트에 전송되는 베어러 토큰입니다. 엔드포인트가 인증을 요구하지 않으면 비워 두세요.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>회사 또는 프로젝트의 브랜드 이름입니다. 예: Aiursoft.</value>
@@ -107,6 +143,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>네비게이션 바와 푸터에 표시되는 프로젝트의 로고입니다. jpg, png, svg 형식을 지원합니다.</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>백그라운드 AI 작업(회의록 등)에 사용되는 모델 이름, 예: aiursoft-background-jobs:latest.</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>대화형 AI 어시스턴트에 사용되는 모델 이름, 예: aiursoft-instruct:latest.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>프론트엔드에 표시되는 프로젝트의 이름입니다.</value>

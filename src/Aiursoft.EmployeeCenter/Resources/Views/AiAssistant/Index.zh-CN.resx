@@ -24,6 +24,12 @@
   <data name="Agent failed to respond." xml:space="preserve">
     <value>代理未能响应。</value>
   </data>
+  <data name="Analyzing your question..." xml:space="preserve">
+    <value>正在分析您的问题...</value>
+  </data>
+  <data name="Ask about your personal leave, payroll, reimbursements, weekly reports, assigned assets, company policies, or authorized management data." xml:space="preserve">
+    <value>您可以咨询个人休假、薪资、报销、周报、分配的资产、公司政策或授权的管理数据。</value>
+  </data>
   <data name="Ask anything..." xml:space="preserve">
     <value>问任何问题...</value>
   </data>
@@ -39,23 +45,83 @@
   <data name="Copy" xml:space="preserve">
     <value>复制</value>
   </data>
+  <data name="Current" xml:space="preserve">
+    <value>当前</value>
+  </data>
+  <data name="Data sources queried" xml:space="preserve">
+    <value>已查询的数据源</value>
+  </data>
   <data name="Error: " xml:space="preserve">
     <value>错误：</value>
   </data>
   <data name="Failed to check status." xml:space="preserve">
     <value>检查状态失败。</value>
   </data>
+  <data name="Generating..." xml:space="preserve">
+    <value>生成中...</value>
+  </data>
   <data name="Hello! Ask me anything about employee handbook, blueprints or weekly reports." xml:space="preserve">
     <value>你好！关于员工手册、蓝图或周报，任何问题都可以问我。</value>
+  </data>
+  <data name="How much annual leave do I have left this year?" xml:space="preserve">
+    <value>我今年还剩多少天年假？</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>新建对话</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>暂无最近的对话。</value>
+  </data>
+  <data name="Querying authorized records..." xml:space="preserve">
+    <value>正在查询授权记录...</value>
+  </data>
+  <data name="Read-only RBAC protected" xml:space="preserve">
+    <value>只读 RBAC 保护</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>最近的对话</value>
+  </data>
+  <data name="Remove conversation" xml:space="preserve">
+    <value>删除对话</value>
   </data>
   <data name="Request timed out." xml:space="preserve">
     <value>请求超时。</value>
   </data>
+  <data name="Search company blueprints and public qualifications" xml:space="preserve">
+    <value>搜索公司蓝图和公开资质</value>
+  </data>
+  <data name="Send question" xml:space="preserve">
+    <value>发送问题</value>
+  </data>
   <data name="Session cleared. Ask me anything!" xml:space="preserve">
     <value>会话已清除。随时提问！</value>
   </data>
+  <data name="Show my recent payroll records and reimbursement status" xml:space="preserve">
+    <value>查看我最近的工资单和报销状态</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>停止生成</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>已停止生成。</value>
+  </data>
+  <data name="Stopping the current turn..." xml:space="preserve">
+    <value>正在停止当前回合...</value>
+  </data>
+  <data name="The AI assistant endpoint or model is not configured. Ask an administrator to configure AI Assistant settings in Global Settings." xml:space="preserve">
+    <value>AI 助手的端点或模型尚未配置。请联系管理员在“全局设置”中配置 AI 助手设置。</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>请求无法完成，请重试。</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>此对话已过期。请开始新对话以继续。</value>
+  </data>
   <data name="Unknown error occurred." xml:space="preserve">
     <value>发生未知错误。</value>
+  </data>
+  <data name="turns" xml:space="preserve">
+    <value>轮次</value>
   </data>
 
 </root>

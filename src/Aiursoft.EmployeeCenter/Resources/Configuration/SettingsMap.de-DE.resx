@@ -24,6 +24,18 @@
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>Ein schreibgeschütztes Cloudflare-API-Token, das von Service Audit verwendet wird. Vergeben Sie DNS-Einstellungen: Lesen für alle Konten und DNS: Lesen für alle Zonen.</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>KI-Assistent-API-Token</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>KI-Assistent: Benutzerdefinierte Anweisungen</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>KI-Assistent-Endpunkt</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>KI-Assistent-Modell</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>KI-Assistent-Systemprompt</value>
   </data>
@@ -44,6 +56,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>Jährlicher Urlaub pro Jahr</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>Hintergrund-KI-API-Token</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>KI-Endpunkt im Hintergrund</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>Hintergrund-KI-Modell</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Brand-Startseite-URL</value>
@@ -72,6 +93,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Systemanweisung für Meeting-Protokolle</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>Optionaler, OpenAI-kompatibler Chat-Completions-Endpunkt, der von Hintergrund-AI-Jobs (wie z. B. Protokollerstellung) verwendet wird. Leer lassen, um den AI-Assistent-Endpunkt wiederzuverwenden.</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>Optionale Anweisungen des Administrators zum Stil oder zum Fachgebiet für den KI-Assistenten. Kann schreibgeschützte Regeln, Berechtigungen oder Datenschutzbestimmungen nicht außer Kraft setzen.</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>Optionales Bearer-Token für Hintergrund-AI-Jobs. Leer lassen, um den API-Token des KI-Assistenten zu wiederverwenden.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projekt-Logo</value>
   </data>
@@ -96,8 +126,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Die ICP-Lizenznummer für Nutzer in der VR China. Leer lassen, um sie auszublenden.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Der OpenAI-kompatible Chat-Completions-Endpunkt, der vom KI-Assistenten verwendet wird. Muss die vollständige URL einschließlich /v1/chat/completions sein.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>Die URL des Unternehmens oder Projekts. Zum Beispiel https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Das Bearer-Token, das an den KI-Assistenten-Endpunkt gesendet wird. Leer lassen, wenn der Endpunkt keine Authentifizierung erfordert.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Der Markenname des Unternehmens oder Projekts. Zum Beispiel Aiursoft.</value>
@@ -107,6 +143,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Das Logo des Projekts wird in der Navigationsleiste und im Footer angezeigt. Unterstützt jpg, png, svg.</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>Der Modellname, der von Hintergrund-KI-Jobs (z. B. für Meeting-Minuten) verwendet wird, z. B. aiursoft-background-jobs:latest.</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>Der vom interaktiven KI-Assistenten verwendete Modellname, z. B. aiursoft-instruct:latest.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Der Name des Projekts, der im Frontend angezeigt wird.</value>

@@ -24,6 +24,18 @@
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>サービス監査で使用される読み取り専用の Cloudflare API トークンです。すべてのアカウントに対して DNS 設定:読み取り、すべてのゾーンに対して DNS:読み取りの権限を付与してください。</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>AIアシスタント APIトークン</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>AIアシスタントのカスタム指示</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>AIアシスタント エンドポイント</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>AIアシスタントモデル</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>AIアシスタントシステムプロンプト</value>
   </data>
@@ -44,6 +56,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>年間有給休暇日数</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>バックグラウンドAI APIトークン</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>バックグラウンドAIエンドポイント</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>バックグラウンド AI モデル</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>ブランド ホーム URL</value>
@@ -72,6 +93,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>議事録システムプロンプト</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>バックグラウンドAIジョブ（議事録など）で使用する、オプションのOpenAI互換チャット補完エンドポイント。空欄にすると、AIアシスタントのエンドポイントを再利用します。</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>AIアシスタントに対する管理者のスタイルやドメインのガイダンス（任意）。読み取り専用、権限、またはデータプライバシーのルールを上書きすることはできません。</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>バックグラウンド AI ジョブ用の任意のベアラートークン。空欄にすると、AI アシスタント API トークンが再利用されます。</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>プロジェクトロゴ</value>
   </data>
@@ -96,8 +126,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>中国本土ユーザー向けのICPライセンス番号。空欄のままにすると非表示になります。</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>AIアシスタントで使用されるOpenAI互換のチャット補完エンドポイント。/v1/chat/completions を含む完全なURLである必要があります。</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>会社またはプロジェクトのURL。例: https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>AIアシスタントのエンドポイントに送信されるベアラートークンです。エンドポイントが認証を必要としない場合は、空欄にしてください。</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>会社またはプロジェクトのブランド名。例：Aiursoft。</value>
@@ -107,6 +143,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>ナビゲーションバーとフッターに表示されるプロジェクトのロゴ。jpg、png、svg形式をサポート。</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>バックグラウンドAIジョブ（会議議事録など）で使用されるモデル名。例: aiursoft-background-jobs:latest</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>対話型AIアシスタントで使用されるモデル名。例: aiursoft-instruct:latest</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>フロントエンドに表示されるプロジェクトの名前</value>

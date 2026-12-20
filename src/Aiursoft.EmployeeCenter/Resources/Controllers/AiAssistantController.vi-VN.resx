@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Please enter a question of at most 4000 characters." xml:space="preserve">
+    <value>Vui lòng nhập một câu hỏi tối đa 4000 ký tự.</value>
+  </data>
+  <data name="The AI assistant is not configured." xml:space="preserve">
+    <value>Trợ lý AI chưa được cấu hình.</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again or start a new conversation." xml:space="preserve">
+    <value>Trợ lý không thể hoàn thành lượt này. Vui lòng thử lại hoặc bắt đầu một cuộc trò chuyện mới.</value>
+  </data>
+  <data name="The assistant is busy or you already have a question in progress. Please try again shortly." xml:space="preserve">
+    <value>Trợ lý đang bận hoặc bạn đã có một câu hỏi đang được xử lý. Vui lòng thử lại sau ít phút.</value>
+  </data>
+  <data name="The assistant reached its step limit before completing this answer. Send a follow-up message to continue." xml:space="preserve">
+    <value>Trợ lý đã đạt đến giới hạn số bước trước khi hoàn thành câu trả lời này. Gửi một tin nhắn tiếp theo để tiếp tục.</value>
+  </data>
+  <data name="The request could not be started. Wait a moment or start a new conversation." xml:space="preserve">
+    <value>Yêu cầu không thể được bắt đầu. Vui lòng đợi một lát hoặc bắt đầu một cuộc trò chuyện mới.</value>
+  </data>
+  <data name="This conversation reached its limit. Start a new conversation to continue." xml:space="preserve">
+    <value>Cuộc trò chuyện này đã đạt đến giới hạn. Hãy bắt đầu một cuộc trò chuyện mới để tiếp tục.</value>
+  </data>
+  <data name="You can ask up to 20 questions every 15 minutes. Try again in {0} min." xml:space="preserve">
+    <value>Bạn có thể hỏi tối đa 20 câu hỏi mỗi 15 phút. Hãy thử lại sau {0} phút.</value>
+  </data>
+
+</root>

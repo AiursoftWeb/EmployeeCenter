@@ -24,6 +24,18 @@
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>Luku-oikeudella varustettu Cloudflare API-avain, jota Service Audit käyttää. Myönnä DNS Settings:Read -oikeus kaikille tileille ja DNS:Read -oikeus kaikille vyöhykkeille.</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>Tekoälyn avustajan API-avain</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>Tekoälyavustajan mukautetut ohjeet</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>Tekoälyn avustajan päätepiste</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>Tekoälyn avustajan malli</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>Järjestelmän ohjeet tekoälyavustajalle</value>
   </data>
@@ -44,6 +56,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>Vuosiloma vuodessa</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>Taustan tekoälyn API-avain</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>Taustatekoälyn päätepiste</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>Taustaympäristön tekoälymalli</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Brändin kotisivun URL</value>
@@ -72,6 +93,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Kokouksen pöytäkirjan järjestelmäohje</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>Valinnainen OpenAI-yhteensopiva chat completions -päätepiste, jota taustalla suoritettavat AI-tehtävät (kuten kokouspöytäkirjat) käyttävät. Jätä tyhjäksi käyttääksesi AI Assistant -päätepistettä.</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>Valinnainen ylläpitäjän tyyli tai aluetason ohjeistus tekoälyavustajalle. Ei voi ohittaa luku-oikeudellisia, käyttöoikeus- tai tietosuojaan liittyviä sääntöjä.</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>Valinnainen bearer-avain taustalla suoritettaville AI-tehtäville. Jätä tyhjäksi käyttääksesi AI Assistant API -avainta.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projektin logo</value>
   </data>
@@ -96,8 +126,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP-luvanumero Kiinan päävaltakunnan käyttäjille. Jätä tyhjäksi piilottamaan.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>OpenAI-yhteensopiva chat completions -päätepiste, jota AI-assistentti käyttää. Täytyy olla täysi URL, joka sisältää /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>Yrityksen tai projektin verkkosivuosoite. Esim. https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>AI-assistentin päätepisteeseen lähetettävä bearer-avain. Jätä tyhjäksi, jos päätepiste ei vaadi todennusta.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Yrityksen tai projektin brändinimi. Esim. Aiursoft.</value>
@@ -107,6 +143,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Projektin logo näytetään navigointipalkissa ja alatunnisteessa. Tuki jpg, png, svg.</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>Taustaprosessien tekoälytehtävien (kuten kokouspöytäkirjojen) käyttämä mallin nimi, esim. aiursoft-background-jobs:latest.</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>Mallin nimi, jota interaktiivinen tekoälyavustaja käyttää, esim. aiursoft-instruct:latest.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Projektin nimi, joka näytetään etusivulla.</value>

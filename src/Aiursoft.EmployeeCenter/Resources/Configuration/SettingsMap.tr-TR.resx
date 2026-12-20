@@ -24,6 +24,18 @@
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>Service Audit tarafından kullanılan salt okunur bir Cloudflare API belirteci. Tüm hesaplar için DNS Settings:Read ve tüm bölgeler için DNS:Read izinlerini verin.</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>Yapay Zeka Asistanı API Anahtarı</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>Yapay Zeka Asistanı Özel Talimatları</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>Yapay Zeka Asistanı Uç Noktası</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>Yapay Zeka Asistanı Modeli</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>Yapay Zeka Asistanı Sistem İstemi</value>
   </data>
@@ -44,6 +56,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>Yıllık İzin Yılına Göre</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>Arka Plan AI API Belirteci</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>Arka Plan AI Uç Noktası</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>Arka Plan AI Modeli</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Marka Ana Sayfa URL&apos;si</value>
@@ -72,6 +93,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Toplantı Tutanakları Sistem İfadesi</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>Arka plan yapay zeka işleri (toplanti tutanakları gibi) tarafından kullanılan isteğe bağlı OpenAI uyumlu sohbet tamamlama uç noktası. AI Asistan Uç Noktasını yeniden kullanmak için boş bırakın.</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>Yapay Zeka Asistanı için isteğe bağlı yönetici stili veya alan yönergesi. Salt okunur, izin veya veri gizliliği kurallarının üzerine yazılamaz.</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>Arka plan AI işleri için isteğe bağlı bearer jetonu. AI Asistan API Jetonunu yeniden kullanmak için boş bırakın.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Proje Logosu</value>
   </data>
@@ -96,8 +126,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Çin ana karasında kullanıcılar için ICP lisans numarası. Gizlemek için boş bırakın.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Yapay Zeka Asistanı tarafından kullanılan OpenAI uyumlu sohbet tamamlama uç noktası. /v1/chat/completions dahil tam URL olmalıdır.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>Şirketin veya projenin URL&apos;si. Örnek: https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Yapay Zeka Asistanı uç noktasına gönderilen taşıyıcı belirteci (bearer token). Uç nokta kimlik doğrulama gerektirmiyorsa boş bırakın.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Şirketin veya projenin marka adı. Örnek: Aiursoft.</value>
@@ -107,6 +143,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Projenin navbar ve footer&apos;da görünen logosu. jpg, png, svg desteklenir.</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>Arka plan AI işleri (toplanti tutanakları gibi) tarafından kullanılan model adı, örn. aiursoft-background-jobs:latest.</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>Etkileşimli Yapay Zeka Asistanı tarafından kullanılan model adı, örn. aiursoft-instruct:latest.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Frontende görüntülenen projenin adı.</value>

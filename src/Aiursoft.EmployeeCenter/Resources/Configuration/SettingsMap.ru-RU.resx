@@ -24,6 +24,18 @@
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>Только чтение Cloudflare API токен, используемый Service Audit. Предоставьте DNS Settings:Read для всех учетных записей и DNS:Read для всех зон.</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>API-токен ИИ-ассистента</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>Пользовательские инструкции ИИ-ассистента</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>Точка входа ИИ-ассистента</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>Модель ИИ-ассистента</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>Системный промпт помощника ИИ</value>
   </data>
@@ -44,6 +56,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>Ежегодный отпуск в год</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>Токен API фоновой ИИ</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>Точка входа фоновой ИИ</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>Фоновая ИИ-модель</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL домашней страницы бренда</value>
@@ -72,6 +93,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Системный промпт для протоколов совещаний</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>Необязательный endpoint для чат-завершений, совместимый с OpenAI, используемый фоновыми ИИ-задачами (например, протоколы совещаний). Оставьте пустым, чтобы переиспользовать endpoint ИИ-ассистента.</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>Необязательные указания администратора по стилю или области для ИИ-ассистента. Не могут переопределять правила только для чтения, разрешений или конфиденциальности данных.</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>Необязательный bearer-токен для фоновых ИИ-задач. Оставьте пустым, чтобы повторно использовать токен API ИИ-ассистента.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Логотип проекта</value>
   </data>
@@ -96,8 +126,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Номер лицензии ICP для пользователей материкового Китая. Оставьте пустым, чтобы скрыть.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Точка входа для завершения чата, совместимая с OpenAI, используемая ИИ-ассистентом. Должна быть полным URL, включая /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>URL компании или проекта. Например: https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Токен носителя, отправляемый на конечную точку AI Assistant. Оставьте пустым, если для конечной точки не требуется аутентификация.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Название бренда компании или проекта. Например: Aiursoft.</value>
@@ -107,6 +143,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Логотип проекта отображается в навигационной панели и подвале. Поддерживаемые форматы: jpg, png, svg.</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>Имя модели, используемой фоновыми ИИ-задачами (например, протоколы встреч), например, aiursoft-background-jobs:latest.</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>Имя модели, используемое интерактивным ИИ-ассистентом, например, aiursoft-instruct:latest.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Название проекта, отображаемое на пользовательском интерфейсе.</value>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Please enter a question of at most 4000 characters." xml:space="preserve">
+    <value>Veuillez saisir une question d&apos;un maximum de 4000 caractères.</value>
+  </data>
+  <data name="The AI assistant is not configured." xml:space="preserve">
+    <value>L&apos;assistant IA n&apos;est pas configuré.</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again or start a new conversation." xml:space="preserve">
+    <value>L&apos;assistant n&apos;a pas pu terminer ce tour. Veuillez réessayer ou démarrer une nouvelle conversation.</value>
+  </data>
+  <data name="The assistant is busy or you already have a question in progress. Please try again shortly." xml:space="preserve">
+    <value>L&apos;assistant est occupé ou vous avez déjà une question en cours. Veuillez réessayer dans un instant.</value>
+  </data>
+  <data name="The assistant reached its step limit before completing this answer. Send a follow-up message to continue." xml:space="preserve">
+    <value>L&apos;assistant a atteint sa limite d&apos;étapes avant de terminer cette réponse. Envoyez un message de suivi pour continuer.</value>
+  </data>
+  <data name="The request could not be started. Wait a moment or start a new conversation." xml:space="preserve">
+    <value>La requête n&apos;a pas pu être démarrée. Attendez un instant ou démarrez une nouvelle conversation.</value>
+  </data>
+  <data name="This conversation reached its limit. Start a new conversation to continue." xml:space="preserve">
+    <value>Cette conversation a atteint sa limite. Commencez une nouvelle conversation pour continuer.</value>
+  </data>
+  <data name="You can ask up to 20 questions every 15 minutes. Try again in {0} min." xml:space="preserve">
+    <value>Vous pouvez poser jusqu&apos;à 20 questions toutes les 15 minutes. Réessayez dans {0} min.</value>
+  </data>
+
+</root>
