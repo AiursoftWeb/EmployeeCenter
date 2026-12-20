@@ -25,6 +25,9 @@ public class SettingsMap
     public const string OpenAiAgentModel = "OpenAiAgentModel";
     public const string OpenAiAgentApiToken = "OpenAiAgentApiToken";
     public const string OpenAiAgentCustomInstruction = "OpenAiAgentCustomInstruction";
+    public const string OpenAiBackgroundInstance = "OpenAiBackgroundInstance";
+    public const string OpenAiBackgroundModel = "OpenAiBackgroundModel";
+    public const string OpenAiBackgroundApiToken = "OpenAiBackgroundApiToken";
 
     public class FakeLocalizer
     {
@@ -226,6 +229,30 @@ public class SettingsMap
             Name = Localizer["AI Assistant Custom Instructions"],
             Description = Localizer["Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules."],
             Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiBackgroundInstance,
+            Name = Localizer["Background AI Endpoint"],
+            Description = Localizer["Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint."],
+            Type = SettingType.Text,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiBackgroundModel,
+            Name = Localizer["Background AI Model"],
+            Description = Localizer["The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest."],
+            Type = SettingType.Text,
+            DefaultValue = "aiursoft-background-jobs:latest"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiBackgroundApiToken,
+            Name = Localizer["Background AI API Token"],
+            Description = Localizer["Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token."],
+            Type = SettingType.Secret,
             DefaultValue = ""
         }
     };
