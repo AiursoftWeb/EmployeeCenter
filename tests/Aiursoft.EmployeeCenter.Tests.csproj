@@ -25,5 +25,8 @@
   <ItemGroup>
     <None Include="../src/Aiursoft.EmployeeCenter/wwwroot/scripts/uploader.js" TargetPath="wwwroot/scripts/uploader.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../src/Aiursoft.EmployeeCenter/wwwroot/styles/uploader.css" TargetPath="wwwroot/styles/uploader.css" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.EmployeeCenter/wwwroot/scripts/agent-widget.js" TargetPath="wwwroot/scripts/agent-widget.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.EmployeeCenter/wwwroot/styles/agent-widget.css" TargetPath="wwwroot/styles/agent-widget.css" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/Aiursoft.EmployeeCenter/wwwroot/styles/markdown-reader.css" TargetPath="wwwroot/styles/markdown-reader.css" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

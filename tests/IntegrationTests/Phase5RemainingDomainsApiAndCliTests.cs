@@ -788,6 +788,18 @@ public class Phase5RemainingDomainsApiAndCliTests : TestBase
 
         var opsEnv = CreateEnv(opsKey);
 
+        // Point agent endpoint to an invalid value so background tasks finish immediately without external network calls.
+        string originalAgentEndpoint;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var settingsService = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+            originalAgentEndpoint = await settingsService.GetSettingValueAsync(SettingsMap.OpenAiAgentInstance);
+            await settingsService.UpdateSettingAsync(SettingsMap.OpenAiAgentInstance, "not-a-valid-url");
+        }
+
+        try
+        {
+
         // ---- AI Assistant (task creation, owner isolation, rate limit) ----
         var ask1 = await RunCliAsync(opsEnv, "ai", "ask", "--question", "What is our leave policy?", "--language", "English", "--json");
         Assert.AreEqual(0, ask1.ExitCode, ask1.StdErr);
@@ -806,18 +818,32 @@ public class Phase5RemainingDomainsApiAndCliTests : TestBase
             Assert.AreEqual(Code.NotFound, notFoundEx.Response.Code);
         }
 
-        // Exhaust remaining 4 requests in 1-minute bucket, 6th must hit TooManyRequests
+        // Exhaust remaining 19 requests in the 15-minute per-user bucket; 21st must hit TooManyRequests
         var (opsProvider, opsClient) = CreateSdkClient(opsKey);
         await using (opsProvider)
         {
-            for (var i = 0; i < 4; i++)
+            // Wait for task 1 to finish and release the per-user concurrency slot.
+            for (var wait = 0; wait < 40; wait++)
+            {
+                var st = await opsClient.GetAiTaskStatusAsync(taskId);
+                if (!string.Equals(st.Status, "Processing", StringComparison.OrdinalIgnoreCase)) break;
+                await Task.Delay(50);
+            }
+
+            for (var i = 0; i < 19; i++)
             {
                 var queued = await opsClient.AskAiAsync(new AskAiRequest { Question = $"Ping {i}", History = [new AiChatMessageDto { Role = "user", Content = "Prior message" }] });
                 Assert.AreEqual(Code.JobDone, queued.Code);
+                for (var wait = 0; wait < 40; wait++)
+                {
+                    var st = await opsClient.GetAiTaskStatusAsync(queued.TaskId);
+                    if (!string.Equals(st.Status, "Processing", StringComparison.OrdinalIgnoreCase)) break;
+                    await Task.Delay(50);
+                }
             }
 
             var rateEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(
-                () => opsClient.AskAiAsync(new AskAiRequest { Question = "6th request" }));
+                () => opsClient.AskAiAsync(new AskAiRequest { Question = "21st request" }));
             Assert.AreEqual(Code.TooManyRequests, rateEx.Response.Code);
 
             // ---- Global Settings ----
@@ -879,6 +905,13 @@ public class Phase5RemainingDomainsApiAndCliTests : TestBase
             var rebootDenied = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(
                 () => opsClient.ShutdownSystemAsync());
             Assert.AreEqual(Code.Unauthorized, rebootDenied.Response.Code);
+        }
+        }
+        finally
+        {
+            using var restoreScope = Server!.Services.CreateScope();
+            var restoreSettings = restoreScope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+            await restoreSettings.UpdateSettingAsync(SettingsMap.OpenAiAgentInstance, originalAgentEndpoint);
         }
     }
 

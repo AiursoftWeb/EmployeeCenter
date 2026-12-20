@@ -6,7 +6,10 @@ public class IndexViewModel : UiStackLayoutViewModel
 {
     public IndexViewModel()
     {
-        PageTitle = "Index";
+        PageTitle = "AI Assistant";
     }
 
+    public bool Configured { get; set; }
+
+    public Guid? InitialConversationId { get; set; }
 }

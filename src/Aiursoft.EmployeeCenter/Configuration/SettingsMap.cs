@@ -21,6 +21,10 @@ public class SettingsMap
     public const string CloudflareApiToken = "Cloudflare_API_Token";
     public const string AiAssistantSystemPrompt = "Ai_Assistant_System_Prompt";
     public const string MeetingMinutesSystemPrompt = "Meeting_Minutes_System_Prompt";
+    public const string OpenAiAgentInstance = "OpenAiAgentInstance";
+    public const string OpenAiAgentModel = "OpenAiAgentModel";
+    public const string OpenAiAgentApiToken = "OpenAiAgentApiToken";
+    public const string OpenAiAgentCustomInstruction = "OpenAiAgentCustomInstruction";
 
     public class FakeLocalizer
     {
@@ -191,6 +195,38 @@ public class SettingsMap
                 - Format Action Items as a Markdown table with columns for Item, Owner, and Due Date.
                 - If a section has no supporting information, explicitly write \"未提及\"; if there are no clear action items, write \"无明确行动项\" (or the equivalent in the transcript's primary language).
                 """
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentInstance,
+            Name = Localizer["AI Assistant Endpoint"],
+            Description = Localizer["The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions."],
+            Type = SettingType.Text,
+            DefaultValue = "https://ollama.aiursoft.com/v1/chat/completions"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentModel,
+            Name = Localizer["AI Assistant Model"],
+            Description = Localizer["The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest."],
+            Type = SettingType.Text,
+            DefaultValue = "aiursoft-instruct:latest"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentApiToken,
+            Name = Localizer["AI Assistant API Token"],
+            Description = Localizer["The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication."],
+            Type = SettingType.Secret,
+            DefaultValue = ""
+        },
+        new GlobalSettingDefinition
+        {
+            Key = OpenAiAgentCustomInstruction,
+            Name = Localizer["AI Assistant Custom Instructions"],
+            Description = Localizer["Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules."],
+            Type = SettingType.Text,
+            DefaultValue = ""
         }
     };
 }

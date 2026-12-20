@@ -142,9 +142,14 @@ public class LeaveBalanceService(
         // Fetch public holidays if not provided
         publicHolidays ??= await _holidayService.GetPublicHolidaysInRangeAsync(start, end);
 
-        var adjustments = await _context.AdjustedHolidays
+        var adjustmentRows = await _context.AdjustedHolidays
             .Where(a => a.Date >= start.Date && a.Date <= end.Date)
-            .ToDictionaryAsync(a => a.Date.Date);
+            .ToListAsync();
+        var adjustments = adjustmentRows
+            .GroupBy(a => a.Date.Date)
+            .ToDictionary(
+                g => g.Key,
+                g => g.OrderByDescending(a => a.Id).First());
 
         var workingDays = 0m;
         var currentDate = start.Date;

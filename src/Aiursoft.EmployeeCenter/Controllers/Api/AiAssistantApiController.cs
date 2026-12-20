@@ -1,21 +1,16 @@
 using System.Globalization;
-using System.Text;
-using System.Text.Json.Serialization;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.EmployeeCenter.Authorization;
-using Aiursoft.EmployeeCenter.Configuration;
 using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.SDK.Models;
-using Aiursoft.EmployeeCenter.Services;
+using Aiursoft.EmployeeCenter.Services.Agent;
 using Aiursoft.EmployeeCenter.Services.Authentication;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Options;
 
 namespace Aiursoft.EmployeeCenter.Controllers.Api;
 
@@ -26,127 +21,61 @@ namespace Aiursoft.EmployeeCenter.Controllers.Api;
 [LimitPerMin]
 [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
 public sealed class AiAssistantApiController(
-    IOptions<AppSettings> appSettings,
-    IHttpClientFactory httpClientFactory,
-    IServiceScopeFactory scopeFactory,
-    IMemoryCache cache,
+    EmployeeCenterAgentService agentService,
+    EmployeeCenterConversationService conversationService,
     UserManager<User> userManager) : ControllerBase
 {
-    private sealed class CachedAiTask
-    {
-        public required string TaskId { get; init; }
-        public required string OwnerUserId { get; init; }
-        public required string Status { get; set; }
-        public string? Answer { get; set; }
-        public string? ErrorMessage { get; set; }
-    }
-
-    private sealed class AgentHttpResponse
-    {
-        [JsonPropertyName("answer")]
-        public string? Answer { get; set; }
-    }
-
     [HttpPost("ask")]
-    public IActionResult Ask([FromBody] AskAiRequest request)
+    public async Task<IActionResult> Ask([FromBody] AskAiRequest request, CancellationToken cancellationToken)
     {
-        var userId = userManager.GetUserId(User);
-        if (string.IsNullOrEmpty(userId))
+        var actor = await agentService.BuildActorAsync(User, cancellationToken);
+        if (actor is null)
         {
             return this.Protocol(new AiurResponse { Code = Code.Unauthorized, Message = "Not authenticated." });
         }
 
-        var rateLimitKey = $"ai-api-rate-limit-{userId}";
-        if (!cache.TryGetValue(rateLimitKey, out int count))
-        {
-            count = 0;
-        }
-
-        if (count >= 5)
-        {
-            return this.Protocol(new AiurResponse
-            {
-                Code = Code.TooManyRequests,
-                Message = "Too many AI requests. Please try again in a minute."
-            });
-        }
-
-        cache.Set(rateLimitKey, count + 1, TimeSpan.FromMinutes(1));
-
-        var taskId = Guid.NewGuid().ToString("N");
-        var state = new CachedAiTask
-        {
-            TaskId = taskId,
-            OwnerUserId = userId,
-            Status = "Processing"
-        };
-        cache.Set($"ai-api-task-{taskId}", state, TimeSpan.FromMinutes(30));
-
         var language = string.IsNullOrWhiteSpace(request.Language)
             ? CultureInfo.CurrentUICulture.NativeName
             : request.Language.Trim();
-        var question = request.Question;
-        var history = request.History.ToList();
+        var history = (request.History ?? [])
+            .Where(h => h is not null)
+            .Select(h => new EmployeeAgentHistoryEntry(h!.Role, h.Content))
+            .ToArray();
 
-        _ = Task.Run(async () =>
+        var admission = await conversationService.StartLegacyTaskAsync(
+            actor,
+            request.Question,
+            history,
+            language,
+            cancellationToken);
+
+        if (admission.Error is not null)
         {
-            try
+            if (admission.Error == "InvalidMessage")
             {
-                using var scope = scopeFactory.CreateScope();
-                var settingsService = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
-                var systemPrompt = await settingsService.GetSettingValueAsync(SettingsMap.AiAssistantSystemPrompt);
-                systemPrompt = systemPrompt.Replace("{{LANG}}", language);
-
-                var fullQuestion = new StringBuilder();
-                if (history.Count > 0)
+                return this.Protocol(new AiurResponse
                 {
-                    fullQuestion.AppendLine("Previous conversation history:");
-                    foreach (var msg in history)
-                    {
-                        var speaker = string.Equals(msg.Role, "user", StringComparison.OrdinalIgnoreCase)
-                            ? "User"
-                            : "Assistant";
-                        fullQuestion.AppendLine($"{speaker}: {msg.Content}");
-                    }
-                    fullQuestion.AppendLine();
-                    fullQuestion.AppendLine("Current Question:");
-                }
-                fullQuestion.Append(question);
-
-                var client = httpClientFactory.CreateClient();
-                client.Timeout = TimeSpan.FromMinutes(10);
-                var response = await client.PostAsJsonAsync(appSettings.Value.Agent.Endpoint, new
-                {
-                    system_prompt = systemPrompt,
-                    question = fullQuestion.ToString()
+                    Code = Code.InvalidInput,
+                    Message = "Question must contain 1 to 4000 characters."
                 });
-
-                if (!response.IsSuccessStatusCode)
-                {
-                    state.Status = "Error";
-                    state.ErrorMessage = $"Agent responded with HTTP {(int)response.StatusCode}.";
-                    cache.Set($"ai-api-task-{taskId}", state, TimeSpan.FromMinutes(30));
-                    return;
-                }
-
-                var result = await response.Content.ReadFromJsonAsync<AgentHttpResponse>();
-                state.Answer = result?.Answer ?? "No answer received.";
-                state.Status = "Completed";
-                cache.Set($"ai-api-task-{taskId}", state, TimeSpan.FromMinutes(30));
             }
-            catch (Exception ex)
+
+            var message = admission.Error == "RateLimited"
+                ? "Too many AI requests. You can ask up to 20 questions every 15 minutes."
+                : "The AI assistant is busy or you already have a question in progress.";
+
+            return this.Protocol(new AiurResponse
             {
-                state.Status = "Error";
-                state.ErrorMessage = $"Agent failed to respond: {ex.Message}";
-                cache.Set($"ai-api-task-{taskId}", state, TimeSpan.FromMinutes(30));
-            }
-        });
+                Code = Code.TooManyRequests,
+                Message = message
+            });
+        }
 
         return this.Protocol(new AskAiResponse
         {
             Code = Code.JobDone,
             Message = "AI task queued.",
-            TaskId = taskId,
+            TaskId = admission.TaskId!,
             Status = "Processing"
         });
     }
@@ -160,9 +89,8 @@ public sealed class AiAssistantApiController(
             return this.Protocol(new AiurResponse { Code = Code.Unauthorized, Message = "Not authenticated." });
         }
 
-        if (!cache.TryGetValue($"ai-api-task-{taskId.Trim()}", out CachedAiTask? state) ||
-            state == null ||
-            !string.Equals(state.OwnerUserId, userId, StringComparison.Ordinal))
+        var state = conversationService.GetLegacyTask(userId, taskId);
+        if (state is null)
         {
             return this.Protocol(new AiurResponse { Code = Code.NotFound, Message = $"AI task '{taskId}' not found." });
         }
