@@ -155,7 +155,6 @@ public class Startup : IWebStartup
         services.AddScoped<IAlertCenterSettingsProvider, AlertCenterSettingsProvider>();
         services.AddScoped<Services.DnsAudit.IAuditIncidentClient, Services.DnsAudit.AuditIncidentClient>();
         services.AddScoped<Services.DnsAudit.AuditIncidentSyncService>();
-        services.AddScoped<Services.BackgroundJobs.ExportJobIncidentService>();
 
         // Background job queue
         services.AddTaskQueueEngine();
@@ -185,9 +184,6 @@ public class Startup : IWebStartup
 
         var meetingMinutesJob = services.RegisterBackgroundJob<Services.BackgroundJobs.MeetingMinutesJob>();
         services.RegisterScheduledTask(registration: meetingMinutesJob, period: TimeSpan.FromMinutes(15), startDelay: TimeSpan.FromMinutes(30));
-
-        var exportJob = services.RegisterBackgroundJob<Services.BackgroundJobs.ExportJob>();
-        services.RegisterScheduledTask(registration: exportJob, period: TimeSpan.FromMinutes(15), startDelay: TimeSpan.FromSeconds(35));
 
         services.RegisterBackgroundJob<Services.BackgroundJobs.DnsAuditJob>();
         // The lightweight scheduled job only runs the audit when its persisted result is due.

@@ -1,3 +1,4 @@
+using System.Net.Http.Headers;
 using System.Text.Json.Serialization;
 using Aiursoft.EmployeeCenter.Configuration;
 using Aiursoft.EmployeeCenter.Entities;
@@ -65,6 +66,33 @@ public class MeetingMinutesService(
             asrResult.LastMeetingMinutesAttemptTime = DateTime.UtcNow;
             await dbContext.SaveChangesAsync();
 
+            var endpoint = (await globalSettingsService.GetSettingValueAsync(SettingsMap.OpenAiBackgroundInstance)).Trim();
+            if (string.IsNullOrWhiteSpace(endpoint))
+            {
+                endpoint = (await globalSettingsService.GetSettingValueAsync(SettingsMap.OpenAiAgentInstance)).Trim();
+            }
+
+            var model = (await globalSettingsService.GetSettingValueAsync(SettingsMap.OpenAiBackgroundModel)).Trim();
+            if (string.IsNullOrWhiteSpace(model))
+            {
+                model = "aiursoft-background-jobs:latest";
+            }
+
+            var token = await globalSettingsService.GetSettingValueAsync(SettingsMap.OpenAiBackgroundApiToken);
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                token = await globalSettingsService.GetSettingValueAsync(SettingsMap.OpenAiAgentApiToken);
+            }
+
+            if (!Uri.TryCreate(endpoint, UriKind.Absolute, out var endpointUri) ||
+                endpointUri.Scheme is not ("http" or "https"))
+            {
+                logger.LogWarning(
+                    "Meeting minutes generation skipped for audio {AudioId} because the background AI endpoint is not configured.",
+                    asrResult.AudioId);
+                return;
+            }
+
             var systemPrompt = await globalSettingsService.GetSettingValueAsync(SettingsMap.MeetingMinutesSystemPrompt);
             var meetingName = asrResult.Audio?.Name ?? $"Audio {asrResult.AudioId}";
             var question = $$"""
@@ -80,11 +108,22 @@ public class MeetingMinutesService(
                 </meeting-source-data>
                 """;
 
-            using var response = await httpClient.PostAsJsonAsync(_agentSettings.Endpoint, new
+            using var requestMessage = new HttpRequestMessage(HttpMethod.Post, endpointUri);
+            requestMessage.Content = JsonContent.Create(new
             {
-                system_prompt = systemPrompt,
-                question
+                model,
+                messages = new[]
+                {
+                    new { role = "system", content = systemPrompt },
+                    new { role = "user", content = question }
+                }
             });
+            if (!string.IsNullOrWhiteSpace(token))
+            {
+                requestMessage.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            }
+
+            using var response = await httpClient.SendAsync(requestMessage);
 
             if (!response.IsSuccessStatusCode)
             {
@@ -96,8 +135,9 @@ public class MeetingMinutesService(
                 return;
             }
 
-            var result = await response.Content.ReadFromJsonAsync<MeetingMinutesAgentResponse>();
-            if (string.IsNullOrWhiteSpace(result?.Answer))
+            var result = await response.Content.ReadFromJsonAsync<OpenAiChatCompletionResponse>();
+            var answer = result?.Choices?.FirstOrDefault()?.Message?.Content;
+            if (string.IsNullOrWhiteSpace(answer))
             {
                 logger.LogWarning(
                     "Meeting minutes generation returned an empty answer for audio {AudioId} on attempt {AttemptCount}.",
@@ -122,7 +162,7 @@ public class MeetingMinutesService(
                 return;
             }
 
-            asrResult.MeetingMinutesMarkdown = result.Answer.Trim();
+            asrResult.MeetingMinutesMarkdown = answer.Trim();
             asrResult.MeetingMinutesTranscriptRevision = transcriptRevision;
             await dbContext.SaveChangesAsync();
             logger.LogInformation("Successfully generated meeting minutes for audio {AudioId}.", asrResult.AudioId);
@@ -152,9 +192,21 @@ public class MeetingMinutesService(
         }
     }
 
-    private sealed class MeetingMinutesAgentResponse
+    private sealed class OpenAiChatCompletionResponse
     {
-        [JsonPropertyName("answer")]
-        public string? Answer { get; set; }
+        [JsonPropertyName("choices")]
+        public List<OpenAiChoice>? Choices { get; set; }
+    }
+
+    private sealed class OpenAiChoice
+    {
+        [JsonPropertyName("message")]
+        public OpenAiMessage? Message { get; set; }
+    }
+
+    private sealed class OpenAiMessage
+    {
+        [JsonPropertyName("content")]
+        public string? Content { get; set; }
     }
 }
