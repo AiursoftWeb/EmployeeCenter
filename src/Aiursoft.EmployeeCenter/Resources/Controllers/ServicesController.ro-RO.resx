@@ -18,8 +18,35 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Infrastructure data quality" xml:space="preserve">
+      <data name="Both" xml:space="preserve">
+    <value>Ambele</value>
+  </data>
+  <data name="Developing" xml:space="preserve">
+    <value>În dezvoltare</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Național</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="Infrastructure data quality" xml:space="preserve">
     <value>Calitatea datelor infrastructurii</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Intern</value>
+  </data>
+  <data name="InternalAndPartners" xml:space="preserve">
+    <value>Intern și parteneri</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Retras</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>În funcțiune</value>
   </data>
   <data name="Services" xml:space="preserve">
     <value>Servicii</value>
@@ -29,6 +56,9 @@
   </data>
   <data name="Services associated with {0}" xml:space="preserve">
     <value>Servicii asociate cu {0}</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Testare</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>Neadăugat</value>

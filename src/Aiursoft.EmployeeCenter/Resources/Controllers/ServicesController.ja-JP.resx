@@ -18,8 +18,35 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Infrastructure data quality" xml:space="preserve">
+      <data name="Both" xml:space="preserve">
+    <value>両方</value>
+  </data>
+  <data name="Developing" xml:space="preserve">
+    <value>開発中</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>国内</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>グローバル</value>
+  </data>
+  <data name="Infrastructure data quality" xml:space="preserve">
     <value>インフラデータ品質</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>社内</value>
+  </data>
+  <data name="InternalAndPartners" xml:space="preserve">
+    <value>社内およびパートナー</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>オフライン</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>廃止</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>実行中</value>
   </data>
   <data name="Services" xml:space="preserve">
     <value>サービス</value>
@@ -29,6 +56,9 @@
   </data>
   <data name="Services associated with {0}" xml:space="preserve">
     <value>{0}に関連するサービス</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>テスト中</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>未割り当て</value>

@@ -18,8 +18,35 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Infrastructure data quality" xml:space="preserve">
+      <data name="Both" xml:space="preserve">
+    <value>Molemmat</value>
+  </data>
+  <data name="Developing" xml:space="preserve">
+    <value>Kehityksessä</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Kansallinen</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Globaali</value>
+  </data>
+  <data name="Infrastructure data quality" xml:space="preserve">
     <value>Infrastruktuurin tietolaatu</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Sisäinen</value>
+  </data>
+  <data name="InternalAndPartners" xml:space="preserve">
+    <value>Sisäinen ja kumppanit</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Poissa käytöstä</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Eläkeikä</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Käynnissä</value>
   </data>
   <data name="Services" xml:space="preserve">
     <value>Palvelut</value>
@@ -29,6 +56,9 @@
   </data>
   <data name="Services associated with {0}" xml:space="preserve">
     <value>Palvelut, jotka liittyvät kohteeseen {0}</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Testaus</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>Ei osoitettu</value>

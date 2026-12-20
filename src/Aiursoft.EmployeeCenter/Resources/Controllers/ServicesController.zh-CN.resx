@@ -18,8 +18,35 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Infrastructure data quality" xml:space="preserve">
+      <data name="Both" xml:space="preserve">
+    <value>两者</value>
+  </data>
+  <data name="Developing" xml:space="preserve">
+    <value>开发中</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>国内</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>全球</value>
+  </data>
+  <data name="Infrastructure data quality" xml:space="preserve">
     <value>基础设施数据质量</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>内部</value>
+  </data>
+  <data name="InternalAndPartners" xml:space="preserve">
+    <value>内部与合作伙伴</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>已退役</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>运行中</value>
   </data>
   <data name="Services" xml:space="preserve">
     <value>服务</value>
@@ -29,6 +56,9 @@
   </data>
   <data name="Services associated with {0}" xml:space="preserve">
     <value>与 {0} 关联的服务</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>测试中</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>未分配</value>

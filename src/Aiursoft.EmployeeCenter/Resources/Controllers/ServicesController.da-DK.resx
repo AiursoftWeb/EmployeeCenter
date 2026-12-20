@@ -18,8 +18,35 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Infrastructure data quality" xml:space="preserve">
+      <data name="Both" xml:space="preserve">
+    <value>Begge</value>
+  </data>
+  <data name="Developing" xml:space="preserve">
+    <value>Udvikling</value>
+  </data>
+  <data name="Domestic" xml:space="preserve">
+    <value>Domestisk</value>
+  </data>
+  <data name="Global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="Infrastructure data quality" xml:space="preserve">
     <value>Datakvalitet for infrastruktur</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Intern</value>
+  </data>
+  <data name="InternalAndPartners" xml:space="preserve">
+    <value>Intern og partnere</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Afgået</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Kører</value>
   </data>
   <data name="Services" xml:space="preserve">
     <value>Tjenester</value>
@@ -29,6 +56,9 @@
   </data>
   <data name="Services associated with {0}" xml:space="preserve">
     <value>Tjenester associeret med {0}</value>
+  </data>
+  <data name="Testing" xml:space="preserve">
+    <value>Testning</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>Ikke tildelt</value>

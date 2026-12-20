@@ -462,16 +462,18 @@ public class LeaveTests
         // Normal calculation: Friday + Saturday + Sunday = 1 Working day (Friday only)
         // With Adjustment (Saturday = WorkDay): Friday + Saturday + Sunday = 2 Working days
 
-        // Apply adjustments for the whole range so the result is independent of the external holiday API.
+        // Apply adjustments for the whole range so the result is independent of the external holiday API
+        // and any AdjustedHoliday rows seeded by earlier tests (e.g. Friday + 2 days == Sunday).
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            var existingInRange = await db.AdjustedHolidays
-                .Where(h => h.Date >= startDate && h.Date <= endDate)
+            var targetDates = new[] { startDate, targetSaturday, endDate };
+            var existingAdjustments = await db.AdjustedHolidays
+                .Where(h => targetDates.Contains(h.Date))
                 .ToListAsync();
-            if (existingInRange.Count > 0)
+            if (existingAdjustments.Count > 0)
             {
-                db.AdjustedHolidays.RemoveRange(existingInRange);
+                db.AdjustedHolidays.RemoveRange(existingAdjustments);
             }
 
             db.AdjustedHolidays.AddRange(

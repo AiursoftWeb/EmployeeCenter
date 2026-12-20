@@ -118,10 +118,26 @@ public class ServicesController(
                 service => service.DnsProvider?.Name ?? localizer["Unassigned"].Value),
             StatusDistribution = BuildDistribution(
                 services,
-                service => localizer[service.Status.ToString()].Value),
+                service => service.Status switch
+                {
+                    ServiceStatus.Running => localizer["Running"].Value,
+                    ServiceStatus.Developing => localizer["Developing"].Value,
+                    ServiceStatus.Testing => localizer["Testing"].Value,
+                    ServiceStatus.Offline => localizer["Offline"].Value,
+                    ServiceStatus.Retired => localizer["Retired"].Value,
+                    _ => service.Status.ToString()
+                }),
             PurposeDistribution = BuildDistribution(
                 services,
-                service => localizer[service.Purpose.ToString()].Value),
+                service => service.Purpose switch
+                {
+                    ServicePurpose.Global => localizer["Global"].Value,
+                    ServicePurpose.Domestic => localizer["Domestic"].Value,
+                    ServicePurpose.Both => localizer["Both"].Value,
+                    ServicePurpose.Internal => localizer["Internal"].Value,
+                    ServicePurpose.InternalAndPartners => localizer["InternalAndPartners"].Value,
+                    _ => service.Purpose.ToString()
+                }),
             PageTitle = localizer["Services Dashboard"]
         });
     }
