@@ -108,18 +108,16 @@ public class MeetingMinutesService(
                 </meeting-source-data>
                 """;
 
-            using var requestMessage = new HttpRequestMessage(HttpMethod.Post, endpointUri)
+            using var requestMessage = new HttpRequestMessage(HttpMethod.Post, endpointUri);
+            requestMessage.Content = JsonContent.Create(new
             {
-                Content = JsonContent.Create(new
+                model,
+                messages = new[]
                 {
-                    model,
-                    messages = new[]
-                    {
-                        new { role = "system", content = systemPrompt },
-                        new { role = "user", content = question }
-                    }
-                })
-            };
+                    new { role = "system", content = systemPrompt },
+                    new { role = "user", content = question }
+                }
+            });
             if (!string.IsNullOrWhiteSpace(token))
             {
                 requestMessage.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
