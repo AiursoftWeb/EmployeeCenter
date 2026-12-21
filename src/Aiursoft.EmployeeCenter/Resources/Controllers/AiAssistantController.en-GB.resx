@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Please enter a question of at most 4000 characters." xml:space="preserve">
+      <data name="Conversation history exceeds the allowed limit." xml:space="preserve">
+    <value>The conversation history exceeds the permitted limit.</value>
+  </data>
+  <data name="Please enter a question of at most 4000 characters." xml:space="preserve">
     <value>Please enter a question of at most 4000 characters.</value>
   </data>
   <data name="The AI assistant is not configured." xml:space="preserve">
