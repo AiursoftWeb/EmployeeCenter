@@ -9,11 +9,8 @@
     // ReSharper disable once Razor.LayoutNotResolved
     Layout = "~/Layout/UiStackLayout.cshtml";
 
-    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
-    var isStandaloneAssistantPage = string.Equals(currentController, "AiAssistant", StringComparison.OrdinalIgnoreCase);
-
     var showFloatingAssistant = false;
-    if (!isStandaloneAssistantPage && User.Identity?.IsAuthenticated == true)
+    if (User.Identity?.IsAuthenticated == true)
     {
         var canChat = (await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanChatWithAi)).Succeeded;
         if (canChat)
