@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Please enter a question of at most 4000 characters." xml:space="preserve">
+      <data name="Conversation history exceeds the allowed limit." xml:space="preserve">
+    <value>대화 이력이 허용된 한도를 초과했습니다.</value>
+  </data>
+  <data name="Please enter a question of at most 4000 characters." xml:space="preserve">
     <value>최대 4000자 이내의 질문을 입력하세요.</value>
   </data>
   <data name="The AI assistant is not configured." xml:space="preserve">
