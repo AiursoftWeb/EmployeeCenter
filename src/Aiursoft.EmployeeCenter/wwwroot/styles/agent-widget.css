@@ -754,40 +754,6 @@ body[data-theme="dark"] .ec-assistant-page {
     height: 18px;
 }
 
-/* ---------- Full-Page Workspace (/AiAssistant/Index) ---------- */
-
-.ec-assistant-workspace {
-    display: flex;
-    min-height: calc(100vh - 260px);
-    height: calc(100vh - 260px);
-    background: var(--ec-surface);
-    border: 1px solid var(--ec-border);
-    border-radius: 14px;
-    overflow: hidden;
-}
-
-.ec-assistant-sidebar {
-    width: 260px;
-    flex-shrink: 0;
-    border-right: 1px solid var(--ec-border);
-    background: var(--ec-surface-subtle);
-    display: flex;
-    flex-direction: column;
-    padding: 12px;
-    gap: 10px;
-}
-
-.ec-assistant-sidebar.is-collapsed {
-    display: none;
-}
-
-.ec-assistant-main {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-}
-
 @media (max-width: 767.98px) {
     .ec-assistant-root.is-open .ec-assistant-backdrop {
         display: block;
@@ -805,18 +771,5 @@ body[data-theme="dark"] .ec-assistant-page {
 
     .ec-assistant-expand-btn {
         display: none;
-    }
-
-    .ec-assistant-workspace {
-        flex-direction: column;
-        height: auto;
-        min-height: 70vh;
-    }
-
-    .ec-assistant-sidebar {
-        width: 100%;
-        border-right: 0;
-        border-bottom: 1px solid var(--ec-border);
-        max-height: 200px;
     }
 }

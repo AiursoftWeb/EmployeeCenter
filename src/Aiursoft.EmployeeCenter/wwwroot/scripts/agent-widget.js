@@ -125,7 +125,6 @@
             toggleBtn,
             minimizeBtn,
             expandBtn,
-            fullscreenLink,
             historyBtn,
             historyPopover,
             historyBadge,
@@ -141,8 +140,7 @@
             input,
             sendBtn,
             cancelBtn,
-            initialConversationId,
-            fullPageBaseUrl
+            initialConversationId
         } = config;
 
         if (!form || !input || !chatContainer) return;
@@ -160,18 +158,6 @@
 
         function getCsrfToken() {
             return csrfInput ? csrfInput.value : '';
-        }
-
-        function syncFullscreenHref() {
-            if (!fullscreenLink || !fullPageBaseUrl) return;
-            if (currentConversationId) {
-                const sep = fullPageBaseUrl.includes('?') ? '&' : '?';
-                fullscreenLink.setAttribute(
-                    'href',
-                    `${fullPageBaseUrl}${sep}conversationId=${encodeURIComponent(currentConversationId)}`);
-            } else {
-                fullscreenLink.setAttribute('href', fullPageBaseUrl);
-            }
         }
 
         function showStatusError(text) {
@@ -390,7 +376,6 @@
             currentConversationId = null;
             lastVersion = -1;
             writeState({ conversationId: null });
-            syncFullscreenHref();
             setBusy(false);
             setLive(false);
             showStatusError('');
@@ -403,7 +388,6 @@
             currentConversationId = id;
             lastVersion = -1;
             writeState({ conversationId: id });
-            syncFullscreenHref();
             showStatusError('');
             await startPolling();
             await loadConversations();
@@ -437,7 +421,6 @@
                     stopPolling();
                     currentConversationId = null;
                     writeState({ conversationId: null });
-                    syncFullscreenHref();
                     setBusy(false);
                     setLive(false);
                     showStatusError(ds.lost || 'Conversation expired.');
@@ -535,7 +518,6 @@
                     currentConversationId = null;
                     lastVersion = -1;
                     writeState({ conversationId: null });
-                    syncFullscreenHref();
                     if (!retriedAfterReset) {
                         await sendPrompt(trimmed, true);
                         return;
@@ -560,7 +542,6 @@
                 currentConversationId = data.ConversationId;
                 lastVersion = -1;
                 writeState({ conversationId: currentConversationId });
-                syncFullscreenHref();
                 await startPolling();
                 await loadConversations();
             } catch {
@@ -680,7 +661,6 @@
             }
         }
 
-        syncFullscreenHref();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -694,7 +674,6 @@
                 toggleBtn: document.getElementById('employee-assistant-toggle'),
                 minimizeBtn: document.getElementById('employee-assistant-minimize'),
                 expandBtn: document.getElementById('employee-assistant-expand'),
-                fullscreenLink: document.getElementById('employee-assistant-fullscreen'),
                 historyBtn: document.getElementById('employee-assistant-history-btn'),
                 historyPopover: document.getElementById('employee-assistant-history-popover'),
                 historyBadge: document.getElementById('employee-assistant-history-badge'),
@@ -710,30 +689,7 @@
                 input: document.getElementById('employee-assistant-input'),
                 sendBtn: document.getElementById('employee-assistant-send'),
                 cancelBtn: document.getElementById('employee-assistant-cancel'),
-                initialConversationId: null,
-                fullPageBaseUrl: floatingRoot.dataset.fullpageBaseUrl
-            });
-        }
-
-        const pageRoot = document.getElementById('employee-assistant-page');
-        if (pageRoot) {
-            attachAssistantController({
-                isFloating: false,
-                root: pageRoot,
-                historyList: document.getElementById('ec-page-history-list'),
-                historyEmpty: document.getElementById('ec-page-history-empty'),
-                newBtn: document.getElementById('ec-page-new-btn'),
-                viewport: document.getElementById('ec-page-viewport'),
-                welcome: document.getElementById('ec-page-welcome'),
-                chatContainer: document.getElementById('chatMessages'),
-                liveIndicator: document.getElementById('ec-page-live'),
-                statusBanner: document.getElementById('ec-page-status'),
-                form: document.getElementById('chatForm'),
-                input: document.getElementById('userInput'),
-                sendBtn: document.getElementById('btnSend'),
-                cancelBtn: document.getElementById('ec-page-cancel'),
-                initialConversationId: pageRoot.dataset.initialConversationId || null,
-                fullPageBaseUrl: null
+                initialConversationId: null
             });
         }
     });
