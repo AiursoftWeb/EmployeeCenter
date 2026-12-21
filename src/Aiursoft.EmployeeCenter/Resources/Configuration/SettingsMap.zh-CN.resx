@@ -24,6 +24,18 @@
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>用于服务审计的只读 Cloudflare API 令牌。请为所有账户授予 DNS Settings:Read 权限，并为所有区域授予 DNS:Read 权限。</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>AI 助手 API 令牌</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>AI 助手自定义指令</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>AI 助手端点</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>AI 助手模型</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>AI 助手系统提示</value>
   </data>
@@ -44,6 +56,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>年假天数/年</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>后台 AI API 令牌</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>后台 AI 端点</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>后台 AI 模型</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>品牌主页网址</value>
@@ -72,6 +93,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>会议纪要系统提示词</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>可选的 OpenAI 兼容聊天补全端点，用于后台 AI 任务（如会议纪要）。留空以复用 AI 助手端点。</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>可选的管理员风格或领域指导，用于 AI 助手。无法覆盖只读、权限或数据隐私规则。</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>用于后台 AI 任务的可选 Bearer 令牌。留空以复用 AI 助手 API 令牌。</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>项目图标</value>
   </data>
@@ -96,8 +126,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>中国大陆用户使用的ICP许可证号。留空以隐藏。</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>AI 助手使用的 OpenAI 兼容聊天补全端点。必须是包含 /v1/chat/completions 的完整 URL。</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>公司或项目的网址。例如：https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>发送至 AI 助手端点的 Bearer 令牌。如果端点不需要身份验证，请留空。</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>公司或项目的品牌名称。例如：Aiursoft。</value>
@@ -107,6 +143,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>项目在导航栏和页脚中显示的标志。支持 jpg、png、svg 格式。</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>后台 AI 任务（如会议纪要）所使用的模型名称，例如 aiursoft-background-jobs:latest。</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>交互式 AI 助手使用的模型名称，例如 aiursoft-instruct:latest。</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>项目在前端显示的名称。</value>

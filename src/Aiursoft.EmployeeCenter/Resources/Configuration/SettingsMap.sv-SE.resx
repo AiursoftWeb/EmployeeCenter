@@ -24,6 +24,18 @@
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>En skrivskyddad Cloudflare API-token som används av Service Audit. Bevilja DNS Settings:Read för alla konton och DNS:Read för alla zoner.</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>API-token för AI-assistent</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>AI-assistentens anpassade instruktioner</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>AI-assistents slutpunkt</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>AI-assistentmodell</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>AI-assistentens systemprompt</value>
   </data>
@@ -44,6 +56,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>Årlig ledighet per år</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>Bakgrund AI API-token</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>Bakgrund AI-slutpunkt</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>Bakgrund AI-modell</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Varumärkesstartsida URL</value>
@@ -72,6 +93,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Systemprompt för mötesprotokoll</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>Valfri OpenAI-kompatibel chat completions-endpunkt som används av bakgrundsauppgifter för AI (t.ex. mötesanteckningar). Lämna tomt för att återanvända AI Assistant-endpunkten.</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>Valfri administratörsstil eller domänriktning för AI-assistenten. Kan inte åsidosätta skrivskyddade, behörighets- eller dataskyddsvillkor.</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>Valfri bärartoken för bakgrunds-AI-uppdrag. Lämna tomt för att återanvända AI-assistentens API-token.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projektlogotyp</value>
   </data>
@@ -96,8 +126,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP-licensnummer för användare i Kina. Lämna tomt för att dölja.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Den OpenAI-kompatibla chat completions-endpunkten som används av AI-assistenten. Måste vara den fullständiga URL:en inklusive /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>URL:en för företaget eller projektet. T.ex. https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Bärartoken som skickas till AI-assistentens slutpunkt. Lämna tomt om slutpunkten inte kräver autentisering.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Det är varumärket för företaget eller projektet. T.ex. Aiursoft.</value>
@@ -107,6 +143,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Logotypen för projektet som visas i navigeringsfältet och sidfoten. Stödjer jpg, png, svg.</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>Modellnamnet som används av bakgrund-AI-uppdrag (t.ex. mötesprotokoll), t.ex. aiursoft-background-jobs:latest.</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>Modellnamnet som används av den interaktiva AI-assistenten, t.ex. aiursoft-instruct:latest.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Projektets namn som visas i användargränssnittet.</value>

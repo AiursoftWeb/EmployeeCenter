@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Please enter a question of at most 4000 characters." xml:space="preserve">
+    <value>4000文字以内の質問を入力してください。</value>
+  </data>
+  <data name="The AI assistant is not configured." xml:space="preserve">
+    <value>AIアシスタントが設定されていません。</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again or start a new conversation." xml:space="preserve">
+    <value>アシスタントはこのターンを完了できませんでした。もう一度お試しいただくか、新しい会話を開始してください。</value>
+  </data>
+  <data name="The assistant is busy or you already have a question in progress. Please try again shortly." xml:space="preserve">
+    <value>アシスタントがビジー状態です。また、進行中の質問が既にあります。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="The assistant reached its step limit before completing this answer. Send a follow-up message to continue." xml:space="preserve">
+    <value>アシスタントは、この回答を完了する前にステップ数の上限に達しました。続行するにはフォローアップメッセージを送信してください。</value>
+  </data>
+  <data name="The request could not be started. Wait a moment or start a new conversation." xml:space="preserve">
+    <value>リクエストを開始できませんでした。しばらく待ってから、新しい会話を開始してください。</value>
+  </data>
+  <data name="This conversation reached its limit. Start a new conversation to continue." xml:space="preserve">
+    <value>この会話の上限に達しました。続行するには、新しい会話を開始してください。</value>
+  </data>
+  <data name="You can ask up to 20 questions every 15 minutes. Try again in {0} min." xml:space="preserve">
+    <value>15分ごとに最大20件の質問を行うことができます。{0}分後に再試行してください。</value>
+  </data>
+
+</root>

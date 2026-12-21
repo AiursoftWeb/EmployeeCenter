@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Please enter a question of at most 4000 characters." xml:space="preserve">
+    <value>請輸入不超過 4000 個字元的問題。</value>
+  </data>
+  <data name="The AI assistant is not configured." xml:space="preserve">
+    <value>AI 助理尚未設定。</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again or start a new conversation." xml:space="preserve">
+    <value>助理無法完成此輪對話。請再試一次或開始新的對話。</value>
+  </data>
+  <data name="The assistant is busy or you already have a question in progress. Please try again shortly." xml:space="preserve">
+    <value>助理正忙，或您已有一個進行中的問題。請稍後再試。</value>
+  </data>
+  <data name="The assistant reached its step limit before completing this answer. Send a follow-up message to continue." xml:space="preserve">
+    <value>助理在未完成此回答前已達到步驟上限。請傳送後續訊息以繼續。</value>
+  </data>
+  <data name="The request could not be started. Wait a moment or start a new conversation." xml:space="preserve">
+    <value>無法啟動請求。請稍等片刻或開啟新的對話。</value>
+  </data>
+  <data name="This conversation reached its limit. Start a new conversation to continue." xml:space="preserve">
+    <value>此對話已達到上限。請開啟新的對話以繼續。</value>
+  </data>
+  <data name="You can ask up to 20 questions every 15 minutes. Try again in {0} min." xml:space="preserve">
+    <value>您每 15 分鐘最多可提出 20 個問題。請在 {0} 分鐘後再試。</value>
+  </data>
+
+</root>

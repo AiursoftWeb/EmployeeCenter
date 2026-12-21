@@ -21,6 +21,18 @@
       <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>Samopisani Cloudflare API token koji koristi Service Audit. Dodelite DNS Settings:Read za sve naloge i DNS:Read za sve zone.</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>API žeton AI asistenta</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>Prilagođene upute za AI asistenta</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>Endpoint AI asistenta</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>Model AI pomoćnika</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>Sustavni uput za AI asistenta</value>
   </data>
@@ -41,6 +53,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>Godišnji odmor po godini</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>API token pozadinskog AI-ja</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>Backend AI Endpoint</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>Pozadinski AI model</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL početne stranice brenda</value>
@@ -69,6 +90,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Sustavni uput za zapisnik sastanka</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>Neobavezni OpenAI-kompatibilni krajnji točka za chat completions koji se koristi za pozadinske AI poslove (poput zapisnika s sastanaka). Ostavite prazno za ponovno korištenje krajnje točke AI pomoćnika.</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>Neobavezna uputa administratora o stilu ili području za AI asistenta. Ne može nadjačati pravila o samo za čitanje, dozvolama ili privatnosti podataka.</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>Neobavezni bearer token za pozadinske AI poslove. Ostavite prazno za ponovno korištenje AI Assistant API Tokena.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logotip projekta</value>
   </data>
@@ -93,8 +123,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP broj licence za korisnike iz kontinentalne Kine. Ostavite prazno za sakrivanje.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>OpenAI-kompatibilna točka pristupa za dopunjavanje chatova koju koristi AI pomoćnik. Mora biti puni URL koji uključuje /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>URL tvrtke ili projekta. Npr. https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Bearer token koji se šalje na endpoint AI Asistenta. Ostavite prazno ako endpoint ne zahtijeva autentifikaciju.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Naziv brenda tvrtke ili projekta. Npr. Aiursoft.</value>
@@ -104,6 +140,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Logotip projekta prikazan u navigacijskoj traci i podnožju. Podržani formati: jpg, png, svg.</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>Naziv modela koji koriste pozadinske AI poslove (npr. zapisnici s sastanaka), npr. aiursoft-background-jobs:latest.</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>Naziv modela koji koristi interaktivni AI pomoćnik, npr. aiursoft-instruct:latest.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Naziv projekta prikazan u sučelju.</value>

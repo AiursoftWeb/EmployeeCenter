@@ -24,6 +24,18 @@
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>Een alleen-lezen Cloudflare API-token dat wordt gebruikt door Service Audit. Verleen DNS Settings:Read voor alle accounts en DNS:Read voor alle zones.</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>API-token voor AI-assistent</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>Aangepaste instructies voor AI-assistent</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>AI-assistent-eindpunt</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>AI-assistentmodel</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>Systeemprompt AI-assistent</value>
   </data>
@@ -44,6 +56,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>Jaarlijkse verlofdagen per jaar</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>API-token voor achtergrond-AI</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>Achtergrond-AI-endpoint</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>Achtergrond AI-model</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Brand Home URL</value>
@@ -72,6 +93,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Systeemprompt voor vergadernotulen</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>Optionele OpenAI-compatibele chat completions-endpoint die wordt gebruikt door achtergrond-AI-taken (zoals vergadernotulen). Laat leeg om de AI Assistant-endpoint te hergebruiken.</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>Optionele beheerdersstijl of domeinrichtlijnen voor de AI-assistent. Kan read-only-, machtigings- of gegevensprivacyregels niet overschrijven.</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>Optionele bearer token voor achtergrond-AI-taken. Laat leeg om de AI-assistent-API-token te hergebruiken.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Projectlogo</value>
   </data>
@@ -96,8 +126,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Het ICP-licentienummer voor gebruikers in het Chinese vasteland. Leeg laten om te verbergen.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Het OpenAI-compatibele chat completions-endpoint dat door de AI-assistent wordt gebruikt. Dit moet de volledige URL zijn, inclusief /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>De URL van het bedrijf of project. Bijv. https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>De bearer token die naar het AI Assistant-endpoint wordt verzonden. Laat leeg als het endpoint geen authenticatie vereist.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>De merknaam van het bedrijf of project. Bijv. Aiursoft.</value>
@@ -107,6 +143,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Het logo van het project dat wordt weergegeven in de navigatiebalk en voettekst. Ondersteunt jpg, png, svg.</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>De modelnaam die wordt gebruikt door achtergrond-AI-taken (zoals vergadernotulen), bijv. aiursoft-background-jobs:latest.</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>De modelnaam die wordt gebruikt door de interactieve AI-assistent, bijv. aiursoft-instruct:latest.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>De naam van het project die wordt weergegeven in de frontend.</value>

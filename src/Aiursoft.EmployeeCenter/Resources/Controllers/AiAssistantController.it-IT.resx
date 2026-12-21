@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="Please enter a question of at most 4000 characters." xml:space="preserve">
+    <value>Inserisci una domanda di massimo 4000 caratteri.</value>
+  </data>
+  <data name="The AI assistant is not configured." xml:space="preserve">
+    <value>L&apos;assistente AI non è configurato.</value>
+  </data>
+  <data name="The assistant could not complete this turn. Please try again or start a new conversation." xml:space="preserve">
+    <value>L&apos;assistente non è riuscito a completare questo turno. Riprova o avvia una nuova conversazione.</value>
+  </data>
+  <data name="The assistant is busy or you already have a question in progress. Please try again shortly." xml:space="preserve">
+    <value>L&apos;assistente è occupato o hai già una domanda in corso. Riprova tra poco.</value>
+  </data>
+  <data name="The assistant reached its step limit before completing this answer. Send a follow-up message to continue." xml:space="preserve">
+    <value>L&apos;assistente ha raggiunto il limite di passaggi prima di completare questa risposta. Invia un messaggio di seguito per continuare.</value>
+  </data>
+  <data name="The request could not be started. Wait a moment or start a new conversation." xml:space="preserve">
+    <value>La richiesta non può essere avviata. Attendi un momento o avvia una nuova conversazione.</value>
+  </data>
+  <data name="This conversation reached its limit. Start a new conversation to continue." xml:space="preserve">
+    <value>Questa conversazione ha raggiunto il limite. Avvia una nuova conversazione per continuare.</value>
+  </data>
+  <data name="You can ask up to 20 questions every 15 minutes. Try again in {0} min." xml:space="preserve">
+    <value>Puoi fare fino a 20 domande ogni 15 minuti. Riprova tra {0} min.</value>
+  </data>
+
+</root>

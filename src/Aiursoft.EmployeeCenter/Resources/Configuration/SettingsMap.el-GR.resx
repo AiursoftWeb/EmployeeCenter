@@ -24,6 +24,18 @@
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
     <value>Μονοδιαβάσιμο token API Cloudflare που χρησιμοποιείται από το Service Audit. Εξουσιοδοτήστε DNS Settings:Read για όλους τους λογαριασμούς και DNS:Read για όλες τις ζώνες.</value>
   </data>
+  <data name="AI Assistant API Token" xml:space="preserve">
+    <value>Διακριτικό API Βοηθού AI</value>
+  </data>
+  <data name="AI Assistant Custom Instructions" xml:space="preserve">
+    <value>Προσαρμοσμένες Οδηγίες Βοηθού Τέχνης</value>
+  </data>
+  <data name="AI Assistant Endpoint" xml:space="preserve">
+    <value>Τελικό σημείο Βοηθού Τέχνης Τεχνητής Νοημοσύνης</value>
+  </data>
+  <data name="AI Assistant Model" xml:space="preserve">
+    <value>Μοντέλο Βοηθού Τεχνητής Νοημοσύνης</value>
+  </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
     <value>Πρόγραμμα Συστήματος Βοηθού AI</value>
   </data>
@@ -44,6 +56,15 @@
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
     <value>Ετήσια Άδεια Ανά Χρόνο</value>
+  </data>
+  <data name="Background AI API Token" xml:space="preserve">
+    <value>Συμβολοσειρά API του AI Φόντου</value>
+  </data>
+  <data name="Background AI Endpoint" xml:space="preserve">
+    <value>Σημείο πρόσβασης AI παρασκηνίου</value>
+  </data>
+  <data name="Background AI Model" xml:space="preserve">
+    <value>Μοντέλο AI σε δεύτερο επίπεδο</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Διεύθυνση URL του Σπιτιού της Μάρκας</value>
@@ -72,6 +93,15 @@
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Προβολή Συστήματος για Σημειώσεις Συναντήσεων</value>
   </data>
+  <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
+    <value>Προαιρετικό σημείο πρόσβασης chat completions συμβατό με OpenAI που χρησιμοποιείται από εργασίες AI στο παρασκήνιο (όπως τα πρακτικά συναντήσεων). Αφήστε κενό για να επαναχρησιμοποιηθεί το σημείο πρόσβασης AI Assistant.</value>
+  </data>
+  <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
+    <value>Προαιρετικές οδηγίες διαχείρισης για το στυλ ή τον τομέα του Βοηθού Τεχνητής Νοημοσύνης. Δεν μπορούν να υπερβούν οι κανόνες μόνο για ανάγνωση, δικαιωμάτων ή απορρήτου δεδομένων.</value>
+  </data>
+  <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
+    <value>Προαιρετικό bearer token για εργασίες AI σε δεύτερο επίπεδο. Αφήστε το κενό για να επαναχρησιμοποιηθεί το API Token του Βοηθού AI.</value>
+  </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Λογότυπο Έργου</value>
   </data>
@@ -96,8 +126,14 @@
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Ο αριθμός άδειας ICP για χρήστες της κυρίαρχης Κίνας. Αφήστε κενό για να κρυφτεί.</value>
   </data>
+  <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
+    <value>Το άνοιγμα συμβατό με OpenAI για συμπληρώσεις συνομιλιών που χρησιμοποιείται από τον Βοηθό Τεχνητής Νοημοσύνης. Πρέπει να είναι η πλήρης διεύθυνση URL που περιλαμβάνει /v1/chat/completions.</value>
+  </data>
   <data name="The URL of the company or project. E.g. https://www.aiursoft.com" xml:space="preserve">
     <value>Η διεύθυνση της εταιρείας ή του έργου. Π.χ. https://www.aiursoft.com</value>
+  </data>
+  <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
+    <value>Το token bearer που αποστέλλεται στο τελικό σημείο (endpoint) του Βοηθού Τέχνης Τέχνης. Αφήστε το κενό αν το τελικό σημείο δεν απαιτεί πειστοποίηση.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Το όνομα του σήματος της εταιρείας ή του έργου. Π.χ. Aiursoft.</value>
@@ -107,6 +143,12 @@
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Το λογότυπο του έργου που εμφανίζεται στην ναβιγατόρια και τον ποδόσκαλο. Υποστήριξη jpg, png, svg.</value>
+  </data>
+  <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
+    <value>Το όνομα του μοντέλου που χρησιμοποιείται από τις εργασίες AI σε δεύτερο πλάνο (όπως τα πρακτικά συνεδριάσεων), π.χ. aiursoft-background-jobs:latest.</value>
+  </data>
+  <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
+    <value>Το όνομα του μοντέλου που χρησιμοποιείται από τον διαδραστικό Βοηθό Τεχνητής Νοημοσύνης, π.χ. aiursoft-instruct:latest.</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Το όνομα του έργου που εμφανίζεται στο frontend.</value>
