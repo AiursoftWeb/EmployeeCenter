@@ -154,6 +154,8 @@
         let isExpanded = false;
         let isBusy = false;
         let pollTimer = null;
+        let pollAbortController = null;
+        let pollGeneration = 0;
         let lastVersion = -1;
 
         function getCsrfToken() {
@@ -212,10 +214,23 @@
         }
 
         function stopPolling() {
+            pollGeneration++;
             if (pollTimer) {
                 clearTimeout(pollTimer);
                 pollTimer = null;
             }
+            if (pollAbortController) {
+                pollAbortController.abort();
+                pollAbortController = null;
+            }
+        }
+
+        function startPolling() {
+            stopPolling();
+            if (!currentConversationId || !ds.status || (isFloating && !isOpen)) {
+                return Promise.resolve();
+            }
+            return pollStatusOnce(currentConversationId, pollGeneration);
         }
 
         function renderMessages(messages) {
@@ -390,16 +405,34 @@
             writeState({ conversationId: id });
             syncFullscreenHref();
             showStatusError('');
-            await pollStatusOnce();
+            await startPolling();
             await loadConversations();
         }
 
-        async function pollStatusOnce() {
-            if (!currentConversationId || !ds.status) return;
+        async function pollStatusOnce(targetConversationId, expectedGen) {
+            const isStale = () =>
+                expectedGen !== pollGeneration ||
+                currentConversationId !== targetConversationId ||
+                (isFloating && !isOpen);
+
+            if (!targetConversationId || !ds.status || isStale()) return;
+
+            if (pollTimer) {
+                clearTimeout(pollTimer);
+                pollTimer = null;
+            }
+            if (pollAbortController) {
+                pollAbortController.abort();
+            }
+            const controller = new AbortController();
+            pollAbortController = controller;
+
             try {
                 const res = await fetch(
-                    `${ds.status}?conversationId=${encodeURIComponent(currentConversationId)}`,
-                    { credentials: 'same-origin' });
+                    `${ds.status}?conversationId=${encodeURIComponent(targetConversationId)}`,
+                    { credentials: 'same-origin', signal: controller.signal });
+                if (isStale()) return;
+
                 if (res.status === 404) {
                     stopPolling();
                     currentConversationId = null;
@@ -411,11 +444,15 @@
                     return;
                 }
                 if (!res.ok) {
-                    pollTimer = setTimeout(pollStatusOnce, 2000);
+                    if (!isStale()) {
+                        pollTimer = setTimeout(() => pollStatusOnce(targetConversationId, expectedGen), 2000);
+                    }
                     return;
                 }
 
                 const snap = await res.json();
+                if (isStale()) return;
+
                 if (snap.Version !== lastVersion) {
                     lastVersion = snap.Version;
                     renderMessages(snap.Messages || []);
@@ -432,7 +469,9 @@
                         ? `${ds.working || 'Querying...'} (${latestTool.ToolName})`
                         : (ds.thinking || 'Analyzing...');
                     setLive(true, statusText);
-                    pollTimer = setTimeout(pollStatusOnce, 800);
+                    if (!isStale()) {
+                        pollTimer = setTimeout(() => pollStatusOnce(targetConversationId, expectedGen), 800);
+                    }
                 } else {
                     stopPolling();
                     setBusy(false);
@@ -446,14 +485,25 @@
                     }
                     await loadConversations();
                 }
-            } catch {
-                pollTimer = setTimeout(pollStatusOnce, 2000);
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+                if (!isStale()) {
+                    pollTimer = setTimeout(() => pollStatusOnce(targetConversationId, expectedGen), 2000);
+                }
+            } finally {
+                if (pollAbortController === controller) {
+                    pollAbortController = null;
+                }
             }
         }
 
         async function sendPrompt(text, retriedAfterReset = false) {
             const trimmed = (text || '').trim();
             if (!trimmed || (isBusy && !retriedAfterReset)) return;
+
+            stopPolling();
+            const sendGen = pollGeneration;
+            const targetConversationId = currentConversationId;
 
             showStatusError('');
             setBusy(true);
@@ -473,12 +523,14 @@
                     },
                     body: JSON.stringify({
                         Message: trimmed,
-                        ConversationId: currentConversationId,
+                        ConversationId: targetConversationId,
                         CurrentPath: isFloating ? window.location.pathname : null
                     })
                 });
 
-                if (res.status === 404 && currentConversationId) {
+                if (pollGeneration !== sendGen) return;
+
+                if (res.status === 404 && targetConversationId) {
                     stopPolling();
                     currentConversationId = null;
                     lastVersion = -1;
@@ -496,6 +548,8 @@
                 }
 
                 const data = await res.json().catch(() => ({}));
+                if (pollGeneration !== sendGen) return;
+
                 if (!res.ok) {
                     setBusy(false);
                     setLive(false);
@@ -507,9 +561,10 @@
                 lastVersion = -1;
                 writeState({ conversationId: currentConversationId });
                 syncFullscreenHref();
-                await pollStatusOnce();
+                await startPolling();
                 await loadConversations();
             } catch {
+                if (pollGeneration !== sendGen) return;
                 setBusy(false);
                 setLive(false);
                 showStatusError(ds.error || 'Request failed.');
@@ -536,9 +591,12 @@
         if (cancelBtn) {
             cancelBtn.addEventListener('click', async () => {
                 if (!currentConversationId || !ds.cancel) return;
+                const cancelTargetId = currentConversationId;
+                stopPolling();
+                const cancelGen = pollGeneration;
                 setLive(true, ds.cancelling || 'Stopping...');
                 try {
-                    await fetch(`${ds.cancel}?conversationId=${encodeURIComponent(currentConversationId)}`, {
+                    await fetch(`${ds.cancel}?conversationId=${encodeURIComponent(cancelTargetId)}`, {
                         method: 'POST',
                         credentials: 'same-origin',
                         headers: { 'RequestVerificationToken': getCsrfToken() }
@@ -546,7 +604,7 @@
                 } catch {
                     // Ignore.
                 }
-                stopPolling();
+                if (pollGeneration !== cancelGen) return;
                 setBusy(false);
                 setLive(false);
                 showStatusError(ds.cancelled || 'Stopped.');
@@ -576,9 +634,11 @@
                 if (nextOpen) {
                     loadConversations();
                     if (currentConversationId) {
-                        pollStatusOnce();
+                        startPolling();
                     }
                     setTimeout(() => input.focus(), 120);
+                } else {
+                    stopPolling();
                 }
             }
 
@@ -616,7 +676,7 @@
         } else {
             loadConversations();
             if (currentConversationId) {
-                pollStatusOnce();
+                startPolling();
             }
         }
 

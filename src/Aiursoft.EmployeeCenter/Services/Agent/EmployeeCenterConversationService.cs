@@ -137,7 +137,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
         Conversation conversation;
         IReadOnlyList<TranscriptMessage> historySnapshot;
         int generation;
-        CancellationTokenSource runCts;
+        ActiveRun activeRun;
 
         lock (_sync)
         {
@@ -221,9 +221,10 @@ public sealed class EmployeeCenterConversationService : IDisposable
                 conversation.Title = trimmed.Length <= 60 ? trimmed : trimmed[..60] + "…";
             }
 
-            runCts = new CancellationTokenSource();
+            var runCts = new CancellationTokenSource();
             runCts.CancelAfter(TimeSpan.FromMinutes(5));
-            conversation.ActiveRun = new ActiveRun(lease, runCts);
+            activeRun = new ActiveRun(lease, runCts);
+            conversation.ActiveRun = activeRun;
             conversation.Messages.Add(new AgentConversationMessage("user", trimmed));
             historySnapshot = conversation.History.Select(m => m.DeepCopy()).ToArray();
             generation = conversation.Generation;
@@ -237,7 +238,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
             historySnapshot,
             preferredLanguage,
             currentPath,
-            runCts.Token));
+            activeRun));
 
         return new AgentConversationAdmission(conversation.Id, null);
     }
@@ -253,6 +254,11 @@ public sealed class EmployeeCenterConversationService : IDisposable
         if (string.IsNullOrWhiteSpace(question) || question.Length > 4000)
         {
             return new AgentTaskAdmission(null, "InvalidMessage");
+        }
+
+        if (!EmployeeCenterAgentService.ValidateLegacyHistory(history))
+        {
+            return new AgentTaskAdmission(null, "InvalidHistory");
         }
 
         cancellationToken.ThrowIfCancellationRequested();
@@ -418,7 +424,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
 
         if (toCancel is not null)
         {
-            try { toCancel.Cts.Cancel(); } catch (ObjectDisposedException) { }
+            toCancel.TryCancel();
             toCancel.Lease.Dispose();
         }
 
@@ -440,12 +446,13 @@ public sealed class EmployeeCenterConversationService : IDisposable
             toCancel = c.ActiveRun;
             c.ActiveRun = null;
             c.Active = false;
+            c.Generation++;
             _conversations.Remove(conversationId);
         }
 
         if (toCancel is not null)
         {
-            try { toCancel.Cts.Cancel(); } catch (ObjectDisposedException) { }
+            toCancel.TryCancel();
             toCancel.Lease.Dispose();
         }
 
@@ -466,9 +473,10 @@ public sealed class EmployeeCenterConversationService : IDisposable
         IReadOnlyList<TranscriptMessage> historySnapshot,
         string? preferredLanguage,
         string? currentPath,
-        CancellationToken cancellationToken)
+        ActiveRun activeRun)
     {
         var recordedEvents = new List<AgentProgressEvent>();
+        var cancellationToken = activeRun.Token;
         try
         {
             using var scope = _scopeFactory.CreateScope();
@@ -542,7 +550,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
                     }
                 }
 
-                FinishRunLocked(conversation);
+                DetachRunLocked(conversation, activeRun);
             }
         }
         catch (OperationCanceledException)
@@ -555,7 +563,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
                     conversation.State = "Cancelled";
                     conversation.Version++;
                     conversation.UpdatedAt = _clock.GetUtcNow();
-                    FinishRunLocked(conversation);
+                    DetachRunLocked(conversation, activeRun);
                 }
             }
         }
@@ -571,19 +579,24 @@ public sealed class EmployeeCenterConversationService : IDisposable
                     conversation.ErrorMessage = "ModelFailure";
                     conversation.Version++;
                     conversation.UpdatedAt = _clock.GetUtcNow();
-                    FinishRunLocked(conversation);
+                    DetachRunLocked(conversation, activeRun);
                 }
             }
         }
+        finally
+        {
+            // Sole owner of CTS disposal: eliminates leaks on Cancel/Delete and prevents
+            // ObjectDisposedException races with Stop().
+            activeRun.Lease.Dispose();
+            activeRun.DisposeCts();
+        }
     }
 
-    private static void FinishRunLocked(Conversation conversation)
+    private static void DetachRunLocked(Conversation conversation, ActiveRun activeRun)
     {
-        if (conversation.ActiveRun is { } run)
+        if (ReferenceEquals(conversation.ActiveRun, activeRun))
         {
             conversation.ActiveRun = null;
-            run.Lease.Dispose();
-            run.Cts.Dispose();
         }
     }
 
@@ -647,6 +660,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
         lock (_sync)
         {
             _stopping = true;
+            var now = _clock.GetUtcNow();
             foreach (var c in _conversations.Values)
             {
                 if (c.ActiveRun is { } run)
@@ -654,22 +668,55 @@ public sealed class EmployeeCenterConversationService : IDisposable
                     runs.Add(run);
                     c.ActiveRun = null;
                     c.Active = false;
+                    c.State = "Cancelled";
+                    c.Generation++;
+                    c.Version++;
+                    c.UpdatedAt = now;
                 }
             }
         }
 
         foreach (var run in runs)
         {
-            try { run.Cts.Cancel(); } catch (ObjectDisposedException) { }
+            run.TryCancel();
             run.Lease.Dispose();
-            run.Cts.Dispose();
         }
     }
 
     private sealed class ActiveRun(AgentRequestLimiter.Lease lease, CancellationTokenSource cts)
     {
+        private readonly object _ctsSync = new();
+        private bool _ctsDisposed;
+
         public AgentRequestLimiter.Lease Lease { get; } = lease;
-        public CancellationTokenSource Cts { get; } = cts;
+        public CancellationToken Token { get; } = cts.Token;
+
+        public void TryCancel()
+        {
+            lock (_ctsSync)
+            {
+                if (_ctsDisposed)
+                {
+                    return;
+                }
+
+                try { cts.Cancel(); } catch (ObjectDisposedException) { }
+            }
+        }
+
+        public void DisposeCts()
+        {
+            lock (_ctsSync)
+            {
+                if (_ctsDisposed)
+                {
+                    return;
+                }
+
+                _ctsDisposed = true;
+                cts.Dispose();
+            }
+        }
     }
 
     private sealed class Conversation(string ownerUserId, DateTimeOffset createdAt)

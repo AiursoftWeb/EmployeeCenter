@@ -359,6 +359,33 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
             Assert.IsNotNull(apiParsed);
             Assert.AreEqual(Code.JobDone, apiParsed.Code);
             Assert.IsFalse(string.IsNullOrWhiteSpace(apiParsed.TaskId));
+
+            // Oversized legacy history must be rejected with 400 (Web) and Code.InvalidInput (API)
+            var oversizedHistory = Enumerable.Range(0, 45)
+                .Select(i => new { role = "user", content = $"History entry {i}" })
+                .ToArray();
+
+            var webOversizedRes = await Http.PostAsJsonAsync("/AiAssistant/Ask", new
+            {
+                question = "Hello with oversized history",
+                history = oversizedHistory
+            });
+            Assert.AreEqual(HttpStatusCode.BadRequest, webOversizedRes.StatusCode,
+                "POST /AiAssistant/Ask with oversized history must return 400 BadRequest.");
+
+            var apiOversizedReq = new HttpRequestMessage(HttpMethod.Post, "/api/v1/ai/ask")
+            {
+                Content = JsonContent.Create(new
+                {
+                    Question = "CLI hello with oversized history",
+                    History = oversizedHistory
+                })
+            };
+            apiOversizedReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+            var apiOversizedRes = await Http.SendAsync(apiOversizedReq);
+            var apiOversizedBody = await apiOversizedRes.Content.ReadAsStringAsync();
+            Assert.AreEqual(HttpStatusCode.BadRequest, apiOversizedRes.StatusCode,
+                $"POST /api/v1/ai/ask with oversized history must return 400 InvalidInput, got {(int)apiOversizedRes.StatusCode}: {apiOversizedBody}");
         }
         finally
         {

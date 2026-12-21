@@ -221,6 +221,14 @@ public class AiAssistantController(
 
         if (admission.Error is not null)
         {
+            if (admission.Error is "InvalidMessage" or "InvalidHistory")
+            {
+                var validationMessage = admission.Error == "InvalidHistory"
+                    ? localizer["Conversation history exceeds the allowed limit."].Value
+                    : localizer["Please enter a question of at most 4000 characters."].Value;
+                return CamelCaseJson(new { error = validationMessage }, StatusCodes.Status400BadRequest);
+            }
+
             if (admission.RetryAfter is { } retryAfter)
             {
                 Response.Headers.RetryAfter = Math.Max(1, (int)Math.Ceiling(retryAfter.TotalSeconds))
