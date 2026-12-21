@@ -364,6 +364,155 @@ public class AiAssistantBrowserTests : BrowserTestBase
             $"Unexpected page errors on /Blueprint/Create with floating widget: {string.Join("; ", pageErrors)}");
     }
 
+    [TestMethod]
+    public async Task FloatingWidget_StalePollResponseAfterNewConversation_DoesNotOverwriteOrLockInput()
+    {
+        var upstreamRelease = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        await using var stub = await StartOpenAiStubAsync(async (_, ct) =>
+        {
+            await upstreamRelease.Task.WaitAsync(ct);
+            return new
+            {
+                choices = new[]
+                {
+                    new { finish_reason = "stop", message = new { role = "assistant", content = "Old conversation reply" } }
+                }
+            };
+        });
+
+        var originalEndpoint = await SetSettingAsync(SettingsMap.OpenAiAgentInstance, stub.Endpoint);
+        try
+        {
+            await SignInThroughBrowserAsync("admin@default.com", "Admin@123456!");
+            await NavigateAsync("/");
+
+            var releaseDelayedPoll = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var pollIntercepted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var pollFulfilled = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var interceptedFirst = 0;
+
+            await Page.RouteAsync("**/AiAssistant/Status*", async route =>
+            {
+                if (Interlocked.CompareExchange(ref interceptedFirst, 1, 0) == 0)
+                {
+                    pollIntercepted.TrySetResult();
+                    await releaseDelayedPoll.Task.WaitAsync(TimeSpan.FromSeconds(10));
+                    await route.FulfillAsync(new RouteFulfillOptions
+                    {
+                        Status = 200,
+                        ContentType = "application/json",
+                        Body = System.Text.Json.JsonSerializer.Serialize(new
+                        {
+                            ConversationId = Guid.NewGuid(),
+                            State = "Working",
+                            Version = 999,
+                            Messages = new[] { new { Role = "user", Content = "STALE_POLL_MESSAGE" } },
+                            ActiveProcessEvents = Array.Empty<object>()
+                        })
+                    });
+                    pollFulfilled.TrySetResult();
+                    return;
+                }
+
+                await route.ContinueAsync();
+            });
+
+            await Page.Locator("#employee-assistant-toggle").ClickAsync();
+            await Page.Locator("#employee-assistant-input").FillAsync("Start old conversation");
+            await Page.Locator("#employee-assistant-send").ClickAsync();
+
+            // Wait until the first Status poll is in flight, then click New Conversation BEFORE it resolves.
+            await pollIntercepted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            await Page.Locator("#employee-assistant-new").ClickAsync();
+            await Expect(Page.Locator("#employee-assistant-input")).ToBeEnabledAsync();
+
+            // Now let the stale in-flight poll response resolve and wait for it to finish delivering.
+            releaseDelayedPoll.TrySetResult();
+            await pollFulfilled.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            await Page.WaitForTimeoutAsync(300);
+
+            // Stale response must NOT overwrite messages or re-lock the composer.
+            var isDisabled = await Page.Locator("#employee-assistant-input").IsDisabledAsync();
+            Assert.IsFalse(isDisabled, "Stale poll response must NOT re-lock the input box.");
+            var chatText = await Page.Locator("#employee-assistant-chat").TextContentAsync() ?? string.Empty;
+            Assert.IsFalse(chatText.Contains("STALE_POLL_MESSAGE"),
+                $"Stale poll response overwrote the new conversation UI: {chatText}");
+            await Expect(Page.Locator("#employee-assistant-welcome")).ToBeVisibleAsync();
+        }
+        finally
+        {
+            upstreamRelease.TrySetResult();
+            await SetSettingAsync(SettingsMap.OpenAiAgentInstance, originalEndpoint);
+        }
+    }
+
+    [TestMethod]
+    public async Task FloatingWidget_MinimizeStopsPolling_AndReopenDoesNotSpawnDuplicatePollingLoops()
+    {
+        var upstreamRelease = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        await using var stub = await StartOpenAiStubAsync(async (_, ct) =>
+        {
+            await upstreamRelease.Task.WaitAsync(ct);
+            return new
+            {
+                choices = new[]
+                {
+                    new { finish_reason = "stop", message = new { role = "assistant", content = "Done" } }
+                }
+            };
+        });
+
+        var originalEndpoint = await SetSettingAsync(SettingsMap.OpenAiAgentInstance, stub.Endpoint);
+        try
+        {
+            await SignInThroughBrowserAsync("admin@default.com", "Admin@123456!");
+            await NavigateAsync("/");
+
+            var statusRequestCount = 0;
+            var firstStatusSeen = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            await Page.RouteAsync("**/AiAssistant/Status*", async route =>
+            {
+                Interlocked.Increment(ref statusRequestCount);
+                firstStatusSeen.TrySetResult();
+                await route.ContinueAsync();
+            });
+
+            await Page.Locator("#employee-assistant-toggle").ClickAsync();
+            await Page.Locator("#employee-assistant-input").FillAsync("Long running query");
+            await Page.Locator("#employee-assistant-send").ClickAsync();
+            await firstStatusSeen.Task.WaitAsync(TimeSpan.FromSeconds(10));
+
+            // Toggle closed and open 5 times rapidly.
+            for (var i = 0; i < 5; i++)
+            {
+                await Page.Locator("#employee-assistant-minimize").ClickAsync();
+                await Page.Locator("#employee-assistant-toggle").ClickAsync();
+            }
+
+            // Close the panel and verify polling stops while minimized.
+            await Page.Locator("#employee-assistant-minimize").ClickAsync();
+            await Page.WaitForTimeoutAsync(200);
+            var countWhileMinimizedStart = Volatile.Read(ref statusRequestCount);
+            await Page.WaitForTimeoutAsync(1800);
+            var countWhileMinimizedEnd = Volatile.Read(ref statusRequestCount);
+            Assert.AreEqual(countWhileMinimizedStart, countWhileMinimizedEnd,
+                $"Polling must stop when panel is minimized, but issued {countWhileMinimizedEnd - countWhileMinimizedStart} requests while closed.");
+
+            // Reopen panel once and verify only ONE polling loop runs (~1 request per 800ms -> at most 5 in 2.4s).
+            await Page.Locator("#employee-assistant-toggle").ClickAsync();
+            var countOnReopen = Volatile.Read(ref statusRequestCount);
+            await Page.WaitForTimeoutAsync(2400);
+            var deltaWhileOpen = Volatile.Read(ref statusRequestCount) - countOnReopen;
+            Assert.IsLessThanOrEqualTo(5, deltaWhileOpen,
+                $"Reopening panel spawned duplicate polling loops: observed {deltaWhileOpen} Status requests in 2.4s (expected <= 5).");
+        }
+        finally
+        {
+            upstreamRelease.TrySetResult();
+            await SetSettingAsync(SettingsMap.OpenAiAgentInstance, originalEndpoint);
+        }
+    }
+
     #region Helpers
 
     private async Task SignInThroughBrowserAsync(string email, string password)

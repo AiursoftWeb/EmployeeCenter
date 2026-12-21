@@ -84,6 +84,8 @@ public abstract class EmployeeCenterAgentToolBase(EmployeeCenterAgentActor actor
         return string.IsNullOrWhiteSpace(value) ? null : value.Trim();
     }
 
+    protected const int MaxPage = 10_000;
+
     protected static int? ReadInt(JObject args, string name)
     {
         var token = args[name];
@@ -94,7 +96,9 @@ public abstract class EmployeeCenterAgentToolBase(EmployeeCenterAgentActor actor
 
         if (token.Type == JTokenType.Integer)
         {
-            return token.Value<int>();
+            return int.TryParse(token.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var intValue)
+                ? intValue
+                : null;
         }
 
         return int.TryParse(token.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed)
@@ -141,7 +145,7 @@ public abstract class EmployeeCenterAgentToolBase(EmployeeCenterAgentActor actor
         return Math.Clamp(raw, 1, maxValue);
     }
 
-    protected static int ReadPage(JObject args) => Math.Max(1, ReadInt(args, "page") ?? 1);
+    protected static int ReadPage(JObject args) => Math.Clamp(ReadInt(args, "page") ?? 1, 1, MaxPage);
 
     protected static string Truncate(string? value, int maxLength = 2000)
     {

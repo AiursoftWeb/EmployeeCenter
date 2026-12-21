@@ -29,7 +29,7 @@ public sealed class OpenAiCompatibleAgentModelClient(
     {
         var model = (await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentModel)).Trim();
         var endpoint = (await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentInstance)).Trim();
-        var token = await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentApiToken);
+        var token = (await settings.GetSettingValueAsync(SettingsMap.OpenAiAgentApiToken)).Trim();
         cancellationToken.ThrowIfCancellationRequested();
 
         if (!Uri.TryCreate(endpoint, UriKind.Absolute, out var uri) ||

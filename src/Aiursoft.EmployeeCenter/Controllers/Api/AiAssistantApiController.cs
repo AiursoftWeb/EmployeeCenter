@@ -60,6 +60,15 @@ public sealed class AiAssistantApiController(
                 });
             }
 
+            if (admission.Error == "InvalidHistory")
+            {
+                return this.Protocol(new AiurResponse
+                {
+                    Code = Code.InvalidInput,
+                    Message = $"History may contain at most {EmployeeCenterAgentService.MaxLegacyHistoryEntries} entries and {EmployeeCenterAgentService.MaxLegacyHistoryCharacters} total characters."
+                });
+            }
+
             var message = admission.Error == "RateLimited"
                 ? "Too many AI requests. You can ask up to 20 questions every 15 minutes."
                 : "The AI assistant is busy or you already have a question in progress.";
