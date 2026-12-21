@@ -1,10 +1,5 @@
-@{
-    var fullPageUrl = Url.Action("Index", "AiAssistant");
-}
-
 <div id="employee-assistant-widget"
-     class="ec-assistant-root d-print-none"
-     data-fullpage-base-url="@(fullPageUrl ?? "/AiAssistant/Index")">
+     class="ec-assistant-root d-print-none">
 
     <div id="employee-assistant-backdrop" class="ec-assistant-backdrop" aria-hidden="true"></div>
 
@@ -49,18 +44,6 @@
                         <path d="M12.5 4H16V7.5M7.5 16H4V12.5M15.8 4.2L11.2 8.8M4.2 15.8L8.8 11.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </button>
-                @if (!string.IsNullOrEmpty(fullPageUrl))
-                {
-                    <a id="employee-assistant-fullscreen"
-                       href="@fullPageUrl"
-                       class="ec-assistant-icon-btn"
-                       title="@Localizer["Open full-page assistant"]"
-                       aria-label="@Localizer["Open full-page assistant"]">
-                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                            <path d="M11.5 4.2H15.8V8.5M15.6 4.4L9.8 10.2M8.8 5.2H5.6C4.8 5.2 4.2 5.8 4.2 6.6V14.4C4.2 15.2 4.8 15.8 5.6 15.8H13.4C14.2 15.8 14.8 15.2 14.8 14.4V11.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </a>
-                }
                 <button id="employee-assistant-history-btn"
                         type="button"
                         class="ec-assistant-icon-btn ec-assistant-history-btn"

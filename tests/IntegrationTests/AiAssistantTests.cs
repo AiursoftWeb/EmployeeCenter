@@ -11,10 +11,10 @@ namespace Aiursoft.EmployeeCenter.Tests.IntegrationTests;
 public class AiAssistantTests : TestBase
 {
     [TestMethod]
-    public async Task GetIndex_Anonymous_RedirectsToLogin_AndHomeHidesFloatingWidget()
+    public async Task Anonymous_CannotAccessAiEndpoints_AndLoginHidesFloatingWidget()
     {
         await Http.GetAsync("/Account/LogOff");
-        var response = await Http.GetAsync("/AiAssistant/Index");
+        var response = await Http.GetAsync("/AiAssistant/Conversations");
         Assert.AreEqual(HttpStatusCode.Found, response.StatusCode);
         Assert.IsTrue(response.Headers.Location?.OriginalString.Contains("/Account/Login") ?? false);
 
@@ -26,23 +26,19 @@ public class AiAssistantTests : TestBase
     }
 
     [TestMethod]
-    public async Task GetIndex_Authenticated_ReturnsSuccess()
+    public async Task Authenticated_HomeRendersFloatingWidgetWithoutStandaloneIndexLink()
     {
         await LoginAsAdmin();
-        var conversationId = Guid.NewGuid();
-        var response = await Http.GetAsync($"/AiAssistant/Index?conversationId={conversationId:D}");
-        response.EnsureSuccessStatusCode();
-        var content = await response.Content.ReadAsStringAsync();
-        StringAssert.Contains(content, "AI Assistant");
-        StringAssert.Contains(content, "mathjax/es5/tex-mml-chtml.js");
-        StringAssert.Contains(content, "mermaid/dist/mermaid.min.js");
-        StringAssert.Contains(content, "highlight.min.js");
-        StringAssert.Contains(content, "initializeMarkdownReader");
+        var indexResponse = await Http.GetAsync("/AiAssistant/Index");
+        Assert.AreEqual(HttpStatusCode.NotFound, indexResponse.StatusCode);
+
+        var homeResponse = await Http.GetAsync("/");
+        homeResponse.EnsureSuccessStatusCode();
+        var content = await homeResponse.Content.ReadAsStringAsync();
+        StringAssert.Contains(content, "employee-assistant-widget");
         StringAssert.Contains(content, "agent-widget.js");
-        StringAssert.Contains(content, $"data-initial-conversation-id=\"{conversationId:D}\"");
-        StringAssert.Contains(content, "data-copy=\"Copy\"");
-        StringAssert.Contains(content, "data-copied=\"Copied\"");
-        Assert.IsFalse(content.Contains("employee-assistant-widget"), "Standalone full-page assistant should not render the floating FAB widget.");
+        Assert.IsFalse(content.Contains("employee-assistant-fullscreen"), "Floating widget should not render a standalone full-page link.");
+        Assert.IsFalse(content.Contains("/AiAssistant/Index"), "Removed /AiAssistant/Index page should not be linked in the UI.");
     }
 
     [TestMethod]
@@ -52,8 +48,8 @@ public class AiAssistantTests : TestBase
         await Http.GetAsync("/Account/LogOff");
         var (email, password) = await RegisterAndLoginAsync();
 
-        // 2. Regular user -> /AiAssistant/Index -> Forbidden/Redirect to Unauthorized
-        var response = await Http.GetAsync("/AiAssistant/Index");
+        // 2. Regular user -> /AiAssistant/Conversations -> Forbidden/Redirect to Unauthorized
+        var response = await Http.GetAsync("/AiAssistant/Conversations");
         Assert.IsTrue(response.StatusCode == HttpStatusCode.Forbidden || response.StatusCode == HttpStatusCode.Found);
         if (response.StatusCode == HttpStatusCode.Found)
         {
@@ -90,16 +86,15 @@ public class AiAssistantTests : TestBase
         await Http.GetAsync("/Account/LogOff");
         await LoginAsAsync(email, password);
 
-        // 5. User with permission -> /AiAssistant/Index -> OK and floating widget rendered on home with full-page link
-        response = await Http.GetAsync("/AiAssistant/Index");
+        // 5. User with permission -> /AiAssistant/Conversations -> OK and floating widget rendered on home
+        response = await Http.GetAsync("/AiAssistant/Conversations");
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
 
         var homeWithPerm = await Http.GetAsync("/");
         homeWithPerm.EnsureSuccessStatusCode();
         var homeWithPermHtml = await homeWithPerm.Content.ReadAsStringAsync();
         StringAssert.Contains(homeWithPermHtml, "employee-assistant-widget");
-        StringAssert.Contains(homeWithPermHtml, "employee-assistant-fullscreen");
-        StringAssert.Contains(homeWithPermHtml, "/AiAssistant");
+        Assert.IsFalse(homeWithPermHtml.Contains("employee-assistant-fullscreen"));
     }
 
     [TestMethod]

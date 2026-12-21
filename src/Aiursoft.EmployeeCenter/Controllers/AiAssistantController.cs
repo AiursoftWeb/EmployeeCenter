@@ -1,10 +1,7 @@
 using System.Globalization;
 using System.Security.Claims;
 using Aiursoft.EmployeeCenter.Authorization;
-using Aiursoft.EmployeeCenter.Models.AiAssistantViewModels;
-using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.Agent;
-using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -20,25 +17,6 @@ public class AiAssistantController(
     EmployeeCenterConversationService conversationService,
     IStringLocalizer<AiAssistantController> localizer) : Controller
 {
-    [HttpGet]
-    [RenderInNavBar(
-        NavGroupName = "AI",
-        NavGroupOrder = 0,
-        CascadedLinksGroupName = "AI Assistant",
-        CascadedLinksIcon = "sparkles",
-        CascadedLinksOrder = 1,
-        LinkText = "Company Info Consultation",
-        LinkOrder = 1)]
-    public async Task<IActionResult> Index(Guid? conversationId = null)
-    {
-        var configured = await agentService.IsConfiguredAsync();
-        return this.StackView(new IndexViewModel
-        {
-            Configured = configured,
-            InitialConversationId = conversationId
-        });
-    }
-
     public sealed record SendMessageRequest(
         string Message,
         Guid? ConversationId = null,

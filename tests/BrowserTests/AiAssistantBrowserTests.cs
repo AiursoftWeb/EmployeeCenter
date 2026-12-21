@@ -40,15 +40,12 @@ public class AiAssistantBrowserTests : BrowserTestBase
         await NavigateAsync("/");
         await Expect(Page.Locator("#employee-assistant-widget")).ToHaveCountAsync(0);
 
-        // 3. Admin WITH CanChatWithAi sees floating widget on /, but NOT on standalone /AiAssistant/Index.
+        // 3. Admin WITH CanChatWithAi sees floating widget on /.
         await NavigateAsync("/Account/LogOff");
         await SignInThroughBrowserAsync("admin@default.com", "Admin@123456!");
         await NavigateAsync("/");
         await Expect(Page.Locator("#employee-assistant-toggle")).ToBeVisibleAsync();
-
-        await NavigateAsync("/AiAssistant/Index");
-        await Expect(Page.Locator("#employee-assistant-page")).ToBeVisibleAsync();
-        await Expect(Page.Locator("#employee-assistant-widget")).ToHaveCountAsync(0);
+        await Expect(Page.Locator("#employee-assistant-fullscreen")).ToHaveCountAsync(0);
 
         // 4. Unconfigured AI endpoint hides floating widget even for Admin.
         var originalEndpoint = await SetSettingAsync(SettingsMap.OpenAiAgentInstance, "not-a-valid-url");
@@ -154,21 +151,12 @@ public class AiAssistantBrowserTests : BrowserTestBase
             await Expect(Page.Locator("#employee-assistant-chat .ec-assistant-tools-note"))
                 .ToContainTextAsync(GetMyProfileAgentTool.ToolName);
 
-            // Verify fullscreen handoff link carries ?conversationId=...
-            var fullscreenLink = Page.Locator("#employee-assistant-fullscreen");
-            await Expect(fullscreenLink).ToHaveAttributeAsync("href", new Regex("conversationId=[0-9a-f-]{36}", RegexOptions.IgnoreCase));
-
-            // Click fullscreen link -> seamless handoff to /AiAssistant/Index with same conversation loaded
-            await fullscreenLink.ClickAsync();
-            await Expect(Page).ToHaveURLAsync(new Regex("/AiAssistant(?:/Index)?\\?conversationId=[0-9a-f-]{36}", RegexOptions.IgnoreCase));
-            await Expect(Page.Locator("#chatMessages .ec-assistant-msg-row.is-assistant .ec-assistant-bubble"))
-                .ToContainTextAsync("Verified Profile Reply", new() { Timeout = 15_000 });
-            await Expect(Page.Locator("#ec-page-history-list .ec-assistant-history-item")).ToHaveCountAsync(1);
-
-            // Delete conversation from sidebar -> returns to welcome state
-            await Page.Locator("#ec-page-history-list .ec-assistant-history-del").First.ClickAsync();
-            await Expect(Page.Locator("#ec-page-welcome")).ToBeVisibleAsync();
-            await Expect(Page.Locator("#chatMessages .ec-assistant-msg-row")).ToHaveCountAsync(0);
+            // Open history popover and delete conversation -> returns to welcome state
+            await Page.Locator("#employee-assistant-history-btn").ClickAsync();
+            await Expect(Page.Locator("#employee-assistant-history-list .ec-assistant-history-item")).ToHaveCountAsync(1);
+            await Page.Locator("#employee-assistant-history-list .ec-assistant-history-del").First.ClickAsync();
+            await Expect(Page.Locator("#employee-assistant-welcome")).ToBeVisibleAsync();
+            await Expect(Page.Locator("#employee-assistant-chat .ec-assistant-msg-row")).ToHaveCountAsync(0);
         }
         finally
         {

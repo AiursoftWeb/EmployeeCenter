@@ -89,7 +89,7 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
         try
         {
             await LoginAsAdmin();
-            var csrf = await GetAntiCsrfToken("/AiAssistant/Index");
+            var csrf = await GetAntiCsrfToken("/");
 
             // Turn 1: triggers get_my_profile tool call
             var turn1Id = await SendWebMessageAsync(csrf, "PROFILE_CHECK", null, "/Blueprint/Index");
@@ -173,7 +173,7 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
         try
         {
             await LoginAsAdmin();
-            var csrf = await GetAntiCsrfToken("/AiAssistant/Index");
+            var csrf = await GetAntiCsrfToken("/");
 
             // Start slow turn
             var convId = await SendWebMessageAsync(csrf, "Slow question", null, null);
@@ -245,7 +245,7 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
             Assert.AreEqual(HttpStatusCode.BadRequest, noCsrfDelete.StatusCode);
 
             // Create a valid conversation + legacy task as User A
-            var csrfA = await GetAntiCsrfToken("/AiAssistant/Index");
+            var csrfA = await GetAntiCsrfToken("/");
             var convIdA = await SendWebMessageAsync(csrfA, "User A secret", null, null);
             await PollWebStatusUntilSettledAsync(convIdA);
 
@@ -256,7 +256,7 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
             // Switch to Admin (Super Admin!) and attempt IDOR across all conversation & legacy task endpoints
             await Http.GetAsync("/Account/LogOff");
             await LoginAsAdmin();
-            var csrfAdmin = await GetAntiCsrfToken("/AiAssistant/Index");
+            var csrfAdmin = await GetAntiCsrfToken("/");
 
             Assert.AreEqual(HttpStatusCode.NotFound,
                 (await Http.GetAsync($"/AiAssistant/Status?conversationId={convIdA:D}")).StatusCode);
@@ -306,7 +306,7 @@ public class AiAssistantEdgeAndLifecycleTests : TestBase
             var (email, password, apiKey) = await CreateUserWithPermissionsAndApiKeyAsync("null_hist", [AppPermissionNames.CanChatWithAi]);
             await Http.GetAsync("/Account/LogOff");
             await LoginAsAsync(email, password);
-            var csrf = await GetAntiCsrfToken("/AiAssistant/Index");
+            var csrf = await GetAntiCsrfToken("/");
 
             // SendMessage rejects empty, >4000 chars, and unconfigured AI with 400
             foreach (var invalidMsg in new[] { "", "   ", new string('x', 4001) })
