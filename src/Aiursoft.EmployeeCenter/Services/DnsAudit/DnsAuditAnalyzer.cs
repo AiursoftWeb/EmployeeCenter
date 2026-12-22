@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
+using System.Text;
 using System.Text.RegularExpressions;
 using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.DnsAuditViewModels;
@@ -12,6 +13,11 @@ public static partial class DnsAuditAnalyzer
     private static readonly HashSet<string> AuditableTypes = new(StringComparer.OrdinalIgnoreCase)
     {
         "A", "AAAA", "CNAME"
+    };
+
+    private static readonly HashSet<string> AllowedDkimTags = new(StringComparer.Ordinal)
+    {
+        "v", "p", "k", "h", "n", "s", "t", "g"
     };
 
     public static DnsAuditReport Analyze(DnsAuditInput input)
@@ -84,13 +90,17 @@ public static partial class DnsAuditAnalyzer
 
         // Wildcards make it possible to publish hostnames without registering
         // each service explicitly, defeating the purpose of the service registry.
+        // Exempt standard DKIM null-key revocation TXT records (*._domainkey.<domain> = "v=DKIM1; p=").
         foreach (var wildcardGroup in input.Records
                      .Select(record => new
                      {
                          Name = NormalizeDomain(record.Name),
-                         Type = record.Type.ToUpperInvariant()
+                         Type = record.Type.ToUpperInvariant(),
+                         record.Content
                      })
-                     .Where(record => record.Name.StartsWith("*.", StringComparison.Ordinal))
+                     .Where(record =>
+                         record.Name.StartsWith("*.", StringComparison.Ordinal) &&
+                         !IsWildcardDkimRevocationRecord(record.Name, record.Type, record.Content))
                      .GroupBy(record => record.Name, StringComparer.OrdinalIgnoreCase))
         {
             issues.Add(new DnsAuditIssue
@@ -712,5 +722,134 @@ public static partial class DnsAuditAnalyzer
     private static string DescribeProxyMode(bool proxied)
     {
         return proxied ? "orange-cloud (proxied)" : "gray-cloud (DNS only)";
+    }
+
+    private static bool IsWildcardDkimRevocationRecord(string normalizedName, string recordType, string content)
+    {
+        if (!recordType.Equals("TXT", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        const string prefix = "*._domainkey.";
+        if (!normalizedName.StartsWith(prefix, StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        var parentDomain = normalizedName[prefix.Length..];
+        if (parentDomain.Length == 0 ||
+            parentDomain.StartsWith('.') ||
+            parentDomain.Contains('*') ||
+            !parentDomain.Contains('.'))
+        {
+            return false;
+        }
+
+        return IsRevokedDkimTxtContent(content);
+    }
+
+    private static bool IsRevokedDkimTxtContent(string content)
+    {
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return false;
+        }
+
+        var raw = TryUnquoteTxtContent(content.Trim());
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return false;
+        }
+
+        var seenTags = new HashSet<string>(StringComparer.Ordinal);
+        string? version = null;
+        string? publicKey = null;
+
+        foreach (var part in raw.Split(';'))
+        {
+            var trimmedPart = part.Trim();
+            if (trimmedPart.Length == 0)
+            {
+                continue;
+            }
+
+            var separatorIndex = trimmedPart.IndexOf('=');
+            if (separatorIndex <= 0)
+            {
+                return false;
+            }
+
+            var tag = trimmedPart[..separatorIndex].Trim();
+            var value = trimmedPart[(separatorIndex + 1)..].Trim();
+            if (!AllowedDkimTags.Contains(tag) || !seenTags.Add(tag))
+            {
+                return false;
+            }
+
+            if (tag == "v")
+            {
+                version = value;
+            }
+            else if (tag == "p")
+            {
+                publicKey = value;
+            }
+        }
+
+        return string.Equals(version, "DKIM1", StringComparison.Ordinal) &&
+               publicKey is { Length: 0 };
+    }
+
+    private static string? TryUnquoteTxtContent(string trimmed)
+    {
+        if (!trimmed.Contains('"'))
+        {
+            return trimmed;
+        }
+
+        if (!trimmed.StartsWith('"') || !trimmed.EndsWith('"'))
+        {
+            return null;
+        }
+
+        var builder = new StringBuilder(trimmed.Length);
+        var inQuotes = false;
+        var escaping = false;
+        foreach (var ch in trimmed)
+        {
+            if (escaping)
+            {
+                builder.Append(ch);
+                escaping = false;
+                continue;
+            }
+
+            if (inQuotes)
+            {
+                if (ch == '\\')
+                {
+                    escaping = true;
+                }
+                else if (ch == '"')
+                {
+                    inQuotes = false;
+                }
+                else
+                {
+                    builder.Append(ch);
+                }
+            }
+            else if (ch == '"')
+            {
+                inQuotes = true;
+            }
+            else if (!char.IsWhiteSpace(ch))
+            {
+                return null;
+            }
+        }
+
+        return !inQuotes && !escaping ? builder.ToString() : null;
     }
 }

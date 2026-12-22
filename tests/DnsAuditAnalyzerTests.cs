@@ -401,6 +401,44 @@ public class DnsAuditAnalyzerTests
     }
 
     [TestMethod]
+    [DataRow("v=DKIM1; p=")]
+    [DataRow("\"v=DKIM1; p=\"")]
+    [DataRow("\"v=DKIM1; \" \"p=\"")]
+    [DataRow("v=DKIM1; k=rsa; p=;")]
+    public void AllowsWildcardDkimRevocationTxtRecord(string txtContent)
+    {
+        var report = Analyze(
+            records:
+            [
+                Record("*._domainkey.example.com", "TXT", txtContent, proxied: false)
+            ],
+            services: [],
+            servers: []);
+
+        Assert.IsFalse(report.Issues.Any(issue => issue.Type == DnsAuditIssueType.WildcardDnsRecord));
+    }
+
+    [TestMethod]
+    public void StillForbidsNonRevocationOrNonTxtWildcardsUnderDomainKey()
+    {
+        var report = Analyze(
+            records:
+            [
+                Record("*._domainkey.example.com", "TXT", "v=DKIM1; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC", proxied: false),
+                Record("*._domainkey.other.example.com", "CNAME", "target.example.com", proxied: false),
+                Record("*.example.com", "TXT", "v=DKIM1; p=", proxied: false)
+            ],
+            services: [],
+            servers: []);
+
+        var wildcardIssues = report.Issues
+            .Where(issue => issue.Type == DnsAuditIssueType.WildcardDnsRecord)
+            .ToList();
+        Assert.HasCount(3, wildcardIssues);
+        Assert.IsTrue(wildcardIssues.All(issue => issue.Severity == DnsAuditSeverity.Critical));
+    }
+
+    [TestMethod]
     public void RecognizesCloudflareManagedHostnameOutsideStandardRecordApi()
     {
         var report = Analyze(
