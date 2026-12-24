@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>Gør det muligt manuelt at udløse DNS- og tilgængelighedsrevisionen af tjenesterne.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>Gør det muligt at markere selskabets kontrakter som ugyldige (fortrængt).</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Tillader ændring af rollenavne og deres tildelte tilladelser.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>Tillader ændring af brugeroplysninger som e-mail og roller, og kan også nulstille brugeradgangskoder.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>Tillader permanent sletning af selskabets kontrakter.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>Tillader udskrivning af ansættelses- og indkomstbeviser for enhver medarbejder.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>Slet brugere</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>Slet selskabskontrakter</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>Rediger rolleinformation</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>Vis enhver virksomhedskontrakt, herunder private</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>Annuller selskabskontrakter</value>
   </data>
 
 </root>

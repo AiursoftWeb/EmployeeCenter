@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>يتيح تشغيل تدقيق DNS وتوفر الخدمة يدويًا.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>يسمح بوضع علامة على عقود الشركة كمُلغاة (باطلة).</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>يسمح بتعديل أسماء الأدوار والصلاحيات المخصصة لها.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>يسمح بتعديل تفاصيل المستخدم مثل البريد الإلكتروني والأدوار، ويمكن أيضًا إعادة تعيين كلمات مرور المستخدمين.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>يتيح حذف عقود الشركة نهائيًا.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>يسمح بطباعة شهادات التوظيف والدخل لأي موظف.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>حذف المستخدمين</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>حذف عقود الشركة</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>تعديل معلومات الدور</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>عرض أي عقد شركة، بما في ذلك العقود الخاصة</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>إبطال عقود الشركة</value>
   </data>
 
 </root>

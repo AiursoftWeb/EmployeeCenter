@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>Staat het handmatig uitvoeren van de DNS- en beschikbaarheidsaudit van de service toe.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>Sta het markeren van contracten van het bedrijf als ongeldig (vernietigd) toe.</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Staat aanpassing van rolnamen en hun toegewezen machtigingen toe.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>Staat aanpassing van gebruikersgegevens zoals e-mailadres en rollen toe, en kan ook gebruikerswachtwoorden opnieuw instellen.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>Staat het permanent verwijderen van bedrijfsovereenkomsten toe.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>Staats het afdrukken van arbeids- en inkomstenverklaringen voor elke medewerker toe.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>Gebruikers verwijderen</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>Verwijder contracten van het bedrijf</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>Rolinformatie bewerken</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>Bekijk elke bedrijfscontract, inclusief particuliere contracten</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>Ongeldig maken van bedrijfscontracten</value>
   </data>
 
 </root>

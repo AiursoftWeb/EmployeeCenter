@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>Cho phép kích hoạt thủ công kiểm toán DNS và khả năng hoạt động của dịch vụ.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>Cho phép đánh dấu các hợp đồng của công ty là không có hiệu lực (đã hủy).</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Cho phép sửa đổi tên vai trò và các quyền đã được gán.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>Cho phép sửa đổi thông tin chi tiết của người dùng như email và vai trò, đồng thời có thể đặt lại mật khẩu người dùng.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>Cho phép xóa vĩnh viễn các hợp đồng của công ty.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>Cho phép in sao kê việc làm và thu nhập cho bất kỳ nhân viên nào.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>Xóa Người Dùng</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>Xóa hợp đồng công ty</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>Chỉnh sửa Thông tin Vai trò</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>Xem bất kỳ hợp đồng công ty nào, bao gồm cả những hợp đồng riêng tư</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>Hủy hợp đồng của công ty</value>
   </data>
 
 </root>

@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>서비스 DNS 및 가용성 감사를 수동으로 트리거할 수 있습니다.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>회사 계약을 무효(취소)로 표시할 수 있습니다.</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>역할 이름과 할당된 권한을 수정할 수 있습니다.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>사용자의 이메일 및 역할과 같은 세부 정보 수정을 허용하며, 사용자 비밀번호 재설정도 가능합니다.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>회사 계약서를 영구적으로 삭제할 수 있습니다.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>모든 직원에 대한 고용 및 소득 증명서를 인쇄할 수 있습니다.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>사용자 삭제</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>회사 계약 삭제</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>역할 정보 편집</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>모든 회사 계약서(비공개 계약서 포함) 보기</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>회사 계약 무효화</value>
   </data>
 
 </root>

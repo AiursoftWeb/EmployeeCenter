@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>Permite declanșarea manuală a auditului DNS și al disponibilității serviciilor.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>Permite marcarea contractelor companiei ca nevalabile (anulate).</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Permite modificarea numelor rolurilor și a permisiunilor atribuite acestora.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>Permite modificarea detaliilor utilizatorului, cum ar fi adresa de e-mail și rolurile, și poate, de asemenea, să reseteze parolele utilizatorilor.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>Permite ștergerea definitivă a contractelor companiei.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>Permite tipărirea certificatelor de angajare și venit pentru orice angajat.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>Ștergere utilizatori</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>Șterge contractele companiei</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>Editează Informațiile Rolului</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>Vizualizează orice contract al companiei, inclusiv cele private</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>Anularea contractelor companiei</value>
   </data>
 
 </root>

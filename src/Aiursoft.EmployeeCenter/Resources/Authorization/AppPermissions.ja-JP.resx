@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>サービスのDNSおよび可用性監査を手動でトリガーできます。</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>会社契約を無効（失効）としてマークできます。</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>ロール名とその割り当てられた権限の変更を許可します。</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>ユーザーのメールアドレスやロールなどの詳細情報の変更を許可し、ユーザーのパスワードをリセットすることもできます。</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>会社契約を恒久的に削除できます。</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>すべての従業員に対する雇用および所得証明書の印刷を許可します。</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>ユーザーの削除</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>会社契約の削除</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>ロール情報の編集</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>会社の契約書をすべて閲覧可能（非公開のものも含む）</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>会社契約の無効化</value>
   </data>
 
 </root>

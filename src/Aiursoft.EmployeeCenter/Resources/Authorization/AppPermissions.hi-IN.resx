@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>सेवा DNS और उपलब्धता ऑडिट को मैन्युअली ट्रिगर करने की अनुमति देता है।</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>कंपनी के अनुबंधों को अमान्य (रद्द) के रूप में चिह्नित करने की अनुमति देता है।</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>रोल नामों और उनके सौंपे गए अनुमतियों में संशोधन की अनुमति देता है।</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>उपयोगकर्ता के विवरण जैसे ईमेल और भूमिकाओं में संशोधन की अनुमति देता है, और उपयोगकर्ता के पासवर्ड को रीसेट भी कर सकता है।</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>कंपनी के अनुबंधों को स्थायी रूप से हटाने की अनुमति देता है।</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>किसी भी कर्मचारी के लिए नियुक्ति और आय प्रमाणपत्रों के प्रिंट करने की अनुमति देता है।</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>उपयोगकर्ता हटाएं</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>कंपनी के अनुबंध हटाएं</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>भूमिका की जानकारी संपादित करें</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>किसी भी कंपनी के संविदा को देखें, जिसमें निजी संविदाएं भी शामिल हों</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>कंपनी अनुबंध निरस्त करें</value>
   </data>
 
 </root>

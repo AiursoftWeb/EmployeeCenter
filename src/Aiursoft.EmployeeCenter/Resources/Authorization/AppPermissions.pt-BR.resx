@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>Permite acionar manualmente a auditoria de DNS e disponibilidade do serviço.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>Permite marcar contratos da empresa como inválidos (anulados).</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Permite a modificação dos nomes das funções e de suas permissões atribuídas.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>Permite a modificação de detalhes do usuário, como e-mail e funções, e também pode redefinir senhas de usuário.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>Permite excluir permanentemente contratos da empresa.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>Permite imprimir certificados de emprego e renda para qualquer funcionário.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>Excluir Usuários</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>Excluir contratos da empresa</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>Editar Informações da Função</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>Visualizar qualquer contrato da empresa, incluindo os privados</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>Anular contratos da empresa</value>
   </data>
 
 </root>
