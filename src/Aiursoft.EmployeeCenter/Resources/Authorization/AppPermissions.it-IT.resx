@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>Consente di avviare manualmente l&apos;audit DNS e di disponibilità dei servizi.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>Consente di contrassegnare i contratti aziendali come non validi (annullati).</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Consente la modifica dei nomi dei ruoli e dei permessi assegnati.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>Consente la modifica dei dettagli utente come email e ruoli, e può anche reimpostare le password degli utenti.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>Consente l&apos;eliminazione permanente dei contratti aziendali.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>Consente la stampa di certificati di impiego e reddito per qualsiasi dipendente.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>Elimina utenti</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>Elimina contratti aziendali</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>Modifica Informazioni Ruolo</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>Visualizza qualsiasi contratto aziendale, incluso quelli riservati</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>Annulla contratti aziendali</value>
   </data>
 
 </root>

@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>Sallii manuaalisesti käynnistää palvelun DNS- ja saatavuustarkistuksen.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>Sallii yrityksen sopimusten merkitsemisen mitättömiksi (kumottu).</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Sallii roolien nimien ja niihin liitettyjen käyttöoikeuksien muokkaamisen.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>Sallii käyttäjätietojen, kuten sähköpostiosoitteen ja roolien, muokkaamisen sekä käyttäjien salasanojen nollaamisen.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>Sallii yhtiösopimusten pysyvän poiston.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>Sallii työntekijän työ- ja tulotodistusten tulostamisen kaikille työntekijöille.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>Poista käyttäjiä</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>Poista yrityksen sopimukset</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>Muokkaa roolitietoja</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>Näytä mikä tahansa yrityksen sopimus, mukaan lukien yksityiset</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>Töytäpitäjän yrityksen sopimukset</value>
   </data>
 
 </root>

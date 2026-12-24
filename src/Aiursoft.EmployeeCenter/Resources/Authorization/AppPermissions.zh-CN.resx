@@ -102,6 +102,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>允许手动触发服务的 DNS 和可用性审计。</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>允许将公司合同标记为无效（作废）。</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>允许修改角色名称及其分配的权限。</value>
   </data>
@@ -110,6 +113,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>允许修改用户详细信息（如邮箱和角色），重置用户密码，以及查看包括工资在内的敏感用户详情。</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>允许永久删除公司合同。</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>允许为任何员工打印雇佣和收入证明。</value>
@@ -227,6 +233,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>删除用户</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>删除公司合同</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>编辑角色信息</value>
@@ -359,6 +368,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>查看公司的任意合同，包含私密合同</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>作废公司合同</value>
   </data>
 
 </root>

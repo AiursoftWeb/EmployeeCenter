@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>Permet de déclencher manuellement l&apos;audit DNS et de disponibilité des services.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>Permet de marquer les contrats de l&apos;entreprise comme invalides (résiliés).</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Permet de modifier les noms des rôles et leurs permissions attribuées.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>Permet de modifier les détails de l&apos;utilisateur tels que l&apos;e-mail et les rôles, et peut également réinitialiser les mots de passe des utilisateurs.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>Permet de supprimer définitivement les contrats de l&apos;entreprise.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>Permet d&apos;imprimer les certificats d&apos;emploi et de revenus pour tout employé.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>Supprimer des utilisateurs</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>Supprimer les contrats de l&apos;entreprise</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>Modifier les informations de rôle</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>Visualiser tout contrat de l&apos;entreprise, y compris les contrats privés</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>Annuler les contrats de l&apos;entreprise</value>
   </data>
 
 </root>

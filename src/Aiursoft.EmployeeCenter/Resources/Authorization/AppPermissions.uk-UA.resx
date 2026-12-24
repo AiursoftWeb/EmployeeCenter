@@ -105,6 +105,9 @@
   <data name="Allows manually triggering the service DNS and availability audit." xml:space="preserve">
     <value>Дозволяє вручну ініціювати аудит DNS та доступності служб.</value>
   </data>
+  <data name="Allows marking company contracts as invalid (voided)." xml:space="preserve">
+    <value>Дозволяє позначати контракти компанії як недійсні (анульовані).</value>
+  </data>
   <data name="Allows modification of role names and their assigned permissions." xml:space="preserve">
     <value>Дозволяє змінювати назви ролей та призначені для них дозволи.</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Allows modification of user details like email and roles, resetting user passwords, and viewing sensitive user details like payroll." xml:space="preserve">
     <value>Дозволяє змінювати дані користувача, такі як електронна пошта та ролі, а також скидати паролі користувачів.</value>
+  </data>
+  <data name="Allows permanently deleting company contracts." xml:space="preserve">
+    <value>Дозволяє безповоротно видаляти контракти компанії.</value>
   </data>
   <data name="Allows printing employment and income certificates for any employee." xml:space="preserve">
     <value>Дозволяє друкувати довідки про зайнятість та доходи для будь-якого працівника.</value>
@@ -245,6 +251,9 @@
   </data>
   <data name="Delete Users" xml:space="preserve">
     <value>Видалення користувачів</value>
+  </data>
+  <data name="Delete company contracts" xml:space="preserve">
+    <value>Видалення контрактів компанії</value>
   </data>
   <data name="Edit Role Information" xml:space="preserve">
     <value>Редагувати інформацію про роль</value>
@@ -380,6 +389,9 @@
   </data>
   <data name="View any company contract, including private ones" xml:space="preserve">
     <value>Переглянути будь-який компанійний договір, включаючи приватні</value>
+  </data>
+  <data name="Void company contracts" xml:space="preserve">
+    <value>Анулювати договори компанії</value>
   </data>
 
 </root>
