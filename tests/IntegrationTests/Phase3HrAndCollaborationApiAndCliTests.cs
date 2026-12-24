@@ -116,11 +116,23 @@ public class Phase3HrAndCollaborationApiAndCliTests : TestBase
             candidate = candidate.AddDays(1);
         }
 
-        // Fallback if test ever runs in the final days of December.
-        candidate = today;
+        // Fallback if minDaysAhead crosses yearEnd: still pick a working day > 24h ahead in the current year if available.
+        candidate = today.AddDays(2);
+        while (candidate <= yearEnd)
+        {
+            if (candidate.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday))
+            {
+                return candidate;
+            }
+
+            candidate = candidate.AddDays(1);
+        }
+
+        // Final fallback for the last two days of December: pick the first working day > 24h ahead in the next year.
+        candidate = today.AddDays(2);
         while (candidate.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday)
         {
-            candidate = candidate.AddDays(-1);
+            candidate = candidate.AddDays(1);
         }
 
         return candidate;
