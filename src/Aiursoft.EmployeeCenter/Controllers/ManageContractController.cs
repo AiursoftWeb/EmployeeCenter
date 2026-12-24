@@ -20,6 +20,7 @@ public class ManageContractController(
     EmployeeCenterDbContext context,
     StorageService storageService,
     OcrService ocrService,
+    IAuthorizationService authorizationService,
     ILogger<ManageContractController> logger)
     : Controller
 {
@@ -258,6 +259,12 @@ public class ManageContractController(
     {
         if (ModelState.IsValid)
         {
+            if (model.Status == ContractStatus.Invalid &&
+                !(await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanVoidContract)).Succeeded)
+            {
+                return Forbid();
+            }
+
             var contract = new Contract
             {
                 Name = model.Name,
@@ -517,6 +524,13 @@ public class ManageContractController(
             var contract = await context.Contracts.FindAsync(model.Id);
             if (contract == null) return NotFound();
 
+            if (model.Status == ContractStatus.Invalid &&
+                contract.Status != ContractStatus.Invalid &&
+                !(await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanVoidContract)).Succeeded)
+            {
+                return Forbid();
+            }
+
             var oldFilePath = contract.FilePath;
             contract.Name = model.Name;
             contract.Status = model.Status;
@@ -546,7 +560,7 @@ public class ManageContractController(
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [Authorize(Policy = AppPermissionNames.CanCreateContract)]
+    [Authorize(Policy = AppPermissionNames.CanDeleteContract)]
     public async Task<IActionResult> Delete(int id)
     {
         var contract = await context.Contracts.FindAsync(id);

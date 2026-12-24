@@ -64,6 +64,8 @@ public static class AppPermissionNames
     // Contract Management
     public const string CanViewContractHistory = nameof(CanViewContractHistory);
     public const string CanCreateContract = nameof(CanCreateContract);
+    public const string CanVoidContract = nameof(CanVoidContract);
+    public const string CanDeleteContract = nameof(CanDeleteContract);
 
     // Collection Channel Management
     public const string CanViewCollectionChannels = nameof(CanViewCollectionChannels);
