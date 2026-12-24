@@ -130,6 +130,12 @@ public sealed class ContractsApiController(
             return this.InvalidInput($"Invalid contract status '{request.Status}'. Valid values: {valid}.");
         }
 
+        if (status == ContractStatus.Invalid &&
+            !(await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanVoidContract)).Succeeded)
+        {
+            return Forbid(ApiKeyAuthenticationHandler.SchemeName);
+        }
+
         var fileError = ValidateContractFilePath(request.FilePath, out var normalizedFilePath);
         if (fileError != null)
         {
@@ -199,6 +205,13 @@ public sealed class ContractsApiController(
                 Code = Code.NotFound,
                 Message = $"Contract #{id} was not found."
             });
+        }
+
+        if (status == ContractStatus.Invalid &&
+            contract.Status != ContractStatus.Invalid &&
+            !(await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanVoidContract)).Succeeded)
+        {
+            return Forbid(ApiKeyAuthenticationHandler.SchemeName);
         }
 
         var fileError = ValidateContractFilePath(request.FilePath, out var normalizedFilePath);
@@ -311,7 +324,7 @@ public sealed class ContractsApiController(
     }
 
     [HttpDelete("{id:int}")]
-    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationHandler.SchemeName, Policy = AppPermissionNames.CanCreateContract)]
+    [Authorize(AuthenticationSchemes = ApiKeyAuthenticationHandler.SchemeName, Policy = AppPermissionNames.CanDeleteContract)]
     public async Task<IActionResult> Delete(int id)
     {
         var contract = await dbContext.Contracts.FindAsync(id);

@@ -201,7 +201,7 @@ public sealed class ContractHandler(EmplCliEnvironment env) : NavigationCommandH
     private sealed class DeleteHandler(EmplCliEnvironment env) : EmplCommandHandler(env)
     {
         protected override string Name => "delete";
-        protected override string Description => "Delete a contract (requires CanCreateContract).";
+        protected override string Description => "Delete a contract (requires CanDeleteContract).";
 
         private readonly Option<int> _id = new("--id") { Description = "Contract ID.", Required = true };
 

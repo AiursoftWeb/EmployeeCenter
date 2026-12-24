@@ -140,6 +140,9 @@
                             <a asp-action="Move" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary" title="@Localizer["Move to folder"]">
                                 <i class="align-middle" data-lucide="folder-input"></i> @Localizer["Move"]
                             </a>
+                        }
+                        @if ((await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanDeleteContract)).Succeeded)
+                        {
                             <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm(getLocalizedText('delete-contract-confirm', 'Are you sure you want to delete this contract?'));">
                                 <button type="submit" class="btn btn-sm btn-outline-danger">
                                     <i class="align-middle" data-lucide="trash-2"></i> @Localizer["Delete"]
