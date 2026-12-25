@@ -64,7 +64,7 @@
     <value>هل تريد حذف مستعار النطاق هذا؟</value>
   </data>
   <data name="Domain Alias Registry" xml:space="preserve">
-    <value>سجل مستعاري النطاق</value>
+    <value>سجل أسماء النطاقات المستعارة</value>
   </data>
   <data name="Each source hostname must match its registered HTTP redirect or DNS CNAME target." xml:space="preserve">
     <value>يجب أن يطابق كل اسم مضيف مصدر هدف إعادة التوجيه HTTP المسجّل أو هدف CNAME الخاص بـ DNS.</value>
@@ -100,10 +100,10 @@
     <value>بحاجة إلى الانتباه</value>
   </data>
   <data name="New Alias" xml:space="preserve">
-    <value>إصدار جديد</value>
+    <value>اسم مستعار جديد</value>
   </data>
   <data name="No domain aliases have been registered." xml:space="preserve">
-    <value>لم يتم تسجيل أي مستعارة نطاق.</value>
+    <value>لم يتم تسجيل أي أسماء نطاقات مستعارة.</value>
   </data>
   <data name="No unregistered DNS hostnames are currently available." xml:space="preserve">
     <value>لا تتوفر حاليًا أي أسماء مضيف DNS غير مسجلة.</value>
@@ -115,7 +115,7 @@
     <value>إدارة إعادة التوجيه</value>
   </data>
   <data name="Registered Aliases" xml:space="preserve">
-    <value>الاستعارات المسجّلة</value>
+    <value>الأسماء المستعارة المسجّلة</value>
   </data>
   <data name="Restricted" xml:space="preserve">
     <value>مقيّد</value>
@@ -130,7 +130,7 @@
     <value>هناك {0} أسماء مضيف DNS مدققة وجاهزة للتسجيل كأسماء مستعارة.</value>
   </data>
   <data name="Total aliases" xml:space="preserve">
-    <value>إجمالي المستعرات</value>
+    <value>إجمالي الأسماء المستعارة</value>
   </data>
   <data name="Updated at" xml:space="preserve">
     <value>آخر تحديث</value>
@@ -139,7 +139,7 @@
     <value>بانتظار التدقيق</value>
   </data>
   <data name="managed aliases" xml:space="preserve">
-    <value>حُلفاء مُدارون</value>
+    <value>أسماء مستعارة مُدارة</value>
   </data>
   <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
     <value>{0} سليم · {1} يحتاج إلى انتباه · {2} بانتظار التدقيق</value>

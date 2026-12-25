@@ -94,7 +94,7 @@
     <value>Que avez-vous fait cette semaine ? (Markdown pris en charge)</value>
   </data>
   <data name="You have missed ALL weekly reports in the last 4 weeks! This is a serious issue. Please submit them immediately!" xml:space="preserve">
-    <value>Vous avez manqué TOUTES les rapports hebdomadaires des 4 dernières semaines ! C&apos;est une situation sérieuse. Veuillez les soumettre immédiatement !</value>
+    <value>Vous avez manqué TOUS les rapports hebdomadaires des 4 dernières semaines ! C&apos;est une situation sérieuse. Veuillez les soumettre immédiatement !</value>
   </data>
   <data name="You have missed submitting some weekly reports in the last 4 weeks. Please catch up!" xml:space="preserve">
     <value>Vous avez manqué de soumettre certains rapports hebdomadaires au cours des 4 dernières semaines. Veuillez vous mettre à jour !</value>
@@ -118,4 +118,10 @@
     <value>L&apos;heure d&apos;enregistrement de l&apos;événement est le temps universel coordonné !</value>
   </data>
 
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>L'heure d'enregistrement des événements est en UTC !</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>Au nom de {0}</value>
+  </data>
 </root>

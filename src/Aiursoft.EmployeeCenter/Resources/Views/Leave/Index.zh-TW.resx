@@ -217,7 +217,7 @@
     <value>的</value>
   </data>
   <data name="of {0} days" xml:space="preserve">
-    <value>共 {0} 天</value>
+    <value>/ {0} 天</value>
   </data>
   <data name="requests" xml:space="preserve">
     <value>請假申請</value>
@@ -226,4 +226,10 @@
     <value>每年{0}天有薪年假</value>
   </data>
 
+  <data name="{0} days" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="in {0} days" xml:space="preserve">
+    <value>{0} 天後</value>
+  </data>
 </root>
