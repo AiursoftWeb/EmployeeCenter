@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="Create Promotion" xml:space="preserve">
-    <value>프로모션 생성</value>
+    <value>승진 등록</value>
   </data>
   <data name="Days" xml:space="preserve">
     <value>일</value>
@@ -46,7 +46,7 @@
     <value>기존 직급</value>
   </data>
   <data name="Promoter" xml:space="preserve">
-    <value>승진자</value>
+    <value>승인자</value>
   </data>
   <data name="Promotion" xml:space="preserve">
     <value>승진</value>
@@ -70,4 +70,7 @@
     <value>사용자</value>
   </data>
 
+  <data name="Promotion History" xml:space="preserve">
+    <value>승진 이력</value>
+  </data>
 </root>

@@ -295,7 +295,7 @@
                         }
                     </h6>
                     <p class="text-center text-muted mb-3">
-                        @Localizer["in"] <strong>@Model.DaysUntilNextLeave</strong> @Localizer["Days"]
+                        @Localizer["in {0} days", Html.Raw($"<strong>{Model.DaysUntilNextLeave}</strong>")]
                     </p>
                     <hr>
                     <p class="mb-2"><strong>@Localizer["Have a wonderful break!"]</strong></p>
@@ -329,7 +329,7 @@
                 <div class="list-group-item">
                     <div class="row">
                         <strong class="col-6">@Localizer["Annual Leave"]</strong>
-                        <div class="col-6 text-end">@Model.RemainingAnnualLeave.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["Days"]</div>
+                        <div class="col-6 text-end">@Localizer["{0} days", Model.RemainingAnnualLeave.ToString("0.##", CultureInfo.CurrentCulture)]</div>
                     </div>
                 </div>
                 @if (Model.CarriedOverAnnualLeave > 0)
@@ -337,14 +337,14 @@
                     <div class="list-group-item">
                         <div class="row">
                             <strong class="col-6">@Localizer["Carried Over"]</strong>
-                            <div class="col-6 text-end">@Model.CarriedOverAnnualLeave.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["Days"]</div>
+                            <div class="col-6 text-end">@Localizer["{0} days", Model.CarriedOverAnnualLeave.ToString("0.##", CultureInfo.CurrentCulture)]</div>
                         </div>
                     </div>
                 }
                 <div class="list-group-item">
                     <div class="row">
                         <strong class="col-6">@Localizer["Sick Leave"]</strong>
-                        <div class="col-6 text-end">@Model.RemainingSickLeave.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["Days"]</div>
+                        <div class="col-6 text-end">@Localizer["{0} days", Model.RemainingSickLeave.ToString("0.##", CultureInfo.CurrentCulture)]</div>
                     </div>
                 </div>
                 <div class="list-group-item">

@@ -51,7 +51,7 @@
                             </div>
                             
                             <div class="mb-3">
-                                <label class="form-label small text-muted">@Localizer["Select Week"]</label> <span class="badge bg-info">@Localizer["事件记录时间是协调世界时！"]</span>
+                                <label class="form-label small text-muted">@Localizer["Select Week"]</label> <span class="badge bg-info">@Localizer["Event logging time is in UTC!"]</span>
                                 <select name="weekStartDate" class="form-select">
                                     @foreach (var week in Model.AvailableWeeks.OrderByDescending(w => w.Key))
                                     {
@@ -98,7 +98,7 @@
                                                 <option value="">@Localizer["Post as myself"]</option>
                                                 @foreach (var user in Model.AllUsers)
                                                 {
-                                                    <option value="@user.Id">@Localizer["On behalf of"] @user.DisplayName</option>
+                                                    <option value="@user.Id">@Localizer["On behalf of {0}", user.DisplayName]</option>
                                                 }
                                             </select>
                                         </div>
