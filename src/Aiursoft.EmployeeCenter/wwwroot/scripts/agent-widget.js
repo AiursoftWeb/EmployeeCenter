@@ -160,20 +160,95 @@
         let streamingRenderScheduled = false;
         let pollGeneration = 0;
         let lastVersion = -1;
+        let lastSubmittedPrompt = '';
 
         function getCsrfToken() {
             return csrfInput ? csrfInput.value : '';
         }
 
-        function showStatusError(text) {
+        function createRetryIconSvg() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 16 16');
+            svg.setAttribute('fill', 'none');
+            const path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', 'M13.2 8A5.2 5.2 0 1 1 11.7 4.3M13.2 2.8V5.6H10.4');
+            path.setAttribute('stroke', 'currentColor');
+            path.setAttribute('stroke-width', '1.5');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            svg.append(path);
+            return svg;
+        }
+
+        function createDownArrowIconSvg() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 16 16');
+            svg.setAttribute('fill', 'none');
+            const path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', 'M8 3.2V12.2M4.3 8.8L8 12.5L11.7 8.8');
+            path.setAttribute('stroke', 'currentColor');
+            path.setAttribute('stroke-width', '1.6');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            svg.append(path);
+            return svg;
+        }
+
+        let scrollBottomBtn = null;
+        if (viewport) {
+            scrollBottomBtn = document.createElement('button');
+            scrollBottomBtn.type = 'button';
+            scrollBottomBtn.className = 'ec-scroll-bottom-btn';
+            scrollBottomBtn.hidden = true;
+            scrollBottomBtn.setAttribute('aria-label', 'Scroll to bottom');
+            scrollBottomBtn.append(createDownArrowIconSvg());
+            scrollBottomBtn.addEventListener('click', () => {
+                viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'smooth' });
+                scrollBottomBtn.hidden = true;
+            });
+            viewport.insertAdjacentElement('afterend', scrollBottomBtn);
+            viewport.addEventListener('scroll', () => syncScrollBottomBtn(), { passive: true });
+        }
+
+        function isNearBottom() {
+            if (!viewport) return true;
+            return viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight < 88;
+        }
+
+        function syncScrollBottomBtn() {
+            if (!viewport || !scrollBottomBtn) return;
+            const dist = viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
+            scrollBottomBtn.hidden = dist <= 120;
+        }
+
+        function showStatusError(text, showRetry = false) {
             if (!statusBanner) return;
+            statusBanner.replaceChildren();
             if (!text) {
                 statusBanner.hidden = true;
-                statusBanner.textContent = '';
-            } else {
-                statusBanner.textContent = text;
-                statusBanner.hidden = false;
+                return;
             }
+            const textSpan = document.createElement('span');
+            textSpan.className = 'ec-assistant-status-text';
+            textSpan.textContent = text;
+            statusBanner.append(textSpan);
+            if (showRetry && lastSubmittedPrompt && !isBusy) {
+                const retryBtn = document.createElement('button');
+                retryBtn.type = 'button';
+                retryBtn.className = 'ec-assistant-retry-btn';
+                retryBtn.setAttribute('aria-label', 'Retry');
+                retryBtn.title = 'Retry';
+                retryBtn.append(createRetryIconSvg());
+                retryBtn.addEventListener('click', () => {
+                    const prompt = lastSubmittedPrompt;
+                    if (!prompt || isBusy) return;
+                    void sendPrompt(prompt);
+                });
+                statusBanner.append(retryBtn);
+            }
+            statusBanner.hidden = false;
         }
 
         function createCheckIconSvg() {
@@ -353,10 +428,12 @@
             if (cancelBtn) cancelBtn.hidden = !busy;
         }
 
-        function scrollToBottom() {
-            if (viewport) {
+        function scrollToBottom(force = false) {
+            if (!viewport) return;
+            if (force || isNearBottom()) {
                 viewport.scrollTop = viewport.scrollHeight;
             }
+            syncScrollBottomBtn();
         }
 
         function closeStream() {
@@ -471,9 +548,9 @@
             setBusy(false);
             setLive(false);
             if (snap.State === 'Failed' && snap.ErrorMessage) {
-                showStatusError(snap.ErrorMessage);
+                showStatusError(snap.ErrorMessage, true);
             } else if (snap.State === 'Cancelled') {
-                showStatusError(ds.cancelled || 'Stopped.');
+                showStatusError(ds.cancelled || 'Stopped.', true);
             } else {
                 showStatusError('');
             }
@@ -597,11 +674,18 @@
                 chatContainer.appendChild(row);
             }
 
+            for (let i = list.length - 1; i >= 0; i--) {
+                if (list[i]?.Role === 'user' && typeof list[i].Content === 'string' && list[i].Content.trim()) {
+                    lastSubmittedPrompt = list[i].Content.trim();
+                    break;
+                }
+            }
+
             if (hadStreamingEl && streamingEl && streamingText) {
                 chatContainer.appendChild(streamingEl);
             }
 
-            scrollToBottom();
+            scrollToBottom(false);
         }
 
         async function loadConversations() {
@@ -698,6 +782,7 @@
             stopPolling();
             currentConversationId = null;
             lastVersion = -1;
+            lastSubmittedPrompt = '';
             writeState({ conversationId: null });
             setBusy(false);
             setLive(false);
@@ -778,6 +863,7 @@
         async function sendPrompt(text, retriedAfterReset = false) {
             const trimmed = (text || '').trim();
             if (!trimmed || (isBusy && !retriedAfterReset)) return;
+            lastSubmittedPrompt = trimmed;
 
             stopPolling();
             const sendGen = pollGeneration;
@@ -830,7 +916,7 @@
                 if (!res.ok) {
                     setBusy(false);
                     setLive(false);
-                    showStatusError(data.ErrorMessage || ds.error || 'Request failed.');
+                    showStatusError(data.ErrorMessage || ds.error || 'Request failed.', true);
                     return;
                 }
 
@@ -843,7 +929,7 @@
                 if (pollGeneration !== sendGen) return;
                 setBusy(false);
                 setLive(false);
-                showStatusError(ds.error || 'Request failed.');
+                showStatusError(ds.error || 'Request failed.', true);
             }
         }
 
