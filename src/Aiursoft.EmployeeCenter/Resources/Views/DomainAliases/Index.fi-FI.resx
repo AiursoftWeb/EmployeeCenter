@@ -78,11 +78,17 @@
   <data name="HTTP redirect" xml:space="preserve">
     <value>HTTP-ohjaus</value>
   </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>kunnossa</value>
+  </data>
   <data name="Last successful audit" xml:space="preserve">
     <value>Viimeisin onnistunut tarkistus</value>
   </data>
   <data name="Manage legacy hostnames and verify their HTTP redirects or DNS CNAME targets." xml:space="preserve">
     <value>Hallinnoi vanhoja isännimiä ja tarkista niiden HTTP-ohjaukset tai DNS CNAME-kohteet.</value>
+  </data>
+  <data name="Need attention" xml:space="preserve">
+    <value>vaativat huomiota</value>
   </data>
   <data name="New Alias" xml:space="preserve">
     <value>Uusi alias</value>
@@ -120,17 +126,11 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>odottaa tarkastusta</value>
   </data>
-  <data name="Healthy" xml:space="preserve">
-    <value>kunnossa</value>
-  </data>
   <data name="managed aliases" xml:space="preserve">
     <value>hallittuja aliasseja</value>
   </data>
-  <data name="Need attention" xml:space="preserve">
-    <value>vaativat huomiota</value>
-  </data>
-
   <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
     <value>{0} kunnossa · {1} vaatii huomiota · {2} odottaa tarkastusta</value>
   </data>
+
 </root>

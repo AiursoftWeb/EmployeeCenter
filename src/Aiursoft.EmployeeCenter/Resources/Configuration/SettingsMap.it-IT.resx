@@ -72,6 +72,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Nome del marchio</value>
   </data>
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Yuan cinese (CNY)</value>
+  </data>
   <data name="Cloudflare API Token" xml:space="preserve">
     <value>Token API Cloudflare</value>
   </data>
@@ -87,8 +90,14 @@
   <data name="Force Project Association" xml:space="preserve">
     <value>Associazione Progetto Obbligatoria</value>
   </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Dollaro di Hong Kong (HKD)</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Numero ICP</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Yen giapponese (JPY)</value>
   </data>
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Prompt di sistema per i verbali delle riunioni</value>
@@ -165,17 +174,8 @@
   <data name="The system prompt used to generate meeting minutes from transcripts." xml:space="preserve">
     <value>Il prompt di sistema utilizzato per generare i verbali delle riunioni dai resoconti.</value>
   </data>
-
-  <data name="Chinese Yuan (CNY)" xml:space="preserve">
-    <value>Yuan cinese (CNY)</value>
-  </data>
-  <data name="Japanese Yen (JPY)" xml:space="preserve">
-    <value>Yen giapponese (JPY)</value>
-  </data>
-  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
-    <value>Dollaro di Hong Kong (HKD)</value>
-  </data>
   <data name="US Dollar (USD)" xml:space="preserve">
     <value>Dollaro statunitense (USD)</value>
   </data>
+
 </root>

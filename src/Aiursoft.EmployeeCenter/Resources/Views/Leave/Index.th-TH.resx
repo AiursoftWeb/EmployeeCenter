@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>ปิด</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>จำนวนวัน</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>ขอให้พักผ่อนอย่างมีความสุข!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>รอดำเนินการอนุมัติ</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>จำนวนวัน</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>อีกจำนวนวัน</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>ของ</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>จาก {0} วัน</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>คำขอ</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} วัน สำหรับการลาพักร้อนที่ได้รับค่าจ้างต่อปี</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>จาก {0} วัน</value>
-  </data>
 </root>

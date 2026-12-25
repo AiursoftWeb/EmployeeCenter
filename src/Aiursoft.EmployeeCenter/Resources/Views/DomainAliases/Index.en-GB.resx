@@ -84,6 +84,9 @@
   <data name="HTTP redirect" xml:space="preserve">
     <value>HTTP redirect</value>
   </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>healthy</value>
+  </data>
   <data name="Last successful audit" xml:space="preserve">
     <value>Last successful audit</value>
   </data>
@@ -92,6 +95,9 @@
   </data>
   <data name="Manage legacy hostnames and verify their HTTP redirects or DNS CNAME targets." xml:space="preserve">
     <value>Manage legacy hostnames and verify their HTTP redirects or DNS CNAME targets.</value>
+  </data>
+  <data name="Need attention" xml:space="preserve">
+    <value>need attention</value>
   </data>
   <data name="New Alias" xml:space="preserve">
     <value>New Alias</value>
@@ -132,17 +138,11 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>awaiting audit</value>
   </data>
-  <data name="Healthy" xml:space="preserve">
-    <value>healthy</value>
-  </data>
   <data name="managed aliases" xml:space="preserve">
     <value>managed aliases</value>
   </data>
-  <data name="Need attention" xml:space="preserve">
-    <value>need attention</value>
-  </data>
-
   <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
     <value>{0} healthy · {1} need attention · {2} awaiting audit</value>
   </data>
+
 </root>

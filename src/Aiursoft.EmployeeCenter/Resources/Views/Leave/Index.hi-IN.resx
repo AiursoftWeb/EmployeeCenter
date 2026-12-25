@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>बंद करें</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>दिन</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>एक शानदार ब्रेक का आनंद लें!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>अनुमोदन का इंतजार</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>दिन</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>दिनों के दूर</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>के</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>कुल {0} दिन में से</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>अनुरोध</value>
   </data>
@@ -157,7 +160,4 @@
     <value>वर्ष में {0} दिन वेतन वाले वार्षिक छुट्टी</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>कुल {0} दिन में से</value>
-  </data>
 </root>

@@ -72,6 +72,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Название бренда</value>
   </data>
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Китайский юань (CNY)</value>
+  </data>
   <data name="Cloudflare API Token" xml:space="preserve">
     <value>Токен Cloudflare API</value>
   </data>
@@ -87,8 +90,14 @@
   <data name="Force Project Association" xml:space="preserve">
     <value>Принудительная привязка проекта</value>
   </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Гонконгский доллар (HKD)</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Номер ICP</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Японская иена (JPY)</value>
   </data>
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Системный промпт для протоколов совещаний</value>
@@ -165,17 +174,8 @@
   <data name="The system prompt used to generate meeting minutes from transcripts." xml:space="preserve">
     <value>Системный промпт, используемый для генерации протоколов совещаний на основе стенограмм.</value>
   </data>
-
-  <data name="Chinese Yuan (CNY)" xml:space="preserve">
-    <value>Китайский юань (CNY)</value>
-  </data>
-  <data name="Japanese Yen (JPY)" xml:space="preserve">
-    <value>Японская иена (JPY)</value>
-  </data>
-  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
-    <value>Гонконгский доллар (HKD)</value>
-  </data>
   <data name="US Dollar (USD)" xml:space="preserve">
     <value>Доллар США (USD)</value>
   </data>
+
 </root>

@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>Stäng</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>Dagar</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>Ha en underbar semester!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>väntar på godkännande</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>Dagar</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>dagar bort</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>av</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>av {0} dagar</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>förfrågningar</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} dagars betald årlig semester per år</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>av {0} dagar</value>
-  </data>
 </root>

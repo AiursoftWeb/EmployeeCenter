@@ -30,6 +30,9 @@
   <data name="Are you sure you want to return asset" xml:space="preserve">
     <value>アセットを返却してもよろしいですか？</value>
   </data>
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>資産 {0} を在庫に返却してもよろしいですか？</value>
+  </data>
   <data name="Asset Categories" xml:space="preserve">
     <value>資産カテゴリ</value>
   </data>
@@ -118,7 +121,4 @@
     <value>在庫に戻しますか？</value>
   </data>
 
-  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
-    <value>資産 {0} を在庫に返却してもよろしいですか？</value>
-  </data>
 </root>

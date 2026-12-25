@@ -21,6 +21,9 @@
       <data name="A high-level view of service availability, placement, and infrastructure coverage." xml:space="preserve">
     <value>Pregled dostupnosti, rasporeda i pokrivenosti infrastrukture usluga na visokoj razini.</value>
   </data>
+  <data name="Active Servers" xml:space="preserve">
+    <value>aktivni poslužitelji</value>
+  </data>
   <data name="Audience and routing scope of the service portfolio." xml:space="preserve">
     <value>Ciljna publika i opseg usmjeravanja portfelja usluga.</value>
   </data>
@@ -68,6 +71,9 @@
   </data>
   <data name="Lifecycle Status" xml:space="preserve">
     <value>Status životnog ciklusa</value>
+  </data>
+  <data name="Locations" xml:space="preserve">
+    <value>lokacije</value>
   </data>
   <data name="New Service" xml:space="preserve">
     <value>Nova usluga</value>
@@ -126,9 +132,6 @@
   <data name="View Service Audit" xml:space="preserve">
     <value>Pregledajte reviziju usluge</value>
   </data>
-  <data name="Active Servers" xml:space="preserve">
-    <value>aktivni poslužitelji</value>
-  </data>
   <data name="assigned" xml:space="preserve">
     <value>dodijeljeno</value>
   </data>
@@ -138,17 +141,14 @@
   <data name="healthy subjects" xml:space="preserve">
     <value>zdravi subjekti</value>
   </data>
-  <data name="Locations" xml:space="preserve">
-    <value>lokacije</value>
-  </data>
   <data name="registered services" xml:space="preserve">
     <value>registriranih usluga</value>
   </data>
   <data name="running" xml:space="preserve">
     <value>aktivnih</value>
   </data>
-
   <data name="{0} running · {1} active servers · {2} locations" xml:space="preserve">
     <value>{0} aktivno · {1} aktivnih poslužitelja · {2} lokacija</value>
   </data>
+
 </root>

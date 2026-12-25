@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>Kapat</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>Gün</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>Hoş bir tatil geçir!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>onay bekleniyor</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>Gün</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>gün uzak</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>/</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>/ {0} gün</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>isteğim</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} gün ücretli yıllık izin her yıl</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>/ {0} gün</value>
-  </data>
 </root>

@@ -78,11 +78,17 @@
   <data name="HTTP redirect" xml:space="preserve">
     <value>HTTP preusmjeravanje</value>
   </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>zdrave</value>
+  </data>
   <data name="Last successful audit" xml:space="preserve">
     <value>Zadnja uspješna revizija</value>
   </data>
   <data name="Manage legacy hostnames and verify their HTTP redirects or DNS CNAME targets." xml:space="preserve">
     <value>Upravljajte zastarjelim imenima domena i provjerite njihove HTTP preusmjeravanja ili DNS CNAME odredišta.</value>
+  </data>
+  <data name="Need attention" xml:space="preserve">
+    <value>trebaju pažnju</value>
   </data>
   <data name="New Alias" xml:space="preserve">
     <value>Novi alias</value>
@@ -120,17 +126,11 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>na čekanju revizije</value>
   </data>
-  <data name="Healthy" xml:space="preserve">
-    <value>zdrave</value>
-  </data>
   <data name="managed aliases" xml:space="preserve">
     <value>upravljanih alijasa</value>
   </data>
-  <data name="Need attention" xml:space="preserve">
-    <value>trebaju pažnju</value>
-  </data>
-
   <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
     <value>{0} ispravno · {1} zahtijeva pozornost · {2} čeka reviziju</value>
   </data>
+
 </root>

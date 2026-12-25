@@ -84,6 +84,9 @@
   <data name="HTTP redirect" xml:space="preserve">
     <value>HTTP-перенаправлення</value>
   </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>здорові</value>
+  </data>
   <data name="Last successful audit" xml:space="preserve">
     <value>Останній успішний аудит</value>
   </data>
@@ -92,6 +95,9 @@
   </data>
   <data name="Manage legacy hostnames and verify their HTTP redirects or DNS CNAME targets." xml:space="preserve">
     <value>Керуйте застарілими іменами вузлів та перевіряйте їхні HTTP-переадресації або DNS CNAME-цільові адреси.</value>
+  </data>
+  <data name="Need attention" xml:space="preserve">
+    <value>потребує уваги</value>
   </data>
   <data name="New Alias" xml:space="preserve">
     <value>Нова псевдонім</value>
@@ -132,17 +138,11 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>очікує аудиту</value>
   </data>
-  <data name="Healthy" xml:space="preserve">
-    <value>здорові</value>
-  </data>
   <data name="managed aliases" xml:space="preserve">
     <value>керувані псевдоніми</value>
   </data>
-  <data name="Need attention" xml:space="preserve">
-    <value>потребує уваги</value>
-  </data>
-
   <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
     <value>{0} справно · {1} потребують уваги · {2} очікують аудиту</value>
   </data>
+
 </root>

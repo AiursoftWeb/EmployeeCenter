@@ -72,6 +72,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Όνομα Εταιρείας</value>
   </data>
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Κινεζικό γουάν (CNY)</value>
+  </data>
   <data name="Cloudflare API Token" xml:space="preserve">
     <value>Διακριτικό API του Cloudflare</value>
   </data>
@@ -87,8 +90,14 @@
   <data name="Force Project Association" xml:space="preserve">
     <value>Αναγκαστική Σύνδεση Έργου</value>
   </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Δολάριο Χονγκ Κονγκ (HKD)</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Αριθμός ICP</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Ιαπωνικό γεν (JPY)</value>
   </data>
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Προβολή Συστήματος για Σημειώσεις Συναντήσεων</value>
@@ -165,17 +174,8 @@
   <data name="The system prompt used to generate meeting minutes from transcripts." xml:space="preserve">
     <value>Η προεντολή συστήματος που χρησιμοποιείται για τη δημιουργία πρακτικών συνεδριάσεων από τα πρακτικά ομιλιών.</value>
   </data>
-
-  <data name="Chinese Yuan (CNY)" xml:space="preserve">
-    <value>Κινεζικό γουάν (CNY)</value>
-  </data>
-  <data name="Japanese Yen (JPY)" xml:space="preserve">
-    <value>Ιαπωνικό γεν (JPY)</value>
-  </data>
-  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
-    <value>Δολάριο Χονγκ Κονγκ (HKD)</value>
-  </data>
   <data name="US Dollar (USD)" xml:space="preserve">
     <value>Δολάριο ΗΠΑ (USD)</value>
   </data>
+
 </root>

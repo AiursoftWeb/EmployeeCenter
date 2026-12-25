@@ -30,6 +30,9 @@
   <data name="Are you sure you want to return asset" xml:space="preserve">
     <value>확실하게 자산을 반납하시겠습니까?</value>
   </data>
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>자산 {0}을(를) 재고로 반납하시겠습니까?</value>
+  </data>
   <data name="Asset Categories" xml:space="preserve">
     <value>자산 카테고리</value>
   </data>
@@ -118,7 +121,4 @@
     <value>창고로 반납하시겠습니까?</value>
   </data>
 
-  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
-    <value>자산 {0}을(를) 재고로 반납하시겠습니까?</value>
-  </data>
 </root>

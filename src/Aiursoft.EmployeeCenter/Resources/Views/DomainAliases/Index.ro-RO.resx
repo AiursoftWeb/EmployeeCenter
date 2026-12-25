@@ -84,6 +84,9 @@
   <data name="HTTP redirect" xml:space="preserve">
     <value>redirecționare HTTP</value>
   </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>sănătoase</value>
+  </data>
   <data name="Last successful audit" xml:space="preserve">
     <value>Ultima auditare reușită</value>
   </data>
@@ -92,6 +95,9 @@
   </data>
   <data name="Manage legacy hostnames and verify their HTTP redirects or DNS CNAME targets." xml:space="preserve">
     <value>Gestiona numele de gazdă moștenite și verifică redirectionările lor HTTP sau țintele CNAME DNS.</value>
+  </data>
+  <data name="Need attention" xml:space="preserve">
+    <value>ne cer atenție</value>
   </data>
   <data name="New Alias" xml:space="preserve">
     <value>Alias nou</value>
@@ -132,17 +138,11 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>în așteptarea auditului</value>
   </data>
-  <data name="Healthy" xml:space="preserve">
-    <value>sănătoase</value>
-  </data>
   <data name="managed aliases" xml:space="preserve">
     <value>alias-uri gestionate</value>
   </data>
-  <data name="Need attention" xml:space="preserve">
-    <value>ne cer atenție</value>
-  </data>
-
   <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
     <value>{0} sănătoase · {1} necesită atenție · {2} așteaptă auditul</value>
   </data>
+
 </root>

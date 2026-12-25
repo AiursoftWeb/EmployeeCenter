@@ -72,6 +72,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>브랜드 이름</value>
   </data>
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>위안화 (CNY)</value>
+  </data>
   <data name="Cloudflare API Token" xml:space="preserve">
     <value>Cloudflare API 토큰</value>
   </data>
@@ -87,8 +90,14 @@
   <data name="Force Project Association" xml:space="preserve">
     <value>프로젝트 연계 강제</value>
   </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>홍콩 달러 (HKD)</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP 번호</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>엔화 (JPY)</value>
   </data>
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>회의록 시스템 프롬프트</value>
@@ -165,17 +174,8 @@
   <data name="The system prompt used to generate meeting minutes from transcripts." xml:space="preserve">
     <value>전사본에서 회의록을 생성하는 데 사용되는 시스템 프롬프트입니다.</value>
   </data>
-
-  <data name="Chinese Yuan (CNY)" xml:space="preserve">
-    <value>위안화 (CNY)</value>
-  </data>
-  <data name="Japanese Yen (JPY)" xml:space="preserve">
-    <value>엔화 (JPY)</value>
-  </data>
-  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
-    <value>홍콩 달러 (HKD)</value>
-  </data>
   <data name="US Dollar (USD)" xml:space="preserve">
     <value>미국 달러 (USD)</value>
   </data>
+
 </root>

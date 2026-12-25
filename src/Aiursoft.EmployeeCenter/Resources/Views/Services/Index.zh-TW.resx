@@ -24,6 +24,9 @@
   <data name="Actions" xml:space="preserve">
     <value>操作</value>
   </data>
+  <data name="Active Servers" xml:space="preserve">
+    <value>活躍伺服器</value>
+  </data>
   <data name="All Services" xml:space="preserve">
     <value>所有服務</value>
   </data>
@@ -115,6 +118,9 @@
     <value>連結</value>
   </data>
   <data name="Location" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="Locations" xml:space="preserve">
     <value>位置</value>
   </data>
   <data name="Manage DNS Providers" xml:space="preserve">
@@ -225,9 +231,6 @@
   <data name="View Service Audit" xml:space="preserve">
     <value>檢視服務稽核</value>
   </data>
-  <data name="Active Servers" xml:space="preserve">
-    <value>活躍伺服器</value>
-  </data>
   <data name="assigned" xml:space="preserve">
     <value>已指派</value>
   </data>
@@ -237,14 +240,11 @@
   <data name="healthy subjects" xml:space="preserve">
     <value>健康項目</value>
   </data>
-  <data name="Locations" xml:space="preserve">
-    <value>位置</value>
-  </data>
   <data name="registered services" xml:space="preserve">
     <value>已註冊服務</value>
   </data>
-
   <data name="{0} running · {1} active servers · {2} locations" xml:space="preserve">
     <value>{0} 個執行中 · {1} 台活躍伺服器 · {2} 個位置</value>
   </data>
+
 </root>

@@ -24,6 +24,9 @@
   <data name="Actions" xml:space="preserve">
     <value>Åtgärder</value>
   </data>
+  <data name="Active Servers" xml:space="preserve">
+    <value>Aktiva servrar</value>
+  </data>
   <data name="All Services" xml:space="preserve">
     <value>Alla tjänster</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Location" xml:space="preserve">
     <value>Plats</value>
+  </data>
+  <data name="Locations" xml:space="preserve">
+    <value>Platser</value>
   </data>
   <data name="Manage DNS Providers" xml:space="preserve">
     <value>Hantera DNS-leverantörer</value>
@@ -219,9 +225,6 @@
   <data name="View Service Audit" xml:space="preserve">
     <value>Visa serviceaudit</value>
   </data>
-  <data name="Active Servers" xml:space="preserve">
-    <value>Aktiva servrar</value>
-  </data>
   <data name="assigned" xml:space="preserve">
     <value>tilldelade</value>
   </data>
@@ -231,14 +234,11 @@
   <data name="healthy subjects" xml:space="preserve">
     <value>friska objekt</value>
   </data>
-  <data name="Locations" xml:space="preserve">
-    <value>Platser</value>
-  </data>
   <data name="registered services" xml:space="preserve">
     <value>registrerade tjänster</value>
   </data>
-
   <data name="{0} running · {1} active servers · {2} locations" xml:space="preserve">
     <value>{0} körs · {1} aktiva servrar · {2} platser</value>
   </data>
+
 </root>

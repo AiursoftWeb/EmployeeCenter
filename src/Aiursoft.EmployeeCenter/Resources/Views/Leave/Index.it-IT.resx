@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>Chiudi</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>Giorni</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>Buona pausa!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>in attesa di approvazione</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>Giorni</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>giorni di distanza</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>di</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>su {0} giorni</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>richieste</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} giorni di congedo annuale retribuito all&apos;anno</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>su {0} giorni</value>
-  </data>
 </root>

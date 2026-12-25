@@ -30,6 +30,9 @@
   <data name="Are you sure you want to return asset" xml:space="preserve">
     <value>¿Está seguro de que desea devolver el activo?</value>
   </data>
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>¿Está seguro de que desea devolver el activo {0} al almacén?</value>
+  </data>
   <data name="Asset Categories" xml:space="preserve">
     <value>Categorías de activos</value>
   </data>
@@ -118,7 +121,4 @@
     <value>al almacén?</value>
   </data>
 
-  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
-    <value>¿Está seguro de que desea devolver el activo {0} al almacén?</value>
-  </data>
 </root>

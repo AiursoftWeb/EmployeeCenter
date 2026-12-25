@@ -24,6 +24,9 @@
   <data name="Actions" xml:space="preserve">
     <value>操作</value>
   </data>
+  <data name="Active Servers" xml:space="preserve">
+    <value>アクティブサーバー</value>
+  </data>
   <data name="All Services" xml:space="preserve">
     <value>すべてのサービス</value>
   </data>
@@ -116,6 +119,9 @@
   </data>
   <data name="Location" xml:space="preserve">
     <value>場所</value>
+  </data>
+  <data name="Locations" xml:space="preserve">
+    <value>ロケーション</value>
   </data>
   <data name="Manage DNS Providers" xml:space="preserve">
     <value>DNSプロバイダーの管理</value>
@@ -225,9 +231,6 @@
   <data name="View Service Audit" xml:space="preserve">
     <value>サービス監査を表示</value>
   </data>
-  <data name="Active Servers" xml:space="preserve">
-    <value>アクティブサーバー</value>
-  </data>
   <data name="assigned" xml:space="preserve">
     <value>割り当て済み</value>
   </data>
@@ -237,14 +240,11 @@
   <data name="healthy subjects" xml:space="preserve">
     <value>健全な対象</value>
   </data>
-  <data name="Locations" xml:space="preserve">
-    <value>ロケーション</value>
-  </data>
   <data name="registered services" xml:space="preserve">
     <value>登録済みサービス</value>
   </data>
-
   <data name="{0} running · {1} active servers · {2} locations" xml:space="preserve">
     <value>{0} 件稼働中 · {1} 台のアクティブサーバー · {2} 拠点</value>
   </data>
+
 </root>

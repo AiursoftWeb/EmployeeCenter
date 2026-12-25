@@ -84,6 +84,9 @@
   <data name="HTTP redirect" xml:space="preserve">
     <value>HTTPリダイレクト</value>
   </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>健全</value>
+  </data>
   <data name="Last successful audit" xml:space="preserve">
     <value>最終監査成功日時</value>
   </data>
@@ -92,6 +95,9 @@
   </data>
   <data name="Manage legacy hostnames and verify their HTTP redirects or DNS CNAME targets." xml:space="preserve">
     <value>レガシーのホスト名を管理し、そのHTTPリダイレクトまたはDNS CNAMEターゲットを確認します。</value>
+  </data>
+  <data name="Need attention" xml:space="preserve">
+    <value>要注意</value>
   </data>
   <data name="New Alias" xml:space="preserve">
     <value>新しいエイリアス</value>
@@ -132,17 +138,11 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>監査待ち</value>
   </data>
-  <data name="Healthy" xml:space="preserve">
-    <value>健全</value>
-  </data>
   <data name="managed aliases" xml:space="preserve">
     <value>管理対象エイリアス</value>
   </data>
-  <data name="Need attention" xml:space="preserve">
-    <value>要注意</value>
-  </data>
-
   <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
     <value>{0} 件正常 · {1} 件要確認 · {2} 件監査待ち</value>
   </data>
+
 </root>

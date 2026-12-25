@@ -24,6 +24,9 @@
   <data name="Actions" xml:space="preserve">
     <value>Toiminnot</value>
   </data>
+  <data name="Active Servers" xml:space="preserve">
+    <value>Aktiiviset palvelimet</value>
+  </data>
   <data name="All Services" xml:space="preserve">
     <value>Kaikki palvelut</value>
   </data>
@@ -113,6 +116,9 @@
   </data>
   <data name="Location" xml:space="preserve">
     <value>Sijainti</value>
+  </data>
+  <data name="Locations" xml:space="preserve">
+    <value>Sijainnit</value>
   </data>
   <data name="Manage DNS Providers" xml:space="preserve">
     <value>Hallitse DNS-toimittajia</value>
@@ -216,9 +222,6 @@
   <data name="View Service Audit" xml:space="preserve">
     <value>Näytä palvelutarkastus</value>
   </data>
-  <data name="Active Servers" xml:space="preserve">
-    <value>Aktiiviset palvelimet</value>
-  </data>
   <data name="assigned" xml:space="preserve">
     <value>lisätty</value>
   </data>
@@ -228,14 +231,11 @@
   <data name="healthy subjects" xml:space="preserve">
     <value>terveet kohteet</value>
   </data>
-  <data name="Locations" xml:space="preserve">
-    <value>Sijainnit</value>
-  </data>
   <data name="registered services" xml:space="preserve">
     <value>rekisteröityjä palveluita</value>
   </data>
-
   <data name="{0} running · {1} active servers · {2} locations" xml:space="preserve">
     <value>{0} käynnissä · {1} aktiivista palvelinta · {2} sijaintia</value>
   </data>
+
 </root>
