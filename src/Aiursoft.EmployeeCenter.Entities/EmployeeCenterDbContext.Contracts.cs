@@ -12,6 +12,7 @@ public abstract partial class EmployeeCenterDbContext
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
+        PrepareDocumentSequences();
         var history = RecordContractChanges();
         try { return base.SaveChanges(acceptAllChangesOnSuccess); }
         catch
@@ -23,6 +24,7 @@ public abstract partial class EmployeeCenterDbContext
 
     public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
     {
+        PrepareDocumentSequences();
         var history = RecordContractChanges();
         try { return await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken); }
         catch

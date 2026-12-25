@@ -1105,6 +1105,35 @@ namespace Aiursoft.EmployeeCenter.Sqlite.Migrations
                     b.ToTable("DnsProviders");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DocumentSequence", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CurrentValue")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentType", "Year")
+                        .IsUnique();
+
+                    b.ToTable("DocumentSequences");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DomainAlias", b =>
                 {
                     b.Property<int>("Id")

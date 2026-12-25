@@ -279,9 +279,17 @@ public abstract partial class EmployeeCenterDbContext(DbContextOptions options) 
 
     public DbSet<QualificationLinkIssue> QualificationLinkIssues => Set<QualificationLinkIssue>();
 
+    public DbSet<DocumentSequence> DocumentSequences => Set<DocumentSequence>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.Entity<DocumentSequence>(entity =>
+        {
+            entity.HasIndex(sequence => new { sequence.DocumentType, sequence.Year }).IsUnique();
+            entity.Property(sequence => sequence.Version).IsConcurrencyToken();
+        });
         builder.Entity<PersonalApiKey>(entity =>
         {
             entity.HasIndex(k => k.KeyHash).IsUnique();
