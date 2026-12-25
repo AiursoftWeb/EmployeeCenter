@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>Đóng</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>Số ngày</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>Chúc bạn có một kỳ nghỉ tuyệt vời!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>đang chờ phê duyệt</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>Số ngày</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>cách đây vài ngày</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>của</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>trong {0} ngày</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>yêu cầu</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} ngày nghỉ phép có lương mỗi năm</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>trong {0} ngày</value>
-  </data>
 </root>

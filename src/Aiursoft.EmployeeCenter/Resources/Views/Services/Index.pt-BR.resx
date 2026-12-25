@@ -24,6 +24,9 @@
   <data name="Actions" xml:space="preserve">
     <value>Ações</value>
   </data>
+  <data name="Active Servers" xml:space="preserve">
+    <value>Servidores Ativos</value>
+  </data>
   <data name="All Services" xml:space="preserve">
     <value>Todos os Serviços</value>
   </data>
@@ -116,6 +119,9 @@
   </data>
   <data name="Location" xml:space="preserve">
     <value>Localização</value>
+  </data>
+  <data name="Locations" xml:space="preserve">
+    <value>Localizações</value>
   </data>
   <data name="Manage DNS Providers" xml:space="preserve">
     <value>Gerenciar Provedores de DNS</value>
@@ -225,9 +231,6 @@
   <data name="View Service Audit" xml:space="preserve">
     <value>Visualizar Auditoria de Serviço</value>
   </data>
-  <data name="Active Servers" xml:space="preserve">
-    <value>Servidores Ativos</value>
-  </data>
   <data name="assigned" xml:space="preserve">
     <value>atribuídas</value>
   </data>
@@ -237,14 +240,11 @@
   <data name="healthy subjects" xml:space="preserve">
     <value>assuntos saudáveis</value>
   </data>
-  <data name="Locations" xml:space="preserve">
-    <value>Localizações</value>
-  </data>
   <data name="registered services" xml:space="preserve">
     <value>serviços registrados</value>
   </data>
-
   <data name="{0} running · {1} active servers · {2} locations" xml:space="preserve">
     <value>{0} em execução · {1} servidores ativos · {2} locais</value>
   </data>
+
 </root>

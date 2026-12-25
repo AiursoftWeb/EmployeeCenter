@@ -84,6 +84,9 @@
   <data name="HTTP redirect" xml:space="preserve">
     <value>إعادة التوجيه عبر HTTP</value>
   </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>سليمة</value>
+  </data>
   <data name="Last successful audit" xml:space="preserve">
     <value>آخر تدقيق ناجح</value>
   </data>
@@ -92,6 +95,9 @@
   </data>
   <data name="Manage legacy hostnames and verify their HTTP redirects or DNS CNAME targets." xml:space="preserve">
     <value>إدارة أسماء النطاقات القديمة والتحقق من إعادة توجيهات HTTP أو أهداف CNAME في DNS.</value>
+  </data>
+  <data name="Need attention" xml:space="preserve">
+    <value>بحاجة إلى الانتباه</value>
   </data>
   <data name="New Alias" xml:space="preserve">
     <value>إصدار جديد</value>
@@ -132,17 +138,11 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>بانتظار التدقيق</value>
   </data>
-  <data name="Healthy" xml:space="preserve">
-    <value>سليمة</value>
-  </data>
   <data name="managed aliases" xml:space="preserve">
     <value>حُلفاء مُدارون</value>
   </data>
-  <data name="Need attention" xml:space="preserve">
-    <value>بحاجة إلى الانتباه</value>
-  </data>
-
   <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
     <value>{0} سليم · {1} يحتاج إلى انتباه · {2} بانتظار التدقيق</value>
   </data>
+
 </root>

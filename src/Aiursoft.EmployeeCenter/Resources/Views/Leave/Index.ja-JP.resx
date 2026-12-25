@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>閉じる</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>日数</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>素晴らしい休暇を！</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>承認待ち</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>日数</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>日後</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>の</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>/ {0} 日</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>リクエスト</value>
   </data>
@@ -157,7 +160,4 @@
     <value>1年あたり{0}日分の有給年次休暇</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>/ {0} 日</value>
-  </data>
 </root>

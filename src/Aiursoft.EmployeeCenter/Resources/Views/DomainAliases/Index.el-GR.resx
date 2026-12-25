@@ -78,11 +78,17 @@
   <data name="HTTP redirect" xml:space="preserve">
     <value>HTTP redirect</value>
   </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>υγιή</value>
+  </data>
   <data name="Last successful audit" xml:space="preserve">
     <value>Τελευταία επιτυχής επιθεώρηση</value>
   </data>
   <data name="Manage legacy hostnames and verify their HTTP redirects or DNS CNAME targets." xml:space="preserve">
     <value>Διαχειριστείτε παλιά ονόματα κεντρικών υπολογιστών και επιβεβαιώστε τις ανακατευθύνσεις HTTP ή τους στόχους DNS CNAME τους.</value>
+  </data>
+  <data name="Need attention" xml:space="preserve">
+    <value>χρειάζονται προσοχή</value>
   </data>
   <data name="New Alias" xml:space="preserve">
     <value>Νέο Ψευδώνυμο</value>
@@ -120,17 +126,11 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>εκκρεμής έλεγχος</value>
   </data>
-  <data name="Healthy" xml:space="preserve">
-    <value>υγιή</value>
-  </data>
   <data name="managed aliases" xml:space="preserve">
     <value>διαχειριζόμενα alias</value>
   </data>
-  <data name="Need attention" xml:space="preserve">
-    <value>χρειάζονται προσοχή</value>
-  </data>
-
   <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
     <value>{0} υγιή · {1} χρειάζονται προσοχή · {2} σε αναμονή ελέγχου</value>
   </data>
+
 </root>

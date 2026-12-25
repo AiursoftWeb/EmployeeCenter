@@ -30,6 +30,9 @@
   <data name="Are you sure you want to return asset" xml:space="preserve">
     <value>คุณแน่ใจหรือไม่ว่าต้องการคืนสินทรัพย์</value>
   </data>
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>คุณแน่ใจหรือไม่ว่าต้องการคืนสินทรัพย์ {0} เข้าคลัง?</value>
+  </data>
   <data name="Asset Categories" xml:space="preserve">
     <value>หมวดหมู่สินทรัพย์</value>
   </data>
@@ -118,7 +121,4 @@
     <value>คืนสินค้าเข้าคลัง?</value>
   </data>
 
-  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
-    <value>คุณแน่ใจหรือไม่ว่าต้องการคืนสินทรัพย์ {0} เข้าคลัง?</value>
-  </data>
 </root>

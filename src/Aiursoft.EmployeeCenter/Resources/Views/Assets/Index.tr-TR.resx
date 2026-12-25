@@ -30,6 +30,9 @@
   <data name="Are you sure you want to return asset" xml:space="preserve">
     <value>Eşyayı geri vermek istediğinizden emin misiniz?</value>
   </data>
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>{0} varlığını stoka iade etmek istediğinizden emin misiniz?</value>
+  </data>
   <data name="Asset Categories" xml:space="preserve">
     <value>Eşya Kategorileri</value>
   </data>
@@ -118,7 +121,4 @@
     <value>stoklara geri döndürmek mi?</value>
   </data>
 
-  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
-    <value>{0} varlığını stoka iade etmek istediğinizden emin misiniz?</value>
-  </data>
 </root>

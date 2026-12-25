@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>Luk</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>Dage</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>God ferie!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>venter godkendelse</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>Dage</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>dage væk</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>af</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>af {0} dage</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>forespørgsler</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} dage betalt årlig ferie om året</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>af {0} dage</value>
-  </data>
 </root>

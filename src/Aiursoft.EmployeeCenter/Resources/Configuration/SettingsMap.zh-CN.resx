@@ -72,6 +72,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>品牌名称</value>
   </data>
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>人民币 (CNY)</value>
+  </data>
   <data name="Cloudflare API Token" xml:space="preserve">
     <value>Cloudflare API 令牌</value>
   </data>
@@ -87,8 +90,14 @@
   <data name="Force Project Association" xml:space="preserve">
     <value>强制项目关联</value>
   </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>港币 (HKD)</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP 备案号</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>日元 (JPY)</value>
   </data>
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>会议纪要系统提示词</value>
@@ -165,17 +174,8 @@
   <data name="The system prompt used to generate meeting minutes from transcripts." xml:space="preserve">
     <value>用于根据转录内容生成会议纪要的系统提示词。</value>
   </data>
-
-  <data name="Chinese Yuan (CNY)" xml:space="preserve">
-    <value>人民币 (CNY)</value>
-  </data>
-  <data name="Japanese Yen (JPY)" xml:space="preserve">
-    <value>日元 (JPY)</value>
-  </data>
-  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
-    <value>港币 (HKD)</value>
-  </data>
   <data name="US Dollar (USD)" xml:space="preserve">
     <value>美元 (USD)</value>
   </data>
+
 </root>

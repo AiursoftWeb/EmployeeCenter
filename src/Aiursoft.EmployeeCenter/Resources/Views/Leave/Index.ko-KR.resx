@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>닫기</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>일수</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>좋은 휴가 되세요!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>승인 대기 중</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>일수</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>일 후</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>의</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>/ {0}일</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>요청</value>
   </data>
@@ -157,7 +160,4 @@
     <value>연 {0}일의 유급 연차 휴가</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>/ {0}일</value>
-  </data>
 </root>

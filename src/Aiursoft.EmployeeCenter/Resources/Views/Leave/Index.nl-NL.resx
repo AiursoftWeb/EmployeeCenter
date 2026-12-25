@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>Sluiten</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>Dagen</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>Geniet van een geweldige vakantie!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>in afwachting van goedkeuring</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>Dagen</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>dagen af</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>van</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>van {0} dagen</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>aanvragen</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} dagen betaald jaarverlof per jaar</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>van {0} dagen</value>
-  </data>
 </root>

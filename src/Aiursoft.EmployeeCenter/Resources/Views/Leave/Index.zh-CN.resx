@@ -60,6 +60,9 @@
   <data name="Close" xml:space="preserve">
     <value>关闭</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>天数</value>
+  </data>
   <data name="Does not carry over to the next year" xml:space="preserve">
     <value>不结转至下一年</value>
   </data>
@@ -201,9 +204,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>待审批</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>天数</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>天后</value>
   </data>
@@ -216,6 +216,9 @@
   <data name="of" xml:space="preserve">
     <value>/</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>共 {0} 天</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>申请</value>
   </data>
@@ -223,7 +226,4 @@
     <value>{0}天带薪年假/年</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>共 {0} 天</value>
-  </data>
 </root>

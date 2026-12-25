@@ -84,6 +84,9 @@
   <data name="HTTP redirect" xml:space="preserve">
     <value>HTTP 重定向</value>
   </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>正常</value>
+  </data>
   <data name="Last successful audit" xml:space="preserve">
     <value>最近一次成功稽核</value>
   </data>
@@ -92,6 +95,9 @@
   </data>
   <data name="Manage legacy hostnames and verify their HTTP redirects or DNS CNAME targets." xml:space="preserve">
     <value>管理舊版主機名稱，並驗證其 HTTP 重定向或 DNS CNAME 目標。</value>
+  </data>
+  <data name="Need attention" xml:space="preserve">
+    <value>需要關注</value>
   </data>
   <data name="New Alias" xml:space="preserve">
     <value>新增別名</value>
@@ -132,17 +138,11 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>等待稽核</value>
   </data>
-  <data name="Healthy" xml:space="preserve">
-    <value>正常</value>
-  </data>
   <data name="managed aliases" xml:space="preserve">
     <value>管理的別名</value>
   </data>
-  <data name="Need attention" xml:space="preserve">
-    <value>需要關注</value>
-  </data>
-
   <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
     <value>{0} 個正常 · {1} 個需要關注 · {2} 個等待稽核</value>
   </data>
+
 </root>

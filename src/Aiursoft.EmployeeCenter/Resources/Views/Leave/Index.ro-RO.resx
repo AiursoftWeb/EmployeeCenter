@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>Închide</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>Zile</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>O pauză minunată!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>în așteptarea aprobării</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>Zile</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>zile până la următorul concediu</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>din</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>din {0} zile</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>cereri</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} zile de concediu anual plătit pe an</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>din {0} zile</value>
-  </data>
 </root>

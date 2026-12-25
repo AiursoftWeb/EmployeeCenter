@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>Zatvori</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>Dani</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>Uživajte u prekrasnom odmoru!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>u očekivanju odobrenja</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>Dani</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>dana do odmore</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>od</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>od {0} dana</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>zahtjeva</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} dana plaćenog godišnjeg odmora godišnje</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>od {0} dana</value>
-  </data>
 </root>

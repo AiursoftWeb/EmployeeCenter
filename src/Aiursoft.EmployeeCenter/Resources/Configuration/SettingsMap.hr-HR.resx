@@ -69,6 +69,9 @@
   <data name="Brand Name" xml:space="preserve">
     <value>Naziv brenda</value>
   </data>
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Kineski juan (CNY)</value>
+  </data>
   <data name="Cloudflare API Token" xml:space="preserve">
     <value>Cloudflare API Token</value>
   </data>
@@ -84,8 +87,14 @@
   <data name="Force Project Association" xml:space="preserve">
     <value>Prisilna povezanost s projektom</value>
   </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Hongkonški dolar (HKD)</value>
+  </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP broj</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Japanski jen (JPY)</value>
   </data>
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
     <value>Sustavna uputa za zapisnik sastanka</value>
@@ -162,17 +171,8 @@
   <data name="The system prompt used to generate meeting minutes from transcripts." xml:space="preserve">
     <value>Sustavna uputa za generiranje zapisnika sastanka iz transkripta.</value>
   </data>
-
-  <data name="Chinese Yuan (CNY)" xml:space="preserve">
-    <value>Kineski juan (CNY)</value>
-  </data>
-  <data name="Japanese Yen (JPY)" xml:space="preserve">
-    <value>Japanski jen (JPY)</value>
-  </data>
-  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
-    <value>Hongkonški dolar (HKD)</value>
-  </data>
   <data name="US Dollar (USD)" xml:space="preserve">
     <value>Američki dolar (USD)</value>
   </data>
+
 </root>

@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>Κλείσιμο</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>Ημέρες</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>Καλή αναψυχή!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>εκκρεμεί έγκριση</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>Ημέρες</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>μέρες από τώρα</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>από</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>από {0} ημέρες</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>αιτήσεις</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} ημέρες αμειβόμενης ετήσιας άδειας ετησίως</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>από {0} ημέρες</value>
-  </data>
 </root>

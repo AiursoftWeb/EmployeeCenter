@@ -42,6 +42,9 @@
   <data name="Close" xml:space="preserve">
     <value>إغلاق</value>
   </data>
+  <data name="Days" xml:space="preserve">
+    <value>الأيام</value>
+  </data>
   <data name="Have a wonderful break!" xml:space="preserve">
     <value>استمتع بفترة راحة رائعة!</value>
   </data>
@@ -135,9 +138,6 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>بانتظار الموافقة</value>
   </data>
-  <data name="Days" xml:space="preserve">
-    <value>الأيام</value>
-  </data>
   <data name="days away" xml:space="preserve">
     <value>أيام بعيدة</value>
   </data>
@@ -150,6 +150,9 @@
   <data name="of" xml:space="preserve">
     <value>من</value>
   </data>
+  <data name="of {0} days" xml:space="preserve">
+    <value>من أصل {0} يومًا</value>
+  </data>
   <data name="requests" xml:space="preserve">
     <value>طلبات</value>
   </data>
@@ -157,7 +160,4 @@
     <value>{0} يومًا إجازة سنوية مدفوعة في السنة</value>
   </data>
 
-  <data name="of {0} days" xml:space="preserve">
-    <value>من أصل {0} يومًا</value>
-  </data>
 </root>
