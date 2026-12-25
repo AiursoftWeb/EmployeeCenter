@@ -148,8 +148,12 @@ public class AiAssistantBrowserTests : BrowserTestBase
             await Expect(assistantBubble).ToContainTextAsync("Verified Profile Reply", new() { Timeout = 15_000 });
             await Expect(assistantBubble.Locator("strong")).ToContainTextAsync("Verified Profile Reply");
             await Expect(Page.Locator("#employee-assistant-chat .ec-assistant-copy-btn")).ToBeVisibleAsync();
-            await Expect(Page.Locator("#employee-assistant-chat .ec-assistant-tools-note"))
-                .ToContainTextAsync(GetMyProfileAgentTool.ToolName);
+            var trailDetails = assistantBubble.Locator(".ec-trail-details");
+            await Expect(trailDetails).ToBeVisibleAsync();
+            await Expect(trailDetails).Not.ToHaveAttributeAsync("open", "");
+            await trailDetails.Locator(".ec-trail-summary").ClickAsync();
+            await Expect(trailDetails.Locator(".ec-timeline-step.is-done").First)
+                .ToContainTextAsync(GetMyProfileAgentTool.ToolName.Replace("_", " "));
 
             // Open history popover and delete conversation -> returns to welcome state
             await Page.Locator("#employee-assistant-history-btn").ClickAsync();

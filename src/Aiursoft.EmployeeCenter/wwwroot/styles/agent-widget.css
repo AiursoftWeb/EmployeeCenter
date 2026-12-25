@@ -627,15 +627,153 @@ body[data-theme="dark"] .ec-assistant-page {
 
 .ec-assistant-live {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 8px;
-    padding: 8px 12px;
-    border-radius: 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
     background: var(--ec-surface);
     border: 1px solid var(--ec-border);
     font-size: 0.8125rem;
     color: var(--ec-text-muted);
     align-self: flex-start;
+    max-width: 100%;
+}
+
+.ec-assistant-live-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ec-trail-details {
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--ec-surface);
+    border: 1px solid var(--ec-border);
+    font-size: 0.75rem;
+    overflow: hidden;
+}
+
+.ec-trail-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    cursor: pointer;
+    color: var(--ec-text-muted);
+    font-weight: 600;
+    user-select: none;
+}
+
+.ec-trail-summary::-webkit-details-marker {
+    display: none;
+}
+
+.ec-trail-summary:hover {
+    color: var(--ec-accent);
+}
+
+.ec-trail-chevron {
+    width: 13px;
+    height: 13px;
+    margin-left: auto;
+    transition: transform 180ms ease;
+}
+
+.ec-trail-details[open] .ec-trail-chevron {
+    transform: rotate(180deg);
+}
+
+.ec-trail-body {
+    padding: 6px 10px 8px;
+    border-top: 1px solid var(--ec-border);
+}
+
+.ec-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 2px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ec-timeline-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--ec-text);
+}
+
+.ec-timeline-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 7.5px;
+    top: 17px;
+    bottom: -7px;
+    width: 1.5px;
+    background: var(--ec-border);
+}
+
+.ec-timeline-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.ec-timeline-dot svg {
+    width: 11px;
+    height: 11px;
+}
+
+.ec-timeline-step.is-done .ec-timeline-dot {
+    background: rgba(16, 185, 129, 0.14);
+    color: #10b981;
+}
+
+.ec-timeline-step.is-warn .ec-timeline-dot {
+    background: rgba(245, 158, 11, 0.16);
+    color: #d97706;
+}
+
+.ec-timeline-step.is-active .ec-timeline-dot {
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.ec-timeline-spinner {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 1.8px solid var(--ec-accent-border);
+    border-top-color: var(--ec-accent);
+    animation: ecAssistantSpin 0.75s linear infinite;
+}
+
+.ec-timeline-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ec-timeline-step.is-done .ec-timeline-text {
+    color: var(--ec-text-muted);
+}
+
+.ec-timeline-step.is-active .ec-timeline-text {
+    color: var(--ec-text);
+    font-weight: 500;
 }
 
 .ec-assistant-live[hidden] {

@@ -176,18 +176,173 @@
             }
         }
 
-        function setLive(visible, text) {
+        function createCheckIconSvg() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 16 16');
+            svg.setAttribute('fill', 'none');
+            const path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', 'M3.5 8.4L6.6 11.4L12.5 4.8');
+            path.setAttribute('stroke', 'currentColor');
+            path.setAttribute('stroke-width', '1.8');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            svg.append(path);
+            return svg;
+        }
+
+        function createWarnIconSvg() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 16 16');
+            svg.setAttribute('fill', 'none');
+            const line = document.createElementNS(ns, 'path');
+            line.setAttribute('d', 'M8 4.4V8.8');
+            line.setAttribute('stroke', 'currentColor');
+            line.setAttribute('stroke-width', '1.8');
+            line.setAttribute('stroke-linecap', 'round');
+            const dot = document.createElementNS(ns, 'circle');
+            dot.setAttribute('cx', '8');
+            dot.setAttribute('cy', '11.4');
+            dot.setAttribute('r', '1');
+            dot.setAttribute('fill', 'currentColor');
+            svg.append(line, dot);
+            return svg;
+        }
+
+        function extractEcTimelineSteps(events, isLive) {
+            const steps = [];
+            const byCallId = new Map();
+            for (const ev of events || []) {
+                if (!ev || !ev.ToolName) continue;
+                const callId = typeof ev.ToolCallId === 'string' && ev.ToolCallId ? ev.ToolCallId : null;
+                let step = callId ? byCallId.get(callId) : null;
+                if (!step && ev.Kind === 'ToolExecution') {
+                    for (let i = steps.length - 1; i >= 0; i--) {
+                        if (steps[i].status === 'active' && steps[i].toolName === ev.ToolName) {
+                            step = steps[i];
+                            break;
+                        }
+                    }
+                }
+                if (!step) {
+                    step = {
+                        toolName: ev.ToolName,
+                        status: isLive ? 'active' : 'done'
+                    };
+                    steps.push(step);
+                    if (callId) byCallId.set(callId, step);
+                }
+                if (ev.Status === 'Started' || ev.Status === 'Proposed') {
+                    step.status = isLive ? 'active' : 'done';
+                } else if (ev.Status === 'Succeeded') {
+                    step.status = 'done';
+                } else if (ev.Status === 'Failed' || ev.Status === 'Deferred') {
+                    step.status = 'warn';
+                }
+            }
+            return steps;
+        }
+
+        function renderEcTimelineList(steps, activeTrailingText = null) {
+            const list = document.createElement('ol');
+            list.className = 'ec-timeline';
+            for (const step of steps) {
+                const li = document.createElement('li');
+                li.className = `ec-timeline-step is-${step.status}`;
+                const dot = document.createElement('span');
+                dot.className = 'ec-timeline-dot';
+                if (step.status === 'done') {
+                    dot.append(createCheckIconSvg());
+                } else if (step.status === 'warn') {
+                    dot.append(createWarnIconSvg());
+                } else {
+                    const spinner = document.createElement('span');
+                    spinner.className = 'ec-timeline-spinner';
+                    dot.append(spinner);
+                }
+                const label = document.createElement('span');
+                label.className = 'ec-timeline-text';
+                label.textContent = step.toolName.replace(/_/g, ' ');
+                li.append(dot, label);
+                list.append(li);
+            }
+            if (activeTrailingText) {
+                const li = document.createElement('li');
+                li.className = 'ec-timeline-step is-active';
+                const dot = document.createElement('span');
+                dot.className = 'ec-timeline-dot';
+                const spinner = document.createElement('span');
+                spinner.className = 'ec-timeline-spinner';
+                dot.append(spinner);
+                const label = document.createElement('span');
+                label.className = 'ec-timeline-text';
+                label.textContent = activeTrailingText;
+                li.append(dot, label);
+                list.append(li);
+            }
+            return list;
+        }
+
+        function createEcCompletedTrail(events) {
+            const steps = extractEcTimelineSteps(events, false);
+            if (steps.length === 0) return null;
+
+            const details = document.createElement('details');
+            details.className = 'ec-trail-details';
+
+            const summary = document.createElement('summary');
+            summary.className = 'ec-trail-summary';
+
+            const label = document.createElement('span');
+            label.textContent = `${ds.toolsUsed || 'Tools'} (${steps.length})`;
+
+            const ns = 'http://www.w3.org/2000/svg';
+            const chevron = document.createElementNS(ns, 'svg');
+            chevron.setAttribute('viewBox', '0 0 16 16');
+            chevron.setAttribute('fill', 'none');
+            chevron.setAttribute('class', 'ec-trail-chevron');
+            const chevPath = document.createElementNS(ns, 'path');
+            chevPath.setAttribute('d', 'M4.5 6.2L8 9.7L11.5 6.2');
+            chevPath.setAttribute('stroke', 'currentColor');
+            chevPath.setAttribute('stroke-width', '1.5');
+            chevPath.setAttribute('stroke-linecap', 'round');
+            chevPath.setAttribute('stroke-linejoin', 'round');
+            chevron.append(chevPath);
+
+            summary.append(label, chevron);
+            details.append(summary);
+
+            const body = document.createElement('div');
+            body.className = 'ec-trail-body';
+            body.append(renderEcTimelineList(steps));
+            details.append(body);
+            return details;
+        }
+
+        function setLive(visible, text, activeEvents = null) {
             if (!liveIndicator) return;
             if (!visible) {
                 liveIndicator.hidden = true;
                 liveIndicator.replaceChildren();
                 return;
             }
+            const steps = extractEcTimelineSteps(activeEvents, true);
+            const headRow = document.createElement('div');
+            headRow.className = 'ec-assistant-live-head';
             const spinner = document.createElement('span');
             spinner.className = 'ec-assistant-spinner';
             const label = document.createElement('span');
             label.textContent = text || ds.thinking || 'Analyzing...';
-            liveIndicator.replaceChildren(spinner, label);
+            headRow.append(spinner, label);
+
+            if (steps.length > 0) {
+                const hasActiveStep = steps.some(s => s.status === 'active');
+                const trailing = !hasActiveStep ? (ds.thinking || 'Analyzing...') : null;
+                liveIndicator.replaceChildren(headRow, renderEcTimelineList(steps, trailing));
+            } else {
+                liveIndicator.replaceChildren(headRow);
+            }
             liveIndicator.hidden = false;
         }
 
@@ -301,7 +456,7 @@
                 const statusText = latestTool
                     ? `${ds.working || 'Querying...'} (${latestTool.ToolName})`
                     : (ds.thinking || 'Analyzing...');
-                setLive(true, statusText);
+                setLive(true, statusText, snap.ActiveProcessEvents);
                 if (typeof snap.StreamingText === 'string' && snap.StreamingText.length > streamingText.length) {
                     streamingText = snap.StreamingText;
                     flushStreamingRender();
@@ -405,7 +560,13 @@
                 if (isUser) {
                     bubble.textContent = msg.Content || '';
                 } else {
-                    renderMarkdownSafe(bubble, msg.Content || '');
+                    const trail = createEcCompletedTrail(msg.ProcessEvents);
+                    if (trail) {
+                        bubble.appendChild(trail);
+                    }
+                    const md = document.createElement('div');
+                    renderMarkdownSafe(md, msg.Content || '');
+                    bubble.appendChild(md);
                 }
                 row.appendChild(bubble);
 
@@ -429,17 +590,6 @@
                         }
                     });
                     footer.appendChild(copyBtn);
-
-                    const toolNames = Array.from(new Set(
-                        (msg.ProcessEvents || [])
-                            .filter(e => e && e.ToolName)
-                            .map(e => e.ToolName)));
-                    if (toolNames.length > 0) {
-                        const toolsSpan = document.createElement('span');
-                        toolsSpan.className = 'ec-assistant-tools-note';
-                        toolsSpan.textContent = `${ds.toolsUsed || 'Tools'}: ${toolNames.join(', ')}`;
-                        footer.appendChild(toolsSpan);
-                    }
 
                     row.appendChild(footer);
                 }
