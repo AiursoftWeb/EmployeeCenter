@@ -22,7 +22,7 @@
     <value>Toiminnot</value>
   </data>
   <data name="Add new asset" xml:space="preserve">
-    <value>Lisää uusi varasto</value>
+    <value>Lisää uusi laite</value>
   </data>
   <data name="All Assets" xml:space="preserve">
     <value>Kaikki varat</value>
@@ -43,7 +43,7 @@
     <value>Määritä</value>
   </data>
   <data name="Assignee" xml:space="preserve">
-    <value>Määräys</value>
+    <value>Haltija</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Peruuta</value>
@@ -85,7 +85,7 @@
     <value>Huoltotila</value>
   </data>
   <data name="Manage Assets" xml:space="preserve">
-    <value>Hallinnoi varastoja</value>
+    <value>Hallinnoi omaisuutta</value>
   </data>
   <data name="Model" xml:space="preserve">
     <value>Malli</value>
@@ -106,7 +106,7 @@
     <value>Palauta</value>
   </data>
   <data name="Return Asset" xml:space="preserve">
-    <value>Palauta varasto</value>
+    <value>Palauta laite</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Tila</value>
@@ -118,4 +118,7 @@
     <value>varastoon?</value>
   </data>
 
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>Oletko varma, että haluat palauttaa laitteen {0} varastoon?</value>
+  </data>
 </root>

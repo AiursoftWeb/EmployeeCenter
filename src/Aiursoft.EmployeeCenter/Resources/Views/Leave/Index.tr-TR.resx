@@ -25,7 +25,7 @@
     <value>Eylemler</value>
   </data>
   <data name="Annual Leave" xml:space="preserve">
-    <value>Yıllık İzni</value>
+    <value>Yıllık İzin</value>
   </data>
   <data name="Apply for Leave" xml:space="preserve">
     <value>İzin Talep Et</value>
@@ -67,7 +67,7 @@
     <value>İzin Bakiyem</value>
   </data>
   <data name="Next Leave" xml:space="preserve">
-    <value>Son İzni</value>
+    <value>Sonraki İzin</value>
   </data>
   <data name="No approval required, can be used immediately" xml:space="preserve">
     <value>Onay gerekmez, hemen kullanılabilir</value>
@@ -115,7 +115,7 @@
     <value>Tür</value>
   </data>
   <data name="Unauthorized absences are considered absence without leave and will result in salary deductions and disciplinary action." xml:space="preserve">
-    <value>İzin dışı günler, izinsiz absentlik olarak kabul edilir ve maaş kesintilerine ve disiplin cezalarına neden olur.</value>
+    <value>İzin dışı günler, izinsiz devamsızlık olarak kabul edilir ve maaş kesintilerine ve disiplin cezalarına neden olur.</value>
   </data>
   <data name="Unused days carry over to next year" xml:space="preserve">
     <value>Kullanılmayan günler bir sonraki yıla taşınır</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>onay bekleniyor</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>gün</value>
+  <data name="Days" xml:space="preserve">
+    <value>Gün</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>gün uzak</value>
@@ -157,4 +157,7 @@
     <value>{0} gün ücretli yıllık izin her yıl</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>/ {0} gün</value>
+  </data>
 </root>

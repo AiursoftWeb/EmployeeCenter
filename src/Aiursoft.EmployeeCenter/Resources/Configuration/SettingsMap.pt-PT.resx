@@ -97,13 +97,13 @@
     <value>Ponto final opcional de chat completions compatível com OpenAI, utilizado por tarefas de IA em segundo plano (como atas de reuniões). Deixe em branco para reutilizar o Ponto Final do Assistente de IA.</value>
   </data>
   <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
-    <value>Orientações opcionais de estilo ou de domínio para o Assistente de IA. Não pode substituir as regras de leitura, permissões ou privacidade de dados.</value>
+    <value>Orientações opcionais de estilo ou de domínio para o Assistente de IA. Não pode substituir as regras de apenas leitura, permissões ou privacidade de dados.</value>
   </data>
   <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
     <value>Token bearer opcional para trabalhos de IA em segundo plano. Deixe vazio para reutilizar o Token da API do Assistente de IA.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
-    <value>Logó do Projeto</value>
+    <value>Logótipo do Projeto</value>
   </data>
   <data name="Project Name" xml:space="preserve">
     <value>Nome do Projeto</value>
@@ -166,4 +166,16 @@
     <value>O prompt de sistema utilizado para gerar atas de reunião a partir de transcrições.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Yuan chinês (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Iene japonês (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Dólar de Hong Kong (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>Dólar americano (USD)</value>
+  </data>
 </root>

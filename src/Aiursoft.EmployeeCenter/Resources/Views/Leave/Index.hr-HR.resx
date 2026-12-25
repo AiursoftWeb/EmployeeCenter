@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="7 days paid sick leave per year" xml:space="preserve">
-    <value>7 dana plaćene bolovanjske godišnje</value>
+    <value>7 dana plaćenog bolovanja godišnje</value>
   </data>
   <data name="Actions" xml:space="preserve">
     <value>Akcije</value>
@@ -70,7 +70,7 @@
     <value>Sljedeći odmor</value>
   </data>
   <data name="No approval required, can be used immediately" xml:space="preserve">
-    <value>Nije potrebna odobrenja, može se odmah iskoristiti</value>
+    <value>Nije potrebno odobrenje, može se odmah iskoristiti</value>
   </data>
   <data name="No leave history found." xml:space="preserve">
     <value>Povijest odsustava nije pronađena.</value>
@@ -91,7 +91,7 @@
     <value>Pobrinite se da vaš odmor bude u skladu s politikom tvrtke, da je sav posao preuzet i da ste poslali e-poštu svom timu.</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
-    <value>Brzi radnje</value>
+    <value>Brze radnje</value>
   </data>
   <data name="Rejected" xml:space="preserve">
     <value>Odbijeno</value>
@@ -130,13 +130,13 @@
     <value>Povučeno</value>
   </data>
   <data name="Your leave applications and their status" xml:space="preserve">
-    <value>Vaše zahtjevi za odsustvo i njihov status</value>
+    <value>Vaši zahtjevi za odsustvo i njihov status</value>
   </data>
   <data name="awaiting approval" xml:space="preserve">
     <value>u očekivanju odobrenja</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>dana</value>
+  <data name="Days" xml:space="preserve">
+    <value>Dani</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>dana do odmore</value>
@@ -157,4 +157,7 @@
     <value>{0} dana plaćenog godišnjeg odmora godišnje</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>od {0} dana</value>
+  </data>
 </root>

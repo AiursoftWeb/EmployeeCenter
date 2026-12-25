@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>en attente d&apos;approbation</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>jours</value>
+  <data name="Days" xml:space="preserve">
+    <value>Jours</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>journées à venir</value>
@@ -157,4 +157,7 @@
     <value>{0} jours de congés annuels payés par an</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>sur {0} jours</value>
+  </data>
 </root>

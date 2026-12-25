@@ -49,7 +49,7 @@
     <value>취소</value>
   </data>
   <data name="Confirm Return" xml:space="preserve">
-    <value>확인 반환</value>
+    <value>반납 확인</value>
   </data>
   <data name="Details" xml:space="preserve">
     <value>상세 정보</value>
@@ -82,7 +82,7 @@
     <value>분실됨</value>
   </data>
   <data name="Maintenance" xml:space="preserve">
-    <value>정비 중</value>
+    <value>유지보수</value>
   </data>
   <data name="Manage Assets" xml:space="preserve">
     <value>자산 관리</value>
@@ -118,4 +118,7 @@
     <value>창고로 반납하시겠습니까?</value>
   </data>
 
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>자산 {0}을(를) 재고로 반납하시겠습니까?</value>
+  </data>
 </root>

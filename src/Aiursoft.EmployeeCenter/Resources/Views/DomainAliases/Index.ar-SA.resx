@@ -132,14 +132,17 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>بانتظار التدقيق</value>
   </data>
-  <data name="healthy" xml:space="preserve">
+  <data name="Healthy" xml:space="preserve">
     <value>سليمة</value>
   </data>
   <data name="managed aliases" xml:space="preserve">
     <value>حُلفاء مُدارون</value>
   </data>
-  <data name="need attention" xml:space="preserve">
+  <data name="Need attention" xml:space="preserve">
     <value>بحاجة إلى الانتباه</value>
   </data>
 
+  <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
+    <value>{0} سليم · {1} يحتاج إلى انتباه · {2} بانتظار التدقيق</value>
+  </data>
 </root>

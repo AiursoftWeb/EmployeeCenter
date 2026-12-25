@@ -76,7 +76,7 @@
     <value>Posizione</value>
   </data>
   <data name="Locations" xml:space="preserve">
-    <value>Locali</value>
+    <value>Sedi</value>
   </data>
   <data name="Lost" xml:space="preserve">
     <value>Perso</value>
@@ -118,4 +118,7 @@
     <value>al magazzino?</value>
   </data>
 
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>Sei sicuro di voler restituire la risorsa {0} in magazzino?</value>
+  </data>
 </root>

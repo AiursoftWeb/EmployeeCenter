@@ -115,7 +115,7 @@
     <value>Jenis</value>
   </data>
   <data name="Unauthorized absences are considered absence without leave and will result in salary deductions and disciplinary action." xml:space="preserve">
-    <value>Kehadiran yang tidak sah dianggap tidak masuk kerja tanpa izin dan akan mengakibatkan pemotongan gaji serta tindakan disiplin.</value>
+    <value>Ketidakhadiran yang tidak sah dianggap tidak masuk kerja tanpa izin dan akan mengakibatkan pemotongan gaji serta tindakan disiplin.</value>
   </data>
   <data name="Unused days carry over to next year" xml:space="preserve">
     <value>Hari yang tidak digunakan dapat ditransfer ke tahun berikutnya</value>
@@ -130,13 +130,13 @@
     <value>Ditarik</value>
   </data>
   <data name="Your leave applications and their status" xml:space="preserve">
-    <value>Aplikasi cuti Anda dan statusnya</value>
+    <value>Pengajuan cuti Anda dan statusnya</value>
   </data>
   <data name="awaiting approval" xml:space="preserve">
     <value>menunggu persetujuan</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>hari</value>
+  <data name="Days" xml:space="preserve">
+    <value>Hari</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>hari lagi</value>
@@ -157,4 +157,7 @@
     <value>{0} hari cuti tahunan berbayar per tahun</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>dari {0} hari</value>
+  </data>
 </root>

@@ -100,7 +100,7 @@
     <value>AI 助理的選填管理員風格或領域指引。無法覆寫唯讀、權限或資料隱私規則。</value>
   </data>
   <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
-    <value>背景 AI 工作的選用 Bearer Token。留空以重設為 AI 助理 API Token。</value>
+    <value>背景 AI 工作的選用 Bearer Token。留空以重複使用 AI 助理 API 權杖。</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>專案標誌</value>
@@ -142,7 +142,7 @@
     <value>發放新薪資時預設使用的貨幣。</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>專案的登錄檔顯示於導覽列與頁尾。支援 jpg、png、svg 格式。</value>
+    <value>專案標誌顯示於導覽列與頁尾。支援 jpg、png、svg 格式。</value>
   </data>
   <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
     <value>背景 AI 工作（例如會議紀錄）所使用的模型名稱，例如 aiursoft-background-jobs:latest。</value>
@@ -166,4 +166,16 @@
     <value>用於從會議記錄中生成會議紀要的系統提示詞。</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>人民幣 (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>日圓 (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>港幣 (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>美元 (USD)</value>
+  </data>
 </root>

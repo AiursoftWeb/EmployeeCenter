@@ -79,7 +79,7 @@
     <value>Määritä auditoinnin laajuus palvelun auditointiasetussivulla.</value>
   </data>
   <data name="Default Payroll Currency" xml:space="preserve">
-    <value>Oletuspalkkalaskentan valuutta</value>
+    <value>Oletuspalkanlaskennan valuutta</value>
   </data>
   <data name="Enable AlertCenter synchronization" xml:space="preserve">
     <value>Ota AlertCenter-synkronointi käyttöön</value>
@@ -124,7 +124,7 @@
     <value>AlertCenterin HTTP(S)-perus-URL.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
-    <value>ICP-luvanumero Kiinan päävaltakunnan käyttäjille. Jätä tyhjäksi piilottamaan.</value>
+    <value>ICP-luvanumero Manner-Kiinan käyttäjille. Jätä tyhjäksi piilottamaan.</value>
   </data>
   <data name="The OpenAI-compatible chat completions endpoint used by the AI Assistant. Must be the full URL including /v1/chat/completions." xml:space="preserve">
     <value>OpenAI-yhteensopiva chat completions -päätepiste, jota AI-assistentti käyttää. Täytyy olla täysi URL, joka sisältää /v1/chat/completions.</value>
@@ -154,7 +154,7 @@
     <value>Projektin nimi, joka näytetään etusivulla.</value>
   </data>
   <data name="The number of paid annual leave days allocated to each employee every year." xml:space="preserve">
-    <value>Vuoden aikana työntekijälle myönnettävien maksutonta vuosilomapäivien määrä.</value>
+    <value>Vuoden aikana työntekijälle myönnettävien palkallisten vuosilomapäivien määrä.</value>
   </data>
   <data name="The public base URL of this EmployeeCenter instance, used in incident links." xml:space="preserve">
     <value>Tämän EmployeeCenter-instanssin julkinen perus-URL, jota käytetään tapauslinkkeissä.</value>
@@ -166,4 +166,16 @@
     <value>Järjestelmän ohje, jota käytetään kokouksen pöytäkirjan tuottamiseen äänitallenteista.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Kiinan juan (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Japanin jeni (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Hongkongin dollari (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>Yhdysvaltain dollari (USD)</value>
+  </data>
 </root>

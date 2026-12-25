@@ -201,8 +201,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>待審核</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>天</value>
+  <data name="Days" xml:space="preserve">
+    <value>天數</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>距離還有幾天</value>
@@ -223,4 +223,7 @@
     <value>每年{0}天有薪年假</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>共 {0} 天</value>
+  </data>
 </root>

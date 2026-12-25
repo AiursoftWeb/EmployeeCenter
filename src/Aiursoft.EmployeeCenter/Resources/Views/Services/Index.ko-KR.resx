@@ -225,7 +225,7 @@
   <data name="View Service Audit" xml:space="preserve">
     <value>서비스 감사 보기</value>
   </data>
-  <data name="active servers" xml:space="preserve">
+  <data name="Active Servers" xml:space="preserve">
     <value>활성 서버</value>
   </data>
   <data name="assigned" xml:space="preserve">
@@ -237,11 +237,14 @@
   <data name="healthy subjects" xml:space="preserve">
     <value>정상 대상</value>
   </data>
-  <data name="locations" xml:space="preserve">
+  <data name="Locations" xml:space="preserve">
     <value>위치</value>
   </data>
   <data name="registered services" xml:space="preserve">
     <value>등록된 서비스</value>
   </data>
 
+  <data name="{0} running · {1} active servers · {2} locations" xml:space="preserve">
+    <value>{0}개 실행 중 · {1}대 활성 서버 · {2}개 위치</value>
+  </data>
 </root>

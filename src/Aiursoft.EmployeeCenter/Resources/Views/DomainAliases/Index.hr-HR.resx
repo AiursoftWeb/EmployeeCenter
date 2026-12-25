@@ -120,14 +120,17 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>na čekanju revizije</value>
   </data>
-  <data name="healthy" xml:space="preserve">
+  <data name="Healthy" xml:space="preserve">
     <value>zdrave</value>
   </data>
   <data name="managed aliases" xml:space="preserve">
     <value>upravljanih alijasa</value>
   </data>
-  <data name="need attention" xml:space="preserve">
+  <data name="Need attention" xml:space="preserve">
     <value>trebaju pažnju</value>
   </data>
 
+  <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
+    <value>{0} ispravno · {1} zahtijeva pozornost · {2} čeka reviziju</value>
+  </data>
 </root>

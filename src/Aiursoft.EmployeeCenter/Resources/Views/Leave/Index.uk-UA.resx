@@ -19,13 +19,13 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="7 days paid sick leave per year" xml:space="preserve">
-    <value>7 днів оплачуваного відпустки за хворобою на рік</value>
+    <value>7 днів оплачуваного лікарняного на рік</value>
   </data>
   <data name="Actions" xml:space="preserve">
     <value>Дії</value>
   </data>
   <data name="Annual Leave" xml:space="preserve">
-    <value>Відпустка за роком</value>
+    <value>Щорічна відпустка</value>
   </data>
   <data name="Apply for Leave" xml:space="preserve">
     <value>Подати заявку на відпустку</value>
@@ -67,10 +67,10 @@
     <value>Мій залишок відпустки</value>
   </data>
   <data name="Next Leave" xml:space="preserve">
-    <value>Наступний відпустка</value>
+    <value>Наступна відпустка</value>
   </data>
   <data name="No approval required, can be used immediately" xml:space="preserve">
-    <value>Не потрібна підтвердження, можна використовувати відразу</value>
+    <value>Підтвердження не потрібне, можна використовувати відразу</value>
   </data>
   <data name="No leave history found." xml:space="preserve">
     <value>Історія відпусток не знайдена.</value>
@@ -85,7 +85,7 @@
     <value>Період</value>
   </data>
   <data name="Physical illness: medical certificate required" xml:space="preserve">
-    <value>Фізичне захворювання: потрібен медичний довід прохід</value>
+    <value>Фізичне захворювання: потрібна медична довідка</value>
   </data>
   <data name="Please ensure your leave complies with company policy, all work has been handed over, and you have sent an email to your team." xml:space="preserve">
     <value>Будь ласка, переконайтеся, що ваш відпустка відповідає політиці компанії, усі роботи передано, і ви надіслали електронний лист своїй команді.</value>
@@ -100,7 +100,7 @@
     <value>Вимагає підтвердження керівника перед використанням</value>
   </data>
   <data name="Sick Leave" xml:space="preserve">
-    <value>Хворобовий відпустка</value>
+    <value>Лікарняний</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Статус</value>
@@ -115,13 +115,13 @@
     <value>Тип</value>
   </data>
   <data name="Unauthorized absences are considered absence without leave and will result in salary deductions and disciplinary action." xml:space="preserve">
-    <value>Невідповідальні відсутності вважаються відсутністю без дозволу і призведуть до вирахування заробітної плати та дисциплінарних заходів.</value>
+    <value>Несанкціоновані відсутності вважаються відсутністю без дозволу і призведуть до вирахування заробітної плати та дисциплінарних заходів.</value>
   </data>
   <data name="Unused days carry over to next year" xml:space="preserve">
     <value>Невикористані дні переносяться на наступний рік</value>
   </data>
   <data name="Upcoming Leave" xml:space="preserve">
-    <value>Наступний відпустка</value>
+    <value>Наступна відпустка</value>
   </data>
   <data name="Withdraw" xml:space="preserve">
     <value>Відкликати</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>очікує підтвердження</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>днів</value>
+  <data name="Days" xml:space="preserve">
+    <value>Дні</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>за днів</value>
@@ -145,7 +145,7 @@
     <value>через</value>
   </data>
   <data name="no upcoming leave" xml:space="preserve">
-    <value>немає запланованого відпустки</value>
+    <value>немає запланованої відпустки</value>
   </data>
   <data name="of" xml:space="preserve">
     <value>з</value>
@@ -154,7 +154,10 @@
     <value>запити</value>
   </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
-    <value>{0} днів оплачуваного щорічного відпустки на рік</value>
+    <value>{0} днів оплачуваної щорічної відпустки на рік</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>із {0} дн.</value>
+  </data>
 </root>

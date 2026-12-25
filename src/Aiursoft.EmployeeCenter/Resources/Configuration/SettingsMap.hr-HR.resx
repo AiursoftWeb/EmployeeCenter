@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
-    <value>Samopisani Cloudflare API token koji koristi Service Audit. Dodelite DNS Settings:Read za sve naloge i DNS:Read za sve zone.</value>
+    <value>Cloudflare API token samo za čitanje koji koristi Service Audit. Dodelite DNS Settings:Read za sve naloge i DNS:Read za sve zone.</value>
   </data>
   <data name="AI Assistant API Token" xml:space="preserve">
     <value>API žeton AI asistenta</value>
@@ -34,7 +34,7 @@
     <value>Model AI pomoćnika</value>
   </data>
   <data name="AI Assistant System Prompt" xml:space="preserve">
-    <value>Sustavni uput za AI asistenta</value>
+    <value>Sustavna uputa za AI asistenta</value>
   </data>
   <data name="AlertCenter API key" xml:space="preserve">
     <value>AlertCenter API ključ</value>
@@ -88,10 +88,10 @@
     <value>ICP broj</value>
   </data>
   <data name="Meeting Minutes System Prompt" xml:space="preserve">
-    <value>Sustavni uput za zapisnik sastanka</value>
+    <value>Sustavna uputa za zapisnik sastanka</value>
   </data>
   <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
-    <value>Neobavezni OpenAI-kompatibilni krajnji točka za chat completions koji se koristi za pozadinske AI poslove (poput zapisnika s sastanaka). Ostavite prazno za ponovno korištenje krajnje točke AI pomoćnika.</value>
+    <value>Neobavezni OpenAI-kompatibilni krajnja točka za chat completions koji se koristi za pozadinske AI poslove (poput zapisnika s sastanaka). Ostavite prazno za ponovno korištenje krajnje točke AI pomoćnika.</value>
   </data>
   <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
     <value>Neobavezna uputa administratora o stilu ili području za AI asistenta. Ne može nadjačati pravila o samo za čitanje, dozvolama ili privatnosti podataka.</value>
@@ -151,16 +151,28 @@
     <value>Naziv projekta prikazan u sučelju.</value>
   </data>
   <data name="The number of paid annual leave days allocated to each employee every year." xml:space="preserve">
-    <value>Broj dneva plaćene godišnje odmore dodijeljenih svakom zaposleniku svake godine.</value>
+    <value>Broj dana plaćenog godišnjeg odmora dodijeljenih svakom zaposleniku svake godine.</value>
   </data>
   <data name="The public base URL of this EmployeeCenter instance, used in incident links." xml:space="preserve">
     <value>Javna osnovna URL adresa ove instance EmployeeCentra, koristi se u vezama do incidenata.</value>
   </data>
   <data name="The system prompt for the AI assistant." xml:space="preserve">
-    <value>Sustavni uput za AI asistenta.</value>
+    <value>Sustavna uputa za AI asistenta.</value>
   </data>
   <data name="The system prompt used to generate meeting minutes from transcripts." xml:space="preserve">
-    <value>Sustavni uput za generiranje zapisnika sastanka iz transkripta.</value>
+    <value>Sustavna uputa za generiranje zapisnika sastanka iz transkripta.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Kineski juan (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Japanski jen (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Hongkonški dolar (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>Američki dolar (USD)</value>
+  </data>
 </root>

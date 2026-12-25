@@ -48,9 +48,7 @@
                     @if (Model.CanViewAudit)
                     {
                         <p class="lead mb-0 opacity-75">
-                            @Model.HealthyAliasCount @Localizer["healthy"] ·
-                            @Model.UnhealthyAliasCount @Localizer["need attention"] ·
-                            @Model.PendingAliasCount @Localizer["awaiting audit"]
+                            @Localizer["{0} healthy · {1} need attention · {2} awaiting audit", Model.HealthyAliasCount, Model.UnhealthyAliasCount, Model.PendingAliasCount]
                         </p>
                     }
                     else

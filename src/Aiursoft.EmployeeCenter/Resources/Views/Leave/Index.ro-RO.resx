@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="7 days paid sick leave per year" xml:space="preserve">
-    <value>7 zile de concediu de bolnavă platit pe an</value>
+    <value>7 zile de concediu medical plătit pe an</value>
   </data>
   <data name="Actions" xml:space="preserve">
     <value>Acțiuni</value>
@@ -115,7 +115,7 @@
     <value>Tip</value>
   </data>
   <data name="Unauthorized absences are considered absence without leave and will result in salary deductions and disciplinary action." xml:space="preserve">
-    <value>Prezențele neautorizate sunt considerate absențe fără permisiune și vor duce la rețineri salariale și măsuri disciplinare.</value>
+    <value>Absențele neautorizate sunt considerate absențe nemotivate și vor duce la rețineri salariale și măsuri disciplinare.</value>
   </data>
   <data name="Unused days carry over to next year" xml:space="preserve">
     <value>Zilele nefolosite se transferă în anul următor</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>în așteptarea aprobării</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>zile</value>
+  <data name="Days" xml:space="preserve">
+    <value>Zile</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>zile până la următorul concediu</value>
@@ -154,7 +154,10 @@
     <value>cereri</value>
   </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
-    <value>{0} zile de congediu anual plătit pe an</value>
+    <value>{0} zile de concediu anual plătit pe an</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>din {0} zile</value>
+  </data>
 </root>

@@ -34,10 +34,10 @@
     <value>Resurser och kategorier</value>
   </data>
   <data name="Asset Models" xml:space="preserve">
-    <value>Aktivtillbehör</value>
+    <value>Tillgångsmodeller</value>
   </data>
   <data name="Asset Tag" xml:space="preserve">
-    <value>Aktivtikett</value>
+    <value>Tillgångsetikett</value>
   </data>
   <data name="Assign" xml:space="preserve">
     <value>Tilldela</value>
@@ -106,7 +106,7 @@
     <value>Return</value>
   </data>
   <data name="Return Asset" xml:space="preserve">
-    <value>Return Asset</value>
+    <value>Returnera tillgång</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
@@ -118,4 +118,7 @@
     <value>till lager?</value>
   </data>
 
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>Är du säker på att du vill returnera tillgången {0} till lager?</value>
+  </data>
 </root>

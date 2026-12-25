@@ -132,14 +132,17 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>in attesa di audit</value>
   </data>
-  <data name="healthy" xml:space="preserve">
+  <data name="Healthy" xml:space="preserve">
     <value>sano</value>
   </data>
   <data name="managed aliases" xml:space="preserve">
     <value>alias gestiti</value>
   </data>
-  <data name="need attention" xml:space="preserve">
+  <data name="Need attention" xml:space="preserve">
     <value>richiedono attenzione</value>
   </data>
 
+  <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
+    <value>{0} integri · {1} richiedono attenzione · {2} in attesa di audit</value>
+  </data>
 </root>

@@ -58,7 +58,7 @@
     <value>Política de Férias</value>
   </data>
   <data name="Maximum carryover: {0} days (expires after 1 year)" xml:space="preserve">
-    <value>Máximo de carregamento: {0} dias (expira após 1 ano)</value>
+    <value>Máximo de acumulação: {0} dias (expira após 1 ano)</value>
   </data>
   <data name="Mental health: no documents required" xml:space="preserve">
     <value>Saúde mental: não são necessários documentos</value>
@@ -67,13 +67,13 @@
     <value>Meu Saldo de Férias</value>
   </data>
   <data name="Next Leave" xml:space="preserve">
-    <value>Próximo Férias</value>
+    <value>Próximas Férias</value>
   </data>
   <data name="No approval required, can be used immediately" xml:space="preserve">
     <value>Nenhuma aprovação necessária, pode ser utilizada imediatamente</value>
   </data>
   <data name="No leave history found." xml:space="preserve">
-    <value>Nenhuma história de férias encontrada.</value>
+    <value>Nenhum histórico de férias encontrado.</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Pendente</value>
@@ -100,7 +100,7 @@
     <value>Requer aprovação do gestor antes da utilização</value>
   </data>
   <data name="Sick Leave" xml:space="preserve">
-    <value>Férias por Doença</value>
+    <value>Baixa Médica</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Estado</value>
@@ -109,7 +109,7 @@
     <value>Submetido</value>
   </data>
   <data name="Supporting documents required after leave ends" xml:space="preserve">
-    <value>Documentos comprovativos exigidos após o término das férias</value>
+    <value>Documentos comprovativos exigidos após o término da baixa</value>
   </data>
   <data name="Type" xml:space="preserve">
     <value>Tipo</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>à espera de aprovação</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>dias</value>
+  <data name="Days" xml:space="preserve">
+    <value>Dias</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>dias de distância</value>
@@ -157,4 +157,7 @@
     <value>{0} dias de férias anuais remuneradas por ano</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>de {0} dias</value>
+  </data>
 </root>

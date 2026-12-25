@@ -100,7 +100,7 @@
     <value>ต้องได้รับการอนุมัติจากผู้จัดการก่อนใช้</value>
   </data>
   <data name="Sick Leave" xml:space="preserve">
-    <value>ลาพักผ่อนป่วย</value>
+    <value>ลาป่วย</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>สถานะ</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>รอดำเนินการอนุมัติ</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>วัน</value>
+  <data name="Days" xml:space="preserve">
+    <value>จำนวนวัน</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>อีกจำนวนวัน</value>
@@ -157,4 +157,7 @@
     <value>{0} วัน สำหรับการลาพักร้อนที่ได้รับค่าจ้างต่อปี</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>จาก {0} วัน</value>
+  </data>
 </root>

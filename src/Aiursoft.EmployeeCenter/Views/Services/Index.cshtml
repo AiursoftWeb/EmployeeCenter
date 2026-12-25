@@ -39,9 +39,7 @@
                     <div class="text-uppercase small fw-semibold opacity-75 mb-2">@Localizer["Infrastructure Registry"]</div>
                     <h1 class="display-6 fw-bold mb-2">@Model.TotalServices @Localizer["registered services"]</h1>
                     <p class="lead mb-0 opacity-75">
-                        @Model.RunningServices @Localizer["running"] ·
-                        @Model.ActiveServerCount @Localizer["active servers"] ·
-                        @Model.ActiveLocationCount @Localizer["locations"]
+                        @Localizer["{0} running · {1} active servers · {2} locations", Model.RunningServices, Model.ActiveServerCount, Model.ActiveLocationCount]
                     </p>
                 </div>
                 <div class="col-lg-4 mt-4 mt-lg-0">
@@ -140,7 +138,7 @@
                             <h3 class="mb-2">@Model.CloudflareProxiedServices</h3>
                             <p class="mb-2">@Localizer["Edge Routed"]</p>
                             <span class="badge badge-subtle-warning me-2">@Model.FrpsServices FRPS</span>
-                            <span class="text-muted">@Localizer["Cloudflare proxied"]</span>
+                            <span class="text-muted">@Localizer["Cloudflare Proxied"]</span>
                         </div>
                         <div class="stat ms-3"><i class="align-middle text-warning" data-lucide="cloud"></i></div>
                     </div>

@@ -49,7 +49,7 @@
     <value>İptal</value>
   </data>
   <data name="Confirm Return" xml:space="preserve">
-    <value>Onayla Dönüş</value>
+    <value>İadeyi Onayla</value>
   </data>
   <data name="Details" xml:space="preserve">
     <value>Ayrıntılar</value>
@@ -118,4 +118,7 @@
     <value>stoklara geri döndürmek mi?</value>
   </data>
 
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>{0} varlığını stoka iade etmek istediğinizden emin misiniz?</value>
+  </data>
 </root>

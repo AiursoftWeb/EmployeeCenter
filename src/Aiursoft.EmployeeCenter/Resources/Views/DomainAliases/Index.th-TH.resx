@@ -132,14 +132,17 @@
   <data name="awaiting audit" xml:space="preserve">
     <value>รอการตรวจสอบ</value>
   </data>
-  <data name="healthy" xml:space="preserve">
+  <data name="Healthy" xml:space="preserve">
     <value>สุขภาพดี</value>
   </data>
   <data name="managed aliases" xml:space="preserve">
     <value>นามแฝงที่จัดการ</value>
   </data>
-  <data name="need attention" xml:space="preserve">
+  <data name="Need attention" xml:space="preserve">
     <value>ต้องดำเนินการ</value>
   </data>
 
+  <data name="{0} healthy · {1} need attention · {2} awaiting audit" xml:space="preserve">
+    <value>ปกติ {0} · ต้องตรวจสอบ {1} · รอการตรวจสอบ {2}</value>
+  </data>
 </root>

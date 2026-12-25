@@ -19,13 +19,13 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="7 days paid sick leave per year" xml:space="preserve">
-    <value>7 ημέρες αποδομένος άδεια ασθένειας ανά έτος</value>
+    <value>7 ημέρες αμειβόμενης αναρρωτικής άδειας ανά έτος</value>
   </data>
   <data name="Actions" xml:space="preserve">
     <value>Ενέργειες</value>
   </data>
   <data name="Annual Leave" xml:space="preserve">
-    <value>Ετήσιος Άδεια</value>
+    <value>Ετήσια Άδεια</value>
   </data>
   <data name="Apply for Leave" xml:space="preserve">
     <value>Υποβολή αίτησης άδειας</value>
@@ -46,7 +46,7 @@
     <value>Καλή αναψυχή!</value>
   </data>
   <data name="Key information about our leave policies" xml:space="preserve">
-    <value>Κλειδιά πληροφορίες για την πολιτική άδειας μας</value>
+    <value>Βασικές πληροφορίες για την πολιτική άδειας μας</value>
   </data>
   <data name="Leave Balance Summary" xml:space="preserve">
     <value>Σύνοψη Υπολοίπου Άδειας</value>
@@ -67,7 +67,7 @@
     <value>Το Υπόλοιπο Άδειας Μου</value>
   </data>
   <data name="Next Leave" xml:space="preserve">
-    <value>Επόμενος Αδεία</value>
+    <value>Επόμενη Άδεια</value>
   </data>
   <data name="No approval required, can be used immediately" xml:space="preserve">
     <value>Δεν απαιτείται έγκριση, μπορεί να χρησιμοποιηθεί αμέσως</value>
@@ -115,7 +115,7 @@
     <value>Τύπος</value>
   </data>
   <data name="Unauthorized absences are considered absence without leave and will result in salary deductions and disciplinary action." xml:space="preserve">
-    <value>Μη εξουσιοδοτημένα απουσίες θεωρούνται απουσία χωρίς άδεια και θα οδηγήσουν σε αφαιρέσεις από το μισθό και διοικητικές ενέργειες.</value>
+    <value>Μη εξουσιοδοτημένες απουσίες θεωρούνται απουσία χωρίς άδεια και θα οδηγήσουν σε αφαιρέσεις από το μισθό και διοικητικές ενέργειες.</value>
   </data>
   <data name="Unused days carry over to next year" xml:space="preserve">
     <value>Μη χρησιμοποιημένες μέρες μεταφέρονται στο επόμενο έτος</value>
@@ -130,13 +130,13 @@
     <value>Αποσύρθηκε</value>
   </data>
   <data name="Your leave applications and their status" xml:space="preserve">
-    <value>Οι αιτήσεις άδειας σας και ο κατάστασή τους</value>
+    <value>Οι αιτήσεις άδειας σας και η κατάστασή τους</value>
   </data>
   <data name="awaiting approval" xml:space="preserve">
     <value>εκκρεμεί έγκριση</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>ημερών</value>
+  <data name="Days" xml:space="preserve">
+    <value>Ημέρες</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>μέρες από τώρα</value>
@@ -154,7 +154,10 @@
     <value>αιτήσεις</value>
   </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
-    <value>{0} ημέρες αποδομένο ετήσιος άδεια ετησίως</value>
+    <value>{0} ημέρες αμειβόμενης ετήσιας άδειας ετησίως</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>από {0} ημέρες</value>
+  </data>
 </root>

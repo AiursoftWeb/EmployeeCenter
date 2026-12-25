@@ -20,7 +20,7 @@ public class LocalizationQualityTests
     private static readonly Regex DevanagariRegex = new(@"[\u0900-\u097f]", RegexOptions.Compiled);
     private static readonly Regex GreekRegex = new(@"[\u0370-\u03ff]", RegexOptions.Compiled);
     private static readonly Regex SimplifiedOnlyForJaRegex = new(@"[们这为从个时发对说还给进让无经种题该应驱软网码证统备设启检认闭仅虽并录盘变换]", RegexOptions.Compiled);
-    private static readonly Regex SimplifiedOnlyForTcRegex = new(@"[们这为从个时发对会说还给进让将无经种题该应驱软网码证统备设启检认闭仅虽并录盘装随处键业选础运维]", RegexOptions.Compiled);
+    private static readonly Regex SimplifiedOnlyForTcRegex = new(@"[们这为从个时发对会说还给进让将无经种题该应驱软网码证统备设启检认闭仅虽并录盘装随处键业选础运维职报销]", RegexOptions.Compiled);
     private static readonly Regex LatinNonLatinMixedRegex = new(
         @"[A-Za-z][\u0370-\u03ff\u0400-\u04ff\u0621-\u064a\u0900-\u0963\u0966-\u097f\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]|[\u0370-\u03ff\u0400-\u04ff\u0621-\u064a\u0900-\u0963\u0966-\u097f\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af][A-Za-z]",
         RegexOptions.Compiled);
@@ -324,6 +324,64 @@ public class LocalizationQualityTests
         }
 
         Assert.IsEmpty(errors, "Forbidden translation patterns found:\n" + string.Join("\n", errors.Take(30)));
+    }
+
+    [TestMethod]
+    public void AllViewLocalizerKeysHaveNoCaseMismatchInResx()
+    {
+        var viewsRoot = Path.Combine(GetWebProjectRoot(), "Views");
+        var resourcesViewsRoot = Path.Combine(GetWebProjectRoot(), "Resources", "Views");
+        var localizerCallRegex = new Regex(@"Localizer\[""([^""]+)""", RegexOptions.Compiled);
+        var errors = new List<string>();
+
+        foreach (var viewFile in Directory.GetFiles(viewsRoot, "*.cshtml", SearchOption.AllDirectories))
+        {
+            var relView = Path.GetRelativePath(viewsRoot, viewFile);
+            var zhResx = Path.Combine(resourcesViewsRoot, relView[..^7] + ".zh-CN.resx");
+            if (!File.Exists(zhResx))
+            {
+                continue;
+            }
+
+            var doc = XDocument.Load(zhResx);
+            var keys = doc.Descendants("data")
+                .Select(d => d.Attribute("name")?.Value)
+                .Where(k => !string.IsNullOrEmpty(k))
+                .Cast<string>()
+                .ToHashSet(StringComparer.Ordinal);
+            var lowerMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var k in keys)
+            {
+                lowerMap.TryAdd(k, k);
+            }
+
+            var content = File.ReadAllText(viewFile);
+            foreach (Match m in localizerCallRegex.Matches(content))
+            {
+                var key = m.Groups[1].Value;
+                if (!keys.Contains(key) && lowerMap.TryGetValue(key, out var existingKey))
+                {
+                    errors.Add($"{relView}: Localizer[\"{key}\"] mismatches resx key \"{existingKey}\"");
+                }
+            }
+        }
+
+        Assert.IsEmpty(errors, "Case-mismatched Localizer keys found:\n" + string.Join("\n", errors.Take(30)));
+    }
+
+    private static string GetWebProjectRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null)
+        {
+            var candidate = Path.Combine(dir.FullName, "src", "Aiursoft.EmployeeCenter");
+            if (Directory.Exists(candidate))
+            {
+                return candidate;
+            }
+            dir = dir.Parent;
+        }
+        throw new DirectoryNotFoundException("Could not locate src/Aiursoft.EmployeeCenter");
     }
 
     private static int CountOccurrences(string source, string value)

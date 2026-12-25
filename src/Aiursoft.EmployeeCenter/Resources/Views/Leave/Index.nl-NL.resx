@@ -55,7 +55,7 @@
     <value>Verlofgeschiedenis</value>
   </data>
   <data name="Leave Policy" xml:space="preserve">
-    <value>Verlofpolitiek</value>
+    <value>Verlofbeleid</value>
   </data>
   <data name="Maximum carryover: {0} days (expires after 1 year)" xml:space="preserve">
     <value>Maximale overdracht: {0} dagen (vervalt na 1 jaar)</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>in afwachting van goedkeuring</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>dagen</value>
+  <data name="Days" xml:space="preserve">
+    <value>Dagen</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>dagen af</value>
@@ -157,4 +157,7 @@
     <value>{0} dagen betaald jaarverlof per jaar</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>van {0} dagen</value>
+  </data>
 </root>

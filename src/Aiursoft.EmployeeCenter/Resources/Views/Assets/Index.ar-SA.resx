@@ -43,7 +43,7 @@
     <value>تخصيص</value>
   </data>
   <data name="Assignee" xml:space="preserve">
-    <value>المرجع</value>
+    <value>المُعيَّن له</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>إلغاء</value>
@@ -118,4 +118,7 @@
     <value>إلى المخزون؟</value>
   </data>
 
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>هل أنت متأكد من رغبتك في إرجاع الأصل {0} إلى المخزون؟</value>
+  </data>
 </root>

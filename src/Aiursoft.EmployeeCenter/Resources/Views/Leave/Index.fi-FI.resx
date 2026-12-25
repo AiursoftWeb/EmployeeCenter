@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="7 days paid sick leave per year" xml:space="preserve">
-    <value>7 päivää maksutonta sairauslomaa vuodessa</value>
+    <value>7 päivää palkallista sairauslomaa vuodessa</value>
   </data>
   <data name="Actions" xml:space="preserve">
     <value>Toiminnot</value>
@@ -61,10 +61,10 @@
     <value>Enintään siirrettävissä oleva määrä: {0} päivää (vanhenee vuoden kuluttua)</value>
   </data>
   <data name="Mental health: no documents required" xml:space="preserve">
-    <value>Mieli terveys: ei tarvita asiakirjoja</value>
+    <value>Mielenterveys: ei tarvita asiakirjoja</value>
   </data>
   <data name="My Leave Balance" xml:space="preserve">
-    <value>Lomaniinani</value>
+    <value>Lomasaldoni</value>
   </data>
   <data name="Next Leave" xml:space="preserve">
     <value>Seuraava loma</value>
@@ -73,7 +73,7 @@
     <value>Hyväksyntää ei tarvita, voidaan käyttää välittömästi</value>
   </data>
   <data name="No leave history found." xml:space="preserve">
-    <value>Poistettua lomahistoriaa ei löytynyt.</value>
+    <value>Lomahistoriaa ei löytynyt.</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Odottaa</value>
@@ -85,22 +85,22 @@
     <value>Aika</value>
   </data>
   <data name="Physical illness: medical certificate required" xml:space="preserve">
-    <value>Fyysinen sairaus: lääkärinlupa vaaditaan</value>
+    <value>Fyysinen sairaus: lääkärintodistus vaaditaan</value>
   </data>
   <data name="Please ensure your leave complies with company policy, all work has been handed over, and you have sent an email to your team." xml:space="preserve">
     <value>Varmista, että lomasi noudattaa yrityksen politiikkaa, kaikki työ on siirretty eteenpäin ja olet lähettänyt sähköpostin tiimillesi.</value>
   </data>
   <data name="Quick Actions" xml:space="preserve">
-    <value>Nopea toiminnot</value>
+    <value>Pikatoiminnot</value>
   </data>
   <data name="Rejected" xml:space="preserve">
     <value>Hylätty</value>
   </data>
   <data name="Requires manager approval before use" xml:space="preserve">
-    <value>Vaaditaan managerin hyväksyntää käytön ennen käyttöä</value>
+    <value>Vaaditaan managerin hyväksyntää ennen käyttöä</value>
   </data>
   <data name="Sick Leave" xml:space="preserve">
-    <value>Sairaanhoitovapaat</value>
+    <value>Sairausloma</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Tila</value>
@@ -118,7 +118,7 @@
     <value>Epäoikeutetut poissaolot lasketaan luvattomaksi poissaoloksi, ja niistä seuraa palkan vähennykset sekä tarkkailu- ja seuraamusmenettelyt.</value>
   </data>
   <data name="Unused days carry over to next year" xml:space="preserve">
-    <value>Lisäpäivät siirtyvät seuraavalle vuodelle.</value>
+    <value>Käyttämättömät päivät siirtyvät seuraavalle vuodelle.</value>
   </data>
   <data name="Upcoming Leave" xml:space="preserve">
     <value>Tuleva lomautus</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>odotetaan hyväksyntää</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>päivää</value>
+  <data name="Days" xml:space="preserve">
+    <value>Päivät</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>päivää pois</value>
@@ -154,7 +154,10 @@
     <value>pyynnöt</value>
   </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
-    <value>{0} päivää maksullista vuosilomaa vuodessa</value>
+    <value>{0} päivää palkallista vuosilomaa vuodessa</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>/ {0} päivää</value>
+  </data>
 </root>

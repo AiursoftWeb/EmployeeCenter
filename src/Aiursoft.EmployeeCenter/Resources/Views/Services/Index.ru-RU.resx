@@ -225,7 +225,7 @@
   <data name="View Service Audit" xml:space="preserve">
     <value>Просмотр аудита сервисов</value>
   </data>
-  <data name="active servers" xml:space="preserve">
+  <data name="Active Servers" xml:space="preserve">
     <value>Активные серверы</value>
   </data>
   <data name="assigned" xml:space="preserve">
@@ -237,11 +237,14 @@
   <data name="healthy subjects" xml:space="preserve">
     <value>здоровых узлов</value>
   </data>
-  <data name="locations" xml:space="preserve">
+  <data name="Locations" xml:space="preserve">
     <value>Расположения</value>
   </data>
   <data name="registered services" xml:space="preserve">
     <value>зарегистрированных служб</value>
   </data>
 
+  <data name="{0} running · {1} active servers · {2} locations" xml:space="preserve">
+    <value>{0} запущено · {1} активных серверов · {2} локаций</value>
+  </data>
 </root>

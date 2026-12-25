@@ -34,7 +34,7 @@
     <value>موافق عليه</value>
   </data>
   <data name="Approver" xml:space="preserve">
-    <value>المُوَفِّق</value>
+    <value>المُعتمِد</value>
   </data>
   <data name="Carried Over" xml:space="preserve">
     <value>مُحَوَّل</value>
@@ -58,7 +58,7 @@
     <value>سياسة الإجازات</value>
   </data>
   <data name="Maximum carryover: {0} days (expires after 1 year)" xml:space="preserve">
-    <value>الحد الأقصى للإحالة: {0} يومًا (تنتهي صلاحيتها بعد سنة واحدة)</value>
+    <value>الحد الأقصى للترحيل: {0} يومًا (تنتهي صلاحيتها بعد سنة واحدة)</value>
   </data>
   <data name="Mental health: no documents required" xml:space="preserve">
     <value>الصحة النفسية: لا تُطلب وثائق</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>بانتظار الموافقة</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>أيام</value>
+  <data name="Days" xml:space="preserve">
+    <value>الأيام</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>أيام بعيدة</value>
@@ -157,4 +157,7 @@
     <value>{0} يومًا إجازة سنوية مدفوعة في السنة</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>من أصل {0} يومًا</value>
+  </data>
 </root>

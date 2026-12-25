@@ -23,7 +23,7 @@
                         <h3 class="d-flex align-items-center mb-0 fw-light">
                             @Model.RemainingAnnualLeave.ToString("0.##", CultureInfo.CurrentCulture)
                         </h3>
-                        <small class="text-muted">@Localizer["of"] @Model.AnnualLeaveAllocation.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["days"]</small>
+                        <small class="text-muted">@Localizer["of {0} days", Model.AnnualLeaveAllocation.ToString("0.##", CultureInfo.CurrentCulture)]</small>
                     </div>
                     <div class="col-4 text-end">
                         <span class="text-muted">@(Model.AnnualLeaveAllocation > 0 ? ((Model.RemainingAnnualLeave / Model.AnnualLeaveAllocation) * 100).ToString("0", CultureInfo.CurrentCulture) : "0")%</span>
@@ -46,7 +46,7 @@
                         <h3 class="d-flex align-items-center mb-0 fw-light">
                             @Model.RemainingSickLeave.ToString("0.##", CultureInfo.CurrentCulture)
                         </h3>
-                        <small class="text-muted">@Localizer["of"] @Model.SickLeaveAllocation.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["days"]</small>
+                        <small class="text-muted">@Localizer["of {0} days", Model.SickLeaveAllocation.ToString("0.##", CultureInfo.CurrentCulture)]</small>
                     </div>
                     <div class="col-4 text-end">
                         <span class="text-muted">@(Model.SickLeaveAllocation > 0 ? ((Model.RemainingSickLeave / Model.SickLeaveAllocation) * 100).ToString("0", CultureInfo.CurrentCulture) : "0")%</span>
@@ -295,7 +295,7 @@
                         }
                     </h6>
                     <p class="text-center text-muted mb-3">
-                        @Localizer["in"] <strong>@Model.DaysUntilNextLeave</strong> @Localizer["days"]
+                        @Localizer["in"] <strong>@Model.DaysUntilNextLeave</strong> @Localizer["Days"]
                     </p>
                     <hr>
                     <p class="mb-2"><strong>@Localizer["Have a wonderful break!"]</strong></p>
@@ -329,7 +329,7 @@
                 <div class="list-group-item">
                     <div class="row">
                         <strong class="col-6">@Localizer["Annual Leave"]</strong>
-                        <div class="col-6 text-end">@Model.RemainingAnnualLeave.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["days"]</div>
+                        <div class="col-6 text-end">@Model.RemainingAnnualLeave.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["Days"]</div>
                     </div>
                 </div>
                 @if (Model.CarriedOverAnnualLeave > 0)
@@ -337,14 +337,14 @@
                     <div class="list-group-item">
                         <div class="row">
                             <strong class="col-6">@Localizer["Carried Over"]</strong>
-                            <div class="col-6 text-end">@Model.CarriedOverAnnualLeave.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["days"]</div>
+                            <div class="col-6 text-end">@Model.CarriedOverAnnualLeave.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["Days"]</div>
                         </div>
                     </div>
                 }
                 <div class="list-group-item">
                     <div class="row">
                         <strong class="col-6">@Localizer["Sick Leave"]</strong>
-                        <div class="col-6 text-end">@Model.RemainingSickLeave.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["days"]</div>
+                        <div class="col-6 text-end">@Model.RemainingSickLeave.ToString("0.##", CultureInfo.CurrentCulture) @Localizer["Days"]</div>
                     </div>
                 </div>
                 <div class="list-group-item">

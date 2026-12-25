@@ -22,7 +22,7 @@
     <value>Только для чтения Cloudflare API-токен, используемый в DNS Audit. Предоставьте права DNS Settings:Read для всех аккаунтов и DNS:Read для всех зон.</value>
   </data>
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
-    <value>Только чтение Cloudflare API токен, используемый Service Audit. Предоставьте DNS Settings:Read для всех учетных записей и DNS:Read для всех зон.</value>
+    <value>Токен Cloudflare API только для чтения, используемый Service Audit. Предоставьте DNS Settings:Read для всех учетных записей и DNS:Read для всех зон.</value>
   </data>
   <data name="AI Assistant API Token" xml:space="preserve">
     <value>API-токен ИИ-ассистента</value>
@@ -58,10 +58,10 @@
     <value>Ежегодный отпуск в год</value>
   </data>
   <data name="Background AI API Token" xml:space="preserve">
-    <value>Токен API фоновой ИИ</value>
+    <value>API-токен фонового ИИ</value>
   </data>
   <data name="Background AI Endpoint" xml:space="preserve">
-    <value>Точка входа фоновой ИИ</value>
+    <value>Конечная точка фонового ИИ</value>
   </data>
   <data name="Background AI Model" xml:space="preserve">
     <value>Фоновая ИИ-модель</value>
@@ -133,7 +133,7 @@
     <value>URL компании или проекта. Например: https://www.aiursoft.com</value>
   </data>
   <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
-    <value>Токен носителя, отправляемый на конечную точку AI Assistant. Оставьте пустым, если для конечной точки не требуется аутентификация.</value>
+    <value>Bearer-токен, отправляемый на конечную точку AI Assistant. Оставьте пустым, если для конечной точки не требуется аутентификация.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Название бренда компании или проекта. Например: Aiursoft.</value>
@@ -166,4 +166,16 @@
     <value>Системный промпт, используемый для генерации протоколов совещаний на основе стенограмм.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Китайский юань (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Японская иена (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Гонконгский доллар (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>Доллар США (USD)</value>
+  </data>
 </root>

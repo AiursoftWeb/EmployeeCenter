@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>in Bearbeitung</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>Tagen</value>
+  <data name="Days" xml:space="preserve">
+    <value>Tage</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>Tage entfernt</value>
@@ -157,4 +157,7 @@
     <value>{0} Tage bezahlter Jahresurlaub pro Jahr</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>von {0} Tagen</value>
+  </data>
 </root>

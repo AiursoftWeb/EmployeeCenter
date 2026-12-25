@@ -22,7 +22,7 @@
     <value>DNS Audit द्वारा उपयोग किया जाने वाला एक केवल-पठनीय Cloudflare API टोकन। सभी खातों के लिए DNS Settings:Read और सभी ज़ोन के लिए DNS:Read प्रदान करें।</value>
   </data>
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
-    <value>सेवा ऑडिट द्वारा उपयोग की जाने वाला एक केवल-पठन Cloudflare API टोकन। सभी खातों के लिए DNS सेटिंग्स:पठन और सभी ज़ोन के लिए DNS:पठन प्रदान करें।</value>
+    <value>सेवा ऑडिट द्वारा उपयोग की जाने वाला एक केवल-पठन Cloudflare API टोकन। सभी खातों के लिए DNS Settings:Read और सभी ज़ोन के लिए DNS:Read प्रदान करें।</value>
   </data>
   <data name="AI Assistant API Token" xml:space="preserve">
     <value>AI सहायक API टोकन</value>
@@ -100,7 +100,7 @@
     <value>AI सहायक के लिए वैकल्पिक प्रशासनिक शैली या डोमेन मार्गदर्शन। केवल-पठन, अनुमतियों, या डेटा-गोपनीयता नियमों को ओवरराइड नहीं कर सकता।</value>
   </data>
   <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
-    <value>पृष्ठभूमि AI नौकरियों के लिए वैकल्पिक बेयरर टोकन। AI सहायक API टोकन को फिर से उपयोग करने के लिए इसे खाली छोड़ दें।</value>
+    <value>पृष्ठभूमि AI कार्यों के लिए वैकल्पिक बेयरर टोकन। AI सहायक API टोकन को फिर से उपयोग करने के लिए इसे खाली छोड़ दें।</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>प्रोजेक्ट लोगो</value>
@@ -166,4 +166,16 @@
     <value>ट्रांसक्रिप्ट से बैठक के निष्कर्ष (मिनट्स) बनाने के लिए उपयोग किया जाने वाला सिस्टम प्रॉम्प्ट।</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>चीनी युआन (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>जापानी येन (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>हांगकांग डॉलर (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>अमेरिकी डॉलर (USD)</value>
+  </data>
 </root>

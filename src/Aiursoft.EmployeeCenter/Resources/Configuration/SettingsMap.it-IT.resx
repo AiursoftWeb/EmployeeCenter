@@ -100,7 +100,7 @@
     <value>Indicazioni facoltative dello stile o del dominio dell&apos;amministratore per l&apos;assistente AI. Non possono sovrascrivere le regole di sola lettura, dei permessi o della privacy dei dati.</value>
   </data>
   <data name="Optional bearer token for background AI jobs. Leave empty to reuse the AI Assistant API Token." xml:space="preserve">
-    <value>Token bearer facoltativo per i lavori AI di sfondo. Lasciare vuoto per riutilizzare il token API dell&apos;Assistente AI.</value>
+    <value>Token bearer facoltativo per i lavori AI in background. Lasciare vuoto per riutilizzare il token API dell&apos;Assistente AI.</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo del progetto</value>
@@ -166,4 +166,16 @@
     <value>Il prompt di sistema utilizzato per generare i verbali delle riunioni dai resoconti.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Yuan cinese (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Yen giapponese (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Dollaro di Hong Kong (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>Dollaro statunitense (USD)</value>
+  </data>
 </root>
