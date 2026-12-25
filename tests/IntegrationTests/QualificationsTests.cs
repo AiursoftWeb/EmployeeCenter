@@ -629,7 +629,7 @@ public class QualificationsTests : TestBase
         var page = await Http.GetAsync(pageUrl);
         page.EnsureSuccessStatusCode();
         var pageHtml = await page.Content.ReadAsStringAsync();
-        var endpoint = Regex.Match(pageHtml, @"uploadUrl: '([^']+)'").Groups[1].Value;
+        var endpoint = Regex.Match(pageHtml, @"data-upload-url=""([^""]+)""").Groups[1].Value;
         Assert.IsFalse(string.IsNullOrWhiteSpace(endpoint), "Missing framework upload endpoint.");
         endpoint = WebUtility.HtmlDecode(endpoint);
         using var content = new MultipartFormDataContent();
