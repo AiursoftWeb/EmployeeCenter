@@ -61,13 +61,13 @@
     <value>從未</value>
   </data>
   <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
-    <value>請立即複製你嘅新 API 金鑰。你將無法再見到佢！</value>
+    <value>請立即複製您的新 API 金鑰。之後您將無法再次查看！</value>
   </data>
   <data name="Save your endpoint and personal API key to ~/.empl/auth.json (0600 permissions), then run empl whoami." xml:space="preserve">
     <value>將你的 endpoint 及個人 API 金鑰儲存至 ~/.empl/auth.json（0600 權限），然後執行 empl whoami。</value>
   </data>
   <data name="Send the personal API key in the Authorization: Bearer header for any /api/v1 endpoint." xml:space="preserve">
-    <value>喺任何 /api/v1 endpoint 嘅 Authorization: Bearer header 入面傳入個人 API key。</value>
+    <value>於任何 /api/v1 端點的 Authorization: Bearer 標頭中傳送個人 API 金鑰。</value>
   </data>
   <data name="Shown Once" xml:space="preserve">
     <value>僅顯示一次</value>
@@ -85,13 +85,13 @@
     <value>總呼叫次數</value>
   </data>
   <data name="Use in CI / Environment Variables" xml:space="preserve">
-    <value>喺 CI / 環境變數中使用</value>
+    <value>在 CI / 環境變數中使用</value>
   </data>
   <data name="Use this key to authenticate the empl CLI, .NET SDK, or HTTP API requests with your live account permissions." xml:space="preserve">
     <value>使用此金鑰以您正式帳戶的權限來驗證 empl CLI、.NET SDK 或 HTTP API 請求。</value>
   </data>
   <data name="Your New API Key" xml:space="preserve">
-    <value>你嘅新 API 金鑰</value>
+    <value>您的新 API 金鑰</value>
   </data>
 
 </root>
