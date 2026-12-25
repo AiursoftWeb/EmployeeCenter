@@ -776,6 +776,80 @@ body[data-theme="dark"] .ec-assistant-page {
     font-weight: 500;
 }
 
+.ec-assistant-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ec-assistant-status[hidden] {
+    display: none;
+}
+
+.ec-assistant-status-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.ec-assistant-retry-btn {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.ec-assistant-retry-btn svg {
+    width: 13px;
+    height: 13px;
+}
+
+.ec-assistant-retry-btn:hover {
+    opacity: 1;
+    transform: rotate(-20deg);
+}
+
+.ec-scroll-bottom-btn {
+    position: absolute;
+    right: 16px;
+    bottom: 84px;
+    z-index: 6;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid var(--ec-border);
+    background: var(--ec-surface);
+    color: var(--ec-text);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.ec-scroll-bottom-btn[hidden] {
+    display: none;
+}
+
+.ec-scroll-bottom-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.ec-scroll-bottom-btn:hover {
+    color: var(--ec-accent);
+    transform: translateY(1px);
+}
+
 .ec-assistant-live[hidden] {
     display: none;
 }
