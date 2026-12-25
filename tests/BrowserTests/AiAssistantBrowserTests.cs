@@ -391,6 +391,9 @@ public class AiAssistantBrowserTests : BrowserTestBase
             var pollFulfilled = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             var interceptedFirst = 0;
 
+            // Force EventSource fallback to /AiAssistant/Status polling so we can exercise stale-poll races.
+            await Page.RouteAsync("**/AiAssistant/Stream*", route => route.AbortAsync());
+
             await Page.RouteAsync("**/AiAssistant/Status*", async route =>
             {
                 if (Interlocked.CompareExchange(ref interceptedFirst, 1, 0) == 0)
@@ -467,6 +470,9 @@ public class AiAssistantBrowserTests : BrowserTestBase
         {
             await SignInThroughBrowserAsync("admin@default.com", "Admin@123456!");
             await NavigateAsync("/");
+
+            // Force EventSource fallback to /AiAssistant/Status polling so we can verify minimize stops polling.
+            await Page.RouteAsync("**/AiAssistant/Stream*", route => route.AbortAsync());
 
             var statusRequestCount = 0;
             var firstStatusSeen = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);

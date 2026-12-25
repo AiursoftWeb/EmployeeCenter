@@ -153,6 +153,11 @@
         let isBusy = false;
         let pollTimer = null;
         let pollAbortController = null;
+        let activeEventSource = null;
+        let streamingEl = null;
+        let streamingBubbleEl = null;
+        let streamingText = '';
+        let streamingRenderScheduled = false;
         let pollGeneration = 0;
         let lastVersion = -1;
 
@@ -199,8 +204,71 @@
             }
         }
 
+        function closeStream() {
+            if (activeEventSource) {
+                activeEventSource.close();
+                activeEventSource = null;
+            }
+        }
+
+        function clearStreamingBubble() {
+            streamingText = '';
+            streamingRenderScheduled = false;
+            if (streamingEl) {
+                streamingEl.remove();
+                streamingEl = null;
+                streamingBubbleEl = null;
+            }
+        }
+
+        function ensureStreamingBubble() {
+            if (streamingEl && streamingEl.isConnected) return streamingBubbleEl;
+            const row = document.createElement('div');
+            row.className = 'ec-assistant-msg-row is-assistant is-streaming';
+            row.dataset.streaming = 'true';
+            const bubble = document.createElement('div');
+            bubble.className = 'ec-assistant-bubble markdown-content';
+            row.appendChild(bubble);
+            chatContainer.appendChild(row);
+            if (welcome) {
+                welcome.hidden = true;
+            }
+            streamingEl = row;
+            streamingBubbleEl = bubble;
+            return bubble;
+        }
+
+        function flushStreamingRender() {
+            streamingRenderScheduled = false;
+            if (!streamingText) {
+                clearStreamingBubble();
+                return;
+            }
+            const bubble = ensureStreamingBubble();
+            renderMarkdownSafe(bubble, streamingText);
+            scrollToBottom();
+        }
+
+        function applyStreamingDelta(delta, reset) {
+            if (reset) {
+                if (!delta) {
+                    clearStreamingBubble();
+                    return;
+                }
+                streamingText = '';
+            }
+            if (!delta) return;
+            streamingText += delta;
+            if (!streamingRenderScheduled) {
+                streamingRenderScheduled = true;
+                window.requestAnimationFrame(flushStreamingRender);
+            }
+        }
+
         function stopPolling() {
             pollGeneration++;
+            closeStream();
+            clearStreamingBubble();
             if (pollTimer) {
                 clearTimeout(pollTimer);
                 pollTimer = null;
@@ -211,9 +279,106 @@
             }
         }
 
+        function applySnapshot(snap, targetConversationId, expectedGen) {
+            const isStale = () =>
+                expectedGen !== pollGeneration ||
+                currentConversationId !== targetConversationId ||
+                (isFloating && !isOpen);
+            if (isStale()) return false;
+
+            if (snap.Version !== lastVersion) {
+                lastVersion = snap.Version;
+                renderMessages(snap.Messages || []);
+            }
+
+            const activeStates = ['Thinking', 'Working'];
+            if (activeStates.includes(snap.State)) {
+                setBusy(true);
+                const latestTool = (snap.ActiveProcessEvents || [])
+                    .slice()
+                    .reverse()
+                    .find(e => e && e.ToolName);
+                const statusText = latestTool
+                    ? `${ds.working || 'Querying...'} (${latestTool.ToolName})`
+                    : (ds.thinking || 'Analyzing...');
+                setLive(true, statusText);
+                if (typeof snap.StreamingText === 'string' && snap.StreamingText.length > streamingText.length) {
+                    streamingText = snap.StreamingText;
+                    flushStreamingRender();
+                } else if (streamingEl && streamingText && !streamingEl.isConnected) {
+                    chatContainer.appendChild(streamingEl);
+                }
+                return true;
+            }
+
+            clearStreamingBubble();
+            closeStream();
+            setBusy(false);
+            setLive(false);
+            if (snap.State === 'Failed' && snap.ErrorMessage) {
+                showStatusError(snap.ErrorMessage);
+            } else if (snap.State === 'Cancelled') {
+                showStatusError(ds.cancelled || 'Stopped.');
+            } else {
+                showStatusError('');
+            }
+            void loadConversations();
+            return false;
+        }
+
+        function openStream(targetConversationId, expectedGen) {
+            if (!targetConversationId || !ds.stream || typeof window.EventSource !== 'function') return false;
+            if (expectedGen !== pollGeneration || currentConversationId !== targetConversationId || (isFloating && !isOpen)) {
+                return false;
+            }
+            closeStream();
+            if (pollTimer) {
+                clearTimeout(pollTimer);
+                pollTimer = null;
+            }
+
+            const es = new window.EventSource(`${ds.stream}?conversationId=${encodeURIComponent(targetConversationId)}`);
+            activeEventSource = es;
+
+            es.addEventListener('delta', ev => {
+                if (expectedGen !== pollGeneration || activeEventSource !== es) return;
+                try {
+                    const payload = JSON.parse(ev.data);
+                    applyStreamingDelta(payload.Text || '', payload.Reset === true);
+                } catch {
+                    // Ignore malformed delta frames.
+                }
+            });
+
+            es.addEventListener('snapshot', ev => {
+                if (expectedGen !== pollGeneration || activeEventSource !== es) return;
+                try {
+                    const snap = JSON.parse(ev.data);
+                    const stillRunning = applySnapshot(snap, targetConversationId, expectedGen);
+                    if (!stillRunning) {
+                        closeStream();
+                    }
+                } catch {
+                    // Ignore malformed snapshot frames.
+                }
+            });
+
+            es.onerror = () => {
+                if (expectedGen !== pollGeneration || activeEventSource !== es) return;
+                closeStream();
+                if (isBusy) {
+                    pollTimer = setTimeout(() => pollStatusOnce(targetConversationId, expectedGen), 900);
+                }
+            };
+            return true;
+        }
+
         function startPolling() {
             stopPolling();
             if (!currentConversationId || !ds.status || (isFloating && !isOpen)) {
+                return Promise.resolve();
+            }
+            if (openStream(currentConversationId, pollGeneration)) {
                 return Promise.resolve();
             }
             return pollStatusOnce(currentConversationId, pollGeneration);
@@ -221,8 +386,12 @@
 
         function renderMessages(messages) {
             const list = messages || [];
+            const hadStreamingEl = Boolean(streamingEl && streamingEl.parentNode === chatContainer);
+            if (hadStreamingEl) {
+                streamingEl.remove();
+            }
             if (welcome) {
-                welcome.hidden = list.length > 0;
+                welcome.hidden = list.length > 0 || Boolean(streamingText);
             }
             chatContainer.replaceChildren();
 
@@ -276,6 +445,10 @@
                 }
 
                 chatContainer.appendChild(row);
+            }
+
+            if (hadStreamingEl && streamingEl && streamingText) {
+                chatContainer.appendChild(streamingEl);
             }
 
             scrollToBottom();
@@ -434,39 +607,11 @@
                 }
 
                 const snap = await res.json();
-                if (isStale()) return;
-
-                if (snap.Version !== lastVersion) {
-                    lastVersion = snap.Version;
-                    renderMessages(snap.Messages || []);
-                }
-
-                const activeStates = ['Thinking', 'Working'];
-                if (activeStates.includes(snap.State)) {
-                    setBusy(true);
-                    const latestTool = (snap.ActiveProcessEvents || [])
-                        .slice()
-                        .reverse()
-                        .find(e => e && e.ToolName);
-                    const statusText = latestTool
-                        ? `${ds.working || 'Querying...'} (${latestTool.ToolName})`
-                        : (ds.thinking || 'Analyzing...');
-                    setLive(true, statusText);
-                    if (!isStale()) {
+                const stillRunning = applySnapshot(snap, targetConversationId, expectedGen);
+                if (stillRunning && !isStale()) {
+                    if (!activeEventSource && !openStream(targetConversationId, expectedGen)) {
                         pollTimer = setTimeout(() => pollStatusOnce(targetConversationId, expectedGen), 800);
                     }
-                } else {
-                    stopPolling();
-                    setBusy(false);
-                    setLive(false);
-                    if (snap.State === 'Failed' && snap.ErrorMessage) {
-                        showStatusError(snap.ErrorMessage);
-                    } else if (snap.State === 'Cancelled') {
-                        showStatusError(ds.cancelled || 'Stopped.');
-                    } else {
-                        showStatusError('');
-                    }
-                    await loadConversations();
                 }
             } catch (err) {
                 if (err && err.name === 'AbortError') return;
