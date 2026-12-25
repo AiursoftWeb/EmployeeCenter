@@ -1,0 +1,54 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.PurchaseOrderIndexViewModel
+@using Aiursoft.WebTools
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Purchase Orders"]</h3></div><div class="col-auto"><a asp-action="Create" class="btn btn-primary">@FinanceLocalizer["Create Purchase Order"]</a></div></div>
+<ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item" role="presentation"><button class="nav-link active" id="purchase-orders-actionable-tab" data-bs-toggle="tab" data-bs-target="#purchase-orders-actionable" type="button" role="tab">@FinanceLocalizer["My todos"] <span class="badge text-bg-secondary">@Model.ActionableOrders.Count</span></button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" id="purchase-orders-mine-tab" data-bs-toggle="tab" data-bs-target="#purchase-orders-mine" type="button" role="tab">@FinanceLocalizer["My purchase orders"] <span class="badge text-bg-secondary">@Model.MyOrders.Count</span></button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" id="purchase-orders-history-tab" data-bs-toggle="tab" data-bs-target="#purchase-orders-history" type="button" role="tab">@FinanceLocalizer["Approval History"] <span class="badge text-bg-secondary">@Model.ApprovalHistory.Count</span></button></li>
+</ul>
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="purchase-orders-actionable" role="tabpanel" aria-labelledby="purchase-orders-actionable-tab">
+        @if (Model.MyDeliveryAcceptanceApplications.Any()) { <div class="card mb-3"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["My delivery acceptance applications"]</h5></div><div class="list-group list-group-flush">@foreach (var application in Model.MyDeliveryAcceptanceApplications) { <a asp-action="Details" asp-route-id="@application.PurchaseOrderId" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"><span><strong>@application.OrderNo</strong> · @application.SupplierLegalName<div class="small text-muted">@FinanceLocalizer["My delivery acceptance application"]</div></span><span class="badge @(application.Status == DeliveryAcceptanceStatus.Returned ? "text-bg-warning" : "text-bg-primary")">@(application.Status == DeliveryAcceptanceStatus.Returned ? FinanceLocalizer["Returned for resubmission"].Value : FinanceLocalizer["Project manager review"].Value)</span></a> }</div></div> }
+        @if (Model.DeliveryEligibleOrderIds.Any()) { <div class="alert alert-info" role="status">@FinanceLocalizer["Approved purchase orders below are waiting for a project member to submit delivery sign-off evidence and a delivery acceptance application. This does not create financial postings until the project manager and finance approvals are complete."]</div> }
+        <div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Todo type"]</th><th>@FinanceLocalizer["Order"]</th><th>@FinanceLocalizer["Supplier"]</th><th>@FinanceLocalizer["Amount"]</th><th>@FinanceLocalizer["Status"]</th><th></th></tr></thead><tbody>@if (!Model.ActionableOrders.Any()) { <tr><td colspan="6" class="text-center text-muted">@FinanceLocalizer["No pending todos."]</td></tr> } @foreach (var order in Model.ActionableOrders)
+        {
+            var returnedOrder = Model.ReturnedOrderReasons.TryGetValue(order.Id, out var returnReason);
+            var deliveryEligible = Model.DeliveryEligibleOrderIds.Contains(order.Id);
+            var returnedDelivery = Model.ReturnedDeliveryOrderIds.Contains(order.Id);
+            var deliveryApproval = Model.DeliveryApprovalStepByOrderId.TryGetValue(order.Id, out var deliveryApprovalStep);
+            <tr data-order-id="@order.Id">
+                <td>
+                    @if (returnedOrder) { <span class="badge text-bg-warning">@FinanceLocalizer["Returned for revision"]</span> }
+                    else if (deliveryEligible) { <span class="badge text-bg-warning">@FinanceLocalizer["Delivery acceptance to claim"]</span> }
+                    else if (returnedDelivery) { <span class="badge text-bg-warning">@FinanceLocalizer["Delivery acceptance returned for resubmission"]</span> }
+                    else if (deliveryApproval) { <span class="badge text-bg-primary">@(deliveryApprovalStep == DeliveryAcceptanceApprovalStepType.ProjectManager ? FinanceLocalizer["Delivery acceptance project confirmation"] : FinanceLocalizer["Delivery acceptance finance confirmation"])</span> }
+                    else { <span class="badge text-bg-primary">@FinanceLocalizer["Approval"]</span> }
+                </td>
+                <td>@order.OrderNo</td><td>@order.Supplier?.LegalName</td><td>@order.Currency @order.TotalAmount.ToString("N2")</td>
+                <td>
+                    @FinanceLocalizer[order.BusinessStatus.ToString()]
+                    @if (returnedOrder && !string.IsNullOrWhiteSpace(returnReason))
+                    {
+                        <div class="small text-muted">@FinanceLocalizer["Return reason"]: @(returnReason == "BudgetInsufficient" ? FinanceLocalizer["Over budget"].Value : returnReason)</div>
+                    }
+                </td>
+                <td class="text-end"><a asp-action="Details" asp-route-id="@order.Id" class="btn btn-sm @(!returnedOrder && deliveryEligible ? "btn-success" : "btn-primary")">@(returnedOrder ? FinanceLocalizer["Edit"] : deliveryEligible ? FinanceLocalizer["Apply for delivery acceptance"] : returnedDelivery ? FinanceLocalizer["Resubmit delivery acceptance"] : deliveryApproval ? FinanceLocalizer["Review delivery acceptance"] : FinanceLocalizer["Review"])</a></td>
+            </tr>
+        }</tbody></table></div></div>
+    </div>
+    <div class="tab-pane fade" id="purchase-orders-mine" role="tabpanel" aria-labelledby="purchase-orders-mine-tab">
+        <div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Order"]</th><th>@FinanceLocalizer["Supplier"]</th><th>@FinanceLocalizer["Amount"]</th><th>@FinanceLocalizer["Status"]</th><th></th></tr></thead><tbody>@if (!Model.MyOrders.Any()) { <tr><td colspan="5" class="text-center text-muted">@FinanceLocalizer["No purchase orders."]</td></tr> } @foreach (var order in Model.MyOrders)
+        {
+            <tr><td>@order.OrderNo</td><td>@order.Supplier?.LegalName</td><td>@order.Currency @order.TotalAmount.ToString("N2")</td><td>@FinanceLocalizer[order.BusinessStatus.ToString()]</td><td class="text-end"><a asp-action="Details" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["View"]</a>@if (order.BusinessStatus == PurchaseOrderBusinessStatus.Draft && order.ApprovalStatus == PurchaseOrderApprovalStatus.NotStarted) { <form asp-action="DeleteDraft" asp-route-id="@order.Id" method="post" class="d-inline" onsubmit="return confirm('@FinanceLocalizer["Delete this unsubmitted purchase order draft? This cannot be undone."]');"><button class="btn btn-sm btn-outline-danger ms-1">@FinanceLocalizer["Delete"]</button></form> }</td></tr>
+        }</tbody></table></div></div>
+    </div>
+    <div class="tab-pane fade" id="purchase-orders-history" role="tabpanel" aria-labelledby="purchase-orders-history-tab">
+        <div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Order"]</th><th>@FinanceLocalizer["Supplier"]</th><th>@FinanceLocalizer["Step"]</th><th>@FinanceLocalizer["Status"]</th><th>@FinanceLocalizer["Comment"]</th><th>@FinanceLocalizer["Action time"]</th><th></th></tr></thead><tbody>@if (!Model.ApprovalHistory.Any()) { <tr><td colspan="7" class="text-center text-muted">@FinanceLocalizer["No approval history."]</td></tr> } @foreach (var task in Model.ApprovalHistory)
+        {
+            <tr><td>@task.PurchaseOrder?.OrderNo</td><td>@task.PurchaseOrder?.Supplier?.LegalName</td><td>@FinanceLocalizer[task.StepType.ToString()]</td><td>@FinanceLocalizer[task.Status.ToString()]</td><td>@task.Comment</td><td data-utc-time="@task.ActedAt?.ToHtmlDateTime()"></td><td class="text-end"><a asp-action="Details" asp-route-id="@task.PurchaseOrderId" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["View"]</a></td></tr>
+        }</tbody></table></div></div>
+    </div>
+</div>

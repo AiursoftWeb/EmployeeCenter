@@ -24,8 +24,8 @@
             </thead>
             <tbody>
                 @foreach (var item in Model.SshKeys)
-                {
-                    <tr>
+{
+    <tr>
                         <td>@item.Name</td>
                         <td>
                             <code class="text-truncate d-inline-block" style="max-width: 300px;">@item.PublicKey</code>
@@ -68,13 +68,13 @@
                             </div>
                         </td>
                     </tr>
-                }
+}
                 @if (!Model.SshKeys.Any())
-                {
-                    <tr>
+{
+    <tr>
                         <td colspan="4" class="text-center text-muted">@Localizer["No SSH keys found."]</td>
                     </tr>
-                }
+}
             </tbody>
         </table>
     </div>

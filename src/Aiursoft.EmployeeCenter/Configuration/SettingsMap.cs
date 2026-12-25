@@ -20,6 +20,9 @@ public class SettingsMap
     public const string CloudflareApiToken = "Cloudflare_API_Token";
     public const string AiAssistantSystemPrompt = "Ai_Assistant_System_Prompt";
     public const string MeetingMinutesSystemPrompt = "Meeting_Minutes_System_Prompt";
+    public const string LegacyFinanceMigrationEnabled = "Legacy_Finance_Migration_Enabled";
+    public const string LegacyReimbursementWritesEnabled = "Legacy_Reimbursement_Writes_Enabled";
+    public const string LegacyCollectionWritesEnabled = "Legacy_Collection_Writes_Enabled";
 
     public class FakeLocalizer
     {
@@ -159,6 +162,30 @@ public class SettingsMap
             Description = Localizer["The system prompt for the AI assistant."],
             Type = SettingType.Text,
             DefaultValue = "你是这个员工中心的专业AI助手。您的职责是帮助员工解答问题，并提供有关公司政策和流程的信息。相关信息都已经放在了当前目录下你可以审阅。但是您**没有**权限修改任何数据或代表用户执行任何操作。请提供有用且准确的信息。请检索相关文件，搜索上下文，结合公司现状，回答员工的问题。请使用 {{LANG}} 回答。"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = LegacyFinanceMigrationEnabled,
+            Name = Localizer["Legacy Finance Migration Enabled"],
+            Description = Localizer["Allows authorized operators to run the legacy finance migration. Keep disabled until an approved migration window."],
+            Type = SettingType.Bool,
+            DefaultValue = "False"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = LegacyReimbursementWritesEnabled,
+            Name = Localizer["Legacy Reimbursement Writes Enabled"],
+            Description = Localizer["Allows POST mutations in the legacy reimbursement module. Disable before apply and keep disabled after cutover."],
+            Type = SettingType.Bool,
+            DefaultValue = "True"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = LegacyCollectionWritesEnabled,
+            Name = Localizer["Legacy Collection Writes Enabled"],
+            Description = Localizer["Allows POST mutations in legacy collection channels and records. Disable before apply and keep disabled after cutover."],
+            Type = SettingType.Bool,
+            DefaultValue = "True"
         },
         new GlobalSettingDefinition
         {

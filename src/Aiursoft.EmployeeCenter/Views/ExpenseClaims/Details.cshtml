@@ -1,0 +1,584 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Aiursoft.EmployeeCenter.Models.ExpenseClaimViewModels
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ExpenseClaimViewModels.ExpenseClaimDetailsViewModel
+@{
+    var claim = Model.Claim;
+    var activeItems = claim.Items.Where(item => !item.IsDeleted).OrderBy(item => item.Sequence).ToList();
+    var approvedItems = claim.ApprovedTotal.HasValue
+        ? ExpenseClaimAmountCalculator.GetEffectiveApprovedItemAmounts(claim)
+        : [];
+    var displayTotal = claim.BusinessStatus is ExpenseClaimBusinessStatus.Draft or ExpenseClaimBusinessStatus.Returned or ExpenseClaimBusinessStatus.Withdrawn
+        ? activeItems.Sum(item => item.ReimbursableAmount)
+        : claim.SubmittedTotal ?? activeItems.Sum(item => item.ReimbursableAmount);
+    var employeeReimbursement = activeItems.Where(item => ExpensePaymentSourceCodes.IsEmployeeReimbursable(item.PaymentMethod)).Sum(item => item.ReimbursableAmount);
+    var companyPaid = activeItems.Where(item => ExpensePaymentSourceCodes.IsCompanyPaid(item.PaymentMethod)).Sum(item => item.ReimbursableAmount);
+    if (claim.ApprovedTotal.HasValue)
+    {
+        employeeReimbursement = approvedItems.Where(value => ExpensePaymentSourceCodes.IsEmployeeReimbursable(value.Item.PaymentMethod)).Sum(value => value.Amount);
+        companyPaid = approvedItems.Where(value => ExpensePaymentSourceCodes.IsCompanyPaid(value.Item.PaymentMethod)).Sum(value => value.Amount);
+    }
+    var hasOrphanedPayer = activeItems.Any(item =>
+        ExpensePaymentSourceCodes.IsEmployeeReimbursable(item.PaymentMethod) &&
+        item.PaidById == null &&
+        !string.IsNullOrWhiteSpace(item.PaidByDisplayName));
+    long? newItemId = long.TryParse(Context.Request.Query["newItem"], out var parsedNewItemId) && parsedNewItemId > 0
+        ? parsedNewItemId
+        : null;
+}
+
+<div class="row mb-2 mb-xl-3">
+    <div class="col"><h3>@claim.ClaimNo — @claim.Title</h3><div class="text-muted">@claim.SubmitterDisplayName · @FinanceLocalizer[claim.BusinessStatus.ToString()]</div></div>
+    <div class="col-auto ms-auto">
+        @if (Model.CanEdit)
+{
+    <a asp-action="Edit" asp-route-id="@claim.Id" class="btn btn-warning">@FinanceLocalizer["Edit Draft"]</a>
+}
+        <a asp-action="Index" class="btn btn-secondary">@FinanceLocalizer["Back"]</a>
+    </div>
+</div>
+@if (TempData["ExpenseClaimError"] is string error)
+{
+    <div class="alert alert-danger">@FinanceLocalizer[error]</div>
+}
+
+@if (TempData["ExpenseClaimNotice"] is string notice)
+{
+    <div class="alert alert-info" role="status">@FinanceLocalizer[notice]</div>
+}
+
+<div class="row">
+<div class="col-lg-8">
+    <div class="card shadow-sm">
+        <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Claim Summary"]</h5></div>
+        <div class="card-body"><div class="datagrid">
+            <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Status"]</div><div class="datagrid-content"><span class="badge bg-info">@FinanceLocalizer[claim.BusinessStatus.ToString()]</span></div></div>
+            <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Company Entity"]</div><div class="datagrid-content">@claim.CompanyEntity?.CompanyName</div></div>
+            <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Total Expenses"]</div><div class="datagrid-content">@claim.ClaimCurrency @displayTotal.ToString("N2")</div></div>
+            <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Approved Total"]</div><div class="datagrid-content">@claim.ClaimCurrency @((claim.ApprovedTotal ?? displayTotal).ToString("N2"))</div></div>
+            <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Employee Reimbursement"]</div><div class="datagrid-content">@claim.ClaimCurrency @employeeReimbursement.ToString("N2")</div></div>
+            <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Company Paid"]</div><div class="datagrid-content">@claim.ClaimCurrency @companyPaid.ToString("N2")</div></div>
+            <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Invoice Compliance"]</div><div class="datagrid-content">@FinanceLocalizer[(Model.InvoiceCompliance?.Status ?? claim.InvoiceComplianceStatus).ToString()]</div></div>
+        </div><div class="mt-3"><strong>@FinanceLocalizer["Purpose"]:</strong> @claim.Purpose</div></div>
+    </div>
+
+    @if (claim.BusinessStatus == ExpenseClaimBusinessStatus.InvoiceRecognition)
+{
+    <div class="alert alert-info" role="status"><strong>@FinanceLocalizer["Invoice recognition in progress"]</strong><br/>@FinanceLocalizer["Your invoices are being checked automatically. Project and finance approvals will start only after every item has complete, duplicate-free OCR-confirmed invoice coverage. Low-confidence, incomplete, unavailable, or timed-out OCR remains pending and will be retried automatically. You may withdraw to correct the claim."]</div>
+}
+    else if (claim.BusinessStatus == ExpenseClaimBusinessStatus.Returned && Model.InvoiceValidationIssues.Count > 0)
+    {
+        <div class="alert alert-danger" role="alert">
+            <strong>@FinanceLocalizer["Automatic invoice validation returned this claim"]</strong><br/>
+            @FinanceLocalizer["The issues below identify the expense item, invoice file, rule, and correction needed."]
+            <div class="table-responsive mt-3">
+                <table class="table table-sm table-bordered mb-0">
+                    <thead><tr><th>@FinanceLocalizer["Expense item"]</th><th>@FinanceLocalizer["Invoice file"]</th><th>@FinanceLocalizer["Rule"]</th><th>@FinanceLocalizer["Correction"]</th></tr></thead>
+                    <tbody>
+                    @foreach (var issue in Model.InvoiceValidationIssues)
+                    {
+                        var item = activeItems.SingleOrDefault(value => value.Id == issue.ExpenseItemId);
+                        var rule = issue.FailureCode switch
+                        {
+                            ExpenseInvoiceValidationFailureCode.ExactFileDuplicate => FinanceLocalizer["Exact duplicate invoice"],
+                            ExpenseInvoiceValidationFailureCode.InvoiceIdentityDuplicate => FinanceLocalizer["Duplicate invoice identity"],
+                            ExpenseInvoiceValidationFailureCode.AttachmentIntegrityFailed => FinanceLocalizer["Invoice file integrity failed"],
+                            ExpenseInvoiceValidationFailureCode.BuyerTaxIdentifierMismatch => FinanceLocalizer["Buyer tax identifier mismatch"],
+                            ExpenseInvoiceValidationFailureCode.RecognizedTotalMismatch => FinanceLocalizer["Invoice total does not match expense amount"],
+                            _ => FinanceLocalizer["Invoice validation failed"]
+                        };
+                        var correction = issue.FailureCode switch
+                        {
+                            ExpenseInvoiceValidationFailureCode.ExactFileDuplicate => FinanceLocalizer["Keep one valid invoice file only and remove the duplicate."],
+                            ExpenseInvoiceValidationFailureCode.InvoiceIdentityDuplicate => FinanceLocalizer["Replace the duplicate invoice file."],
+                            ExpenseInvoiceValidationFailureCode.AttachmentIntegrityFailed => FinanceLocalizer["Upload the original invoice file again."],
+                            ExpenseInvoiceValidationFailureCode.BuyerTaxIdentifierMismatch => FinanceLocalizer["Upload an invoice issued to the correct buyer."],
+                            ExpenseInvoiceValidationFailureCode.RecognizedTotalMismatch => FinanceLocalizer["Upload invoices for this item whose combined recognized total exactly matches the expense amount."],
+                            _ => FinanceLocalizer["Correct the invoice evidence and submit the claim again."]
+                        };
+                        <tr>
+                            <td>@(item == null ? FinanceLocalizer["Expense item no longer exists"].Value : $"{FinanceLocalizer["Expense item"].Value} {activeItems.IndexOf(item) + 1} · {item.Description}")</td>
+                            <td>@(issue.FileName ?? FinanceLocalizer["Not applicable"].Value)</td>
+                            <td>
+                                @rule
+                                @if (issue.FailureCode == ExpenseInvoiceValidationFailureCode.RecognizedTotalMismatch)
+{
+    <div class="small mt-1">@FinanceLocalizer["Recognized amount"]: @issue.Currency @issue.RecognizedAmount?.ToString("N2") · @FinanceLocalizer["Required amount"]: @issue.Currency @issue.ExpectedAmount?.ToString("N2")</div>
+}
+                            </td>
+                            <td>@correction</td>
+                        </tr>
+}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+}
+else
+{
+    <div class="alert alert-info">@FinanceLocalizer["Invoices are mandatory for every expense item, including company-paid expenses. Upload Invoice attachments to each expense item. OCR confirms canonical data and exact coverage automatically; manual confirmation, allocation, and release are unavailable."]<br/>@FinanceLocalizer["Payment records, general attachments, and itineraries do not replace invoices. OCR seller information identifies the invoice issuer and is never matched to company records."]</div>
+}
+    @if (Model.InvoiceCompliance?.InvalidAttachmentIds.Count > 0)
+{
+    <div class="alert alert-warning">@FinanceLocalizer["Invoice attachments requiring correction: {0}", Model.InvoiceCompliance.InvalidAttachmentIds.Count]</div>
+}
+    <div class="card shadow-sm">
+        <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Expense Items"]</h5></div>
+        @foreach (var item in activeItems)
+        {
+            var displaySequence = activeItems.IndexOf(item) + 1;
+            var owningCostObject = item.ResolveOwningCostObject();
+            var hasHistoricalOwnership = item.CostAllocations.Count > 1;
+            var approvedItemAmount = approvedItems.FirstOrDefault(value => value.Item.Id == item.Id).Amount;
+            var evidenceModel = new ExpenseItemEvidenceViewModel(Model, item);
+            var coverage = Model.InvoiceCompliance?.Items.FirstOrDefault(value => value.ItemId == item.Id);
+            var remainingCoverage = coverage == null ? item.ReimbursableAmount : Math.Max(0, coverage.Required - coverage.Covered);
+            var panelId = $"expense-evidence-panel-{item.Id}";
+            var isNewItem = newItemId == item.Id;
+            <div class="card-body border-bottom" id="expense-item-@item.Id">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <strong>@FinanceLocalizer["Expense item"] @displaySequence · @item.Description</strong><span class="text-muted small ms-1">(@FinanceLocalizer["Audit sequence"] #@item.Sequence)</span>
+                        <div class="text-muted small">
+                            @item.ExpenseDate.ToShortDateString() · @FinanceLocalizer[ExpenseCategoryCodes.GetDisplayLabel(item.CategoryCode)]
+                            @if (!string.IsNullOrWhiteSpace(item.Merchant))
+{
+    <span> · <strong>@FinanceLocalizer["Seller / Payee"]:</strong> @item.Merchant</span>
+}
+                        </div>
+                        <div class="small">
+                            <strong>@FinanceLocalizer["Expense item project"]:</strong>
+                            @if (owningCostObject != null)
+{
+    <span>@owningCostObject.Code — @owningCostObject.Name</span>
+}
+else
+{
+    <span class="text-warning">@FinanceLocalizer["Select one owning project"]</span>
+}
+                        </div>
+                        <div class="small"><strong>@FinanceLocalizer["Payment Source"]:</strong> @FinanceLocalizer[ExpensePaymentSourceCodes.GetDisplayLabel(item.PaymentMethod)] · <strong>@FinanceLocalizer["Payer"]:</strong> @(ExpensePaymentSourceCodes.IsCompanyPaid(item.PaymentMethod) ? claim.CompanyEntity?.CompanyName ?? FinanceLocalizer["Owning Company"].Value : FinanceLocalizer["Claim Submitter"].Value)</div>
+                    </div>
+                    <div class="text-end">
+                        <strong>@claim.ClaimCurrency @item.ReimbursableAmount.ToString("N2")</strong>
+                        @if (claim.ApprovedTotal.HasValue)
+{
+    <div class="small">@FinanceLocalizer["Approved"]: @approvedItemAmount.ToString("N2")</div>
+}
+                    </div>
+                </div>
+                @if (item.TransportDetail != null)
+{
+    <div class="small mt-1" data-expense-transport-detail><strong>@FinanceLocalizer["Transport Origin"]:</strong> @item.TransportDetail.Origin → <strong>@FinanceLocalizer["Transport Destination"]:</strong> @item.TransportDetail.Destination · <strong>@FinanceLocalizer["Transport Mode"]:</strong> @FinanceLocalizer[ExpenseTransportModeLabels.Key(item.TransportDetail.Mode)]</div>
+}
+                @if (item.LodgingDetail != null)
+{
+    <div class="small mt-1">
+                        @(item.LodgingDetail.HotelName), @(item.LodgingDetail.City)
+                        @if (!string.IsNullOrWhiteSpace(item.LodgingDetail.CityCode) && !string.IsNullOrWhiteSpace(item.LodgingDetail.CityProvince))
+{
+    <span> · @item.LodgingDetail.CityProvince <span class="text-muted">(@item.LodgingDetail.CityCode)</span></span>
+}
+                        @if (item.LodgingDetail.CityNeedsNormalization)
+{
+    <span class="badge bg-warning text-dark">@FinanceLocalizer["Pending normalization"]</span>
+}
+                        <span> · @item.LodgingDetail.CheckInDate.ToString("yyyy-MM-dd") – @item.LodgingDetail.CheckOutDate.ToString("yyyy-MM-dd") (@item.LodgingDetail.NightCount @FinanceLocalizer["nights"])</span>
+                    </div>
+}
+                @if (item.MealDetail != null)
+{
+    <div class="small mt-1">
+                        <strong>@FinanceLocalizer["Business Nature"]:</strong> @FinanceLocalizer[ExpenseMealNatureCodes.GetDisplayLabel(item.MealDetail.MealType)] · @item.MealDetail.AttendeeCount @FinanceLocalizer["Attendees"] · <strong>@FinanceLocalizer["Business Purpose"]:</strong> @item.MealDetail.BusinessPurpose
+                        @if (!string.IsNullOrWhiteSpace(item.MealDetail.DiningLocation))
+{
+    <span> · <strong>@FinanceLocalizer["Dining location"]:</strong> @item.MealDetail.DiningLocation</span>
+}
+                    </div>
+}
+                @if (item.PrivateCarDetail != null)
+{
+    <div class="small mt-1">
+                        <strong>@FinanceLocalizer["Private Car Mileage Allowance"]:</strong> @(item.PrivateCarDetail.Origin) → @(item.PrivateCarDetail.Destination) · @item.PrivateCarDetail.DistanceKm km × @item.OriginalCurrency @item.PrivateCarDetail.RatePerKm = @item.OriginalCurrency @item.OriginalAmount.ToString("N2")
+                        @if (!string.IsNullOrWhiteSpace(item.PrivateCarDetail.VehiclePlate))
+{
+    <span> · @item.PrivateCarDetail.VehiclePlate</span>
+}
+                    </div>
+}
+                @if (item.FuelDetail != null)
+{
+    <div class="small mt-1">
+                        <strong>@FinanceLocalizer["Fuel"]:</strong> @(item.FuelDetail.Origin) → @(item.FuelDetail.Destination) · @item.FuelDetail.DistanceKm km
+                        @if (item.FuelDetail.TaxRate != 0)
+{
+    <span class="text-muted"> · @FinanceLocalizer["Historical invoice tax rate"]: @((item.FuelDetail.TaxRate * 100m).ToString("N2"))%</span>
+}
+                    </div>
+}
+                @if (item.TollDetail != null)
+{
+    <div class="small mt-1">
+                        <strong>@FinanceLocalizer["Toll"]:</strong> @(item.TollDetail.Origin) → @(item.TollDetail.Destination)
+                        @if (!string.IsNullOrWhiteSpace(item.TollDetail.RouteOrTollStation))
+{
+    <span> · <strong>@FinanceLocalizer["Historical route / toll station"]:</strong> @item.TollDetail.RouteOrTollStation</span>
+}
+                    </div>
+}
+                @if (item.ParkingDetail != null)
+{
+    <div class="small mt-1">
+                        <strong>@FinanceLocalizer["Parking"]:</strong> @item.ParkingDetail.ParkingLocation
+                        @if (item.ParkingDetail.ParkingStartedAt.HasValue)
+{
+    <span> · @item.ParkingDetail.ParkingStartedAt.Value.ToString("yyyy-MM-dd HH:mm") – @item.ParkingDetail.ParkingEndedAt!.Value.ToString("yyyy-MM-dd HH:mm")</span>
+}
+                    </div>
+}
+                @if (item.RideHailingDetail != null)
+{
+    <div class="small mt-1">
+                        @(item.RideHailingDetail.PickupLocation) → @(item.RideHailingDetail.DropoffLocation)
+                        @if (item.RideHailingDetail.TripStartedAt.HasValue || item.RideHailingDetail.TripEndedAt.HasValue || item.RideHailingDetail.DistanceKm.HasValue)
+{
+    <span class="text-muted"> · @FinanceLocalizer["Historical trip data"]:
+                                @if (item.RideHailingDetail.TripStartedAt.HasValue)
+                                {
+                                    @item.RideHailingDetail.TripStartedAt.Value.ToString("yyyy-MM-dd HH:mm")
+                                }
+                                @if (item.RideHailingDetail.TripStartedAt.HasValue && item.RideHailingDetail.TripEndedAt.HasValue)
+{
+    <span> – </span>
+}
+                                @if (item.RideHailingDetail.TripEndedAt.HasValue)
+                                {
+                                    @item.RideHailingDetail.TripEndedAt.Value.ToString("yyyy-MM-dd HH:mm")
+                                }
+                                @if (item.RideHailingDetail.DistanceKm.HasValue)
+{
+    <span> · @item.RideHailingDetail.DistanceKm km</span>
+}
+                            </span>
+}
+                    </div>
+}
+                @foreach (var detail in item.DetailValues)
+{
+    <div class="small mt-1">@(detail.Definition?.DisplayName): @(detail.TextValue ?? detail.IntegerValue?.ToString() ?? detail.DecimalValue?.ToString() ?? detail.DateValue?.ToString("yyyy-MM-dd") ?? detail.BooleanValue?.ToString())</div>
+}
+                @if (item.NoInvoiceException != null)
+{
+    <div class="alert alert-secondary py-2 mt-2 mb-0">
+                        <strong>@FinanceLocalizer["Historical no-invoice record — read-only and not valid for reimbursement"]:</strong> @FinanceLocalizer[item.NoInvoiceException.ReasonCode.ToString()] · @FinanceLocalizer[item.NoInvoiceException.Status.ToString()]<br/>
+                        <span class="small">
+                            @item.NoInvoiceException.Explanation
+                            @if (!string.IsNullOrWhiteSpace(item.NoInvoiceException.ReviewComment))
+{
+    <span> · @item.NoInvoiceException.ReviewComment</span>
+}
+                        </span>
+                    </div>
+}
+                <div class="small mt-2 @(coverage?.IsCovered == true ? "text-success" : "text-danger")">
+                    <strong>@FinanceLocalizer["Invoice coverage"]:</strong> @((coverage?.Covered ?? 0m).ToString("N2")) / @((coverage?.Required ?? item.ReimbursableAmount).ToString("N2")) @claim.ClaimCurrency · @FinanceLocalizer["Remaining"] @remainingCoverage.ToString("N2")
+                    @if (coverage?.IsCovered == true)
+{
+    <span class="badge bg-success">@FinanceLocalizer["Invoice coverage complete"]</span>
+}
+else
+{
+    <span class="badge bg-danger">@FinanceLocalizer["Insufficient invoice coverage"]</span>
+}
+                </div>
+                @if (!Model.CanEdit && evidenceModel.ConfirmedInvoiceFiles.Count > 0)
+                {
+                    <div class="border rounded p-2 mt-2" aria-label="@FinanceLocalizer["OCR-confirmed invoices"]">
+                        <div class="small fw-semibold mb-1">@FinanceLocalizer["OCR-confirmed invoices"]</div>
+                        @foreach (var file in evidenceModel.ConfirmedInvoiceFiles)
+                        {
+                            var invoice = file.Invoice!;
+                            <div class="small d-flex flex-wrap align-items-center gap-1">
+                                <a asp-action="AttachmentDownloadUrl" asp-route-id="@claim.Id" asp-route-attachmentId="@file.ClaimLink.AttachmentId">@file.ClaimLink.Attachment?.OriginalFileName</a>
+                                <span>· @FinanceLocalizer["Invoice Number"]: @invoice.InvoiceNumber</span>
+                                <span>· @FinanceLocalizer["Seller Name"]: @invoice.SellerName</span>
+                                <span>· @invoice.IssueDate?.ToString("yyyy-MM-dd")</span>
+                                <strong>· @invoice.Currency @invoice.GrossAmount?.ToString("N2")</strong>
+                                <span>· @FinanceLocalizer["Net Amount"]: @(invoice.NetAmount.HasValue ? $"{invoice.Currency} {invoice.NetAmount.Value:N2}" : FinanceLocalizer["Not recognized"].Value)</span>
+                                <span>· @FinanceLocalizer["Tax Amount"]: @(invoice.TaxAmount.HasValue ? $"{invoice.Currency} {invoice.TaxAmount.Value:N2}" : FinanceLocalizer["Not recognized"].Value)</span>
+                                <span>· @FinanceLocalizer["Tax Rate"]: @(invoice.TaxRate?.ToString("P2") ?? FinanceLocalizer["Not recognized"].Value)</span>
+                                <span>· @FinanceLocalizer["Tax treatment"]: @(!string.IsNullOrWhiteSpace(invoice.TaxTreatment) ? FinanceLocalizer[InvoiceTaxTreatmentCodes.GetDisplayLabel(invoice.TaxTreatment)] : FinanceLocalizer["Not recognized"])</span>
+                                <a asp-controller="InvoiceDocuments" asp-action="Details" asp-route-id="@invoice.Id" asp-route-targetItemId="@item.Id" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["View OCR result"]</a>
+                            </div>
+                        }
+                    </div>
+                }
+                <div class="small mt-1">
+                    <span class="badge bg-secondary">@FinanceLocalizer["Invoices"]: @evidenceModel.InvoiceCount</span>
+                    @if (evidenceModel.AwaitingConfirmationInvoiceCount > 0)
+{
+    <span class="badge bg-warning text-dark">@FinanceLocalizer["Awaiting confirmation"]: @evidenceModel.AwaitingConfirmationInvoiceCount</span>
+}
+                    @if (evidenceModel.ProblemInvoiceCount > 0)
+{
+    <span class="badge bg-danger">@FinanceLocalizer["Needs review"]: @evidenceModel.ProblemInvoiceCount</span>
+}
+                    @if (evidenceModel.ConfirmedInvoiceCount > 0)
+{
+    <span class="badge bg-info text-dark">@FinanceLocalizer["Confirmed"]: @evidenceModel.ConfirmedInvoiceCount</span>
+}
+                    @if (evidenceModel.AllocatedInvoiceCount > 0)
+{
+    <span class="badge bg-success">@FinanceLocalizer["Invoices with coverage"]: @evidenceModel.AllocatedInvoiceCount</span>
+}
+                    <span class="badge bg-secondary">@FinanceLocalizer["Supporting files"]: @evidenceModel.SupportingFileCount</span>
+                </div>
+                @if (coverage?.IsCovered != true)
+{
+    <div class="small text-danger mt-1">@FinanceLocalizer["Expand evidence to add, confirm, and assign invoice coverage. Supporting files do not satisfy the invoice requirement."]</div>
+}
+                <button type="button" class="btn btn-sm @(isNewItem && Model.CanEdit ? "btn-primary" : "btn-outline-secondary") mt-2" data-expense-evidence-toggle data-evidence-focus-upload="@(isNewItem && Model.CanEdit ? "true" : "false")" data-upload-label="@FinanceLocalizer["Uploading file"]" aria-expanded="false" aria-controls="@panelId">@FinanceLocalizer["Upload and link evidence"]</button>
+                <div id="@panelId" class="expense-evidence-panel mt-2" data-evidence-panel data-claim-id="@claim.Id" data-item-id="@item.Id" data-evidence-new="@isNewItem.ToString().ToLowerInvariant()" hidden>
+                    <partial name="_ItemEvidence" model="@evidenceModel" />
+                    @if (Model.CanEdit || hasHistoricalOwnership)
+{
+    <details class="evidence-advanced-actions">
+                            <summary>@FinanceLocalizer["Advanced actions: project ownership and deletion"]</summary>
+                            @if (hasHistoricalOwnership)
+{
+    <div class="alert alert-secondary py-2 mt-2 mb-2">
+                                    <strong>@FinanceLocalizer["Historical project ownership record"]</strong>
+                                    <div class="small">
+                                        @foreach (var allocation in item.CostAllocations.OrderBy(value => value.CostObjectId))
+{
+    <div>@allocation.CostObject?.Code — @allocation.CostObject?.Name: @claim.ClaimCurrency @allocation.Amount.ToString("N2")</div>
+}
+                                    </div>
+                                </div>
+}
+                            @if (Model.CanEdit)
+{
+    <form asp-action="ChangeProject" asp-route-id="@claim.Id" method="post" class="row g-2 mt-2 align-items-end">
+                                    <input type="hidden" name="ItemId" value="@item.Id" />
+                                    <input type="hidden" name="ItemVersion" value="@item.Version" />
+                                    <div class="col-md-9">
+                                        <label class="form-label">@FinanceLocalizer["Expense item project"]</label>
+                                        <select name="CostObjectId" class="form-select" required>
+                                            @foreach (var costObject in Model.CostObjects)
+{
+    <option value="@costObject.Id" selected="@(costObject.Id == item.CostObjectId)">@costObject.Code — @costObject.Name</option>
+}
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3"><button class="btn btn-outline-primary w-100">@FinanceLocalizer["Change project"]</button></div>
+                                </form>
+                                <form asp-action="DeleteItem" asp-route-id="@claim.Id" method="post" class="mt-2" onsubmit="return confirm('@FinanceLocalizer["Delete this expense item and its exclusive files?"]');">
+                                    <input type="hidden" name="itemId" value="@item.Id" />
+                                    <button class="btn btn-sm btn-outline-danger">@FinanceLocalizer["Delete Item"]</button>
+                                </form>
+}
+                        </details>
+}
+                </div>
+            </div>
+}
+        @if (Model.CanEdit)
+{
+    <div class="card-body"><h5>@FinanceLocalizer["Add Project Reimbursement Expense Item"]</h5><form asp-action="AddItem" asp-route-id="@claim.Id" method="post" data-expense-category-form data-money-confirm data-money-confirm-title="@FinanceLocalizer["Add Project Reimbursement Expense Item"]">
+                <fieldset class="border rounded p-3 mb-3"><legend class="float-none w-auto px-2 fs-6">@FinanceLocalizer["Common Details"]</legend>
+                    <div class="row"><div class="col-md-3 mb-2"><label class="form-label" for="expense-date">@FinanceLocalizer["Expense Date"]</label><input id="expense-date" name="ExpenseDate" type="date" class="form-control" value="@DateTime.UtcNow.ToString("yyyy-MM-dd")" required /></div><div class="col-md-3 mb-2"><label class="form-label" for="expense-category">@FinanceLocalizer["Category"]</label><select id="expense-category" name="CategoryCode" class="form-select" required><option value="">@FinanceLocalizer["-- Select Category --"]</option><option value="Transport">@FinanceLocalizer["Transport"]</option><option value="Lodging">@FinanceLocalizer["Lodging"]</option><option value="Meal">@FinanceLocalizer["Meal"]</option><option value="PrivateCar">@FinanceLocalizer["Private Car Mileage Allowance"]</option><option value="Fuel">@FinanceLocalizer["Fuel"]</option><option value="Toll">@FinanceLocalizer["Toll"]</option><option value="Parking">@FinanceLocalizer["Parking"]</option><option value="RideHailing">@FinanceLocalizer["Ride Hailing"]</option><option value="ProjectPurchase">@FinanceLocalizer["Project Purchase"]</option><option value="Other">@FinanceLocalizer["Other"]</option></select></div><div class="col-md-6 mb-2"><label class="form-label" for="expense-description">@FinanceLocalizer["Description"]</label><input id="expense-description" name="Description" class="form-control" maxlength="500" required /></div></div>
+                    <div class="row">
+                        <div class="col-md-3 mb-2"><label class="form-label" for="expense-merchant">@FinanceLocalizer["Seller / Payee"]</label><input id="expense-merchant" name="Merchant" class="form-control" maxlength="200" /><div class="form-text">@FinanceLocalizer["Enter the invoice seller, or the actual merchant/payee while the invoice is pending."]</div></div>
+                        <div class="col-md-3 mb-2" data-editable-original-amount><label class="form-label" for="expense-original-amount">@FinanceLocalizer["Original Amount"]</label><input id="expense-original-amount" name="OriginalAmount" type="number" min="0.0001" step="0.0001" class="form-control" required data-money-input data-currency-source="OriginalCurrency" data-money-label="@FinanceLocalizer["Original Amount"]" /></div>
+                        <div class="col-md-3 mb-2">
+                            <label class="form-label" for="original-currency">@FinanceLocalizer["Original Currency"]</label>
+                            <select name="OriginalCurrency" id="original-currency" class="form-select" required data-currency-select>
+                                @foreach (var option in Model.CurrencyOptions.Where(option => option.IsActive))
+{
+    <option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol" selected="@(option.Code == claim.ClaimCurrency)">@option.Label</option>
+}
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-2"><label class="form-label" for="expense-reimbursable-preview">@FinanceLocalizer["Reimbursable Amount"]</label><input id="expense-reimbursable-preview" class="form-control" value="@FinanceLocalizer["Computed on save"]" readonly /><div class="form-text">@FinanceLocalizer["Locked rate at expense date; amount = original amount × Original → Claim rate."]</div></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label" for="initial-cost-object">@FinanceLocalizer["Owning Project / Cost Object"]</label>
+                            <select id="initial-cost-object" name="CostObjectId" class="form-select" required>
+                                @foreach (var costObject in Model.CostObjects)
+{
+    <option value="@costObject.Id">@costObject.Code — @costObject.Name</option>
+}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label" for="expense-payment-source">@FinanceLocalizer["Payment Source"]</label>
+                            <select id="expense-payment-source" name="PaymentSource" class="form-select" required aria-describedby="expense-payment-source-hint">
+                                <option value="">@FinanceLocalizer["-- Select Payment Source --"]</option>
+                                <option value="@ExpensePaymentSourceCodes.EmployeePersonalAdvance">@FinanceLocalizer[ExpensePaymentSourceCodes.EmployeePersonalAdvanceLabel]</option>
+                                <option value="@ExpensePaymentSourceCodes.CompanyBankTransfer">@FinanceLocalizer[ExpensePaymentSourceCodes.CompanyBankTransferLabel]</option>
+                            </select>
+                            <div id="expense-payment-source-hint" class="form-text" data-payment-source-hint>@FinanceLocalizer["Select who funded this expense."]</div>
+                            <noscript><div class="form-text">@FinanceLocalizer["Employee Personal Advance: Paid personally by the claim submitter; included in employee reimbursement. Company Bank Transfer: Already paid by the company; recorded as project cost and excluded from employee reimbursement."]</div></noscript>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="border rounded p-3 mb-3" data-expense-category-section="Transport" hidden>
+                    <legend class="float-none w-auto px-2 fs-6">@FinanceLocalizer["Transport Details"]</legend>
+                    <div class="row">
+                        <div class="col-md-4 mb-2"><label class="form-label" for="expense-transport-origin">@FinanceLocalizer["Transport Origin"]</label><input id="expense-transport-origin" name="TransportOrigin" class="form-control" maxlength="200" required disabled /></div>
+                        <div class="col-md-4 mb-2"><label class="form-label" for="expense-transport-destination">@FinanceLocalizer["Transport Destination"]</label><input id="expense-transport-destination" name="TransportDestination" class="form-control" maxlength="200" required disabled /></div>
+                        <div class="col-md-4 mb-2"><label class="form-label" for="expense-transport-mode">@FinanceLocalizer["Transport Mode"]</label><select id="expense-transport-mode" name="TransportMode" class="form-select" asp-items="FinanceUiSelectList.ForEnum<ExpenseTransportMode>(FinanceLocalizer)" required disabled><option value="">@FinanceLocalizer["-- Select Transport Mode --"]</option></select></div>
+                    </div>
+                    <div class="form-text">@FinanceLocalizer["Enter the actual ticket total as the original amount. Multiple invoices may cover one item; no distance-based calculation applies."]</div>
+                </fieldset>
+                <fieldset class="border rounded p-3 mb-3" data-expense-category-section="PrivateCar" hidden><legend class="float-none w-auto px-2 fs-6">@FinanceLocalizer["Private Car Mileage Allowance"]</legend><div class="row"><div class="col-md-3 mb-2"><label for="private-car-origin" class="form-label">@FinanceLocalizer["Origin"]</label><input id="private-car-origin" name="PrivateCarOrigin" maxlength="200" required class="form-control" /></div><div class="col-md-3 mb-2"><label for="private-car-destination" class="form-label">@FinanceLocalizer["Destination"]</label><input id="private-car-destination" name="PrivateCarDestination" maxlength="200" required class="form-control" /></div><div class="col-md-2 mb-2"><label for="private-car-distance" class="form-label">@FinanceLocalizer["Distance Km"]</label><input id="private-car-distance" name="PrivateCarDistanceKm" type="number" min="0.0001" max="100000" step="0.0001" required class="form-control" /></div><div class="col-md-2 mb-2"><label for="private-car-rate" class="form-label">@FinanceLocalizer["Rate Per Km"]</label><input id="private-car-rate" name="RatePerKm" type="number" min="0.0001" max="10000" step="0.0001" required class="form-control" /></div><div class="col-md-2 mb-2"><label for="private-car-plate" class="form-label">@FinanceLocalizer["Vehicle Plate"]</label><input id="private-car-plate" name="VehiclePlate" maxlength="30" class="form-control" /></div></div><div data-private-car-calculated data-money-confirm-calculated data-money-confirm-label="@FinanceLocalizer["Computed Original Amount"]"><label for="private-car-amount" class="form-label">@FinanceLocalizer["Computed Original Amount"]</label><input id="private-car-amount" class="form-control" readonly aria-live="polite" /><span data-money-confirm-value class="form-text">—</span></div></fieldset>
+                <fieldset class="border rounded p-3 mb-3" data-expense-category-section="Fuel" hidden><legend class="float-none w-auto px-2 fs-6">@FinanceLocalizer["Fuel Invoice Details"]</legend><div class="row"><div class="col-md-4 mb-2"><label for="fuel-origin" class="form-label">@FinanceLocalizer["Origin"]</label><input id="fuel-origin" name="FuelOrigin" maxlength="200" required class="form-control" /></div><div class="col-md-4 mb-2"><label for="fuel-destination" class="form-label">@FinanceLocalizer["Destination"]</label><input id="fuel-destination" name="FuelDestination" maxlength="200" required class="form-control" /></div><div class="col-md-4 mb-2"><label for="fuel-distance" class="form-label">@FinanceLocalizer["Distance Km"]</label><input id="fuel-distance" name="FuelDistanceKm" type="number" min="0.0001" max="100000" step="0.0001" required class="form-control" /><div class="form-text">@FinanceLocalizer["Explanatory only; does not change invoice amount."]</div></div></div></fieldset>
+                <fieldset class="border rounded p-3 mb-3" data-expense-category-section="Toll" hidden><legend class="float-none w-auto px-2 fs-6">@FinanceLocalizer["Toll Details"]</legend><div class="row"><div class="col-md-6 mb-2"><label for="toll-origin" class="form-label">@FinanceLocalizer["Origin"]</label><input id="toll-origin" name="TollOrigin" maxlength="200" required class="form-control" /></div><div class="col-md-6 mb-2"><label for="toll-destination" class="form-label">@FinanceLocalizer["Destination"]</label><input id="toll-destination" name="TollDestination" maxlength="200" required class="form-control" /></div></div></fieldset>
+                <fieldset class="border rounded p-3 mb-3" data-expense-category-section="Parking" hidden><legend class="float-none w-auto px-2 fs-6">@FinanceLocalizer["Parking Details"]</legend><div class="row"><div class="col-md-4 mb-2"><label for="parking-location" class="form-label">@FinanceLocalizer["Parking Location"]</label><input id="parking-location" name="ParkingLocation" maxlength="200" required class="form-control" /></div><div class="col-md-4 mb-2"><label for="parking-start" class="form-label">@FinanceLocalizer["Parking Started"]</label><input id="parking-start" name="ParkingStartedAt" type="datetime-local" class="form-control" /></div><div class="col-md-4 mb-2"><label for="parking-end" class="form-label">@FinanceLocalizer["Parking Ended"]</label><input id="parking-end" name="ParkingEndedAt" type="datetime-local" class="form-control" /></div></div></fieldset>
+                <fieldset class="border rounded p-3 mb-3" data-expense-category-section="Lodging" hidden><legend class="float-none w-auto px-2 fs-6">@FinanceLocalizer["Lodging Details"]</legend><div class="row"><div class="col-md-3 mb-2"><label for="lodging-check-in" class="form-label">@FinanceLocalizer["Check In"]</label><input id="lodging-check-in" name="CheckInDate" type="date" required class="form-control" /></div><div class="col-md-3 mb-2"><label for="lodging-check-out" class="form-label">@FinanceLocalizer["Check Out"]</label><input id="lodging-check-out" name="CheckOutDate" type="date" required class="form-control" /></div><div class="col-md-3 mb-2"><label for="lodging-city" class="form-label">@FinanceLocalizer["City"]</label><div class="position-relative" data-lodging-city-combobox data-city-search-url="@Url.Action("Search", "Cities")"><input id="lodging-city" name="City" maxlength="100" required class="form-control" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lodging-city-listbox" aria-describedby="lodging-city-hint lodging-city-status" autocomplete="off" data-city-input /><input type="hidden" name="LodgingCityCode" maxlength="6" data-city-code /><div id="lodging-city-listbox" class="list-group position-absolute start-0 end-0 shadow-sm overflow-auto" style="z-index: 1050; max-height: 16rem;" role="listbox" hidden></div></div><div id="lodging-city-hint" class="form-text">@FinanceLocalizer["Search by Chinese city, full pinyin, initials, or province. Unlisted/overseas text is saved pending normalization; this also works without JavaScript."]</div><div id="lodging-city-status" class="visually-hidden" aria-live="polite" data-city-status></div></div><div class="col-md-3 mb-2"><label for="lodging-hotel" class="form-label">@FinanceLocalizer["Hotel Name"]</label><input id="lodging-hotel" name="HotelName" maxlength="200" required class="form-control" /></div></div></fieldset>
+                <fieldset class="border rounded p-3 mb-3" data-expense-category-section="Meal" hidden><legend class="float-none w-auto px-2 fs-6">@FinanceLocalizer["Meal Details"]</legend><div class="row"><div class="col-md-3 mb-2"><label for="meal-type" class="form-label">@FinanceLocalizer["Business Nature"]</label><select id="meal-type" name="MealType" required class="form-select"><option value="">@FinanceLocalizer["-- Select Business Nature --"]</option><option value="@ExpenseMealNatureCodes.ClientBusinessMeal">@FinanceLocalizer["Client Business Meal"]</option><option value="@ExpenseMealNatureCodes.EmployeeWorkingMeal">@FinanceLocalizer["Employee Working Meal"]</option><option value="@ExpenseMealNatureCodes.TravelMeal">@FinanceLocalizer["Travel Meal"]</option><option value="@ExpenseMealNatureCodes.OvertimeMeal">@FinanceLocalizer["Overtime Meal"]</option><option value="@ExpenseMealNatureCodes.Other">@FinanceLocalizer["Other"]</option></select></div><div class="col-md-3 mb-2"><label for="meal-attendees" class="form-label">@FinanceLocalizer["Attendees"]</label><input id="meal-attendees" name="AttendeeCount" type="number" min="1" max="10000" required class="form-control" /></div><div class="col-md-3 mb-2"><label for="meal-location" class="form-label">@FinanceLocalizer["Dining location"]</label><input id="meal-location" name="DiningLocation" maxlength="200" required class="form-control" /></div><div class="col-md-3 mb-2"><label for="meal-purpose" class="form-label">@FinanceLocalizer["Business Purpose"]</label><input id="meal-purpose" name="BusinessPurpose" maxlength="500" required class="form-control" /><div class="form-text">@FinanceLocalizer["For client business meals, name the customer or cooperator and matter; for Other, explain the business need."]</div></div></div></fieldset>
+                <fieldset class="border rounded p-3 mb-3" data-expense-category-section="RideHailing" hidden><legend class="float-none w-auto px-2 fs-6">@FinanceLocalizer["Ride Hailing Details"]</legend><div class="row"><div class="col-md-6 mb-2"><label for="ride-pickup" class="form-label">@FinanceLocalizer["Pickup"]</label><input id="ride-pickup" name="PickupLocation" maxlength="200" required class="form-control" /></div><div class="col-md-6 mb-2"><label for="ride-dropoff" class="form-label">@FinanceLocalizer["Dropoff"]</label><input id="ride-dropoff" name="DropoffLocation" maxlength="200" required class="form-control" /></div></div><div class="form-text">@FinanceLocalizer["Upload a trip record as supporting evidence when available; it does not replace the required invoice."]</div></fieldset>
+                <fieldset class="border rounded p-3 mb-3" data-expense-category-section="ProjectPurchase" hidden>
+                    <legend class="float-none w-auto px-2 fs-6">@FinanceLocalizer["Project Purchase Details"]</legend>
+                    <div id="purchase-dynamic-fields">
+                        @for (var index = 0; index < Model.PurchaseDefinitions.Count; index++)
+                        {
+                            var definition = Model.PurchaseDefinitions[index];
+                            <div class="mb-2 purchase-dynamic-field" data-effective-from="@definition.EffectiveFrom.ToString("yyyy-MM-dd")" data-effective-to="@(definition.EffectiveTo?.ToString("yyyy-MM-dd"))">
+                                <input type="hidden" name="DynamicFields.index" value="@index" disabled/>
+                                <input type="hidden" name="DynamicFields[@index].DefinitionId" value="@definition.Id" disabled/>
+                                <label for="purchase-field-@index" class="form-label">@definition.DisplayName (@definition.DataType)</label>
+                                <input id="purchase-field-@index" name="DynamicFields[@index].Value" maxlength="@(definition.MaxLength ?? 1000)" required="@definition.IsRequired" class="form-control" disabled />
+                            </div>
+}
+                    </div>
+                </fieldset>
+                <button class="btn btn-primary">@FinanceLocalizer["Add Project Reimbursement Expense Item Action"]</button>
+            </form></div>
+}
+    </div>
+</div>
+
+<div class="col-lg-4">
+    <partial name="_CommonEvidence" model="Model" />
+
+    @if (Model.StandardEvaluations.Count > 0)
+{
+    <div class="card shadow-sm"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Expense Standard Evaluations"]</h5></div><div class="list-group list-group-flush">
+        @foreach (var evaluation in Model.StandardEvaluations)
+{
+    <div class="list-group-item @(evaluation.IsBreach ? "list-group-item-warning" : "")"><div>@evaluation.ResultMessage</div><div class="small text-muted">@evaluation.LimitBasis · @evaluation.Severity · Rule v@evaluation.RuleVersion · @evaluation.EvaluatedAt.ToString("u")</div></div>
+}
+        </div></div>
+}
+
+    <div class="card shadow-sm"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Approval History"]</h5></div><div class="list-group list-group-flush">
+        @foreach (var task in claim.ApprovalTasks.OrderBy(task => task.Sequence).ThenBy(task => task.ProjectId))
+{
+    <div class="list-group-item"><div>@FinanceLocalizer[task.StepType.ToString()] @task.Project?.Name</div><div class="small text-muted">@task.AssigneeDisplayName · @FinanceLocalizer[task.Status.ToString()]</div>
+                @if (!string.IsNullOrWhiteSpace(task.Comment))
+{
+    <div class="small">@task.Comment</div>
+}
+            </div>
+}
+    </div></div>
+
+    @if (Model.CanEdit)
+{
+    <div class="card shadow-sm"><div class="card-body"><form asp-action="Submit" asp-route-id="@claim.Id" method="post" data-expense-claim-submit><input type="hidden" name="version" value="@claim.Version" data-expense-claim-version /><button class="btn btn-success w-100">@FinanceLocalizer["Submit Expense Claim"]</button></form></div></div>
+}
+    @if (Model.CanWithdraw)
+{
+    <div class="card shadow-sm"><div class="card-body"><form asp-action="Withdraw" asp-route-id="@claim.Id" method="post"><button class="btn btn-warning w-100">@FinanceLocalizer["Withdraw"]</button></form></div></div>
+}
+    @if (Model.CurrentTask != null)
+{
+    <div class="card shadow-sm"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Approval Action"]</h5></div><div class="card-body"><form asp-action="Act" method="post">
+            <input type="hidden" name="TaskId" value="@Model.CurrentTask.Id" />
+            @if (Model.CurrentTask.StepType == ExpenseApprovalStepType.Finance)
+{
+    <div class="mb-2"><label class="form-label">@FinanceLocalizer["Approved Total"]</label><input name="ApprovedTotal" type="number" min="0" max="@claim.SubmittedTotal?.ToString(System.Globalization.CultureInfo.InvariantCulture)" step="0.01" class="form-control" data-money-input data-currency="@claim.ClaimCurrency" data-money-label="@FinanceLocalizer["Approved Total"]" value="@claim.SubmittedTotal?.ToString(System.Globalization.CultureInfo.InvariantCulture)" /></div>
+}
+            @if (hasOrphanedPayer)
+{
+    <div class="alert alert-warning">@FinanceLocalizer["The recorded reimbursement payer no longer exists. Return the claim for correction or reject it; approval is unavailable."]</div>
+}
+            <div class="mb-2"><textarea name="Comment" maxlength="500" required class="form-control" placeholder="@FinanceLocalizer["Comment"]"></textarea></div>
+            <div class="btn-list">
+                @if (!hasOrphanedPayer)
+{
+    <button name="Action" value="Approved" class="btn btn-success">@FinanceLocalizer["Approve Whole Expense Claim"]</button>
+}
+                <button name="Action" value="Returned" class="btn btn-warning">@FinanceLocalizer["Return Whole Expense Claim"]</button>
+                <button name="Action" value="Rejected" class="btn btn-danger">@FinanceLocalizer["Reject Whole Expense Claim"]</button>
+            </div>
+        </form></div></div>
+}
+    @if (Model.Payment != null)
+{
+    <div class="card shadow-sm"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Payment"]</h5></div><div class="card-body"><div>@Model.Payment.PaymentNo · @FinanceLocalizer[Model.Payment.BusinessStatus.ToString()]</div><a asp-controller="Payments" asp-action="Details" asp-route-id="@Model.Payment.Id" class="btn btn-outline-primary w-100 mt-2">@FinanceLocalizer["Open Payment"]</a></div></div>
+}
+</div>
+</div>
+
+@section styles {
+    <link rel="stylesheet" href="~/styles/expense-evidence-panels.css" asp-append-version="true" />
+}
+
+@if (Model.CanEdit)
+{
+@section scripts {
+<script src="~/scripts/expense-category-form.js" asp-append-version="true"></script>
+<script src="~/scripts/lodging-city-combobox.js" asp-append-version="true"></script>
+<script type="application/json" id="expense-evidence-messages">@Json.Serialize(new {
+    policy = new {
+        maximumBytes = ExpenseEvidenceFilePolicy.MaximumBytes,
+        invoiceCategory = (int)AttachmentCategory.Invoice,
+        invoiceExtensions = ExpenseEvidenceFilePolicy.InvoiceExtensions,
+        supportingExtensions = ExpenseEvidenceFilePolicy.SupportingExtensions,
+        rules = ExpenseEvidenceFilePolicy.FilenameRules.Select(rule => new { category = (int)rule.Category, keywords = rule.Keywords }),
+        categories = ExpenseEvidenceFilePolicy.NewUploadCategories.Select(category => new
+        {
+            value = (int)category,
+            label = FinanceLocalizer[category == AttachmentCategory.Invoice ? "Invoice" : category == AttachmentCategory.General ? "Supporting evidence" : "Supporting evidence — " + category].Value
+        })
+    },
+    existingPicker = new {
+        invoice = FinanceLocalizer["Invoice"].Value,
+        supporting = FinanceLocalizer["Supporting evidence"].Value
+    },
+    review = FinanceLocalizer["Review category before upload"].Value,
+    reviewHint = FinanceLocalizer["Confirm every file category, then select Confirm categories and upload. No files are uploaded during preview."].Value,
+    category = FinanceLocalizer["File category (editable)"].Value,
+    chooseCategory = FinanceLocalizer["Choose a category for this file."].Value,
+    suggested = FinanceLocalizer["Suggested from keywords:"].Value,
+    noMatch = FinanceLocalizer["No supported keyword found. Choose a category manually."].Value,
+    conflict = FinanceLocalizer["Keywords match multiple categories. Choose a category manually:"].Value,
+    invalidName = FinanceLocalizer["Select a supported file with a valid original name."].Value,
+    invalidFormat = FinanceLocalizer[ExpenseEvidenceFilePolicy.InvalidFormat].Value,
+    invalidSize = FinanceLocalizer[ExpenseEvidenceFilePolicy.InvalidSize].Value,
+    invoiceAlreadyInUse = FinanceLocalizer["This invoice is still assigned to another active expense item. Unlink it there before retrying."].Value,
+    fileFormatError = FinanceLocalizer[ExpenseEvidenceFilePolicy.FormatErrorTemplate].Value,
+    fileError = FinanceLocalizer[ExpenseEvidenceFilePolicy.FileErrorTemplate].Value,
+    noExtension = FinanceLocalizer["No extension"].Value,
+    unspecifiedCategory = FinanceLocalizer["Unselected category"].Value,
+    validationSummary = FinanceLocalizer["Upload blocked: {0} file(s) need correction. Check the highlighted files below. Your files and other form entries have been kept."].Value,
+    remove = FinanceLocalizer["Remove from upload preview"].Value,
+    pending = FinanceLocalizer["Waiting to upload"].Value,
+    uploading = FinanceLocalizer["Uploading file"].Value,
+    registering = FinanceLocalizer["Saving evidence link"].Value,
+    success = FinanceLocalizer["File linked; OCR recognition and coverage validation run automatically"].Value,
+    failed = FinanceLocalizer["File failed. Retry this file without repeating successful files."].Value,
+    retry = FinanceLocalizer["Retry"].Value,
+    complete = FinanceLocalizer["All queued files are linked. Refresh when other changes are saved."].Value,
+    partial = FinanceLocalizer["Some files failed. Successful files are saved; retry only the failed files."].Value,
+    refresh = FinanceLocalizer["Refresh now? Unsaved changes in other forms will be lost."].Value
+})</script>
+<script src="~/scripts/expense-evidence-panels.js" asp-append-version="true"></script>
+<script src="~/scripts/expense-item-evidence.js" asp-append-version="true"></script>
+}
+}

@@ -18,7 +18,8 @@ public sealed record FileOperationGrant(
     FilePermission Permission,
     FileStorageArea StorageArea,
     bool AllowDescendants,
-    FileUploadPolicy? UploadPolicy)
+    FileUploadPolicy? UploadPolicy,
+    string? SubjectUserId)
 {
-    public const int CurrentVersion = 2;
+    public const int CurrentVersion = 3;
 }

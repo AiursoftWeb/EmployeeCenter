@@ -41,8 +41,8 @@
     <h1 class="h3 mb-3">@Localizer["Employee Onboarding"]</h1>
     
     @if (!tasks.Any())
-    {
-        <div class="alert alert-info alert-dismissible" role="alert">
+{
+    <div class="alert alert-info alert-dismissible" role="alert">
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             <div class="alert-message">
                 <h4 class="alert-heading">@Localizer["No Tasks Available"]</h4>
@@ -51,7 +51,7 @@
                 </p>
             </div>
         </div>
-    }
+}
     else if (allCompleted)
     {
         <div class="alert alert-success alert-dismissible" role="alert">
@@ -63,11 +63,11 @@
                 </p>
             </div>
         </div>
-    }
+}
 
     @if (tasks.Any())
-    {
-        <div class="row">
+{
+    <div class="row">
         <div class="col-12">
             <div id="smartwizard-onboarding" class="wizard wizard-primary mb-4">
                 <ul class="nav">
@@ -81,17 +81,17 @@
                                 <small>@Localizer["Step"] @(i + 1)</small>
                             </a>
                         </li>
-                    }
+}
                     @if (tasks.Any())
-                    {
-                        <li class="nav-item">
+{
+    <li class="nav-item">
                             <a class="nav-link" href="#step-completed">
                                 @Localizer["Completed"]
                                 <br />
                                 <small>@Localizer["Step"] @(tasks.Count + 1)</small>
                             </a>
                         </li>
-                    }
+}
                 </ul>
 
                 <div class="tab-content">
@@ -111,8 +111,8 @@
                             <hr />
 
                             @if (isCompleted)
-                            {
-                                <div class="alert alert-success" role="alert">
+{
+    <div class="alert alert-success" role="alert">
                                     <div class="alert-icon">
                                         <i class="align-middle" data-lucide="check-circle"></i>
                                     </div>
@@ -120,7 +120,7 @@
                                         @Localizer["Completed at"] <label class="text-muted" data-utc-time="@completedLog!.CompletionTime?.ToHtmlDateTime()"></label>
                                     </div>
                                 </div>
-                            }
+}
                             else if (isInProgress)
                             {
                                 var secondsSinceStart = (DateTime.UtcNow - log!.StartTime).TotalSeconds;
@@ -138,30 +138,30 @@
 
                                 <div class="d-flex align-items-center gap-2">
                                      @if (canComplete)
-                                    {
-                                        <form asp-controller="Onboarding" asp-action="CompleteTask" asp-route-id="@task.Id" method="post">
+{
+    <form asp-controller="Onboarding" asp-action="CompleteTask" asp-route-id="@task.Id" method="post">
                                             <button type="submit" class="btn btn-success">
                                                 <i class="align-middle me-1" data-lucide="check"></i> @Localizer["I have completed"]
                                             </button>
                                         </form>
-                                    }
-                                    else
-                                    {
-                                         <button class="btn btn-primary" disabled>
+}
+else
+{
+    <button class="btn btn-primary" disabled>
                                             <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
                                             @Localizer["Processing..."] <span class="countdown-timer" data-seconds="@((int)remaining)">@((int)remaining)</span>s
                                         </button>
                                         <small class="text-muted">@Localizer["Please wait..."]</small>
-                                    }
+}
                                     <a href="@task.StartLink" target="_blank" class="btn btn-outline-primary ms-2">
                                         <i class="align-middle me-1" data-lucide="external-link"></i>
                                         @Localizer["Open Task Link"]
                                     </a>
                                 </div>
-                            }
-                            else
-                            {
-                                <div class="alert alert-warning" role="alert">
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
                                     <div class="alert-icon">
                                         <i class="align-middle" data-lucide="alert-circle"></i>
                                     </div>
@@ -180,12 +180,12 @@
                                         </button>
                                     </form>
                                 </div>
-                            }
+}
                         </div>
-                    }
+}
                     @if (tasks.Any())
-                    {
-                        <div id="step-completed" class="tab-pane" role="tabpanel">
+{
+    <div id="step-completed" class="tab-pane" role="tabpanel">
                             <div class="text-center py-5">
                                 <div class="mb-4">
                                     <i class="align-middle text-success" data-lucide="award" style="width: 100px; height: 100px;"></i>
@@ -225,12 +225,12 @@
                                 </div>
                             </div>
                         </div>
-                    }
+}
                 </div>
             </div>
         </div>
     </div>
-    }
+}
 </div>
 
 <script>
@@ -274,12 +274,12 @@
         
         // Auto-refresh fallback for 'In Progress' tasks just in case
         @if (anyInProgress)
-        {
-            <text>
+{
+    <text>
             setTimeout(function() {
                 window.location.reload();
             }, 35000); 
             </text>
-        }
+}
     });
 </script>

@@ -1,0 +1,44 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.SupplierPrepaymentViewModels.SupplierPrepaymentIndexViewModel
+<h2>@FinanceLocalizer["Supplier prepayment requests"]</h2>
+<p class="text-muted">Configure contract milestones, request advances, obtain independent approvals, execute verified bank transfers, and offset accepted payables.</p>
+@if (Model.CanManage)
+{
+    <div class="card mb-3"><div class="card-header">Configure payment milestone</div><div class="card-body">
+        <p class="small text-muted">合同须已启用；订单须已提交且处于审批中或已批准。财务最终批准前，全额先款后货需预付款节点覆盖全额；分期合同需预付款与验收后尾款节点合计覆盖订单全额。不得超出合同或订单金额。</p>
+        <form asp-action="CreateMilestone" method="post">
+            <div class="mb-2"><label for="contract">Contract</label><select id="contract" name="ContractId" required class="form-select"><option value="">Select contract</option>@foreach (var c in Model.Contracts) { <option value="@c.Id">@c.ContractNo — @c.Supplier?.LegalName — @c.Currency @c.ContractAmount</option> }</select></div>
+            <div class="mb-2"><label for="order">Purchase order (must belong to selected contract)</label><select id="order" name="OrderId" required class="form-select"><option value="">Select order</option>@foreach (var o in Model.Orders) { <option value="@o.Id">@o.OrderNo — @o.Currency @o.TotalAmount</option> }</select></div>
+            <div class="mb-2"><label for="amount">Milestone amount</label><input id="amount" name="Amount" type="number" step="any" min="0.01" required class="form-control" /></div>
+            <div class="mb-2"><label for="timing">付款与交付顺序</label><select id="timing" name="PaymentTiming" class="form-select" required><option value="">请选择合同约定</option><option value="BeforeDelivery">先付款后发货（预付款）</option><option value="AfterAcceptance">先验收后付款</option></select></div>
+            <div class="mb-2"><label for="trigger">合同约定的付款触发条件</label><input id="trigger" name="Trigger" maxlength="200" required class="form-control" /></div>
+            <div class="mb-2"><label for="due">计划付款日期（可留空）</label><input id="due" name="DueDate" type="date" class="form-control" /><small class="text-muted">经办人预计办理付款的日期，不代表合同到期日或实际付款日；如变更须留痕。</small></div>
+            <div class="form-check mb-2"><input id="invoice" type="checkbox" name="RequiresInvoiceBeforePayment" value="true" class="form-check-input" /><label for="invoice" class="form-check-label">合同明确要求付款前取得已登记的真实供应商发票</label></div>
+            <div class="form-check mb-2"><input id="invoiceConfirmed" type="checkbox" name="InvoiceRequirementConfirmed" value="true" class="form-check-input" required /><label for="invoiceConfirmed" class="form-check-label">我已核对合同原件：上方发票前置条件选择准确（未勾选“必须先票”表示合同明确允许先款后票）</label></div>
+            <button class="btn btn-primary">Create milestone</button>
+        </form>
+    </div></div>
+}
+@if (Model.CanManage || Model.CanRequest)
+{
+    <h3>Payment milestones</h3><div class="table-responsive"><table class="table"><thead><tr><th>Contract / order</th><th>Supplier</th><th>付款/交付顺序</th><th>触发条件 / 计划付款日期</th><th>金额</th><th>付款前发票</th><th>计划日期调整</th><th>Request</th></tr></thead><tbody>
+    @foreach (var m in Model.Milestones) { var existing = Model.Requests.FirstOrDefault(p => p.MilestoneId == m.Id);
+        <tr><td>@m.PurchaseContract?.ContractNo / @m.PurchaseOrder?.OrderNo</td><td>@m.PurchaseContract?.Supplier?.LegalName</td><td>@(m.PaymentTiming == ContractPaymentTiming.BeforeDelivery ? "先付款后发货" : m.PaymentTiming == ContractPaymentTiming.AfterAcceptance ? "先验收后付款" : "未分类")</td><td>@m.Trigger / @(m.DueDate?.ToString("yyyy-MM-dd") ?? "未安排计划日期")</td><td>@m.PurchaseContract?.Currency @m.Amount.ToString("N2")</td><td>@(m.RequiresInvoiceBeforePayment ? "Required" : "Not required")</td><td>
+            @if (Model.CanManage && existing == null)
+            { <form asp-action="CorrectMilestoneDueDate" method="post"><input type="hidden" name="MilestoneId" value="@m.Id" /><input type="hidden" name="ExpectedVersion" value="@m.Version" /><label class="small">调整后的计划付款日期（可留空）<input name="DueDate" type="date" class="form-control form-control-sm" value="@m.DueDate?.ToString("yyyy-MM-dd")" /></label><label class="small">调整原因<input name="Reason" class="form-control form-control-sm" maxlength="500" required placeholder="例如供应商交货计划变更" /></label><button class="btn btn-sm btn-outline-warning mt-1">保存计划日期调整并留痕</button></form> }
+            else { <span>—</span> }
+        </td><td>
+            @if (existing != null) { <a asp-action="Details" asp-route-id="@existing.Id">@FinanceLocalizer[existing.Status.ToString()]</a> }
+            else if (m.PaymentTiming == ContractPaymentTiming.AfterAcceptance) { <span>验收后走普通应付付款，先抵扣已付预付款；不再申请预付款。</span> }
+            else if (Model.CanRequest && Model.ActionableMilestoneIds.Contains(m.Id)) { <form asp-action="Request" method="post"><input type="hidden" name="milestoneId" value="@m.Id" /><button class="btn btn-sm btn-outline-primary">@FinanceLocalizer["Request advance"]</button></form> }
+        </td></tr>
+    }</tbody></table></div>
+}
+<h3>@FinanceLocalizer["My prepayment approval and cashier tasks"]（@Model.ActionableApprovalIds.Count）</h3>
+@foreach (var current in Model.Requests.Where(item => Model.ActionableApprovalIds.Contains(item.Id)))
+{ <p><a asp-action="Details" asp-route-id="@current.Id">@current.Milestone?.PurchaseOrder?.OrderNo · @FinanceLocalizer[current.Status.ToString()] · @current.Currency @current.Amount.ToString("N2")</a></p> }
+<h3>Advance requests</h3><div class="table-responsive"><table class="table"><thead><tr><th>Contract / order</th><th>Supplier</th><th>Amount</th><th>Paid</th><th>Offset</th><th>Available</th><th>Stage</th><th></th></tr></thead><tbody>
+@foreach (var p in Model.Requests) { <tr><td>@p.Milestone?.PurchaseContract?.ContractNo / @p.Milestone?.PurchaseOrder?.OrderNo</td><td>@p.Milestone?.PurchaseContract?.Supplier?.LegalName</td><td>@p.Currency @p.Amount.ToString("N2")</td><td>@(p.Status == SupplierPrepaymentStatus.Paid ? p.Amount.ToString("N2") : "—")</td><td>@p.OffsetAmount.ToString("N2")</td><td>@(p.Status == SupplierPrepaymentStatus.Paid ? (p.Amount-p.OffsetAmount).ToString("N2") : "—")</td><td>@FinanceLocalizer[p.Status.ToString()]</td><td><a asp-action="Details" asp-route-id="@p.Id">Review</a></td></tr> }
+</tbody></table></div>

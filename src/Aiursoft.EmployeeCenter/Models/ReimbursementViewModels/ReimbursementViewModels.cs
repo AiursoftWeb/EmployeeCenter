@@ -12,6 +12,7 @@ public class IndexViewModel : UiStackLayoutViewModel
     }
 
     public List<Reimbursement> MyReimbursements { get; set; } = new();
+    public bool WritesEnabled { get; set; } = true;
 }
 
 public class CreateViewModel : UiStackLayoutViewModel
@@ -50,7 +51,7 @@ public class CreateViewModel : UiStackLayoutViewModel
     [Display(Name = "Currency")]
     public string Currency { get; set; } = "CNY";
 
-    public Dictionary<string, string>? CurrencyOptions { get; set; }
+    public IReadOnlyList<Models.CurrencyViewModels.CurrencyOption> CurrencyOptions { get; set; } = [];
 
     [Required]
     [MaxLength(50)]

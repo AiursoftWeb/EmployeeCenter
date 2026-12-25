@@ -56,6 +56,7 @@ public class CreateViewModel : UiStackLayoutViewModel
     public DateTime? ExpirationDate { get; set; }
 
     [Display(Name = "Purchase Price")]
+    [Range(typeof(decimal), "0", "999999999999999.99", ParseLimitsInInvariantCulture = true)]
     public decimal? PurchasePrice { get; set; }
 
     [Display(Name = "Currency")]
@@ -96,5 +97,5 @@ public class CreateViewModel : UiStackLayoutViewModel
 
     public IEnumerable<CompanyEntity> AllCompanyEntities { get; set; } = new List<CompanyEntity>();
 
-    public Dictionary<string, string> CurrencyOptions { get; set; } = new();
+    public IReadOnlyList<Models.CurrencyViewModels.CurrencyOption> CurrencyOptions { get; set; } = [];
 }

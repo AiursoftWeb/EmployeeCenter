@@ -2,7 +2,6 @@ using Aiursoft.EmployeeCenter.Authorization;
 using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.CustomerRelationshipViewModels;
 using Aiursoft.EmployeeCenter.Services;
-using Aiursoft.UiStack.Navigation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -18,26 +17,8 @@ public class CustomerRelationshipsController(
     IStringLocalizer<CustomerRelationshipsController> localizer) : Controller
 {
     [HttpGet]
-    [RenderInNavBar(
-        NavGroupName = "Administration",
-        NavGroupOrder = 3,
-        CascadedLinksGroupName = "Customer Relations",
-        CascadedLinksIcon = "users",
-        CascadedLinksOrder = 6,
-        LinkText = "View Customer Relations",
-        LinkOrder = 1)]
-    public async Task<IActionResult> Index()
-    {
-        var relationships = await dbContext.CustomerRelationships
-            .Include(t => t.CompanyEntity)
-            .OrderByDescending(t => t.CreationTime)
-            .ToListAsync();
-        return this.StackView(new IndexViewModel
-        {
-            CustomerRelationships = relationships,
-            PageTitle = localizer["View Customer Relations"]
-        });
-    }
+    public IActionResult Index(string? keyword, int? companyEntityId, int page = 1)
+        => Redirect(Url.CompanyContactHub(tab: "contacts", keyword: keyword, companyEntityId: companyEntityId, page: page));
 
     [HttpGet]
     public async Task<IActionResult> Details(int id)
@@ -66,33 +47,18 @@ public class CustomerRelationshipsController(
 
     [HttpGet]
     [Authorize(Policy = AppPermissionNames.CanManageCustomerRelationships)]
-    [RenderInNavBar(
-        NavGroupName = "Administration",
-        NavGroupOrder = 3,
-        CascadedLinksGroupName = "Customer Relations",
-        CascadedLinksIcon = "users",
-        CascadedLinksOrder = 6,
-        LinkText = "Manage Customer Relations",
-        LinkOrder = 2)]
-    public async Task<IActionResult> Manage()
-    {
-        var relationships = await dbContext.CustomerRelationships
-            .Include(t => t.CompanyEntity)
-            .OrderByDescending(t => t.CreationTime)
-            .ToListAsync();
-        return this.StackView(new IndexViewModel
-        {
-            CustomerRelationships = relationships,
-            PageTitle = localizer["Manage Customer Relations"]
-        });
-    }
+    public IActionResult Manage(string? keyword, int? companyEntityId, int page = 1)
+        => Redirect(Url.CompanyContactHub(tab: "contacts", keyword: keyword, companyEntityId: companyEntityId, page: page));
 
     [HttpGet]
     [Authorize(Policy = AppPermissionNames.CanManageCustomerRelationships)]
-    public async Task<IActionResult> Create()
+    public async Task<IActionResult> Create(int? companyEntityId, bool returnToCompany = false)
     {
+        if (companyEntityId.HasValue && !await dbContext.CompanyEntities.AnyAsync(c => c.Id == companyEntityId)) return NotFound();
         var model = new EditorViewModel
         {
+            CompanyEntityId = companyEntityId,
+            ReturnToCompany = returnToCompany,
             AvailableCompanyEntities = await GetCompanyEntities(),
             PageTitle = localizer["Create Customer Relationship"]
         };
@@ -104,6 +70,8 @@ public class CustomerRelationshipsController(
     [Authorize(Policy = AppPermissionNames.CanManageCustomerRelationships)]
     public async Task<IActionResult> Create(EditorViewModel model)
     {
+        if (model.CompanyEntityId.HasValue && !await dbContext.CompanyEntities.AnyAsync(c => c.Id == model.CompanyEntityId))
+            ModelState.AddModelError(nameof(model.CompanyEntityId), "Select an existing company.");
         if (!ModelState.IsValid)
         {
             model.PageTitle = localizer["Create Customer Relationship"];
@@ -128,12 +96,12 @@ public class CustomerRelationshipsController(
         dbContext.CustomerRelationships.Add(relationship);
         await dbContext.SaveChangesAsync();
 
-        return RedirectToAction(nameof(Manage));
+        return ContactDestination(model.CompanyEntityId, model.ReturnToCompany);
     }
 
     [HttpGet]
     [Authorize(Policy = AppPermissionNames.CanManageCustomerRelationships)]
-    public async Task<IActionResult> Edit(int id)
+    public async Task<IActionResult> Edit(int id, bool returnToCompany = false)
     {
         var relationship = await dbContext.CustomerRelationships.FindAsync(id);
         if (relationship == null) return NotFound();
@@ -141,6 +109,7 @@ public class CustomerRelationshipsController(
         var model = new EditorViewModel
         {
             Id = relationship.Id,
+            ReturnToCompany = returnToCompany,
             CompanyEntityId = relationship.CompanyEntityId,
             Name = relationship.Name,
             JobTitle = relationship.JobTitle,
@@ -160,6 +129,8 @@ public class CustomerRelationshipsController(
     [Authorize(Policy = AppPermissionNames.CanManageCustomerRelationships)]
     public async Task<IActionResult> Edit(EditorViewModel model)
     {
+        if (model.CompanyEntityId.HasValue && !await dbContext.CompanyEntities.AnyAsync(c => c.Id == model.CompanyEntityId))
+            ModelState.AddModelError(nameof(model.CompanyEntityId), "Select an existing company.");
         if (!ModelState.IsValid)
         {
             model.PageTitle = localizer["Edit Customer Relationship"];
@@ -182,21 +153,26 @@ public class CustomerRelationshipsController(
 
         await dbContext.SaveChangesAsync();
 
-        return RedirectToAction(nameof(Manage));
+        return ContactDestination(model.CompanyEntityId, model.ReturnToCompany);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Policy = AppPermissionNames.CanManageCustomerRelationships)]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(int id, bool returnToCompany = false)
     {
         var relationship = await dbContext.CustomerRelationships.FindAsync(id);
         if (relationship == null) return NotFound();
 
         dbContext.CustomerRelationships.Remove(relationship);
         await dbContext.SaveChangesAsync();
-        return RedirectToAction(nameof(Manage));
+        return ContactDestination(relationship.CompanyEntityId, returnToCompany);
     }
+
+    private IActionResult ContactDestination(int? companyEntityId, bool returnToCompany)
+        => returnToCompany && companyEntityId.HasValue
+            ? RedirectToAction("Details", "CompanyEntity", new { id = companyEntityId })
+            : Redirect(Url.CompanyContactHub(tab: "contacts", companyEntityId: companyEntityId));
 
     private async Task<IEnumerable<SelectListItem>> GetCompanyEntities()
     {

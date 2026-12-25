@@ -1,0 +1,9 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.LegacyFinanceMigrationViewModels.FailuresViewModel
+<div class="container-xl"><div class="page-header"><h2 class="page-title">@FinanceLocalizer["Failures for {0}", Model.Batch.Id]</h2></div><div class="card mt-3"><div class="table-responsive"><table class="table card-table"><thead><tr><th>@FinanceLocalizer["Source"]</th><th>@FinanceLocalizer["Stage"]</th><th>@FinanceLocalizer["Code"]</th><th>@FinanceLocalizer["Detail"]</th><th>@FinanceLocalizer["Retryable"]</th><th>@FinanceLocalizer["Time"]</th><th></th></tr></thead><tbody>@foreach (var failure in Model.Failures) { <tr><td>@failure.SourceType / @failure.LegacyId</td><td>@failure.Stage</td><td><code>@failure.ErrorCode</code></td><td>@failure.SanitizedDetail</td><td>@failure.Retryable</td><td>@failure.OccurredAt.ToString("u")</td><td>@if (failure.Retryable && failure.RecordId.HasValue)
+{
+    <form asp-action="Retry" asp-route-id="@failure.RecordId" method="post"><button class="btn btn-sm btn-outline-warning" type="submit">@FinanceLocalizer["Explicit retry"]</button></form>
+}</td></tr>
+}</tbody></table></div></div></div>

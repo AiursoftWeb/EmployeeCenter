@@ -31,8 +31,8 @@
                     </thead>
                     <tbody>
                         @foreach (var task in Model.Tasks)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>@task.Order</td>
                                 <td>@task.Title</td>
                                 <td>@TimeSpan.FromSeconds(task.ExpectedDurationSeconds).ToString(@"hh\:mm\:ss")</td>
@@ -43,13 +43,13 @@
                                     </form>
                                 </td>
                             </tr>
-                        }
+}
                         @if (!Model.Tasks.Any())
-                        {
-                            <tr>
+{
+    <tr>
                                 <td colspan="4" class="text-center text-muted py-4">@Localizer["No onboarding tasks created yet."]</td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>
@@ -81,8 +81,8 @@
                         </thead>
                         <tbody>
                             @foreach (var progress in Model.EmployeeProgresses)
-                            {
-                                <tr class="clickable-row" data-href="@Url.Action("Details", "Users", new { id = progress.User.Id })">
+{
+    <tr class="clickable-row" data-href="@Url.Action("Details", "Users", new { id = progress.User.Id })">
                                     <td>
                                         <a asp-controller="Users" asp-action="Details" asp-route-id="@progress.User.Id">
                                             <img src="@StorageService.RelativePathToInternetUrl(progress.User.AvatarRelativePath)?w=72&square=true" alt="@progress.User.DisplayName" class="rounded-circle" width="36" height="36" />
@@ -103,7 +103,7 @@
                                         @progress.CompletedTasksCount / @progress.TotalTasksCount
                                     </td>
                                 </tr>
-                            }
+}
                         </tbody>
                     </table>
                 </div>

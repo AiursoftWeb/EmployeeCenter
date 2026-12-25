@@ -21,15 +21,15 @@
             <a asp-action="Move" asp-route-id="@Model.ContractId">@Localizer["Root"]</a>
         </li>
         @foreach (var ancestor in Model.Breadcrumb)
-        {
-            <li class="breadcrumb-item">
+{
+    <li class="breadcrumb-item">
                 <a asp-action="Move" asp-route-id="@Model.ContractId" asp-route-browseFolderId="@ancestor.Id">@ancestor.Name</a>
             </li>
-        }
+}
         @if (Model.BrowseFolder != null)
-        {
-            <li class="breadcrumb-item active" aria-current="page">@Model.BrowseFolder.Name</li>
-        }
+{
+    <li class="breadcrumb-item active" aria-current="page">@Model.BrowseFolder.Name</li>
+}
     </ol>
 </nav>
 
@@ -40,15 +40,15 @@
                 <div>
                     <i class="align-middle me-2" data-lucide="folder"></i>
                     @if (Model.BrowseFolder != null)
-                    {
-                        <strong>@Model.BrowseFolder.Name</strong>
+{
+    <strong>@Model.BrowseFolder.Name</strong>
                         <span class="text-muted ms-2">@Localizer["Move to this folder"]</span>
-                    }
-                    else
-                    {
-                        <strong>@Localizer["Root"]</strong>
+}
+else
+{
+    <strong>@Localizer["Root"]</strong>
                         <span class="text-muted ms-2">@Localizer["Move to root (no folder)"]</span>
-                    }
+}
                 </div>
                 <form asp-action="Move" asp-route-id="@Model.ContractId" method="post" class="m-0">
                     <input type="hidden" name="targetFolderId" value="@(Model.BrowseFolderId?.ToString() ?? "")" />
@@ -65,25 +65,25 @@
                 <h6 class="card-subtitle text-muted">@Localizer["Click a folder to browse deeper, or use 'Move Here' to select current location."]</h6>
             </div>
             @if (!Model.SubFolders.Any())
-            {
-                <div class="card-body">
+{
+    <div class="card-body">
                     <p class="text-muted mb-0">@Localizer["No subfolders here."]</p>
                 </div>
-            }
-            else
-            {
-                <div class="list-group list-group-flush">
+}
+else
+{
+    <div class="list-group list-group-flush">
                     @foreach (var folder in Model.SubFolders)
-                    {
-                        <a asp-action="Move" asp-route-id="@Model.ContractId" asp-route-browseFolderId="@folder.Id"
+{
+    <a asp-action="Move" asp-route-id="@Model.ContractId" asp-route-browseFolderId="@folder.Id"
                            class="list-group-item list-group-item-action d-flex align-items-center">
                             <i class="align-middle me-3" data-lucide="folder"></i>
                             <span>@folder.Name</span>
                             <i class="align-middle ms-auto" data-lucide="chevron-right"></i>
                         </a>
-                    }
+}
                 </div>
-            }
+}
             <div class="card-footer text-end">
                 <a asp-action="Index" asp-route-id="@Model.BrowseFolderId" class="btn btn-light">@Localizer["Cancel"]</a>
             </div>

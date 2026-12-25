@@ -1,0 +1,73 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProjectManagementViewModels.ProjectIndexViewModel
+
+<div class="row mb-2 mb-xl-3">
+    <div class="col-auto d-none d-sm-block">
+        <h3>@FinanceLocalizer["Business Projects"]</h3>
+    </div>
+    @if (Model.CanCreate)
+{
+    <div class="col-auto ms-auto text-end mt-n1">
+            <a asp-action="Create" class="btn btn-primary shadow-sm">
+                <i class="align-middle" data-lucide="plus"></i> @FinanceLocalizer["Create Project"]
+            </a>
+        </div>
+}
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title mb-0">@FinanceLocalizer["Projects Available to Me"]</h5>
+    </div>
+    @if (!Model.Projects.Any())
+{
+    <div class="card-body">
+            <div class="alert alert-info mb-0">@FinanceLocalizer["No business projects found."]</div>
+        </div>
+}
+else
+{
+    <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                <tr>
+                    <th>@FinanceLocalizer["Code"]</th>
+                    <th>@FinanceLocalizer["Project"]</th>
+                    <th>@FinanceLocalizer["Customer"]</th>
+                    <th>@FinanceLocalizer["Manager"]</th>
+                    <th>@FinanceLocalizer["Status"]</th>
+                    <th class="text-end">@FinanceLocalizer["Actions"]</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var project in Model.Projects)
+{
+    <tr>
+                        <td class="text-nowrap">@project.Code</td>
+                        <td>
+                            <div class="fw-semibold">@project.Name</div>
+                            <div class="text-muted small">@FinanceLocalizer[project.Type.ToString()]</div>
+                        </td>
+                        <td>@project.Customer?.LegalName</td>
+                        <td>@(project.Manager?.DisplayName ?? FinanceLocalizer["Not assigned"].Value)</td>
+                        <td><span class="badge bg-info">@FinanceLocalizer[project.Status.ToString()]</span></td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@project.Id" class="btn btn-sm btn-outline-primary">
+                                <i class="align-middle" data-lucide="eye"></i> @FinanceLocalizer["View"]
+                            </a>
+                            @if (Model.EditableProjectIds.Contains(project.Id))
+{
+    <a asp-action="Edit" asp-route-id="@project.Id" class="btn btn-sm btn-outline-warning">
+                                    <i class="align-middle" data-lucide="pencil"></i> @FinanceLocalizer["Edit"]
+                                </a>
+}
+                        </td>
+                    </tr>
+}
+                </tbody>
+            </table>
+        </div>
+}
+</div>

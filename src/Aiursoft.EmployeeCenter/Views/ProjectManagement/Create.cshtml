@@ -1,0 +1,135 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProjectManagementViewModels.ProjectEditorViewModel
+
+<div class="row mb-2 mb-xl-3">
+    <div class="col-auto d-none d-sm-block">
+        <h3>@(Model.IsNew ? FinanceLocalizer["Create Business Project"] : Model.Status == ProjectStatus.Draft ? FinanceLocalizer["Edit Project Draft"] : FinanceLocalizer["Edit Project"])</h3>
+    </div>
+</div>
+
+<form asp-action="@(Model.IsNew ? "Create" : "Edit")" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="Version" />
+    <input type="hidden" asp-for="SourceRequirementId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="card shadow-sm">
+        <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Basic Information"]</h5></div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Type" class="form-label"></label>
+                    @if (Model.CanEditInitialBudget)
+{
+    <select asp-for="Type" asp-items="@(FinanceUiSelectList.ForEnum<ProjectType>(FinanceLocalizer))" class="form-select"></select>
+}
+else
+{
+    <select asp-for="Type" asp-items="@(FinanceUiSelectList.ForEnum<ProjectType>(FinanceLocalizer))" class="form-select" disabled></select>
+                        <input type="hidden" asp-for="Type" />
+                        <div class="form-text">@FinanceLocalizer["Project type is fixed after activation."]</div>
+}
+                    <span asp-validation-for="Type" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="CustomerId" class="form-label"></label>
+                    <select asp-for="CustomerId" class="form-select" disabled="@(!Model.CanEditStructuralFields ? "disabled" : null)">
+                        <option value="">@FinanceLocalizer["-- Select Customer --"]</option>
+                        @foreach (var customer in Model.Customers)
+{
+    <option value="@customer.Id">@(customer.CompanyEntity?.CompanyName ?? customer.LegalName) (@customer.Code)</option>
+}
+                    </select>
+                    @if (!Model.CanEditStructuralFields)
+{
+    <input type="hidden" asp-for="CustomerId" />
+                    }
+                    <span asp-validation-for="CustomerId" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="OwningCompanyEntityId" class="form-label"></label>
+                    <select asp-for="OwningCompanyEntityId" class="form-select" disabled="@(!Model.CanEditStructuralFields ? "disabled" : null)">
+                        <option value="">@FinanceLocalizer["-- Select Company Entity --"]</option>
+                        @foreach (var entity in Model.CompanyEntities)
+{
+    <option value="@entity.Id">@entity.CompanyName (@entity.EntityCode)</option>
+}
+                    </select>
+                    @if (!Model.CanEditStructuralFields)
+{
+    <input type="hidden" asp-for="OwningCompanyEntityId" />
+                    }
+                    <span asp-validation-for="OwningCompanyEntityId" class="text-danger"></span>
+                </div>
+                @if (!Model.CanEditStructuralFields)
+{
+    <div class="col-12"><div class="form-text mb-3">@FinanceLocalizer["Customer, owning company, and currency are locked because this project has downstream business or financial records."]</div></div>
+}
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ManagerId" class="form-label"></label>
+                    <select asp-for="ManagerId" class="form-select">
+                        <option value="">@FinanceLocalizer["-- Assign Later --"]</option>
+                        @foreach (var user in Model.Users)
+{
+    <option value="@user.Id">@user.DisplayName (@user.UserName)</option>
+}
+                    </select>
+                    <span asp-validation-for="ManagerId" class="text-danger"></span>
+                    <div class="form-text">@FinanceLocalizer["A manager is required before activation."]</div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label asp-for="Currency" class="form-label"></label>
+                    <select asp-for="Currency" class="form-select" disabled="@(!Model.CanEditStructuralFields ? "disabled" : null)">@foreach(var option in Model.CurrencyOptions)
+{
+    <option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol" disabled="@(!option.IsActive && option.Code != Model.Currency)">@option.Label</option>
+}</select>
+                    @if (!Model.CanEditStructuralFields)
+{
+    <input type="hidden" asp-for="Currency" />
+                    }
+                    <span asp-validation-for="Currency" class="text-danger"></span>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label asp-for="BudgetAmount" class="form-label"></label>
+                    <input asp-for="BudgetAmount" class="form-control" type="number" step="0.01" min="0" data-money-input data-currency-source="Currency" disabled="@(!Model.CanEditInitialBudget ? "disabled" : null)" />
+                    @if (!Model.CanEditInitialBudget)
+{
+    <input type="hidden" asp-for="BudgetAmount" />
+                        <div class="form-text">@FinanceLocalizer["Initial budget is fixed after activation. Use Project Finance for budget changes."]</div>
+}
+                    <span asp-validation-for="BudgetAmount" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="PlannedStartDate" class="form-label"></label>
+                    <input asp-for="PlannedStartDate" class="form-control" type="date" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="PlannedEndDate" class="form-label"></label>
+                    <input asp-for="PlannedEndDate" class="form-control" type="date" />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="6"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="mb-3">
+        <a asp-action="Index" class="btn btn-secondary">@FinanceLocalizer["Cancel"]</a>
+        <button type="submit" class="btn btn-primary">
+            <i class="align-middle" data-lucide="save"></i> @(Model.IsNew ? FinanceLocalizer["Create Draft"] : Model.Status == ProjectStatus.Draft ? FinanceLocalizer["Save Draft"] : FinanceLocalizer["Save Project"])
+        </button>
+    </div>
+</form>

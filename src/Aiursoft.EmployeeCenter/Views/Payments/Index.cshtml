@@ -1,0 +1,129 @@
+@using Aiursoft.EmployeeCenter.Entities
+@using Aiursoft.EmployeeCenter.Models.PaymentViewModels
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.PaymentViewModels.PaymentIndexViewModel
+<div class="row mb-2 mb-xl-3">
+    <div class="col"><h3>@FinanceLocalizer["Payments"]</h3></div>
+    @if (Model.CanCreatePayments)
+    {
+        <div class="col-auto">
+            @if (Model.CanRequestSupplierPayment) { <a asp-action="CreateForPayable" class="btn btn-primary">供应商应付付款</a> }
+            <a asp-action="Create" class="btn btn-outline-secondary">直接付款（非采购应付）</a>
+        </div>
+    }
+</div>
+<ul class="nav nav-tabs mb-3" aria-label="审批与历史查询">
+    <li class="nav-item"><a class="nav-link @(Model.History.Tab == "tasks" ? "active" : "")" aria-current="@(Model.History.Tab == "tasks" ? "page" : null)" asp-action="Index" asp-all-route-data="@Model.History.Routes(Model.History.Page, "tasks")">待办／审批</a></li>
+    <li class="nav-item"><a class="nav-link @(Model.History.Tab == "history" ? "active" : "")" aria-current="@(Model.History.Tab == "history" ? "page" : null)" asp-action="Index" asp-all-route-data="@Model.History.Routes(Model.History.Page)">历史查询</a></li>
+</ul>
+@if (Model.History.Tab == "tasks")
+{
+@if (Model.CanRequestSupplierPayment)
+{
+    <section class="mb-4" aria-labelledby="pending-supplier-payments">
+        <h4 id="pending-supplier-payments">待申请供应商付款 <span class="badge bg-primary">@Model.PendingSupplierPayments.Count</span></h4>
+        <div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+            <thead><tr><th>采购订单</th><th>验收单</th><th>收款供应商</th><th>可申请余额</th><th>下一步</th></tr></thead>
+            <tbody>
+            @foreach (var entry in Model.PendingSupplierPayments)
+            {
+                var payable = entry.Payable;
+                <tr data-payable-id="@payable.Id">
+                    <td>@payable.DeliveryAcceptance?.PurchaseOrder?.OrderNo</td>
+                    <td>@payable.DeliveryAcceptance?.AcceptanceNo</td>
+                    <td>@payable.Supplier?.LegalName</td>
+                    <td>@payable.Currency @entry.AvailableAmount.ToString("N2")</td>
+                    <td><a asp-action="CreateForPayable" asp-route-payableId="@payable.Id" class="btn btn-sm btn-primary">创建付款申请</a></td>
+                </tr>
+            }
+            </tbody>
+        </table></div></div>
+        @if (Model.PendingSupplierPayments.Count == 0) { <p class="text-muted mt-2">暂无可申请供应商付款。</p> }
+    </section>
+}
+@if (Model.TaskPayments.Count > 0)
+{
+    <section aria-labelledby="payment-tasks" class="mb-4">
+        <h4 id="payment-tasks">待处理付款申请</h4>
+        <div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+            <thead><tr><th>付款单号</th><th>收款人／供应商</th><th>金额</th><th>来源／关联单据</th><th>下一步</th><th>操作</th></tr></thead>
+            <tbody>
+            @foreach (var payment in Model.TaskPayments)
+            {
+                var action = Model.ApprovalPaymentIds.Contains(payment.Id) ? "审批付款" : Model.ExecutionPaymentIds.Contains(payment.Id) ? "执行付款" : payment.BusinessStatus == PaymentBusinessStatus.Returned ? "更正并重新提交" : "提交付款申请";
+                <tr data-payment-id="@payment.Id">
+                    <td>@payment.PaymentNo</td><td>@(payment.Supplier?.LegalName ?? payment.PayeeDisplayName)</td><td>@payment.Currency @payment.Amount.ToString("N2")</td>
+                    <td>
+                        @if (payment.ExpenseClaim != null) { <span>费用报销 @payment.ExpenseClaim.ClaimNo</span> }
+                        else if (payment.Purpose == PaymentPurpose.DirectProject) { <span>直接付款（非采购应付）</span> }
+                        @foreach (var settlement in payment.Settlements) { <div>@settlement.Payable?.DeliveryAcceptance?.PurchaseOrder?.OrderNo / @settlement.Payable?.DeliveryAcceptance?.AcceptanceNo</div> }
+                    </td>
+                    <td>@action</td><td><a asp-action="Details" asp-route-id="@payment.Id" class="btn btn-sm btn-primary">@action</a></td>
+                </tr>
+            }
+            </tbody>
+        </table></div></div>
+    </section>
+}
+@if (Model.TaskPayments.Count == 0 && Model.PendingSupplierPayments.Count == 0)
+{
+    <p class="text-muted">当前无需您处理；<a asp-action="Index" asp-all-route-data="@Model.History.Routes(Model.History.Page)">查看历史了解进度</a>。</p>
+}
+}
+else
+{
+<section aria-labelledby="payment-history">
+<h4 id="payment-history">付款历史记录</h4>
+<p class="text-muted">显示您有权访问的所有状态记录；此处记录不代表当前待办。</p>
+<form method="get" asp-action="Index" class="card card-body mb-3">
+    <input type="hidden" name="tab" value="history" />
+    <div class="row g-3">
+        <div class="col-md-6"><label for="keyword" class="form-label">付款单号／收款人（供应商）／采购订单号</label><input id="keyword" name="keyword" value="@Model.History.Keyword" class="form-control" /></div>
+        <div class="col-md-2"><label for="businessStatus" class="form-label">业务状态</label><select id="businessStatus" name="businessStatus" class="form-select"><option value="">全部</option>@foreach (var status in Enum.GetValues<PaymentBusinessStatus>()) { <option value="@status" selected="@(Model.History.BusinessStatus == status)">@PaymentHistoryLabels.Business(status)</option> }</select></div>
+        <div class="col-md-2"><label for="approvalStatus" class="form-label">审批状态</label><select id="approvalStatus" name="approvalStatus" class="form-select"><option value="">全部</option>@foreach (var status in Enum.GetValues<PaymentApprovalStatus>()) { <option value="@status" selected="@(Model.History.ApprovalStatus == status)">@PaymentHistoryLabels.Approval(status)</option> }</select></div>
+        <div class="col-md-2"><label for="executionStatus" class="form-label">执行状态</label><select id="executionStatus" name="executionStatus" class="form-select"><option value="">全部</option>@foreach (var status in Enum.GetValues<PaymentExecutionStatus>()) { <option value="@status" selected="@(Model.History.ExecutionStatus == status)">@PaymentHistoryLabels.Execution(status)</option> }</select></div>
+        <div class="col-md-4"><label for="dateFrom" class="form-label">创建日期开始（UTC）</label><input type="date" id="dateFrom" name="dateFrom" value="@Model.History.DateFrom" class="form-control" /></div>
+        <div class="col-md-4"><label for="dateTo" class="form-label">创建日期结束（UTC，含当天）</label><input type="date" id="dateTo" name="dateTo" value="@Model.History.DateTo" class="form-control" /></div>
+        <div class="col-md-2"><label for="pageSize" class="form-label">每页条数（1–100）</label><input type="number" min="1" max="100" id="pageSize" name="pageSize" value="@Model.History.PageSize" class="form-control" /></div>
+        <div class="col-md-2 align-self-end"><button class="btn btn-primary" type="submit">查询</button> <a asp-action="Index" asp-route-tab="history" class="btn btn-outline-secondary">清除筛选</a></div>
+    </div>
+    @if (Model.DateError != null) { <p class="text-danger mt-2" role="alert">@Model.DateError</p> }
+</form>
+<p>共 @Model.TotalCount 条记录，第 @Model.History.Page / @Model.TotalPages 页</p>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+<thead><tr><th>付款单号</th><th>收款人／供应商</th><th>金额</th><th>来源／关联单据</th><th>创建时间（UTC）</th><th>业务／审批／执行状态</th><th>操作</th></tr></thead>
+<tbody>
+@foreach (var payment in Model.Payments)
+{
+    <tr data-payment-id="@payment.Id">
+        <td>@payment.PaymentNo</td><td>@(payment.Supplier?.LegalName ?? payment.PayeeDisplayName)</td><td>@payment.Currency @payment.Amount.ToString("N2")</td>
+        <td>
+            @switch (payment.Purpose)
+            {
+                case PaymentPurpose.DirectProject: <span>直接付款（非采购应付）</span> break;
+                case PaymentPurpose.ExpenseClaim: <span>费用报销 @payment.ExpenseClaim?.ClaimNo</span> break;
+                case PaymentPurpose.PayableSettlement:
+                    <span>供应商应付付款</span>
+                    foreach (var settlement in payment.Settlements)
+                    {
+                        <div>@settlement.Payable?.DeliveryAcceptance?.PurchaseOrder?.OrderNo / @settlement.Payable?.DeliveryAcceptance?.AcceptanceNo</div>
+                    }
+                    break;
+            }
+        </td>
+        <td>@payment.CreationTime.ToString("yyyy-MM-dd HH:mm")</td>
+        <td>@PaymentHistoryLabels.Business(payment.BusinessStatus) / @PaymentHistoryLabels.Approval(payment.ApprovalStatus) / @PaymentHistoryLabels.Execution(payment.ExecutionStatus)</td>
+        <td><a asp-action="Details" asp-route-id="@payment.Id" class="btn btn-sm btn-outline-primary">查看详情</a></td>
+    </tr>
+}
+</tbody></table></div></div>
+@if (Model.Payments.Count == 0) { <p class="mt-3">暂无符合条件的付款记录。<a asp-action="Index" asp-route-tab="history">清除筛选</a></p> }
+<nav aria-label="付款历史分页" class="mt-3">
+    @if (Model.History.Page > 1) { <a asp-action="Index" asp-all-route-data="@Model.History.Routes(Model.History.Page - 1)" class="btn btn-outline-primary">上一页</a> }
+    @if (Model.History.Page < Model.TotalPages) { <a asp-action="Index" asp-all-route-data="@Model.History.Routes(Model.History.Page + 1)" class="btn btn-outline-primary">下一页</a> }
+</nav>
+</section>
+
+}

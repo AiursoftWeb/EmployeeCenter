@@ -28,6 +28,9 @@ public class CreateAccountViewModel : UiStackLayoutViewModel
     [Display(Name = "Currency")]
     public string Currency { get; set; } = "CNY";
 
+    [Display(Name = "Supplier prepayment asset account")]
+    public bool IsSupplierAdvanceAccount { get; set; }
+
     [Display(Name = "Show In Dashboard")]
     public bool ShowInDashboard { get; set; } = true;
 }

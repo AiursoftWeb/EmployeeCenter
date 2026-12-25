@@ -34,8 +34,8 @@
                     </thead>
                     <tbody>
                         @foreach (var q in Model.Questionnaires)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>@q.Title</td>
                                 <td>@q.Questions.Count()</td>
                                 <td>
@@ -45,13 +45,13 @@
                                 </td>
                                 <td>
                                     @if (q.IsActive)
-                                    {
-                                        <span class="badge bg-success">@Localizer["Active"]</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-secondary">@Localizer["Inactive"]</span>
-                                    }
+{
+    <span class="badge bg-success">@Localizer["Active"]</span>
+}
+else
+{
+    <span class="badge bg-secondary">@Localizer["Inactive"]</span>
+}
                                 </td>
                                 <td>@q.CreationTime.ToLocalTime().ToString("g")</td>
                                 <td class="text-end">
@@ -61,13 +61,13 @@
                                     </form>
                                 </td>
                             </tr>
-                        }
+}
                         @if (!Model.Questionnaires.Any())
-                        {
-                            <tr>
+{
+    <tr>
                                 <td colspan="6" class="text-center text-muted py-4">@Localizer["No questionnaires created yet."]</td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>

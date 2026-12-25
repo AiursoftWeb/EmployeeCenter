@@ -65,13 +65,13 @@
                     </li>
                 </ul>
                 @if (!string.IsNullOrEmpty(Model.Asset.InvoiceFileUrl))
-                {
-                    <div class="mt-3 text-center">
+{
+    <div class="mt-3 text-center">
                         <a href="@AssetFiles.GetInternetUrl(Model.Asset.InvoiceFileUrl)" target="_blank" class="btn btn-outline-info">
                             <i class="align-middle me-1" data-lucide="file-text"></i> @Localizer["View Invoice"]
                         </a>
                     </div>
-                }
+}
             </div>
         </div>
     </div>
@@ -96,8 +96,8 @@
                         </thead>
                         <tbody>
                             @foreach (var history in Model.Asset.Histories.OrderByDescending(h => h.Timestamp))
-                            {
-                                <tr>
+{
+    <tr>
                                     <td><label class="text-muted" data-utc-time="@history.Timestamp.ToHtmlDateTime()"></label></td>
                                     <td>
                                         <a asp-controller="Users" asp-action="Details" asp-route-id="@history.OperatorId" class="text-body">
@@ -111,14 +111,14 @@
                                         {
                                             @history.NewValue
                                         }
-                                        else
-                                        {
-                                            <span class="text-truncate d-inline-block" style="max-width: 150px;" title="@history.NewValue">@history.NewValue</span>
-                                        }
+else
+{
+    <span class="text-truncate d-inline-block" style="max-width: 150px;" title="@history.NewValue">@history.NewValue</span>
+}
                                     </td>
                                     <td>@history.Reason</td>
                                 </tr>
-                            }
+}
                         </tbody>
                     </table>
                 </div>

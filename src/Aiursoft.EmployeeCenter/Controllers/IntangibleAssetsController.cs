@@ -14,7 +14,8 @@ namespace Aiursoft.EmployeeCenter.Controllers;
 [LimitPerMin]
 public class IntangibleAssetsController(
     EmployeeCenterDbContext context,
-    AssetFileService assetFiles)
+    AssetFileService assetFiles,
+    Services.Currencies.CurrencyService currencyService)
     : Controller
 {
     [RenderInNavBar(
@@ -70,7 +71,7 @@ public class IntangibleAssetsController(
         {
             AllUsers = await context.Users.ToListAsync(),
             AllCompanyEntities = await context.CompanyEntities.ToListAsync(),
-            CurrencyOptions = Configuration.SettingsMap.Definitions.First(d => d.Key == Configuration.SettingsMap.DefaultPayrollCurrency).ChoiceOptions!
+            CurrencyOptions = await currencyService.GetOptionsAsync()
         });
     }
 
@@ -79,6 +80,16 @@ public class IntangibleAssetsController(
     public async Task<IActionResult> Create(CreateViewModel model)
     {
         ValidateNewFiles(model);
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                model.Currency = await currencyService.RequireActiveAsync(model.Currency);
+                if (model.PurchasePrice.HasValue)
+                    await currencyService.ValidateAmountScaleAsync(model.Currency, model.PurchasePrice.Value, "Purchase price", allowZero: true);
+            }
+            catch (InvalidOperationException exception) { ModelState.AddModelError(nameof(model.Currency), exception.Message); }
+        }
 
         if (ModelState.IsValid)
         {
@@ -116,7 +127,7 @@ public class IntangibleAssetsController(
 
         model.AllUsers = await context.Users.ToListAsync();
         model.AllCompanyEntities = await context.CompanyEntities.ToListAsync();
-        model.CurrencyOptions = Configuration.SettingsMap.Definitions.First(d => d.Key == Configuration.SettingsMap.DefaultPayrollCurrency).ChoiceOptions!;
+        model.CurrencyOptions = await currencyService.GetOptionsAsync();
         return this.StackView(model);
     }
 
@@ -166,7 +177,7 @@ public class IntangibleAssetsController(
             Description = asset.Description,
             AllUsers = await context.Users.ToListAsync(),
             AllCompanyEntities = await context.CompanyEntities.ToListAsync(),
-            CurrencyOptions = Configuration.SettingsMap.Definitions.First(d => d.Key == Configuration.SettingsMap.DefaultPayrollCurrency).ChoiceOptions!
+            CurrencyOptions = await currencyService.GetOptionsAsync(asset.Currency)
         });
     }
 
@@ -178,6 +189,16 @@ public class IntangibleAssetsController(
         if (asset == null) return NotFound();
 
         ValidateReplacementFiles(model, asset);
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                model.Currency = await currencyService.RequireActiveOrUnchangedAsync(model.Currency, asset.Currency);
+                if (model.PurchasePrice.HasValue)
+                    await currencyService.ValidateAmountScaleOrHistoricalAsync(model.Currency, model.PurchasePrice.Value, "Purchase price", allowZero: true);
+            }
+            catch (InvalidOperationException exception) { ModelState.AddModelError(nameof(model.Currency), exception.Message); }
+        }
 
         if (ModelState.IsValid)
         {
@@ -210,7 +231,7 @@ public class IntangibleAssetsController(
 
         model.AllUsers = await context.Users.ToListAsync();
         model.AllCompanyEntities = await context.CompanyEntities.ToListAsync();
-        model.CurrencyOptions = Configuration.SettingsMap.Definitions.First(d => d.Key == Configuration.SettingsMap.DefaultPayrollCurrency).ChoiceOptions!;
+        model.CurrencyOptions = await currencyService.GetOptionsAsync(asset.Currency);
         return this.StackView(model);
     }
 

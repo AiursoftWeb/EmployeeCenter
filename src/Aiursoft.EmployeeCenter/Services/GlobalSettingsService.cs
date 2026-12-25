@@ -79,6 +79,12 @@ public class GlobalSettingsService(
 
     public async Task UpdateSettingAsync(string key, string value)
     {
+        if (IsLegacyWriteSetting(key) && bool.TryParse(value, out var enablesWrites) && enablesWrites &&
+            await dbContext.LegacyCutoverMarkers.AsNoTracking().AnyAsync(marker =>
+                marker.SourceKind == LegacySourceForSetting(key) && marker.Status == LegacyCutoverStatus.Finalized))
+        {
+            throw new InvalidOperationException($"Setting {key} cannot be enabled after the durable legacy cutover marker is finalized.");
+        }
         if (IsOverriddenByConfig(key))
         {
             throw new InvalidOperationException($"Setting {key} is overridden by configuration and cannot be updated in database.");
@@ -181,6 +187,14 @@ public class GlobalSettingsService(
 
         return ProtectedValuePrefix + _secretProtector.Protect(value);
     }
+
+    private static bool IsLegacyWriteSetting(string key) =>
+        key is SettingsMap.LegacyReimbursementWritesEnabled or SettingsMap.LegacyCollectionWritesEnabled;
+
+    private static LegacyMigrationSourceKind LegacySourceForSetting(string key) =>
+        key == SettingsMap.LegacyReimbursementWritesEnabled
+            ? LegacyMigrationSourceKind.Reimbursement
+            : LegacyMigrationSourceKind.CollectionRecord;
 
     private string UnprotectSecret(string key, string storedValue)
     {

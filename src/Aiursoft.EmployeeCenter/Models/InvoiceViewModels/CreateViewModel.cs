@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Aiursoft.UiStack.Layout;
+using Aiursoft.EmployeeCenter.Models.CurrencyViewModels;
 
 namespace Aiursoft.EmployeeCenter.Models.InvoiceViewModels;
 
@@ -97,4 +98,5 @@ public class CreateViewModel : UiStackLayoutViewModel
     public decimal Subtotal => Items.Sum(i => i.Quantity * i.UnitPrice);
     public decimal Tax { get; set; }
     public decimal TotalDue => Subtotal + Tax;
+    public IReadOnlyList<CurrencyOption> CurrencyOptions { get; set; } = [];
 }

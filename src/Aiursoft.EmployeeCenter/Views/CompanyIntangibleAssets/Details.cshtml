@@ -46,13 +46,13 @@
                     <dt class="col-sm-4">@Localizer["Management URL"]</dt>
                     <dd class="col-sm-8">
                         @if (!string.IsNullOrEmpty(Model.Asset.ManagementUrl))
-                        {
-                            <a href="@Model.Asset.ManagementUrl" target="_blank">@Model.Asset.ManagementUrl</a>
-                        }
-                        else
-                        {
-                            <span>-</span>
-                        }
+{
+    <a href="@Model.Asset.ManagementUrl" target="_blank">@Model.Asset.ManagementUrl</a>
+}
+else
+{
+    <span>-</span>
+}
                     </dd>
 
                     <dt class="col-sm-4">@Localizer["Account"]</dt>
@@ -99,37 +99,37 @@
                     <dt class="col-sm-4">@Localizer["Trademark Image"]</dt>
                     <dd class="col-sm-8">
                         @if (!string.IsNullOrEmpty(Model.Asset.TrademarkImageUrl))
-                        {
-                            <a href="@AssetFiles.GetInternetUrl(Model.Asset.TrademarkImageUrl)" target="_blank">@Localizer["View Trademark Image"]</a>
-                        }
-                        else
-                        {
-                            <span>-</span>
-                        }
+{
+    <a href="@AssetFiles.GetInternetUrl(Model.Asset.TrademarkImageUrl)" target="_blank">@Localizer["View Trademark Image"]</a>
+}
+else
+{
+    <span>-</span>
+}
                     </dd>
 
                     <dt class="col-sm-4">@Localizer["Invoice"]</dt>
                     <dd class="col-sm-8">
                          @if (!string.IsNullOrEmpty(Model.Asset.InvoiceFileUrl))
-                        {
-                            <a href="@AssetFiles.GetInternetUrl(Model.Asset.InvoiceFileUrl)" target="_blank">@Localizer["View Invoice"]</a>
-                        }
-                        else
-                        {
-                            <span>-</span>
-                        }
+{
+    <a href="@AssetFiles.GetInternetUrl(Model.Asset.InvoiceFileUrl)" target="_blank">@Localizer["View Invoice"]</a>
+}
+else
+{
+    <span>-</span>
+}
                     </dd>
 
                     <dt class="col-sm-4">@Localizer["Registration Certificate"]</dt>
                     <dd class="col-sm-8">
                         @if (!string.IsNullOrEmpty(Model.Asset.RegistrationCertificateUrl))
-                        {
-                            <a href="@AssetFiles.GetInternetUrl(Model.Asset.RegistrationCertificateUrl)" target="_blank">@Localizer["View Certificate"]</a>
-                        }
-                        else
-                        {
-                            <span>-</span>
-                        }
+{
+    <a href="@AssetFiles.GetInternetUrl(Model.Asset.RegistrationCertificateUrl)" target="_blank">@Localizer["View Certificate"]</a>
+}
+else
+{
+    <span>-</span>
+}
                     </dd>
 
                     <dt class="col-sm-4">@Localizer["Assignee"]</dt>
@@ -138,10 +138,10 @@
                         {
                             @Model.Asset.Assignee.DisplayName
                         }
-                        else
-                        {
-                            <span>@Localizer["Not Assigned"]</span>
-                        }
+else
+{
+    <span>@Localizer["Not Assigned"]</span>
+}
                     </dd>
                 </dl>
             </div>

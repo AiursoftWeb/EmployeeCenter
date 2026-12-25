@@ -31,9 +31,9 @@
                 <select class="form-select" id="userId" name="userId">
                     <option value="">@Localizer["All Users"]</option>
                     @foreach (var user in Model.AllUsers)
-                    {
-                        <option value="@user.Id">@user.DisplayName</option>
-                    }
+{
+    <option value="@user.Id">@user.DisplayName</option>
+}
                 </select>
             </div>
 
@@ -45,7 +45,7 @@
                     {
                         var year = i;
                         <option value="@year">@year</option>
-                    }
+}
                 </select>
             </div>
 
@@ -76,8 +76,8 @@
             </thead>
             <tbody>
             @foreach (var item in Model.Payrolls)
-            {
-                <tr class="clickable-row" data-href="@Url.Action("Details", new { id = item.Id })">
+{
+    <tr class="clickable-row" data-href="@Url.Action("Details", new { id = item.Id })">
                                                     <td data-order="@item.Owner.DisplayName">
                                                         <a asp-controller="Users" asp-action="Details" asp-route-id="@item.OwnerId" class="text-body d-flex align-items-center">
                                                             <img src="@StorageService.RelativePathToInternetUrl(item.Owner.AvatarRelativePath)?w=72&square=true" alt="@item.Owner.DisplayName" class="rounded-circle" width="36" height="36" />
@@ -108,7 +108,7 @@
                         </a>
                     </td>
                 </tr>
-            }
+}
             </tbody>
         </table>
     </div>

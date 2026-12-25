@@ -1,0 +1,175 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.BillingViewModels.SalesContractDetailsViewModel
+@using Aiursoft.EmployeeCenter.Services.Billing
+@{
+    var contract = Model.Contract;
+    var orderedPlans = contract.InvoicePlans.OrderByBusinessDisplay().ToList();
+}
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@contract.ContractNo — @contract.Name</h3><div class="text-muted">@contract.Project?.Name · @contract.Customer?.LegalName</div></div><div class="col-auto"><a asp-action="Index" class="btn btn-secondary">@FinanceLocalizer["Back"]</a></div></div>
+@if (TempData["BillingError"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+<div class="row"><div class="col-lg-8">
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Contract Summary"]</h5></div><div class="card-body"><div class="datagrid"><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Status"]</div><div class="datagrid-content"><span class="badge bg-info">@FinanceLocalizer[contract.Status.ToString()]</span></div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Amount"]</div><div class="datagrid-content">@contract.Currency @contract.ContractAmount.ToString("N2")</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Tax Rate"]</div><div class="datagrid-content">@((contract.TaxRate * 100m).ToString("N2"))%</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Available to Apply"]</div><div class="datagrid-content">@contract.Currency @Model.AvailableAmount.ToString("N2")</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Archive"]</div><div class="datagrid-content">@contract.ArchiveContract?.Name</div></div></div></div></div>
+<div class="card">
+<div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Invoice Plan Coverage"]</h5></div>
+<div class="card-body">
+    <div class="row text-center">
+        <div class="col-md-3"><div class="text-muted">@FinanceLocalizer["Billable Total"]</div><div class="h3 mb-0">@contract.Currency @Model.BillingLimit.ToString("N2")</div></div>
+        <div class="col-md-3"><div class="text-muted">@FinanceLocalizer["Planned Total"]</div><div class="h3 mb-0">@contract.Currency @Model.PlannedTotal.ToString("N2")</div></div>
+        <div class="col-md-3">
+            @if (Model.UnplannedAmount >= 0)
+{
+    <div class="text-muted">@FinanceLocalizer["Unplanned Amount"]</div><div class="h3 mb-0">@contract.Currency @Model.UnplannedAmount.ToString("N2")</div>
+}
+else
+{
+    <div class="text-danger">@FinanceLocalizer["Over-planned Amount"]</div><div class="h3 text-danger mb-0">@contract.Currency @Math.Abs(Model.UnplannedAmount).ToString("N2")</div>
+}
+        </div>
+        <div class="col-md-3"><div class="text-muted">@FinanceLocalizer["Coverage"]</div><div class="h3 mb-0">@Model.PlanCoveragePercent.ToString("N2")%</div></div>
+    </div>
+    @if (!Model.HasExactPlanCoverage)
+{
+    <div class="alert alert-warning mt-3 mb-0">
+            @if (Model.UnplannedAmount > 0)
+{
+    <span>@FinanceLocalizer["Invoice plans are short by {0} {1}. Complete 100% coverage before activating the contract.", contract.Currency, Model.UnplannedAmount.ToString("N2")]</span>
+}
+else
+{
+    <span>@FinanceLocalizer["Invoice plans exceed the billable total by {0} {1}. Correct the plan amounts before activating the contract.", contract.Currency, Math.Abs(Model.UnplannedAmount).ToString("N2")]</span>
+}
+        </div>
+}
+    else if (!Model.HasValidNodeCoverage)
+    {
+        <div class="alert alert-warning mt-3 mb-0">@FinanceLocalizer["Plan amounts cover 100%, but project-node links must be complete, effective, and unique before activation."]</div>
+}
+else
+{
+    <div class="alert alert-success mt-3 mb-0">@FinanceLocalizer["Invoice plans cover 100% of the billable total and project-node links are valid."]</div>
+}
+</div>
+</div>
+<div class="card">
+<div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Invoice Plans"]</h5></div>
+<div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>#</th><th>@FinanceLocalizer["Stage"]</th><th>@FinanceLocalizer["Project Node"]</th><th>@FinanceLocalizer["Amount"]</th><th>@FinanceLocalizer["Planned Date"]</th><th>@FinanceLocalizer["Status"]</th>@if (Model.CanManage && contract.Status == SalesContractStatus.Draft)
+{
+    <th>@FinanceLocalizer["Actions"]</th>
+}</tr></thead><tbody>
+@for (var index = 0; index < orderedPlans.Count; index++)
+{
+    var plan = orderedPlans[index];
+    var referenced = Model.ReferencedPlanIds.Contains(plan.Id);
+    <tr>
+        <td>@(index + 1)</td>
+        <td>@plan.StageName</td>
+        <td>
+            @if (plan.ProjectNode != null)
+{
+    <span>#@plan.ProjectNode.Sequence @plan.ProjectNode.Name</span>
+                @if (plan.ProjectNodeId.HasValue && Model.DuplicateProjectNodeIds.Contains(plan.ProjectNodeId.Value))
+{
+    <span class="badge bg-warning text-dark ms-1">@FinanceLocalizer["Duplicate link"]</span>
+}
+                @if (!BillingService.IsEffectiveNodeStatus(plan.ProjectNode.Status))
+{
+    <span class="badge bg-danger ms-1">@FinanceLocalizer["Inactive node"]</span>
+}
+            }
+else
+{
+    <span class="text-muted">@FinanceLocalizer["Not linked"]</span>
+}
+        </td>
+        <td>@contract.Currency @plan.PlannedAmount.ToString("N2")</td>
+        <td>@plan.PlannedInvoiceDate.ToShortDateString()</td>
+        <td>@FinanceLocalizer[plan.Status.ToString()]</td>
+        @if (Model.CanManage && contract.Status == SalesContractStatus.Draft)
+{
+    <td class="text-nowrap">
+                @if (referenced)
+{
+    <button type="button" class="btn btn-sm btn-outline-secondary" disabled title="@FinanceLocalizer["Referenced invoice plans cannot be edited."]">@FinanceLocalizer["Edit"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" disabled title="@FinanceLocalizer["An invoice application references this plan, so it cannot be deleted."]">@FinanceLocalizer["Delete"]</button>
+}
+else
+{
+    <a asp-action="EditPlan" asp-route-id="@contract.Id" asp-route-planId="@plan.Id" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["Edit"]</a>
+                    <form asp-action="DeletePlan" asp-route-id="@contract.Id" method="post" class="d-inline" onsubmit="return confirm('@FinanceLocalizer["Delete this invoice plan?"]');">
+                        <input type="hidden" name="planId" value="@plan.Id" />
+                        <input type="hidden" name="version" value="@plan.Version" />
+                        <button class="btn btn-sm btn-outline-danger">@FinanceLocalizer["Delete"]</button>
+                    </form>
+}
+            </td>
+}
+    </tr>
+}
+</tbody></table></div>
+@if (Model.CanManage && contract.Status == SalesContractStatus.Draft)
+{
+    @if (Model.HasEffectiveProjectNodes && Model.AddAvailableNodes.Count == 0)
+{
+    <div class="card-body border-top"><div class="alert alert-info mb-0">@FinanceLocalizer["All effective project nodes are already used. Edit an existing invoice plan or add a new project node before adding another plan."]</div></div>
+}
+else
+{
+    <div class="card-body border-top">
+            <form asp-action="AddPlan" asp-route-id="@contract.Id" method="post" data-money-confirm data-money-confirm-title="@FinanceLocalizer["Add invoice plan"]" data-money-confirm-reference="StageName">
+                <div class="row g-2">
+                    <div class="col-md-4"><label class="form-label">@FinanceLocalizer["Stage"]</label><input name="StageName" class="form-control" maxlength="200" required /></div>
+                    <div class="col-md-4"><label class="form-label">@FinanceLocalizer["Project Node"]</label>
+                        @if (Model.HasEffectiveProjectNodes)
+{
+    <select name="ProjectNodeId" class="form-select" required><option value="">@FinanceLocalizer["-- Select Project Node --"]</option>@foreach (var node in Model.AddAvailableNodes)
+{
+    <option value="@node.Id">#@node.Sequence @node.Name</option>
+}</select>
+}
+else
+{
+    <select name="ProjectNodeId" class="form-select"><option value="">@FinanceLocalizer["No project nodes available"]</option></select>
+}
+                    </div>
+                    <div class="col-md-4"><label class="form-label">@FinanceLocalizer["Planned Amount"] (@contract.Currency)</label><input name="PlannedAmount" type="number" step="any" class="form-control" data-money-input data-currency="@contract.Currency" data-money-decimals="@Model.CurrencyDecimalPlaces" data-money-label="@FinanceLocalizer["Planned Amount"]" required /></div>
+                    <div class="col-md-4"><label class="form-label">@FinanceLocalizer["Planned Invoice Date"]</label><input name="PlannedInvoiceDate" type="date" class="form-control" required /></div>
+                    <div class="col-md-4"><label class="form-label">@FinanceLocalizer["Expected Receipt Date"]</label><input name="ExpectedReceiptDate" type="date" class="form-control" /></div>
+                    <div class="col-md-4"><label class="form-label">@FinanceLocalizer["Trigger Description"]</label><input name="TriggerDescription" maxlength="500" class="form-control" /></div>
+                </div>
+                <button class="btn btn-primary mt-3">@FinanceLocalizer["Add Plan"]</button>
+            </form>
+        </div>
+}
+}
+</div>
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Invoice Applications"]</h5></div><div class="list-group list-group-flush">@foreach (var application in Model.VisibleApplications.OrderByDescending(item => item.CreationTime))
+{
+    <a asp-controller="Billing" asp-action="ApplicationDetails" asp-route-id="@application.Id" class="list-group-item list-group-item-action">@application.ApplicationNo · @application.Currency @application.RequestedAmount.ToString("N2") · @FinanceLocalizer[application.BusinessStatus.ToString()]</a>
+}</div></div>
+</div><div class="col-lg-4">
+@if (Model.CanManage && contract.Status == SalesContractStatus.Draft) { <div class="card"><div class="card-body"><form asp-action="Activate" asp-route-id="@contract.Id" method="post"><input type="hidden" name="version" value="@contract.Version" /><button class="btn btn-success w-100" disabled="@(!Model.CanActivate ? "disabled" : null)" title="@(!Model.CanActivate ? FinanceLocalizer["Invoice plans must cover 100% and use valid unique project nodes before activation."].Value : FinanceLocalizer["Activate Contract"].Value)">@FinanceLocalizer["Activate Contract"]</button>@if (!Model.CanActivate)
+{
+    <div class="form-text text-warning">@FinanceLocalizer["Complete the invoice plan amount and project-node checks before activation."]</div>
+}</form></div></div>
+}
+@if (contract.Status == SalesContractStatus.Active)
+{
+    <div class="card"><div class="card-body"><a asp-controller="Billing" asp-action="CreateApplication" asp-route-contractId="@contract.Id" class="btn btn-primary w-100">@FinanceLocalizer["Create Invoice Application"]</a></div></div>
+}
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Attachments"]</h5></div><div class="list-group list-group-flush">@foreach (var link in Model.Attachments) { <a asp-action="Attachment" asp-route-id="@contract.Id" asp-route-attachmentId="@link.AttachmentId" class="list-group-item list-group-item-action">@FinanceLocalizer[link.Category.ToString()] — @link.Attachment?.OriginalFileName</a>
+}</div>@if (Model.CanManage && Model.AttachmentUploadUrl != null)
+{
+    <div class="card-body border-top"><form asp-action="AddAttachment" asp-route-id="@contract.Id" method="post" id="contract-attachment-form"><input type="hidden" name="storagePath" id="contract-attachment-path" /><input type="file" id="contract-attachment-file" class="form-control mb-2" /><select name="category" asp-items="@(FinanceUiSelectList.ForEnum<AttachmentCategory>(FinanceLocalizer))" class="form-select mb-2"></select><button type="button" id="contract-upload" class="btn btn-primary w-100">@FinanceLocalizer["Upload and Attach"]</button></form></div>
+}</div>
+</div></div>
+@section scripts {
+@if (Model.CanManage && Model.AttachmentUploadUrl != null)
+{
+    <script>document.getElementById('contract-upload')?.addEventListener('click', async function(){ const file=document.getElementById('contract-attachment-file').files[0]; if(!file)return; const body=new FormData(); body.append('file',file); const response=await fetch(@Json.Serialize(Model.AttachmentUploadUrl),{method:'POST',body}); if(!response.ok){alert(await response.text());return;} const result=await response.json(); document.getElementById('contract-attachment-path').value=result.Path; document.getElementById('contract-attachment-form').submit(); });</script>
+}
+}

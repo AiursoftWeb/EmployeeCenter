@@ -54,11 +54,11 @@
                     var totalHours = report.WeeklyReportRequirements.Sum(r => r.Hours);
                 }
                 @if (totalHours > 0)
-                {
-                    <span class="badge text-bg-info me-2" title="@Localizer["Total Project Duration"]">
+{
+    <span class="badge text-bg-info me-2" title="@Localizer["Total Project Duration"]">
                         <i class="align-middle me-1" data-lucide="clock"></i> @totalHours h
                     </span>
-                }
+}
 
                 @if (report.UserId == currentUserId || canManageAnyone)
                 {
@@ -67,14 +67,14 @@
                         <a asp-action="Edit" asp-route-id="@report.Id" class="btn btn-sm btn-outline-primary me-2">
                             <i class="align-middle me-1" data-lucide="edit-3"></i> @Localizer["Edit"]
                         </a>
-                    }
+}
                     
                     <form asp-action="Delete" asp-route-id="@report.Id" method="post" onsubmit="return confirm(getLocalizedText('delete-report-confirm', 'Are you sure you want to delete this weekly report?'));" class="d-inline">
                         <button type="submit" class="btn btn-sm btn-outline-danger">
                             <i class="align-middle me-1" data-lucide="trash-2"></i> @Localizer["Delete"]
                         </button>
                     </form>
-                }
+}
             </div>
         </div>
         <div class="card-body pb-1">

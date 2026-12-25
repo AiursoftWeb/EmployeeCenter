@@ -17,6 +17,9 @@
                 <a class="dropdown-item" asp-action="Vendors">@Localizer["Vendors"]</a>
             </div>
         </div>
+        <a asp-action="Candidates" class="btn btn-outline-warning me-2">
+            <i class="align-middle" data-lucide="clipboard-list"></i> @Localizer["Asset Candidates"] <span class="badge bg-warning">@Model.PendingAssetCandidateCount</span>
+        </a>
         <a asp-action="Create" class="btn btn-primary">
             <i class="align-middle" data-lucide="plus-circle"></i> @Localizer["Add new asset"]
         </a>
@@ -35,7 +38,7 @@
                     {
                         var isSelected = entity.Id == Model.SelectedCompanyEntityId;
                         <option value="@entity.Id" selected="@isSelected">@entity.CompanyName</option>
-                    }
+}
                 </select>
             </div>
         </div>
@@ -56,8 +59,8 @@
             </thead>
             <tbody>
             @foreach (var item in Model.Assets)
-            {
-                <tr>
+{
+    <tr>
                     <td><code>@item.AssetTag</code></td>
                     <td>@item.Model.Brand @item.Model.ModelName</td>
                     <td>
@@ -86,11 +89,11 @@
                     <td>@(item.CompanyEntity?.CompanyName ?? Localizer["N/A"].Value)</td>
                                                     <td>
                                                         @if (item.Assignee != null)
-                                                        {
-                                                            <a asp-controller="Users" asp-action="Details" asp-route-id="@item.AssigneeId" class="text-body">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@item.AssigneeId" class="text-body">
                                                                 @item.Assignee.DisplayName
                                                             </a>
-                                                        }
+}
                                                         else
                                                         {
                                                             @Localizer["N/A"]
@@ -98,15 +101,15 @@
                                                     </td>                    <td>@(item.Location?.Name ?? Localizer["N/A"].Value)</td>
                     <td>
                         @if (!string.IsNullOrEmpty(item.InvoiceFileUrl))
-                        {
-                            <a asp-action="DownloadInvoice" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" title="@Localizer["Download Invoice"]" target="_blank">
+{
+    <a asp-action="DownloadInvoice" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" title="@Localizer["Download Invoice"]" target="_blank">
                                 <i class="align-middle" data-lucide="download"></i>
                             </a>
-                        }
-                        else
-                        {
-                            <span class="text-muted">@Localizer["N/A"]</span>
-                        }
+}
+else
+{
+    <span class="text-muted">@Localizer["N/A"]</span>
+}
                     </td>
                     <td class="text-end">
                         <div class="btn-group">
@@ -117,21 +120,21 @@
                                 <i class="align-middle" data-lucide="edit"></i>
                             </a>
                             @if (item.Status == AssetStatus.Idle)
-                            {
-                                <a asp-action="Assign" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success" title="@Localizer["Assign"]">
+{
+    <a asp-action="Assign" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success" title="@Localizer["Assign"]">
                                     <i class="align-middle" data-lucide="user-plus"></i>
                                 </a>
-                            }
+}
                             @if (item.Status == AssetStatus.InUse || item.Status == AssetStatus.PendingAccept)
-                            {
-                                <button type="button" class="btn btn-sm btn-outline-warning return-btn" data-id="@item.Id" data-tag="@item.AssetTag" title="@Localizer["Return"]">
+{
+    <button type="button" class="btn btn-sm btn-outline-warning return-btn" data-id="@item.Id" data-tag="@item.AssetTag" title="@Localizer["Return"]">
                                     <i class="align-middle" data-lucide="rotate-ccw"></i>
                                 </button>
-                            }
+}
                         </div>
                     </td>
                 </tr>
-            }
+}
             </tbody>
         </table>
     </div>

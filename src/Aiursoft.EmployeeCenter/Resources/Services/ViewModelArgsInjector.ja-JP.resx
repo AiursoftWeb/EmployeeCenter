@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="Access Denied" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Access Denied" xml:space="preserve">
     <value>アクセス拒否</value>
   </data>
   <data name="Account Settings" xml:space="preserve">
@@ -397,7 +396,7 @@
     <value>アンケートに回答する</value>
   </data>
   <data name="Finance" xml:space="preserve">
-    <value>財務</value>
+    <value>Finance</value>
   </data>
   <data name="Global Settings" xml:space="preserve">
     <value>グローバル設定</value>
@@ -825,5 +824,84 @@
   <data name="Write a comment..." xml:space="preserve">
     <value>コメントを入力してください...</value>
   </data>
-
+  <data name="Expense Claims" xml:space="preserve">
+    <value>Expense Claims</value>
+  </data>
+  <data name="Expense Rules" xml:space="preserve">
+    <value>Expense Rules</value>
+  </data>
+  <data name="Procurement" xml:space="preserve">
+    <value>Procurement</value>
+  </data>
+  <data name="Purchase Orders" xml:space="preserve">
+    <value>Purchase Orders</value>
+  </data>
+  <data name="Purchase Contracts" xml:space="preserve">
+    <value>Purchase Contracts</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>Suppliers</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>Payments</value>
+  </data>
+  <data name="Project Billing" xml:space="preserve">
+    <value>Project Billing</value>
+  </data>
+  <data name="Sales Contracts" xml:space="preserve">
+    <value>Sales Contracts</value>
+  </data>
+  <data name="My Invoice Applications" xml:space="preserve">
+    <value>My Invoice Applications</value>
+  </data>
+  <data name="Billing Approval Inbox" xml:space="preserve">
+    <value>Billing Approval Inbox</value>
+  </data>
+  <data name="Receivables" xml:space="preserve">
+    <value>Receivables</value>
+  </data>
+  <data name="Customer Receipts" xml:space="preserve">
+    <value>Customer Receipts</value>
+  </data>
+  <data name="Business Projects" xml:space="preserve">
+    <value>Business Projects</value>
+  </data>
+  <data name="Invoice Documents" xml:space="preserve">
+    <value>Invoice Documents</value>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="Currencies &amp; Exchange Rates" xml:space="preserve">
+    <value>Currencies &amp; Exchange Rates</value>
+  </data>
+  <data name="Legacy Finance Migration" xml:space="preserve">
+    <value>Legacy Finance Migration</value>
+  </data>
+  <data name="Expense Approval Inbox" xml:space="preserve">
+    <value>Expense Approval Inbox</value>
+  </data>
+  <data name="My Expense Claims" xml:space="preserve">
+    <value>My Expense Claims</value>
+  </data>
+  <data name="Payables" xml:space="preserve">
+    <value>Payables</value>
+  </data>
+  <data name="Project Customers" xml:space="preserve">
+    <value>Project Customers</value>
+  </data>
+  <data name="Project Finance Dashboards" xml:space="preserve">
+    <value>Project Finance Dashboards</value>
+  </data>
+  <data name="Procurement Management" xml:space="preserve">
+    <value>Procurement Management</value>
+  </data>
+  <data name="Procurement Prepayments" xml:space="preserve">
+    <value>Procurement Prepayments</value>
+  </data>
+  <data name="Asset Candidates" xml:space="preserve"><value>Asset Candidates</value></data>
+  <data name="Companies and Contacts" xml:space="preserve"><value>Companies and Contacts</value></data>
+  <data name="Prepare supplier invoices" xml:space="preserve"><value>Prepare supplier invoices</value></data>
+  <data name="Supplier Invoices" xml:space="preserve"><value>Supplier Invoices</value></data>
+  <data name="Supplier Prepayments" xml:space="preserve"><value>Supplier Prepayments</value></data>
 </root>

@@ -29,7 +29,7 @@ public class PermissionTests
     {
         _server = await AppAsync<Startup>([], port: _port);
         await _server.UpdateDbAsync<EmployeeCenterDbContext>();
-        await _server.SeedAsync();
+        await _server.SeedWithTestAdministratorAsync();
         await _server.StartAsync();
     }
 
@@ -395,6 +395,8 @@ public class PermissionTests
 
         // 4. User with CanManageCompanyEntities -> /CompanyEntity/Manage -> OK
         response = await _http.GetAsync("/CompanyEntity/Manage");
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Found, response.StatusCode);
+        Assert.AreEqual("/CompanyEntity/Index?tab=companies&role=all&page=1", response.Headers.Location?.OriginalString);
+        Assert.AreEqual(HttpStatusCode.OK, (await _http.GetAsync(response.Headers.Location)).StatusCode);
     }
 }

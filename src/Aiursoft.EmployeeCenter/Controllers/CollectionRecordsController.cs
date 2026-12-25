@@ -3,6 +3,7 @@ using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.CollectionRecordsViewModels;
 using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.FileStorage;
+using Aiursoft.EmployeeCenter.Services.LegacyMigration;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -14,8 +15,14 @@ namespace Aiursoft.EmployeeCenter.Controllers;
 [LimitPerMin]
 public class CollectionRecordsController(
     EmployeeCenterDbContext context,
-    StorageService storageService) : Controller
+    StorageService storageService,
+    LegacyCutoverPolicy cutoverPolicy) : Controller
 {
+    private async Task<IActionResult?> RejectWhenReadOnlyAsync() =>
+        await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.CollectionRecord)
+            ? null
+            : Conflict("Legacy collection records are read-only after finance cutover.");
+
     [Authorize(Policy = AppPermissionNames.CanManageCollectionChannels)]
     public async Task<IActionResult> Create(int channelId)
     {
@@ -46,6 +53,7 @@ public class CollectionRecordsController(
     [Authorize(Policy = AppPermissionNames.CanManageCollectionChannels)]
     public async Task<IActionResult> Create(CreateViewModel model)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         var channel = await context.CollectionChannels
             .Include(c => c.Records)
             .FirstOrDefaultAsync(c => c.Id == model.ChannelId);
@@ -63,14 +71,23 @@ public class CollectionRecordsController(
         ValidateFile(model.ReceiptPath, nameof(model.ReceiptPath));
         ValidateFile(model.InvoicePath, nameof(model.InvoicePath));
         ValidateFile(model.SwiftReceiptPath, nameof(model.SwiftReceiptPath));
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                LegacyMoney.ToMinorUnits(model.ExpectedAmount, nameof(model.ExpectedAmount));
+                LegacyMoney.ToMinorUnits(model.ActualAmount, nameof(model.ActualAmount));
+            }
+            catch (InvalidOperationException exception) { ModelState.AddModelError(string.Empty, exception.Message); }
+        }
 
         if (ModelState.IsValid)
         {
             var record = new CollectionRecord
             {
                 ChannelId = model.ChannelId,
-                ExpectedAmount = (long)(model.ExpectedAmount * 100),
-                ActualAmount = (long)(model.ActualAmount * 100),
+                ExpectedAmount = LegacyMoney.ToMinorUnits(model.ExpectedAmount, nameof(model.ExpectedAmount)),
+                ActualAmount = LegacyMoney.ToMinorUnits(model.ActualAmount, nameof(model.ActualAmount)),
                 DueDate = model.DueDate,
                 PaidDate = model.PaidDate,
                 ReceiptPath = model.ReceiptPath,
@@ -125,6 +142,7 @@ public class CollectionRecordsController(
     [Authorize(Policy = AppPermissionNames.CanManageCollectionChannels)]
     public async Task<IActionResult> Edit(EditViewModel model)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         ValidateFile(model.ReceiptPath, nameof(model.ReceiptPath));
         ValidateFile(model.InvoicePath, nameof(model.InvoicePath));
         ValidateFile(model.SwiftReceiptPath, nameof(model.SwiftReceiptPath));
@@ -137,8 +155,17 @@ public class CollectionRecordsController(
                 return NotFound();
             }
 
-            record.ExpectedAmount = (long)(model.ExpectedAmount * 100);
-            record.ActualAmount = (long)(model.ActualAmount * 100);
+            try
+            {
+                record.ExpectedAmount = LegacyMoney.ToMinorUnits(model.ExpectedAmount, nameof(model.ExpectedAmount));
+                record.ActualAmount = LegacyMoney.ToMinorUnits(model.ActualAmount, nameof(model.ActualAmount));
+            }
+            catch (InvalidOperationException exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
+                model.Channel = await context.CollectionChannels.FindAsync(model.ChannelId);
+                return this.StackView(model);
+            }
             record.DueDate = model.DueDate;
             record.PaidDate = model.PaidDate;
             record.ReceiptPath = model.ReceiptPath;
@@ -161,6 +188,7 @@ public class CollectionRecordsController(
     [Authorize(Policy = AppPermissionNames.CanManageCollectionChannels)]
     public async Task<IActionResult> Delete(int id)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         var record = await context.CollectionRecords.FindAsync(id);
         if (record == null)
         {

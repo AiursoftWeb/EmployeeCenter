@@ -16,17 +16,17 @@
                 </button>
             </form>
             @if (Model.AvailableSourceDomains.Count > 0)
-            {
-                <a asp-action="Create" class="btn btn-primary shadow-sm ms-1">
+{
+    <a asp-action="Create" class="btn btn-primary shadow-sm ms-1">
                     <i class="align-middle" data-lucide="plus"></i> @Localizer["New Alias"]
                 </a>
-            }
-            else
-            {
-                <button type="button" class="btn btn-primary shadow-sm ms-1" disabled title="@Localizer["No unregistered DNS hostnames are currently available."]">
+}
+else
+{
+    <button type="button" class="btn btn-primary shadow-sm ms-1" disabled title="@Localizer["No unregistered DNS hostnames are currently available."]">
                     <i class="align-middle" data-lucide="plus"></i> @Localizer["New Alias"]
                 </button>
-            }
+}
         </div>
     </div>
 
@@ -44,14 +44,14 @@
                 </div>
                 <div class="col-lg-4 mt-4 mt-lg-0 text-lg-end">
                     @if (Model.LastSuccessfulAuditAt.HasValue)
-                    {
-                        <div class="small text-uppercase opacity-75">@Localizer["Last successful audit"]</div>
+{
+    <div class="small text-uppercase opacity-75">@Localizer["Last successful audit"]</div>
                         <div class="h5 mb-0">@Model.LastSuccessfulAuditAt.Value.ToString("u")</div>
-                    }
-                    else
-                    {
-                        <div class="h5 mb-0">@Localizer["Audit pending"]</div>
-                    }
+}
+else
+{
+    <div class="h5 mb-0">@Localizer["Audit pending"]</div>
+}
                 </div>
             </div>
             <i class="alias-dashboard-watermark" data-lucide="waypoints"></i>
@@ -86,15 +86,15 @@
     </div>
 
     @if (Model.AvailableSourceDomains.Count > 0)
-    {
-        <div class="alert alert-info d-flex align-items-center justify-content-between">
+{
+    <div class="alert alert-info d-flex align-items-center justify-content-between">
             <div>
                 <i class="align-middle me-2" data-lucide="info"></i>
                 @Localizer["There are {0} audited DNS hostnames ready to be registered as aliases.", Model.AvailableSourceDomains.Count]
             </div>
             <a asp-action="Create" class="btn btn-sm btn-info text-white">@Localizer["Create alias"]</a>
         </div>
-    }
+}
 
     <div class="card">
         <div class="card-header">
@@ -122,48 +122,48 @@
                     <tr>
                         <td>
                             @if (alias.Type == DomainAliasType.HttpRedirect)
-                            {
-                                <a href="https://@alias.Domain/" target="_blank" rel="noopener noreferrer"><code>@alias.Domain</code></a>
-                            }
-                            else
-                            {
-                                <code>@alias.Domain</code>
-                            }
+{
+    <a href="https://@alias.Domain/" target="_blank" rel="noopener noreferrer"><code>@alias.Domain</code></a>
+}
+else
+{
+    <code>@alias.Domain</code>
+}
                         </td>
                         <td>
                             @if (alias.Type == DomainAliasType.Cname)
-                            {
-                                <span class="badge badge-subtle-info">@Localizer["DNS CNAME"]</span>
-                            }
-                            else
-                            {
-                                <span class="badge badge-subtle-primary">@Localizer["HTTP redirect"]</span>
-                            }
+{
+    <span class="badge badge-subtle-info">@Localizer["DNS CNAME"]</span>
+}
+else
+{
+    <span class="badge badge-subtle-primary">@Localizer["HTTP redirect"]</span>
+}
                         </td>
                         <td>@alias.TargetService?.Domain</td>
                         <td>
                             @if (alias.Type == DomainAliasType.Cname)
-                            {
-                                <code>@alias.TargetService?.Domain</code>
-                            }
-                            else
-                            {
-                                <a href="@alias.TargetUrl" target="_blank" rel="noopener noreferrer"><code>@alias.TargetUrl</code></a>
-                            }
+{
+    <code>@alias.TargetService?.Domain</code>
+}
+else
+{
+    <a href="@alias.TargetUrl" target="_blank" rel="noopener noreferrer"><code>@alias.TargetUrl</code></a>
+}
                         </td>
                         <td>
                             @if (isPending)
-                            {
-                                <span class="badge badge-subtle-secondary"><i class="align-middle me-1" data-lucide="clock-3"></i>@Localizer["Pending"]</span>
-                            }
+{
+    <span class="badge badge-subtle-secondary"><i class="align-middle me-1" data-lucide="clock-3"></i>@Localizer["Pending"]</span>
+}
                             else if (isUnhealthy)
                             {
                                 <span class="badge badge-subtle-danger"><i class="align-middle me-1" data-lucide="circle-x"></i>@Localizer["Critical"]</span>
-                            }
-                            else
-                            {
-                                <span class="badge badge-subtle-success"><i class="align-middle me-1" data-lucide="circle-check"></i>@Localizer["Healthy"]</span>
-                            }
+}
+else
+{
+    <span class="badge badge-subtle-success"><i class="align-middle me-1" data-lucide="circle-check"></i>@Localizer["Healthy"]</span>
+}
                         </td>
                         <td>@alias.UpdatedAt.ToString("u")</td>
                         <td class="text-end text-nowrap">
@@ -177,14 +177,14 @@
                             </form>
                         </td>
                     </tr>
-                }
+}
                 @if (Model.DomainAliases.Count == 0)
-                {
-                    <tr><td colspan="7" class="text-center text-muted py-5">
+{
+    <tr><td colspan="7" class="text-center text-muted py-5">
                         <i class="d-block mx-auto mb-2" data-lucide="split"></i>
                         @Localizer["No domain aliases have been registered."]
                     </td></tr>
-                }
+}
                 </tbody>
             </table>
         </div>

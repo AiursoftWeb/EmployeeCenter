@@ -1,0 +1,223 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProjectManagementViewModels.ProjectDetailsViewModel
+@{
+    var project = Model.Project;
+}
+
+<div class="row mb-2 mb-xl-3">
+    <div class="col">
+        <h3>@project.Name</h3>
+        <div class="text-muted">@project.Code · @FinanceLocalizer[project.Type.ToString()]</div>
+    </div>
+    <div class="col-auto ms-auto">
+        @if (Model.CanEdit)
+{
+    <a asp-action="Edit" asp-route-id="@project.Id" class="btn btn-warning">@(project.Status == ProjectStatus.Draft ? FinanceLocalizer["Edit Draft"] : FinanceLocalizer["Edit"])</a>
+}
+        <a asp-controller="ProjectFinance" asp-action="Index" asp-route-id="@project.Id" class="btn btn-outline-primary">@FinanceLocalizer["Project Finance"]</a>
+        <a asp-action="Index" class="btn btn-secondary">@FinanceLocalizer["Back"]</a>
+    </div>
+</div>
+
+@if (TempData["ProjectError"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Project Overview"]</h5></div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@FinanceLocalizer["Status"]</dt><dd class="col-sm-8"><span class="badge bg-info">@FinanceLocalizer[project.Status.ToString()]</span></dd>
+                    <dt class="col-sm-4">@FinanceLocalizer["Customer"]</dt><dd class="col-sm-8">@project.Customer?.LegalName</dd>
+                    <dt class="col-sm-4">@FinanceLocalizer["Owning Company Entity"]</dt><dd class="col-sm-8">@(project.OwningCompanyEntity?.CompanyName ?? FinanceLocalizer["Not assigned"].Value)</dd>
+                    <dt class="col-sm-4">@FinanceLocalizer["Project Manager"]</dt><dd class="col-sm-8">@(project.Manager?.DisplayName ?? FinanceLocalizer["Not assigned"].Value)</dd>
+                    <dt class="col-sm-4">@FinanceLocalizer["Currency / Budget"]</dt><dd class="col-sm-8">@project.Currency @project.BudgetAmount.ToString("N2")</dd>
+                    <dt class="col-sm-4">@FinanceLocalizer["Planned Dates"]</dt><dd class="col-sm-8">@project.PlannedStartDate?.ToShortDateString() — @project.PlannedEndDate?.ToShortDateString()</dd>
+                    <dt class="col-sm-4">@FinanceLocalizer["Description"]</dt><dd class="col-sm-8">@project.Description</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">@FinanceLocalizer["Project Nodes"]</h5>
+                <div class="small">
+                    <span class="me-3"><strong>@FinanceLocalizer["Allocated planned share"]:</strong> @Model.AllocatedNodeWeight.ToString("N2")%</span>
+                    <span><strong>@FinanceLocalizer["Remaining planned share"]:</strong> @Model.RemainingNodeWeight.ToString("N2")%</span>
+                </div>
+            </div>
+            <div class="card-body border-bottom py-2">
+                <partial name="_NodePlannedShareHelp" />
+                <div class="text-muted small mt-2">@FinanceLocalizer["Cancelled and Skipped nodes are excluded. The combined planned share cannot exceed 100.00%."]</div>
+                @if (Model.OverallocatedNodeWeight > 0)
+{
+    <div class="alert alert-danger mt-2 mb-0" role="alert">
+                        <strong>@FinanceLocalizer["Overallocated planned share"]:</strong> @Model.OverallocatedNodeWeight.ToString("N2")%. @FinanceLocalizer["Reduce the planned shares of existing nodes before adding more."]
+                    </div>
+}
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>#</th><th>@FinanceLocalizer["Node"]</th><th>@FinanceLocalizer["Owner"]</th><th>@FinanceLocalizer["Due Date"]</th><th>@FinanceLocalizer["Node planned share (%)"]</th><th>@FinanceLocalizer["Status"]</th>@if (Model.CanManageNodes)
+{
+    <th>@FinanceLocalizer["Actions"]</th>
+}</tr></thead>
+                    <tbody>
+                    @foreach (var node in project.Nodes.OrderBy(item => item.Sequence))
+                    {
+                        var policy = Model.NodePolicies[node.Id];
+                        <tr>
+                            <td>@node.Sequence</td>
+                            <td>
+                                <div>@node.Name</div>
+                                @if (policy.EditPolicy == ProjectNodeEditPolicy.ReferencedDraft)
+{
+    <span class="badge bg-warning text-dark">@FinanceLocalizer["Referenced by draft invoice plan"]</span>
+}
+                                else if (policy.EditPolicy == ProjectNodeEditPolicy.OperationalOnly)
+                                {
+                                    <span class="badge bg-warning text-dark" title="@FinanceLocalizer[policy.Explanation]">@FinanceLocalizer["Structure locked by active contract or invoice activity"]</span>
+}
+                                else if (policy.IsReadOnly)
+                                {
+                                    <span class="badge bg-secondary">@FinanceLocalizer["Read-only"]</span>
+}
+                            </td>
+                            <td>@node.Owner?.DisplayName</td><td>@node.PlannedEndDate?.ToShortDateString()</td><td>@node.ProgressWeight.ToString("N2")%</td><td><span class="badge bg-secondary">@FinanceLocalizer[node.Status.ToString()]</span></td>
+                            @if (Model.CanManageNodes)
+{
+    <td class="text-nowrap">
+                                    @if (policy.CanEdit)
+{
+    <a asp-action="EditNode" asp-route-id="@project.Id" asp-route-nodeId="@node.Id" class="btn btn-sm btn-outline-warning">@(policy.EditPolicy == ProjectNodeEditPolicy.OperationalOnly ? FinanceLocalizer["Edit Owner / Due Date"] : FinanceLocalizer["Edit"])</a>
+}
+else
+{
+    <span class="text-muted small">@FinanceLocalizer["Read-only"]</span>
+}
+                                    <form asp-action="DeleteNode" asp-route-id="@project.Id" method="post" class="d-inline">
+                                        <input type="hidden" name="nodeId" value="@node.Id" />
+                                        <input type="hidden" name="version" value="@node.Version" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" disabled="@(!policy.CanDelete ? "disabled" : null)" title="@FinanceLocalizer[policy.CanDelete ? "Delete node" : policy.Explanation]">@FinanceLocalizer["Delete"]</button>
+                                    </form>
+                                </td>
+}
+                        </tr>
+}
+                    </tbody>
+                </table>
+            </div>
+            @if (Model.CanManageNodes)
+{
+    <div class="card-body border-top">
+                    @if (Model.OverallocatedNodeWeight > 0)
+{
+    <div class="text-danger">@FinanceLocalizer["Adding nodes is disabled while the combined planned share exceeds 100.00%. Edit nodes to reduce the allocation."]</div>
+}
+else
+{
+    <form asp-action="AddNode" asp-route-id="@project.Id" method="post" class="row g-2 align-items-end">
+                            <div class="col-md-4"><label class="form-label">@FinanceLocalizer["Node Name"]</label><input name="Name" class="form-control" required maxlength="200" /></div>
+                            <div class="col-md-3">
+                                <label class="form-label">@FinanceLocalizer["Owner"]</label>
+                                <select name="OwnerId" class="form-select">
+                                    <option value="">@FinanceLocalizer["Not assigned"]</option>
+                                    @foreach (var user in Model.Users)
+{
+    <option value="@user.Id">@user.DisplayName</option>
+}
+                                </select>
+                            </div>
+                            <div class="col-md-2"><label class="form-label">@FinanceLocalizer["Due Date"]</label><input name="PlannedEndDate" type="date" class="form-control" /></div>
+                            <div class="col-md-2"><label for="node-planned-share" class="form-label">@FinanceLocalizer["Node planned share (%)"]</label><input id="node-planned-share" name="ProgressWeight" type="number" min="0" max="@Model.RemainingNodeWeight.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)" step="0.01" class="form-control" aria-describedby="node-planned-share-help" /></div>
+                            <div class="col-md-1"><button class="btn btn-primary" type="submit">@FinanceLocalizer["Add"]</button></div>
+                        </form>
+}
+                </div>
+}
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Members"]</h5></div>
+            <div class="list-group list-group-flush">
+                @foreach (var member in project.Members.Where(item => item.IsActive).OrderBy(item => item.Role))
+{
+    <div class="list-group-item"><div class="fw-semibold">@member.UserDisplayName</div><div class="text-muted small">@FinanceLocalizer[member.Role.ToString()]</div></div>
+}
+            </div>
+            @if (Model.CanManageMembers)
+{
+    <div class="card-body border-top">
+                    <form asp-action="AddMember" asp-route-id="@project.Id" method="post">
+                        <div class="mb-2">
+                            <select name="UserId" class="form-select" required>
+                                <option value="">@FinanceLocalizer["-- Select User --"]</option>
+                                @foreach (var user in Model.Users)
+{
+    <option value="@user.Id">@user.DisplayName (@user.UserName)</option>
+}
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <select name="Role" class="form-select">
+                                @foreach (var role in Model.AssignableMemberRoles)
+{
+    <option value="@role">@FinanceLocalizer[role.ToString()]</option>
+}
+                            </select>
+                            <div class="form-text">@FinanceLocalizer["The project manager can only be changed from the project edit page."]</div>
+                        </div>
+                        <button class="btn btn-primary w-100" type="submit">@FinanceLocalizer["Add or Update Member"]</button>
+                    </form>
+                </div>
+}
+        </div>
+
+        @if (Model.CanAdminister)
+{
+    <div class="card shadow-sm">
+                <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Lifecycle"]</h5></div>
+                <div class="card-body">
+                    <div class="mb-2 text-muted">@FinanceLocalizer["Current Status"]: <strong>@FinanceLocalizer[project.Status.ToString()]</strong></div>
+                    @if (Model.AllowedStatusTransitions.Any())
+{
+    <form asp-action="ChangeStatus" asp-route-id="@project.Id" method="post">
+                            <div class="mb-2">
+                                <select name="Status" class="form-select" required>
+                                    <option value="">@FinanceLocalizer["-- Select Next Status --"]</option>
+                                    @foreach (var status in Model.AllowedStatusTransitions)
+{
+    <option value="@status">@FinanceLocalizer[status.ToString()]</option>
+}
+                                </select>
+                            </div>
+                            <div class="mb-2"><textarea name="Reason" class="form-control" rows="2" maxlength="500" placeholder="@FinanceLocalizer["Reason"]"></textarea></div>
+                            <button class="btn btn-warning w-100" type="submit">@FinanceLocalizer["Change Status"]</button>
+                        </form>
+}
+else
+{
+    <div class="alert alert-secondary mb-0">@FinanceLocalizer["No further status transitions are available."]</div>
+}
+                </div>
+            </div>
+}
+
+        <div class="card shadow-sm">
+            <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Source Requirements"]</h5></div>
+            <div class="list-group list-group-flush">
+                @foreach (var requirement in project.Requirements)
+{
+    <a asp-controller="Requirements" asp-action="View" asp-route-id="@requirement.Id" class="list-group-item list-group-item-action">@requirement.Title</a>
+}
+            </div>
+        </div>
+    </div>
+</div>

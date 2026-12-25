@@ -45,7 +45,13 @@ public class EditAssetViewModel : UiStackLayoutViewModel
     [Display(Name = "Purchase Date")]
     public DateTime? PurchaseDate { get; set; }
 
+    public string Currency { get; set; } = "CNY";
+    public string? ProcurementSupplierName { get; set; }
+    public bool IsProcurementAsset { get; set; }
+    public List<AssetPurchaseInvoiceViewModel> SourceInvoices { get; set; } = new();
+
     [Display(Name = "Purchase Price")]
+    [Range(typeof(decimal), "0", "999999999999999.99", ParseLimitsInInvariantCulture = true)]
     public decimal? PurchasePrice { get; set; }
 
     [Display(Name = "Vendor")]

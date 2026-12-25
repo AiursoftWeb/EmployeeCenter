@@ -20,18 +20,18 @@
         <h5 class="card-title mb-0">@Localizer["All Servers"]</h5>
     </div>
     @if (!Model.Servers.Any())
-    {
-        <div class="card-body">
+{
+    <div class="card-body">
             <div class="alert alert-info mb-0" role="alert">
                 <div class="alert-message">
                     @Localizer["No servers found."]
                 </div>
             </div>
         </div>
-    }
-    else
-    {
-        <div class="table-responsive">
+}
+else
+{
+    <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead>
                     <tr>
@@ -49,8 +49,8 @@
                 </thead>
                 <tbody>
                     @foreach (var s in Model.Servers)
-                    {
-                        <tr>
+{
+    <tr>
                             <td>
                                 <code>@s.Hostname</code>
                             </td>
@@ -76,29 +76,29 @@
                             </td>
                             <td class="align-middle">
                                 @if (s.Owner != null)
-                                {
-                                    <a asp-controller="Users" asp-action="Details" asp-route-id="@s.OwnerId" class="text-body d-flex align-items-center">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@s.OwnerId" class="text-body d-flex align-items-center">
                                         <img src="@Storage.RelativePathToInternetUrl(s.Owner.AvatarRelativePath)" class="avatar img-fluid rounded me-1" alt="@s.Owner.DisplayName" style="width: 20px; height: 20px;" />
                                         @s.Owner.DisplayName
                                     </a>
-                                }
-                                else
-                                {
-                                    <span class="text-muted">@Localizer["No Owner"]</span>
-                                }
+}
+else
+{
+    <span class="text-muted">@Localizer["No Owner"]</span>
+}
                             </td>
                             <td>
                                 @(s.Provider?.Name ?? "-")
                             </td>
                             <td>
                                 @if (!string.IsNullOrEmpty(s.DetailLink))
-                                {
-                                    <a href="@s.DetailLink" target="_blank">@Localizer["Details"]</a>
-                                }
-                                else
-                                {
-                                    <span>-</span>
-                                }
+{
+    <a href="@s.DetailLink" target="_blank">@Localizer["Details"]</a>
+}
+else
+{
+    <span>-</span>
+}
                             </td>
                             <td class="text-end">
                                 <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">
@@ -111,11 +111,11 @@
                                 </form>
                             </td>
                         </tr>
-                    }
+}
                 </tbody>
             </table>
         </div>
-    }
+}
 </div>
 
 <div id="loc-data" hidden>

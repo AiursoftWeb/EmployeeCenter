@@ -2,6 +2,8 @@ using Aiursoft.EmployeeCenter.Authorization;
 using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.CollectionChannelsViewModels;
 using Aiursoft.EmployeeCenter.Services;
+using Aiursoft.EmployeeCenter.Services.LegacyMigration;
+using Aiursoft.EmployeeCenter.Services.Currencies;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -12,8 +14,16 @@ namespace Aiursoft.EmployeeCenter.Controllers;
 
 [Authorize(Policy = AppPermissionNames.CanViewCollectionChannels)]
 [LimitPerMin]
-public class CollectionChannelsController(EmployeeCenterDbContext context) : Controller
+public class CollectionChannelsController(
+    EmployeeCenterDbContext context,
+    LegacyCutoverPolicy cutoverPolicy,
+    CurrencyService currencyService) : Controller
 {
+    private async Task<IActionResult?> RejectWhenReadOnlyAsync() =>
+        await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.CollectionRecord)
+            ? null
+            : Conflict("Legacy collection channels are read-only after finance cutover.");
+
     [RenderInNavBar(
         NavGroupName = "Administration",
         NavGroupOrder = 3,
@@ -44,7 +54,8 @@ public class CollectionChannelsController(EmployeeCenterDbContext context) : Con
         {
             ContractId = contractId,
             AllCompanyEntities = await context.CompanyEntities.ToListAsync(),
-            AllContracts = await context.Contracts.ToListAsync()
+            AllContracts = await context.Contracts.ToListAsync(),
+            CurrencyOptions = await currencyService.GetOptionsAsync()
         });
     }
 
@@ -53,6 +64,16 @@ public class CollectionChannelsController(EmployeeCenterDbContext context) : Con
     [Authorize(Policy = AppPermissionNames.CanManageCollectionChannels)]
     public async Task<IActionResult> Create(CreateViewModel model)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                model.Currency = await currencyService.RequireActiveAsync(model.Currency);
+                LegacyMoney.ToMinorUnits(model.ReferenceAmount, nameof(model.ReferenceAmount));
+            }
+            catch (InvalidOperationException exception) { ModelState.AddModelError(nameof(model.ReferenceAmount), exception.Message); }
+        }
         if (ModelState.IsValid)
         {
             var channel = new CollectionChannel
@@ -60,7 +81,7 @@ public class CollectionChannelsController(EmployeeCenterDbContext context) : Con
                 PayerId = model.PayerId,
                 PayeeId = model.PayeeId,
                 ContractId = model.ContractId,
-                ReferenceAmount = (long)(model.ReferenceAmount * 100),
+                ReferenceAmount = LegacyMoney.ToMinorUnits(model.ReferenceAmount, nameof(model.ReferenceAmount)),
                 Currency = model.Currency,
                 PaymentMethod = model.PaymentMethod,
                 StartBillingDate = model.StartBillingDate,
@@ -77,6 +98,7 @@ public class CollectionChannelsController(EmployeeCenterDbContext context) : Con
 
         model.AllCompanyEntities = await context.CompanyEntities.ToListAsync();
         model.AllContracts = await context.Contracts.ToListAsync();
+        model.CurrencyOptions = await currencyService.GetOptionsAsync(model.Currency);
         return this.StackView(model);
     }
 
@@ -96,7 +118,8 @@ public class CollectionChannelsController(EmployeeCenterDbContext context) : Con
 
         return this.StackView(new DetailsViewModel
         {
-            Channel = channel
+            Channel = channel,
+            WritesEnabled = await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.CollectionRecord)
         });
     }
 
@@ -124,7 +147,8 @@ public class CollectionChannelsController(EmployeeCenterDbContext context) : Con
             RecurringPeriod = channel.RecurringPeriod,
             Status = channel.Status,
             AllCompanyEntities = await context.CompanyEntities.ToListAsync(),
-            AllContracts = await context.Contracts.ToListAsync()
+            AllContracts = await context.Contracts.ToListAsync(),
+            CurrencyOptions = await currencyService.GetOptionsAsync(channel.Currency)
         });
         }
 
@@ -133,6 +157,7 @@ public class CollectionChannelsController(EmployeeCenterDbContext context) : Con
         [Authorize(Policy = AppPermissionNames.CanManageCollectionChannels)]
         public async Task<IActionResult> Edit(EditViewModel model)
         {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         if (ModelState.IsValid)
         {
             var channel = await context.CollectionChannels.FindAsync(model.Id);
@@ -141,10 +166,27 @@ public class CollectionChannelsController(EmployeeCenterDbContext context) : Con
                 return NotFound();
             }
 
+            try { model.Currency = await currencyService.RequireActiveOrUnchangedAsync(model.Currency, channel.Currency); }
+            catch (InvalidOperationException exception)
+            {
+                ModelState.AddModelError(nameof(model.Currency), exception.Message);
+                model.AllCompanyEntities = await context.CompanyEntities.ToListAsync();
+                model.AllContracts = await context.Contracts.ToListAsync();
+                model.CurrencyOptions = await currencyService.GetOptionsAsync(channel.Currency);
+                return this.StackView(model);
+            }
             channel.PayerId = model.PayerId;
             channel.PayeeId = model.PayeeId;
             channel.ContractId = model.ContractId;
-            channel.ReferenceAmount = (long)(model.ReferenceAmount * 100);
+            try { channel.ReferenceAmount = LegacyMoney.ToMinorUnits(model.ReferenceAmount, nameof(model.ReferenceAmount)); }
+            catch (InvalidOperationException exception)
+            {
+                ModelState.AddModelError(nameof(model.ReferenceAmount), exception.Message);
+                model.AllCompanyEntities = await context.CompanyEntities.ToListAsync();
+                model.AllContracts = await context.Contracts.ToListAsync();
+                model.CurrencyOptions = await currencyService.GetOptionsAsync(channel.Currency);
+                return this.StackView(model);
+            }
             channel.Currency = model.Currency;
             channel.PaymentMethod = model.PaymentMethod;
             channel.StartBillingDate = model.StartBillingDate;
@@ -159,6 +201,7 @@ public class CollectionChannelsController(EmployeeCenterDbContext context) : Con
 
         model.AllCompanyEntities = await context.CompanyEntities.ToListAsync();
         model.AllContracts = await context.Contracts.ToListAsync();
+        model.CurrencyOptions = await currencyService.GetOptionsAsync(model.Currency);
         return this.StackView(model);
     }
 
@@ -167,6 +210,7 @@ public class CollectionChannelsController(EmployeeCenterDbContext context) : Con
     [Authorize(Policy = AppPermissionNames.CanManageCollectionChannels)]
     public async Task<IActionResult> Terminate(int id)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         var channel = await context.CollectionChannels.FindAsync(id);
         if (channel == null)
         {

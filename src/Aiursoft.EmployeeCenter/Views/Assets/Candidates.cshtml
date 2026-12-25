@@ -1,0 +1,60 @@
+@model Aiursoft.EmployeeCenter.Models.AssetCandidateViewModels.AssetCandidatesViewModel
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+
+<div class="row mb-3">
+    <div class="col"><h3>@Localizer["Asset Candidates"] <span class="badge bg-warning">@(Model.PendingCount + Model.AwaitingRegistrationCount)</span></h3>
+        <span class="text-muted">@FinanceLocalizer["Pending review"] @Model.PendingCount · @FinanceLocalizer["Awaiting IT asset registration"] @Model.AwaitingRegistrationCount</span></div>
+    <div class="col-auto"><a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Manage Assets"]</a></div>
+</div>
+<p class="text-muted">@Localizer["Candidates are created after delivery acceptance. Confirming a candidate does not create an asset; complete model, tag, serial, location, and assignee setup separately."]</p>
+<p class="text-muted">@Localizer["Enter a resolution reason before choosing Confirm for registration or Not an asset."]</p>
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+    <thead><tr><th>@Localizer["Acceptance"]</th><th>@Localizer["Purchase Order"]</th><th>@Localizer["Description"]</th><th>@Localizer["Buyer"]</th><th>@Localizer["Supplier"]</th><th>@Localizer["Accepted amount"]</th><th>@Localizer["Quantity"]</th><th>@Localizer["Status"]</th><th>@Localizer["Action"]</th></tr></thead>
+    <tbody>
+    @foreach (var candidate in Model.Candidates)
+    {
+        <tr>
+            <td>@candidate.AcceptanceNo<br/><small>@candidate.AcceptedAt.ToString("yyyy-MM-dd")</small></td>
+            <td>@candidate.PurchaseOrderNo / @candidate.PurchaseOrderLineSequence</td>
+            <td>@candidate.Description @if (!string.IsNullOrWhiteSpace(candidate.Specification)) { <small class="d-block text-muted">@candidate.Specification</small> }</td>
+            <td>@candidate.BuyerCompanyName</td><td>@candidate.SupplierName</td><td>@candidate.AcceptedAmount.ToString("N4") @candidate.Currency</td><td>@(candidate.AcceptedQuantity?.ToString("N6") ?? "—")</td>
+            <td>@candidate.Status</td>
+            <td>
+                @if (candidate.Status == Aiursoft.EmployeeCenter.Entities.AssetCandidateStatus.Pending)
+                {
+                    <form asp-action="ResolveCandidate" method="post" class="d-flex gap-1">
+                        <input type="hidden" name="Id" value="@candidate.Id" />
+                        <input name="Reason" required maxlength="2000" aria-label="@Localizer["Resolution reason"]" class="form-control form-control-sm" placeholder="@Localizer["Resolution reason (required)"]" />
+                        <button name="Resolution" value="ConfirmedForRegistration" class="btn btn-sm btn-success">@Localizer["Confirm for registration"]</button>
+                        <button name="Resolution" value="NotAnAsset" class="btn btn-sm btn-outline-secondary">@Localizer["Not an asset"]</button>
+                    </form>
+                }
+                else if (candidate.Status == Aiursoft.EmployeeCenter.Entities.AssetCandidateStatus.ConfirmedForRegistration)
+                {
+                    @if (Model.RegisteredAssetIds.TryGetValue(candidate.Id, out var assetId))
+                    {
+                        <a asp-action="Details" asp-route-id="@assetId" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["View registered asset"]</a>
+                    }
+                    else
+                    {
+                        <a asp-action="Create" asp-route-assetCandidateId="@candidate.Id" class="btn btn-sm btn-primary">@FinanceLocalizer["Register IT asset"]</a>
+                        <span class="badge bg-warning text-dark">@FinanceLocalizer["Awaiting IT asset registration"]</span>
+                    }
+                    <small class="d-block">@candidate.ResolvedByDisplayName: @candidate.ResolutionReason</small>
+                }
+                else { <small>@candidate.ResolvedByDisplayName: @candidate.ResolutionReason</small> }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table></div></div>

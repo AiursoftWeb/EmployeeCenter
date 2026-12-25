@@ -1,0 +1,79 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.InvoiceDocumentViewModels.InvoiceDocumentDetailsViewModel
+@{ var document = Model.Document; var extraction = Model.LatestExtraction; }
+<!-- OCR canonical invoices do not allow a currency edit: select name="Currency" remains intentionally absent. -->
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Invoice Document"]</h3><div class="text-muted">@document.PrimaryAttachment?.OriginalFileName</div></div><div class="col-auto"><a asp-controller="ExpenseClaims" asp-action="Details" asp-route-id="@document.ExpenseClaimId" asp-fragment="@(Model.TargetItemId.HasValue ? $"expense-item-{Model.TargetItemId}" : "legacy-unassigned-evidence")" class="btn btn-secondary">@FinanceLocalizer["Back"]</a></div></div>
+<div class="row"><div class="col-lg-8">
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["OCR Processing and Matching"]</h5></div><div class="card-body"><div class="datagrid">
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Processing"]</div><div class="datagrid-content">@FinanceLocalizer[document.ProcessingStatus.ToString()]</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Verification"]</div><div class="datagrid-content">@FinanceLocalizer[document.VerificationStatus.ToString()]</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Duplicate Check"]</div><div class="datagrid-content">@FinanceLocalizer[document.DuplicateStatus.ToString()]</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["OCR Attempts"]</div><div class="datagrid-content">@document.ProcessingJob?.AttemptCount / @document.ProcessingJob?.MaxAttempts</div></div>
+</div>
+@if (document.ProcessingStatus == InvoiceDocumentProcessingStatus.Queued)
+{
+    <div class="alert alert-info mt-3 mb-0">@FinanceLocalizer["Waiting for OCR service configuration. The invoice cannot cover this expense or be submitted until OCR has completed."]</div>
+}
+@if (document.ProcessingStatus == InvoiceDocumentProcessingStatus.NeedsReview)
+{
+    <div class="alert alert-warning mt-3 mb-0">@FinanceLocalizer["OCR did not produce a complete, high-confidence canonical invoice. Replace the file or ask finance to resolve the exception; invoice fields cannot be entered manually."]<div class="small mt-1">@document.ProcessingJob?.LastError</div></div>
+}
+@if (document.DuplicateStatus is InvoiceDuplicateStatus.ExactFileDuplicate or InvoiceDuplicateStatus.IdentityDuplicate or InvoiceDuplicateStatus.PossibleDuplicate)
+{
+    <div class="alert alert-warning mt-3 mb-0">@FinanceLocalizer["A duplicate invoice blocks automatic coverage. Only an authorized reviewer can resolve semantic duplicate candidates."]</div>
+}
+</div></div>
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["OCR Canonical Invoice Data"]</h5></div><div class="card-body"><div class="datagrid">
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Invoice Type"]</div><div class="datagrid-content">@FinanceLocalizer[document.DocumentType.ToString()]</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Invoice Number"]</div><div class="datagrid-content">@document.InvoiceNumber</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Seller Name"]</div><div class="datagrid-content">@document.SellerName</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Seller Tax ID"]</div><div class="datagrid-content">@document.SellerTaxIdentifier</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Buyer Tax ID"]</div><div class="datagrid-content">@document.BuyerTaxIdentifier</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Issue Date"]</div><div class="datagrid-content">@(document.IssueDate?.ToString("yyyy-MM-dd"))</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Gross Amount"]</div><div class="datagrid-content">@document.Currency @(document.GrossAmount?.ToString("N2"))</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Net Amount"]</div><div class="datagrid-content">@(document.NetAmount.HasValue ? $"{document.Currency} {document.NetAmount.Value:N2}" : FinanceLocalizer["Not recognized"].Value)</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Tax Amount"]</div><div class="datagrid-content">@(document.TaxAmount.HasValue ? $"{document.Currency} {document.TaxAmount.Value:N2}" : FinanceLocalizer["Not recognized"].Value)</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Tax Rate"]</div><div class="datagrid-content">@(document.TaxRate?.ToString("P2") ?? FinanceLocalizer["Not recognized"].Value)</div></div>
+<div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Tax treatment"]</div><div class="datagrid-content">@(!string.IsNullOrWhiteSpace(document.TaxTreatment) ? FinanceLocalizer[InvoiceTaxTreatmentCodes.GetDisplayLabel(document.TaxTreatment)] : FinanceLocalizer["Not recognized"])</div></div>
+</div><p class="small text-muted mt-3 mb-0">@FinanceLocalizer["These values are OCR canonical data. Employees cannot edit or confirm them manually."]</p></div></div>
+@if (Model.Coverage is { } coverage)
+{
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Automatic Coverage"]</h5></div><div class="card-body"><div class="datagrid"><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Expense amount"]</div><div class="datagrid-content">@coverage.Required.ToString("N2") @document.Currency</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Recognized invoice total"]</div><div class="datagrid-content">@coverage.Covered.ToString("N2") @document.Currency</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Matching"]</div><div class="datagrid-content">@(coverage.IsCovered ? FinanceLocalizer["Amount matched"] : FinanceLocalizer["Amount mismatch; the recognized invoice total must exactly equal the expense amount"])</div></div></div>
+    @foreach (var warning in Model.MatchingWarnings)
+{
+    <div class="alert alert-info mt-2 mb-0">@FinanceLocalizer[warning]</div>
+}
+    </div></div>
+}
+@if (extraction != null)
+{
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["OCR Extraction Candidates"]</h5></div><div class="card-body"><div class="small text-muted mb-2">@FinanceLocalizer["Revision"] @extraction.Revision · @FinanceLocalizer["Confidence"] @extraction.AverageConfidence</div><div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>@FinanceLocalizer["Field"]</th><th>@FinanceLocalizer["Candidate"]</th><th>@FinanceLocalizer["Confidence"]</th></tr></thead><tbody>@foreach (var candidate in Model.Candidates)
+{
+    <tr><td>@candidate.Field</td><td>@candidate.RawValue</td><td>@candidate.Confidence</td></tr>
+}</tbody></table></div></div></div>
+}
+@if (Model.IsHistoricalAllocationDocument)
+{
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Historical Allocation Audit"]</h5></div><div class="list-group list-group-flush">@foreach (var allocation in document.Allocations)
+{
+    <div class="list-group-item">#@allocation.ExpenseItem?.Sequence · @allocation.Amount.ToString("N2") · @FinanceLocalizer[allocation.Status.ToString()]</div>
+}</div></div>
+}
+@if (Model.CanResolveDuplicates && Model.DuplicateCandidates.Count > 0)
+{
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Semantic Duplicate Review"]</h5></div><div class="list-group list-group-flush">
+    @foreach (var candidate in Model.DuplicateCandidates) { <div class="list-group-item"><div>@candidate.RuleCode · @candidate.Score · @candidate.Reasons · @candidate.Disposition</div>@if (candidate.Disposition == InvoiceDuplicateDisposition.Pending)
+{
+    <form asp-action="ResolveDuplicate" method="post" class="row g-2 mt-1"><input type="hidden" name="Id" value="@candidate.Id"/><input type="hidden" name="DocumentId" value="@document.Id"/><input type="hidden" name="Version" value="@candidate.Version"/><div class="col-5"><input name="Comment" maxlength="1000" required class="form-control" placeholder="@FinanceLocalizer["Review comment"]"/></div><div class="col-7 btn-group"><button name="Disposition" value="Cleared" class="btn btn-outline-success">@FinanceLocalizer["Clear"]</button><button name="Disposition" value="ConfirmedDuplicate" class="btn btn-outline-danger">@FinanceLocalizer["Confirm Duplicate"]</button></div></form>
+}</div>
+}
+    </div></div>
+}
+</div><div class="col-lg-4">
+@if (Model.CanEdit && document.ProcessingStatus is (InvoiceDocumentProcessingStatus.Failed or InvoiceDocumentProcessingStatus.NeedsReview) && document.PrimaryAttachment?.OriginalFileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) == true)
+{
+    <div class="card"><div class="card-body"><form asp-action="Requeue" asp-route-id="@document.Id" method="post"><input type="hidden" name="targetItemId" value="@Model.TargetItemId" /><button class="btn btn-outline-primary w-100">@FinanceLocalizer["Retry OCR"]</button></form></div></div>
+}
+</div></div>

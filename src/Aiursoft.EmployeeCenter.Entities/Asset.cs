@@ -50,6 +50,15 @@ public class Asset
 
     public decimal? PurchasePrice { get; set; }
 
+    [Required, MaxLength(10)]
+    public string Currency { get; set; } = "CNY";
+
+    public Guid? AssetCandidateId { get; set; }
+
+    [JsonIgnore]
+    [ForeignKey(nameof(AssetCandidateId))]
+    public AssetCandidate? AssetCandidate { get; set; }
+
     public int? VendorId { get; set; }
 
     [JsonIgnore]

@@ -1,0 +1,11 @@
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.SupplierBankEditorViewModel
+<div class="row mb-3"><div class="col"><h2>核对并维护供应商收款账户</h2><p>@Model.SupplierName</p></div></div>
+<div class="alert alert-warning">请以供应商正式收款资料核实开户行、户名和完整账号。修改只记录主数据，不代表已由财务复核或已付款；提交后需独立财务在后续付款环节再次核对。</div>
+<form asp-action="EditBank" method="post" class="card card-body">
+    <input type="hidden" asp-for="SupplierId" /><input type="hidden" asp-for="Version" />
+    <div class="mb-3"><label asp-for="BankName">开户银行名称</label><input asp-for="BankName" class="form-control" maxlength="200" required /><span asp-validation-for="BankName" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="BankAccountName">收款账户户名</label><input asp-for="BankAccountName" class="form-control" maxlength="100" required /><span asp-validation-for="BankAccountName" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="BankAccount">收款银行账号（完整账号需重新核对输入，不回显已有值）</label><input asp-for="BankAccount" class="form-control" maxlength="100" autocomplete="off" required /><span asp-validation-for="BankAccount" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Reason">变更原因及核对依据（不填账号）</label><textarea asp-for="Reason" class="form-control" maxlength="500" required></textarea><span asp-validation-for="Reason" class="text-danger"></span></div>
+    <div><button type="submit" class="btn btn-primary">保存供应商银行资料并留痕</button><a asp-action="Index" class="btn btn-secondary">返回</a></div>
+</form>

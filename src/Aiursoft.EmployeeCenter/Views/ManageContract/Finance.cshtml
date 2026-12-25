@@ -80,26 +80,26 @@
             <tbody>
             @foreach (var item in Model.Contract.CollectionChannels)
             {
-                var isIncome = item.Payee?.CreateLedger == true;
-                var isExpense = item.Payer?.CreateLedger == true;
+                var isIncome = item.Payee?.HasLedger == true;
+                var isExpense = item.Payer?.HasLedger == true;
                 <tr>
                     <td>
                         @if (isIncome && isExpense)
-                        {
-                            <span class="badge bg-info">@Localizer["Internal"]</span>
-                        }
+{
+    <span class="badge bg-info">@Localizer["Internal"]</span>
+}
                         else if (isIncome)
                         {
                             <span class="badge bg-success">@Localizer["Income"]</span>
-                        }
+}
                         else if (isExpense)
                         {
                             <span class="badge bg-danger">@Localizer["Expense"]</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">@Localizer["Other"]</span>
-                        }
+}
+else
+{
+    <span class="badge bg-secondary">@Localizer["Other"]</span>
+}
                     </td>
                     <td>
                         @if (isIncome)
@@ -133,7 +133,7 @@
                         </a>
                     </td>
                 </tr>
-            }
+}
             </tbody>
         </table>
     </div>

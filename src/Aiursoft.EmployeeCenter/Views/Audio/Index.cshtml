@@ -22,11 +22,11 @@
 
     <div class="col-auto ms-auto mt-n1">
         @if (canManage)
-        {
-            <a asp-action="Create" class="btn btn-primary">
+{
+    <a asp-action="Create" class="btn btn-primary">
                 <i class="align-middle" data-lucide="plus-circle"></i> @Localizer["Upload Meeting Recording"]
             </a>
-        }
+}
     </div>
 </div>
 
@@ -136,28 +136,28 @@
                 </thead>
                 <tbody>
                 @foreach (var item in Model.Audios)
-                {
-                    <tr>
+{
+    <tr>
                         <td>
                             <i class="align-middle me-2" data-lucide="mic"></i> @item.Audio.Name
                         </td>
                         <td>
                             @if (item.AccessContext.OwnerId != null && item.AccessContext.OwnerDisplayName != null)
-                            {
-                                <a asp-controller="Users" asp-action="Details" asp-route-id="@item.AccessContext.OwnerId" class="text-body">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@item.AccessContext.OwnerId" class="text-body">
                                     @item.AccessContext.OwnerDisplayName
                                 </a>
-                            }
-                            else
-                            {
-                                <span class="text-muted">@Localizer["Unknown Owner"]</span>
-                            }
+}
+else
+{
+    <span class="text-muted">@Localizer["Unknown Owner"]</span>
+}
                         </td>
                         <td>
                             <div class="d-flex flex-wrap gap-1">
                                 @foreach (var source in item.AccessContext.Sources)
-                                {
-                                    <span class="badge badge-subtle-secondary" data-access-source="@source.Type">
+{
+    <span class="badge badge-subtle-secondary" data-access-source="@source.Type">
                                         @switch (source.Type)
                                         {
                                             case AudioAccessSourceType.Owner:
@@ -174,95 +174,95 @@
                                                 break;
                                         }
                                     </span>
-                                }
+}
                             </div>
                         </td>
                         <td>
                             @if (item.AccessContext.EffectivePermission == SharePermission.Editable)
-                            {
-                                <span class="badge badge-subtle-success" data-effective-permission="Editable">@Localizer["Editable"]</span>
-                            }
-                            else
-                            {
-                                <span class="badge badge-subtle-secondary" data-effective-permission="ReadOnly">@Localizer["Read-only"]</span>
-                            }
+{
+    <span class="badge badge-subtle-success" data-effective-permission="Editable">@Localizer["Editable"]</span>
+}
+else
+{
+    <span class="badge badge-subtle-secondary" data-effective-permission="ReadOnly">@Localizer["Read-only"]</span>
+}
                         </td>
                         <td><label class="text-muted" data-utc-time="@item.Audio.CreateTime.ToHtmlDateTime()"></label></td>
                         <td>
                             @if (item.HasTranscript)
-                            {
-                                <span class="badge bg-success">@Localizer["Transcribed"]</span>
-                            }
+{
+    <span class="badge bg-success">@Localizer["Transcribed"]</span>
+}
                             else if (item.IsEmptyResult)
                             {
                                 <span class="badge bg-warning">@Localizer["Empty"]</span>
-                            }
+}
                             else if (item.Audio.AsrAttemptCount > 0)
                             {
                                 <span class="badge bg-info">@Localizer["Processing"]</span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-secondary">@Localizer["Pending"]</span>
-                            }
+}
+else
+{
+    <span class="badge bg-secondary">@Localizer["Pending"]</span>
+}
                         </td>
                         <td>
                             @if (!item.HasTranscript)
-                            {
-                                <span class="badge bg-secondary">@Localizer["Waiting for transcript"]</span>
-                            }
+{
+    <span class="badge bg-secondary">@Localizer["Waiting for transcript"]</span>
+}
                             else if (item.MeetingMinutesOutdated)
                             {
                                 <span class="badge bg-warning">@Localizer["Minutes outdated"]</span>
-                            }
+}
                             else if (item.HasMeetingMinutes)
                             {
                                 <span class="badge bg-success">@Localizer["Minutes generated"]</span>
-                            }
+}
                             else if (item.MeetingMinutesAttemptCount >= AppSettings.Value.Agent.MeetingMinutesMaxRetryCount)
                             {
                                 <span class="badge bg-danger">@Localizer["Minutes generation failed"]</span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-info">@Localizer["Generating minutes"]</span>
-                            }
+}
+else
+{
+    <span class="badge bg-info">@Localizer["Generating minutes"]</span>
+}
                         </td>
                         <td class="text-end">
                             <a asp-action="Transcript" asp-route-id="@item.Audio.Id" class="btn btn-sm btn-outline-secondary" title="@Localizer["Transcript"]">
                                 <i class="align-middle" data-lucide="eye"></i> @Localizer["Transcript"]
                             </a>
                             @if (canManage)
-                            {
-                                <form asp-action="Delete" asp-route-id="@item.Audio.Id" method="post" class="d-inline" onsubmit="return confirm(getLocalizedText('delete-audio-confirm', 'Are you sure you want to delete this meeting recording?'));">
+{
+    <form asp-action="Delete" asp-route-id="@item.Audio.Id" method="post" class="d-inline" onsubmit="return confirm(getLocalizedText('delete-audio-confirm', 'Are you sure you want to delete this meeting recording?'));">
                                     <button type="submit" class="btn btn-sm btn-outline-danger">
                                         <i class="align-middle" data-lucide="trash-2"></i> @Localizer["Delete"]
                                     </button>
                                 </form>
-                            }
+}
                         </td>
                     </tr>
-                }
+}
                 </tbody>
             </table>
         </div>
         @if (Model.Page > 1 || Model.HasNextPage)
-        {
-            <div class="card-footer d-flex justify-content-between">
+{
+    <div class="card-footer d-flex justify-content-between">
                 @if (Model.Page > 1)
-                {
-                    <a asp-action="Index" asp-route-page="@(Model.Page - 1)" class="btn btn-outline-secondary">@Localizer["Previous"]</a>
-                }
-                else
-                {
-                    <span></span>
-                }
+{
+    <a asp-action="Index" asp-route-page="@(Model.Page - 1)" class="btn btn-outline-secondary">@Localizer["Previous"]</a>
+}
+else
+{
+    <span></span>
+}
                 @if (Model.HasNextPage)
-                {
-                    <a asp-action="Index" asp-route-page="@(Model.Page + 1)" class="btn btn-outline-secondary">@Localizer["Next"]</a>
-                }
+{
+    <a asp-action="Index" asp-route-page="@(Model.Page + 1)" class="btn btn-outline-secondary">@Localizer["Next"]</a>
+}
             </div>
-        }
+}
     </div>
 }
 else
@@ -273,11 +273,11 @@ else
             <h5 class="mb-1">@Localizer["No meeting recordings yet"]</h5>
             <p class="text-muted mb-0">@Localizer["Upload your first meeting recording to transcribe and analyze with AI."]</p>
             @if (canManage)
-            {
-                <a asp-action="Create" class="btn btn-primary mt-3">
+{
+    <a asp-action="Create" class="btn btn-primary mt-3">
                     <i class="align-middle me-1" data-lucide="plus-circle"></i> @Localizer["Upload Meeting Recording"]
                 </a>
-            }
+}
         </div>
     </div>
 }

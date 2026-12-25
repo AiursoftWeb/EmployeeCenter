@@ -29,7 +29,7 @@ public class PasswordTests
     {
         _server = await AppAsync<Startup>([], port: _port);
         await _server.UpdateDbAsync<EmployeeCenterDbContext>();
-        await _server.SeedAsync();
+        await _server.SeedWithTestAdministratorAsync();
         await _server.StartAsync();
     }
 
@@ -63,7 +63,7 @@ public class PasswordTests
         var loginContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         });
         var loginResponse = await _http.PostAsync("/Account/Login", loginContent);
@@ -134,7 +134,7 @@ public class PasswordTests
         await _http.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         }));
 
@@ -186,7 +186,7 @@ public class PasswordTests
         await _http.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         }));
 
@@ -250,7 +250,7 @@ public class PasswordTests
         var loginContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         });
         await _http.PostAsync("/Account/Login", loginContent);

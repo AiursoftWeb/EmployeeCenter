@@ -1,9 +1,10 @@
+using System.Collections;
 using System.ComponentModel.DataAnnotations;
 using Aiursoft.UiStack.Layout;
 
 namespace Aiursoft.EmployeeCenter.Models.CompanyEntityViewModels;
 
-public class CreateViewModel : UiStackLayoutViewModel
+public class CreateViewModel : UiStackLayoutViewModel, IValidatableObject
 {
     public CreateViewModel()
     {
@@ -125,6 +126,30 @@ public class CreateViewModel : UiStackLayoutViewModel
     [MaxLength(10, ErrorMessage = "The {0} cannot exceed {1} characters.")]
     public string BaseCurrency { get; set; } = "CNY";
 
+    [Display(Name = "Customer Code")]
+    [MaxLength(50, ErrorMessage = "The {0} cannot exceed {1} characters.")]
+    [RegularExpression("^[A-Za-z0-9_-]+$", ErrorMessage = "Customer Code may contain only letters, numbers, underscores, and hyphens.")]
+    public string? CustomerCode { get; set; }
+
+    [Display(Name = "Owning Company Entity")]
+    public bool CanOwnProjects { get; set; }
+
+    [Display(Name = "Customer Company")]
+    public bool CanBeCustomer { get; set; }
+
+    [Display(Name = "Active")]
+    public bool IsActive { get; set; } = true;
+
     [Display(Name = "Create corresponding ledger")]
     public bool CreateLedger { get; set; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (CanBeCustomer && string.IsNullOrWhiteSpace(CustomerCode))
+        {
+            yield return new ValidationResult(
+                "Customer Code is required when the Customer Company role is enabled.",
+                [nameof(CustomerCode)]);
+        }
+    }
 }

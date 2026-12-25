@@ -17,13 +17,13 @@
                 <a asp-controller="DomainAliases" asp-action="Index" class="btn btn-outline-info shadow-sm ms-1">
                     <i class="align-middle" data-lucide="waypoints"></i> @Localizer["Domain Aliases"]
                 </a>
-            }
+}
             @if (User.HasClaim(AppPermissions.Type, AppPermissionNames.CanManageServices))
-            {
-                <a asp-action="Create" class="btn btn-outline-primary shadow-sm ms-1">
+{
+    <a asp-action="Create" class="btn btn-outline-primary shadow-sm ms-1">
                     <i class="align-middle" data-lucide="plus"></i> @Localizer["New Service"]
                 </a>
-            }
+}
         </div>
     </div>
 
@@ -43,15 +43,15 @@
                     <div class="d-flex justify-content-lg-end">
                         <div class="service-dashboard-score text-center">
                             @if (Model.OperationalPercentage.HasValue)
-                            {
-                                <div class="display-5 fw-bold">@Model.OperationalPercentage.Value.ToString("0.#")%</div>
+{
+    <div class="display-5 fw-bold">@Model.OperationalPercentage.Value.ToString("0.#")%</div>
                                 <div class="small text-uppercase opacity-75">@Localizer["Operational"]</div>
-                            }
-                            else
-                            {
-                                <div class="display-5 fw-bold">—</div>
+}
+else
+{
+    <div class="display-5 fw-bold">—</div>
                                 <div class="small text-uppercase opacity-75">@Localizer["Audit pending"]</div>
-                            }
+}
                         </div>
                     </div>
                 </div>
@@ -88,13 +88,13 @@
                                 <p class="mb-2">@Localizer["Service Audit Health"]</p>
                                 <span class="badge @(blockingFindings == 0 ? "badge-subtle-success" : "badge-subtle-warning") me-2">@Model.OperationalHealthySubjectCount/@Model.OperationalSubjectCount @Localizer["healthy subjects"]</span>
                                 <span class="text-muted">@blockingFindings @Localizer["blocking findings"]</span>
-                            }
-                            else
-                            {
-                                <h3 class="mb-2">—</h3>
+}
+else
+{
+    <h3 class="mb-2">—</h3>
                                 <p class="mb-2">@Localizer["Service Audit Health"]</p>
                                 <span class="badge badge-subtle-secondary">@Localizer["Audit pending"]</span>
-                            }
+}
                         </div>
                         <div class="stat ms-3"><i class="align-middle text-success" data-lucide="activity"></i></div>
                     </div>
@@ -145,26 +145,26 @@
                 </div>
                 <div class="card-body">
                     @if (Model.ServerDistribution.Any())
-                    {
-                        <div class="chart" style="min-height: @(Math.Max(280, Model.ServerDistribution.Count * 38))px; max-height: 620px;">
+{
+    <div class="chart" style="min-height: @(Math.Max(280, Model.ServerDistribution.Count * 38))px; max-height: 620px;">
                             <canvas id="serverDistributionChart"></canvas>
                         </div>
                         <div class="d-flex flex-wrap gap-2 mt-3">
                             @foreach (var server in Model.ServerDistribution.Take(8))
-                            {
-                                <a asp-action="List" asp-route-serverId="@server.ServerId" class="badge badge-subtle-primary text-decoration-none px-3 py-2">
+{
+    <a asp-action="List" asp-route-serverId="@server.ServerId" class="badge badge-subtle-primary text-decoration-none px-3 py-2">
                                     @server.Name <strong class="ms-1">@server.Count</strong>
                                 </a>
-                            }
+}
                         </div>
-                    }
-                    else
-                    {
-                        <div class="text-center text-muted py-5">
+}
+else
+{
+    <div class="text-center text-muted py-5">
                             <i data-lucide="server-off" class="d-block mx-auto mb-2 dashboard-empty-icon"></i>
                             @Localizer["No services are assigned to servers yet."]
                         </div>
-                    }
+}
                 </div>
             </div>
         </div>
@@ -181,14 +181,14 @@
                         </div>
                         <div class="row g-2 mt-3">
                             @foreach (var item in Model.StatusDistribution)
-                            {
-                                <div class="col-6">
+{
+    <div class="col-6">
                                     <div class="border rounded p-2 d-flex justify-content-between align-items-center">
                                         <span class="text-muted small">@item.Name</span>
                                         <strong>@item.Count</strong>
                                     </div>
                                 </div>
-                            }
+}
                         </div>
                     </div>
                 </div>
@@ -233,9 +233,9 @@
                 <div class="text-muted small">@Localizer["How completely the service catalog describes infrastructure and governance."]</div>
             </div>
             @if (User.HasClaim(AppPermissions.Type, AppPermissionNames.CanAuditDns))
-            {
-                <a asp-route="ServiceAuditIndex" class="btn btn-sm btn-outline-info">@Localizer["View Service Audit"]</a>
-            }
+{
+    <a asp-route="ServiceAuditIndex" class="btn btn-sm btn-outline-info">@Localizer["View Service Audit"]</a>
+}
         </div>
         <div class="card-body">
             <div class="row g-4">

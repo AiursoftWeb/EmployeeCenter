@@ -13,6 +13,7 @@
     <Description>Aiursoft Employee Center - A modern, feature-rich, and highly extensible foundation for your enterprise operations.</Description>
     <PackageTags>employee-management enterprise office-center aiursoft</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/artifacts/**;**/duty-test-results/**;**/TestResults/**;**/*.db;**/*.db-*;**/*.db.*;**/*.sqlite;**/*.sqlite3;**/*.bak;**/*.trx;**/*.log</DefaultItemExcludes>
     <PackageProjectUrl>https://github.com/aiursoftweb/employeecenter</PackageProjectUrl>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/aiursoftweb/employeecenter.git</RepositoryUrl>
@@ -37,6 +38,10 @@
     <PackageReference Include="SkiaSharp" Version="4.151.1" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.151.1" />
     <None Include="../../README.md" Pack="true" PackagePath="." />
+    <EmbeddedResource Include="Data/china-prefecture-cities.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Aiursoft.EmployeeCenter.Tests" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Aiursoft.EmployeeCenter.InMemory\Aiursoft.EmployeeCenter.InMemory.csproj" />

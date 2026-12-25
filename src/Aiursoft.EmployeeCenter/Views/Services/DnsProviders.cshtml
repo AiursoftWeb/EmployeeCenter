@@ -19,8 +19,8 @@
                     </thead>
                     <tbody>
                         @foreach (var p in Model.DnsProviders)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>@p.Name</td>
                                 <td>@p.Description</td>
                                 <td class="text-end">
@@ -31,7 +31,7 @@
                                     </form>
                                 </td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>

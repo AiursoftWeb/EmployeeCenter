@@ -31,21 +31,21 @@
             </thead>
             <tbody>
             @foreach (var item in Model.Channels)
-            {
-                <tr>
+{
+    <tr>
                     <td>@(item.Payer?.CompanyName ?? Localizer["N/A"].Value)</td>
                     <td>@(item.Payee?.CompanyName ?? Localizer["N/A"].Value)</td>
                     <td>@((item.ReferenceAmount / 100.0).ToString("N2")) @item.Currency</td>
                     <td>@item.PaymentMethod</td>
                     <td>
                         @if (item.IsRecurring)
-                        {
-                            <span class="badge bg-info">@item.RecurringPeriod</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">@Localizer["One-time"]</span>
-                        }
+{
+    <span class="badge bg-info">@item.RecurringPeriod</span>
+}
+else
+{
+    <span class="badge bg-secondary">@Localizer["One-time"]</span>
+}
                     </td>
                     <td>
                         @switch (item.Status)
@@ -72,7 +72,7 @@
                         </div>
                     </td>
                 </tr>
-            }
+}
             </tbody>
         </table>
     </div>

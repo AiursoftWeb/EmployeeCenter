@@ -207,6 +207,10 @@ public class ViewModelArgsInjector(
         _ = localizer["Preview"];
     
         _ = localizer["My Reimbursements"];
+        _ = localizer["My Expense Claims"];
+        _ = localizer["Expense Approval Inbox"];
+        _ = localizer["Payables"];
+        _ = localizer["Project Customers"];
         _ = localizer["Reimbursement"];
     
         _ = localizer["Collection Channels"];

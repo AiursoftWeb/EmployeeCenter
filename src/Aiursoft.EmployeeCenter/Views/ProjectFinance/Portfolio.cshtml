@@ -1,0 +1,15 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.PaymentViewModels.ProjectFinancePortfolioViewModel
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Project Finance Dashboards"]</h3><div class="text-muted">@FinanceLocalizer["Select a business project to view traceable financial metrics."]</div></div></div>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Project"]</th><th>@FinanceLocalizer["Customer"]</th><th>@FinanceLocalizer["Currency"]</th><th>@FinanceLocalizer["Status"]</th><th></th></tr></thead><tbody>
+@if (!Model.Projects.Any())
+{
+    <tr><td colspan="5" class="text-center text-muted">@FinanceLocalizer["No business projects."]</td></tr>
+}
+@foreach (var project in Model.Projects)
+{
+    <tr><td>@project.Code — @project.Name</td><td>@project.Customer?.LegalName</td><td>@project.Currency</td><td>@FinanceLocalizer[project.Status.ToString()]</td><td class="text-end"><a asp-action="Index" asp-route-id="@project.Id" class="btn btn-sm btn-primary">@FinanceLocalizer["Open Dashboard"]</a></td></tr>
+}
+</tbody></table></div></div>

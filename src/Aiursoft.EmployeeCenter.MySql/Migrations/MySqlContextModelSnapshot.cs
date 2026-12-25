@@ -52,6 +52,9 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("char(36)");
 
+                    b.Property<Guid?>("AssetCandidateId")
+                        .HasColumnType("char(36)");
+
                     b.Property<string>("AssetTag")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -66,6 +69,11 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
 
                     b.Property<string>("InvoiceFileUrl")
                         .HasMaxLength(500)
@@ -109,6 +117,12 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AssetCandidateId")
+                        .IsUnique();
+
+                    b.HasIndex("AssetTag")
+                        .IsUnique();
+
                     b.HasIndex("AssigneeId");
 
                     b.HasIndex("CompanyEntityId");
@@ -120,6 +134,100 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasIndex("VendorId");
 
                     b.ToTable("Assets");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.AssetCandidate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("AcceptanceNo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<decimal>("AcceptedAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTime>("AcceptedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal?>("AcceptedQuantity")
+                        .HasPrecision(19, 6)
+                        .HasColumnType("decimal(19,6)");
+
+                    b.Property<string>("BuyerCompanyName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<Guid>("DeliveryAcceptanceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<Guid>("PurchaseOrderId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<long>("PurchaseOrderLineId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("PurchaseOrderLineSequence")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PurchaseOrderNo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<string>("ResolutionReason")
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.Property<DateTime?>("ResolvedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ResolvedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ResolvedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Specification")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SupplierName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Status", "CreatedAt");
+
+                    b.HasIndex("DeliveryAcceptanceId", "PurchaseOrderLineId", "Status")
+                        .IsUnique();
+
+                    b.ToTable("AssetCandidates");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.AssetCategory", b =>
@@ -222,6 +330,121 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("AssetModels");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Attachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("OriginalFileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("ScanStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Sha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<long>("Size")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StorageArea")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StoragePath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("UploadedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("UploadedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Sha256");
+
+                    b.HasIndex("UploadedById");
+
+                    b.HasIndex("ScanStatus", "CreatedAt");
+
+                    b.HasIndex("StorageArea", "StoragePath")
+                        .IsUnique();
+
+                    b.ToTable("Attachments");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.AttachmentLink", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid>("AttachmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Category")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("CreatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("OwnerType")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("RemovedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("OwnerType", "OwnerId", "RemovedAt");
+
+                    b.HasIndex("AttachmentId", "OwnerType", "OwnerId", "Category")
+                        .IsUnique();
+
+                    b.ToTable("AttachmentLinks");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Audio", b =>
@@ -457,6 +680,62 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         {
                             t.HasCheckConstraint("CK_AudioShares_ExactlyOneRecipient", "(SharedWithUserId IS NOT NULL AND SharedWithRoleId IS NULL) OR (SharedWithUserId IS NULL AND SharedWithRoleId IS NOT NULL)");
                         });
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.AuditEntry", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ActorDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ActorId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AfterJson")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("BeforeJson")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("CorrelationId")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("MetadataJson")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("TargetId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("TargetType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CorrelationId");
+
+                    b.HasIndex("TargetType", "TargetId", "OccurredAt");
+
+                    b.ToTable("AuditEntries");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.BankCardChangeLog", b =>
@@ -730,6 +1009,12 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<bool>("CanBeCustomer")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("CanOwnProjects")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("CompanyName")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -753,6 +1038,10 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Property<DateTime>("CreationTime")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<string>("CustomerCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
                     b.Property<string>("EntityCode")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -763,6 +1052,9 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
 
                     b.Property<DateTime?>("ExpiryDate")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("LegalRepresentative")
                         .HasMaxLength(100)
@@ -820,6 +1112,9 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .HasColumnType("varchar(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CustomerCode")
+                        .IsUnique();
 
                     b.ToTable("CompanyEntities");
                 });
@@ -963,6 +1258,187 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.ToTable("ContractOcrResults");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.CostObject", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<int?>("CompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("CompanyEntityId");
+
+                    b.HasIndex("ProjectId")
+                        .IsUnique();
+
+                    b.ToTable("CostObjects");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.CurrencyDefinition", b =>
+                {
+                    b.Property<string>("Code")
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("CreatedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("CreatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("DecimalPlaces")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Symbol")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("UpdatedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("UpdatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Code");
+
+                    b.HasIndex("IsActive", "DisplayOrder", "Code");
+
+                    b.ToTable("CurrencyDefinitions");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Customer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BaseCurrency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int?>("CompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsInternal")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("LegalName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("RegisteredAddress")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("ShortName")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("TaxIdentifier")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("CompanyEntityId")
+                        .IsUnique();
+
+                    b.ToTable("Customers");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.CustomerRelationship", b =>
                 {
                     b.Property<int>("Id")
@@ -1015,6 +1491,203 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.ToTable("CustomerRelationships");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("AcceptanceNo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<DateTime>("AcceptedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("AcceptedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("AcceptedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("ApprovalAttempt")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime>("DueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool?>("IsCompleteReceiptDeclared")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<Guid>("PurchaseOrderId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<long>("ReceivingVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("SubmittedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("SubmittedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SubmittedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AcceptanceNo")
+                        .IsUnique();
+
+                    b.HasIndex("AcceptedById");
+
+                    b.HasIndex("SubmittedById");
+
+                    b.HasIndex("PurchaseOrderId", "Status", "AcceptedAt");
+
+                    b.ToTable("DeliveryAcceptances");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptanceApprovalTask", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime?>("ActedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ActedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ActedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AssigneeDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("AssigneeUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("Attempt")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("DeliveryAcceptanceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RequiredPermission")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StepType")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActedById");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("AssigneeUserId", "Status", "CreationTime");
+
+                    b.HasIndex("RequiredPermission", "Status", "CreationTime");
+
+                    b.HasIndex("DeliveryAcceptanceId", "Attempt", "StepType", "ProjectId")
+                        .IsUnique();
+
+                    b.ToTable("DeliveryAcceptanceApprovalTasks");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptanceLine", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal>("AcceptedAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid>("DeliveryAcceptanceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<long>("PurchaseOrderLineId")
+                        .HasColumnType("bigint");
+
+                    b.Property<decimal>("ReceivedQuantity")
+                        .HasPrecision(19, 6)
+                        .HasColumnType("decimal(19,6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PurchaseOrderLineId");
+
+                    b.HasIndex("DeliveryAcceptanceId", "PurchaseOrderLineId")
+                        .IsUnique();
+
+                    b.ToTable("DeliveryAcceptanceLines");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DnsProvider", b =>
                 {
                     b.Property<int>("Id")
@@ -1035,6 +1708,136 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("DnsProviders");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DocumentExtraction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal?>("AverageConfidence")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
+
+                    b.Property<string>("CandidateJson")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("InvoiceDocumentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("PlainText")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ProcessorVersion")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("RawResponseJson")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("Revision")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceDocumentId", "Revision")
+                        .IsUnique();
+
+                    b.ToTable("DocumentExtractions");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DocumentProcessingJob", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("AttemptCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("InvoiceDocumentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("LastError")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<DateTime?>("LeaseExpiresAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid?>("LeaseToken")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("MaxAttempts")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("NextAttemptAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ProcessorVersion")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime?>("StartedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceDocumentId")
+                        .IsUnique();
+
+                    b.HasIndex("Status", "NextAttemptAt", "LeaseExpiresAt");
+
+                    b.ToTable("DocumentProcessingJobs");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DocumentSequence", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CurrentValue")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentType", "Year")
+                        .IsUnique();
+
+                    b.ToTable("DocumentSequences");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DomainAlias", b =>
@@ -1078,6 +1881,1080 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.ToTable("DomainAliases");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExchangeRateDefinition", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("CreatedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("CreatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("DeactivatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("DeactivatedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("DeactivatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("EffectiveFrom")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("FromCurrencyCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<decimal>("Rate")
+                        .HasPrecision(19, 8)
+                        .HasColumnType("decimal(19,8)");
+
+                    b.Property<string>("Source")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ToCurrencyCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ToCurrencyCode");
+
+                    b.HasIndex("FromCurrencyCode", "ToCurrencyCode", "EffectiveFrom")
+                        .IsUnique();
+
+                    b.HasIndex("FromCurrencyCode", "ToCurrencyCode", "IsActive", "EffectiveFrom");
+
+                    b.ToTable("ExchangeRateDefinitions");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseApprovalTask", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime?>("ActedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ActedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ActedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AssigneeDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("AssigneeUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("Attempt")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("ExpenseClaimId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RequiredPermission")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StepType")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActedById");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("AssigneeUserId", "Status", "CreationTime");
+
+                    b.HasIndex("RequiredPermission", "Status", "CreationTime");
+
+                    b.HasIndex("ExpenseClaimId", "Attempt", "StepType", "ProjectId")
+                        .IsUnique();
+
+                    b.ToTable("ExpenseApprovalTasks");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseClaim", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("ApprovalStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal?>("ApprovedTotal")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("BusinessStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ClaimCurrency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("ClaimNo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<int?>("CompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("FinanceComment")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("InvoiceComplianceStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LegacyId")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("LegacyMigrationMetadataJson")
+                        .HasMaxLength(4000)
+                        .HasColumnType("varchar(4000)");
+
+                    b.Property<string>("LegacySource")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime?>("PaidAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PaidById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("PaymentStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Purpose")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<DateTime?>("SubmittedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal?>("SubmittedTotal")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("SubmitterDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SubmitterId")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClaimNo")
+                        .IsUnique();
+
+                    b.HasIndex("CompanyEntityId");
+
+                    b.HasIndex("PaidById");
+
+                    b.HasIndex("BusinessStatus", "UpdateTime");
+
+                    b.HasIndex("LegacySource", "LegacyId")
+                        .IsUnique();
+
+                    b.HasIndex("SubmitterId", "CreationTime");
+
+                    b.ToTable("ExpenseClaims");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseClaimStatusHistory", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ActorDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ActorId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<Guid>("ExpenseClaimId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int?>("FromStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("ToStatus")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpenseClaimId", "OccurredAt");
+
+                    b.ToTable("ExpenseClaimStatusHistories");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseCostAllocation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("CostObjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CostObjectId");
+
+                    b.HasIndex("ExpenseItemId", "CostObjectId")
+                        .IsUnique();
+
+                    b.ToTable("ExpenseCostAllocations");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseDetailDefinition", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("CategoryCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int>("CompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("DataType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("EffectiveFrom")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("EffectiveTo")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int?>("MaxLength")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyEntityId", "CategoryCode", "IsActive");
+
+                    b.HasIndex("CompanyEntityId", "CategoryCode", "Key", "EffectiveFrom")
+                        .IsUnique();
+
+                    b.ToTable("ExpenseDetailDefinitions");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseDetailValue", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<bool?>("BooleanValue")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("DateValue")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal?>("DecimalValue")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<long>("DefinitionId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("IntegerValue")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("TextValue")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DefinitionId");
+
+                    b.HasIndex("ExpenseItemId", "DefinitionId")
+                        .IsUnique();
+
+                    b.ToTable("ExpenseDetailValues");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseFuelDetail", b =>
+                {
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Destination")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<decimal>("DistanceKm")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("Origin")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<decimal>("TaxRate")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
+
+                    b.HasKey("ExpenseItemId");
+
+                    b.ToTable("ExpenseFuelDetails");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseInvoiceValidationIssue", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Currency")
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime>("DetectedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal?>("ExpectedAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid>("ExpenseClaimId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<long?>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("FailureCode")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FileName")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<Guid?>("InvoiceDocumentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal?>("RecognizedAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpenseItemId");
+
+                    b.HasIndex("InvoiceDocumentId");
+
+                    b.HasIndex("ExpenseClaimId", "DetectedAt");
+
+                    b.ToTable("ExpenseInvoiceValidationIssues");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseItem", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal?>("ApprovedAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("CategoryCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int?>("CostObjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasPrecision(19, 8)
+                        .HasColumnType("decimal(19,8)");
+
+                    b.Property<Guid>("ExpenseClaimId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("ExpenseDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Merchant")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<decimal>("OriginalAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("OriginalCurrency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("PaidByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("PaidById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("PaymentMethod")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<decimal>("ReimbursableAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CostObjectId");
+
+                    b.HasIndex("PaidById");
+
+                    b.HasIndex("ExpenseClaimId", "IsDeleted");
+
+                    b.HasIndex("ExpenseClaimId", "Sequence")
+                        .IsUnique();
+
+                    b.ToTable("ExpenseItems");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseItemEvidenceLink", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("AttachmentLinkId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("RemovedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttachmentLinkId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("ExpenseItemId", "AttachmentLinkId")
+                        .IsUnique();
+
+                    b.ToTable("ExpenseItemEvidenceLinks");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseLodgingDetail", b =>
+                {
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CheckInDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("CheckOutDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("CityCode")
+                        .HasMaxLength(6)
+                        .HasColumnType("varchar(6)");
+
+                    b.Property<bool>("CityNeedsNormalization")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("CityProvince")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("HotelName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int>("NightCount")
+                        .HasColumnType("int");
+
+                    b.HasKey("ExpenseItemId");
+
+                    b.ToTable("ExpenseLodgingDetails");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseMealDetail", b =>
+                {
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("AttendeeCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("BusinessPurpose")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("DiningLocation")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("MealType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("ExpenseItemId");
+
+                    b.ToTable("ExpenseMealDetails");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseNoInvoiceException", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Explanation")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<int>("ReasonCode")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("RequestedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("RequestedByDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("RequestedById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ReviewComment")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ReviewedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ReviewedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpenseItemId")
+                        .IsUnique();
+
+                    b.HasIndex("RequestedById");
+
+                    b.HasIndex("ReviewedById");
+
+                    b.HasIndex("Status", "RequestedAt");
+
+                    b.ToTable("ExpenseNoInvoiceExceptions");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseParkingDetail", b =>
+                {
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("ParkingEndedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ParkingLocation")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<DateTime?>("ParkingStartedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("ExpenseItemId");
+
+                    b.ToTable("ExpenseParkingDetails");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpensePrivateCarDetail", b =>
+                {
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Destination")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<decimal>("DistanceKm")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("Origin")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<decimal>("RatePerKm")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("VehiclePlate")
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.HasKey("ExpenseItemId");
+
+                    b.ToTable("ExpensePrivateCarDetails");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseRideHailingDetail", b =>
+                {
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<decimal?>("DistanceKm")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("DropoffLocation")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("PickupLocation")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<DateTime?>("TripEndedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("TripStartedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("ExpenseItemId");
+
+                    b.ToTable("ExpenseRideHailingDetails");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseStandard", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("CategoryCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int>("CompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CreatedByDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("CreatedById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime>("EffectiveFrom")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("EffectiveTo")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<decimal>("LimitAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("LimitBasis")
+                        .HasColumnType("int");
+
+                    b.Property<long>("RuleVersion")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Severity")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyEntityId", "CategoryCode", "Currency", "IsActive");
+
+                    b.HasIndex("CompanyEntityId", "CategoryCode", "Currency", "EffectiveFrom", "RuleVersion")
+                        .IsUnique();
+
+                    b.ToTable("ExpenseStandards");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseStandardEvaluation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("ActualAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal>("AllowedAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("CategoryCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime>("EvaluatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("EvaluationBatchId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("ExpenseClaimId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("ExpenseStandardId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsBreach")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<decimal>("LimitAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("LimitBasis")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ResultMessage")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<long>("RuleVersion")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Severity")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("UnitCount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpenseItemId");
+
+                    b.HasIndex("ExpenseStandardId");
+
+                    b.HasIndex("ExpenseClaimId", "EvaluationBatchId");
+
+                    b.ToTable("ExpenseStandardEvaluations");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseTollDetail", b =>
+                {
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Destination")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("Origin")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("RouteOrTollStation")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.HasKey("ExpenseItemId");
+
+                    b.ToTable("ExpenseTollDetails");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseTransportDetail", b =>
+                {
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Destination")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int>("Mode")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Origin")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.HasKey("ExpenseItemId");
+
+                    b.ToTable("ExpenseTransportDetails");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.FinanceAccount", b =>
                 {
                     b.Property<int>("Id")
@@ -1108,12 +2985,17 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Property<bool>("IsArchived")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<bool>("IsSupplierAdvanceAccount")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<bool>("ShowInDashboard")
                         .HasColumnType("tinyint(1)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CompanyEntityId");
+                    b.HasIndex("CompanyEntityId", "Currency")
+                        .IsUnique()
+                        .HasFilter("IsSupplierAdvanceAccount = 1");
 
                     b.ToTable("FinanceAccounts");
                 });
@@ -1129,6 +3011,69 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasKey("Key");
 
                     b.ToTable("GlobalSettings");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.IdempotencyRecord", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ActorId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Error")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<Guid>("LeaseToken")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("RequestHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<string>("ResponseJson")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Scope")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.HasIndex("Scope", "Key")
+                        .IsUnique();
+
+                    b.ToTable("IdempotencyRecords");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Incident", b =>
@@ -1329,6 +3274,733 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.ToTable("IntangibleAssets");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceAllocation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AllocatedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("AllocatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<long>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("InvoiceDocumentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime?>("ReleasedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("ReservedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AllocatedById");
+
+                    b.HasIndex("ExpenseItemId", "Status");
+
+                    b.HasIndex("InvoiceDocumentId", "ExpenseItemId")
+                        .IsUnique();
+
+                    b.ToTable("InvoiceAllocations");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceApplication", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("ApplicantDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ApplicantId")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ApplicationNo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<int>("ApprovalStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("BusinessStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<long?>("InvoicePlanId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("IssuedInvoiceAcknowledgedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("IssuedInvoiceAcknowledgedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime?>("IssuedInvoiceBatchSubmittedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("IssuedInvoiceBatchSubmittedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<decimal>("RequestedAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTime>("RequestedInvoiceDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("SalesContractId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime?>("SubmittedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicationNo")
+                        .IsUnique();
+
+                    b.HasIndex("InvoicePlanId");
+
+                    b.HasIndex("IssuedInvoiceAcknowledgedById");
+
+                    b.HasIndex("IssuedInvoiceBatchSubmittedById");
+
+                    b.HasIndex("ApplicantId", "CreationTime");
+
+                    b.HasIndex("SalesContractId", "BusinessStatus");
+
+                    b.HasIndex("ApplicantId", "BusinessStatus", "IssuedInvoiceAcknowledgedAt");
+
+                    b.ToTable("InvoiceApplications");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceApplicationLine", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<decimal>("GrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid>("InvoiceApplicationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("NetAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(19, 6)
+                        .HasColumnType("decimal(19,6)");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TaxAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal>("TaxRate")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceApplicationId", "Sequence")
+                        .IsUnique();
+
+                    b.ToTable("InvoiceApplicationLines");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceApprovalTask", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime?>("ActedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ActedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ActedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AssigneeDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("AssigneeUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("Attempt")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("InvoiceApplicationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("RequiredPermission")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StepType")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActedById");
+
+                    b.HasIndex("AssigneeUserId", "Status", "CreationTime");
+
+                    b.HasIndex("InvoiceApplicationId", "Attempt", "StepType")
+                        .IsUnique();
+
+                    b.HasIndex("RequiredPermission", "Status", "CreationTime");
+
+                    b.ToTable("InvoiceApprovalTasks");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceConfirmationRecord", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal?>("CandidateGrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("CandidateInvoiceNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime?>("CandidateIssueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CandidateSellerName")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("CandidateSellerTaxIdentifier")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("ConfirmedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ConfirmedByDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ConfirmedById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("ConfirmedGrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("ConfirmedInvoiceNumber")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("ConfirmedIssueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ConfirmedSellerName")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("ConfirmedSellerTaxIdentifier")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Differences")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<Guid?>("DocumentExtractionId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("InvoiceDocumentId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceDocumentId", "ConfirmedAt");
+
+                    b.ToTable("InvoiceConfirmationRecords");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<long>("AllocationVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("BuyerTaxIdentifier")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime?>("ConfirmedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ConfirmedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ConfirmedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ConfirmedFileSha256")
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<int>("Direction")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DocumentFormat")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(3);
+
+                    b.Property<int>("DocumentType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DuplicateStatus")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("ExpenseClaimId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<long?>("ExpenseItemId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("FileSha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<decimal?>("GrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("IdentityFingerprint")
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<Guid?>("InvoiceApplicationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("InvoiceCode")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("InvoiceNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime?>("IssueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal?>("NetAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("NormalizationVersion")
+                        .HasColumnType("int");
+
+                    b.Property<string>("OperationalRemovalReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime?>("OperationallyRemovedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("OperationallyRemovedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<Guid>("PrimaryAttachmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("ProcessingStatus")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("SalesInvoiceIssuanceBatchId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("SellerName")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("SellerTaxIdentifier")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<decimal?>("TaxAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal?>("TaxRate")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
+
+                    b.Property<string>("TaxTreatment")
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("VerificationStatus")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConfirmedById");
+
+                    b.HasIndex("ConfirmedFileSha256");
+
+                    b.HasIndex("ExpenseItemId");
+
+                    b.HasIndex("FileSha256");
+
+                    b.HasIndex("IdentityFingerprint");
+
+                    b.HasIndex("OperationallyRemovedById");
+
+                    b.HasIndex("PrimaryAttachmentId")
+                        .IsUnique();
+
+                    b.HasIndex("ExpenseClaimId", "ProcessingStatus");
+
+                    b.HasIndex("InvoiceApplicationId", "ProcessingStatus");
+
+                    b.HasIndex("SalesInvoiceIssuanceBatchId", "ProcessingStatus");
+
+                    b.ToTable("InvoiceDocuments");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceDuplicateCandidate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("DetectedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("DetectorVersion")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int>("Disposition")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FirstDocumentFingerprint")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<Guid>("FirstDocumentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Reasons")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<string>("ReviewComment")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ReviewedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ReviewedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("RuleCode")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<decimal>("Score")
+                        .HasPrecision(5, 4)
+                        .HasColumnType("decimal(5,4)");
+
+                    b.Property<string>("SecondDocumentFingerprint")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<Guid>("SecondDocumentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReviewedById");
+
+                    b.HasIndex("SecondDocumentId");
+
+                    b.HasIndex("Disposition", "DetectedAt");
+
+                    b.HasIndex("FirstDocumentId", "SecondDocumentId")
+                        .IsUnique();
+
+                    b.ToTable("InvoiceDuplicateCandidates");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceDuplicateDetectionLock", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<long>("Revision")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("InvoiceDuplicateDetectionLocks");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Revision = 0L
+                        });
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceExtractionCandidate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Confidence")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("DateValue")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal?>("DecimalValue")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid>("DocumentExtractionId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Field")
+                        .HasColumnType("int");
+
+                    b.Property<string>("NormalizedValue")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int?>("PageNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RawValue")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("Source")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentExtractionId", "Field");
+
+                    b.ToTable("InvoiceExtractionCandidates");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoicePlan", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("ExpectedReceiptDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("PlannedAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTime>("PlannedInvoiceDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("ProjectNodeId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("SalesContractId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StageName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TriggerDescription")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjectNodeId");
+
+                    b.HasIndex("SalesContractId", "Sequence")
+                        .IsUnique();
+
+                    b.ToTable("InvoicePlans");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LeaveApplication", b =>
                 {
                     b.Property<int>("Id")
@@ -1423,6 +4095,402 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("LeaveBalances");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyAttachmentRegistration", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("AttachmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("FileSha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("LegacyId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SourceField")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SourcePathHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<string>("SourceSystem")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SourceType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttachmentId");
+
+                    b.HasIndex("FileSha256");
+
+                    b.HasIndex("SourceSystem", "SourceType", "LegacyId", "SourceField")
+                        .IsUnique();
+
+                    b.ToTable("LegacyAttachmentRegistrations");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyCutoverMarker", b =>
+                {
+                    b.Property<int>("SourceKind")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FinalizationVersion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("FinalizedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("FinalizedByDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("FinalizedById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("SourceKind");
+
+                    b.HasIndex("FinalizedById");
+
+                    b.ToTable("LegacyCutoverMarkers");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyMigrationBatch", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("ConfigHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Cursor")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime?>("EndedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("EvidenceConfigHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<Guid?>("ExecutionLease")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("FailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("LeaseRevokedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("LeaseRevokedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("LeaseRevokedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("MappingVersion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Mode")
+                        .HasColumnType("int");
+
+                    b.Property<string>("OperatorDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("OperatorId")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("ProcessedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReconciliationJson")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("SafeConfigSummaryJson")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("SkippedCount")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SourceKind")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("StartedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SucceededCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TerminalReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("WarningCount")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExecutionLease")
+                        .IsUnique();
+
+                    b.HasIndex("LeaseRevokedById");
+
+                    b.HasIndex("OperatorId");
+
+                    b.HasIndex("SourceKind", "CreationTime");
+
+                    b.HasIndex("Status", "UpdateTime");
+
+                    b.ToTable("LegacyMigrationBatches");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyMigrationFailure", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<Guid>("BatchId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("ErrorCode")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("LegacyId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid?>("RecordId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("ResolutionReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime?>("ResolvedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ResolvedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<bool>("Retryable")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("SanitizedDetail")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.Property<string>("SourceSystem")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SourceType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Stage")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("SupersededByRecordId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecordId");
+
+                    b.HasIndex("ResolvedById");
+
+                    b.HasIndex("SupersededByRecordId");
+
+                    b.HasIndex("BatchId", "ErrorCode");
+
+                    b.HasIndex("SourceSystem", "SourceType", "LegacyId");
+
+                    b.ToTable("LegacyMigrationFailures");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyMigrationRecord", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("AttachmentEvidenceJson")
+                        .HasMaxLength(4000)
+                        .HasColumnType("varchar(4000)");
+
+                    b.Property<Guid>("BatchId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("ConfigHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ErrorSummary")
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.Property<string>("LegacyId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("MappingVersion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Mode")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Outcome")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ResolutionReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime?>("ResolvedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ResolvedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("SourceFingerprint")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<string>("SourceSystem")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SourceType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SuccessfulIdentity")
+                        .HasMaxLength(350)
+                        .HasColumnType("varchar(350)");
+
+                    b.Property<Guid?>("SupersededByRecordId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("TargetId")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("TargetType")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("WarningSummary")
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ResolvedById");
+
+                    b.HasIndex("SuccessfulIdentity")
+                        .IsUnique();
+
+                    b.HasIndex("SupersededByRecordId");
+
+                    b.HasIndex("BatchId", "Outcome");
+
+                    b.HasIndex("SourceSystem", "SourceType", "LegacyId");
+
+                    b.ToTable("LegacyMigrationRecords");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Location", b =>
@@ -1571,6 +4639,52 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.ToTable("OnboardingTaskLogs");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.OutboxMessage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("AttemptCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CorrelationId")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("LastError")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<DateTime?>("NextAttemptAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("OccurredAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PayloadJson")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime?>("ProcessedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProcessedAt", "NextAttemptAt", "OccurredAt");
+
+                    b.ToTable("OutboxMessages");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Password", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1644,6 +4758,375 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasIndex("SharedWithUserId");
 
                     b.ToTable("PasswordShares");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Payable", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("BuyerCompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<Guid>("DeliveryAcceptanceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("DueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("OriginalAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal>("SettledAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BuyerCompanyEntityId");
+
+                    b.HasIndex("DeliveryAcceptanceId")
+                        .IsUnique();
+
+                    b.HasIndex("SupplierId", "Status", "DueDate");
+
+                    b.ToTable("Payables");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Payment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("ApprovalStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("BankTransferReference")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("BusinessStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("EvidenceStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EvidenceSubmittedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("EvidenceSubmittedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ExecutedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ExecutionException")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime?>("ExecutionExceptionResolvedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ExecutionExceptionResolvedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("ExecutionStatus")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("ExpenseClaimId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int?>("LedgerTransactionId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PaidAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PayeeDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("PayeeUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("PaymentNo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<string>("PaymentVoucherPath")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("Purpose")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
+                    b.Property<string>("RecipientAccountLast4")
+                        .HasMaxLength(12)
+                        .HasColumnType("varchar(12)");
+
+                    b.Property<string>("RecipientAccountNameSnapshot")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("RecipientBankAccountSnapshot")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("RecipientBankNameSnapshot")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("RequestedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<long>("SettlementVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("SubmittedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyEntityId");
+
+                    b.HasIndex("EvidenceSubmittedById");
+
+                    b.HasIndex("ExecutedById");
+
+                    b.HasIndex("ExecutionExceptionResolvedById");
+
+                    b.HasIndex("ExpenseClaimId")
+                        .IsUnique();
+
+                    b.HasIndex("LedgerTransactionId")
+                        .IsUnique();
+
+                    b.HasIndex("PayeeUserId");
+
+                    b.HasIndex("PaymentNo")
+                        .IsUnique();
+
+                    b.HasIndex("RequestedById");
+
+                    b.HasIndex("SupplierId");
+
+                    b.HasIndex("BusinessStatus", "CreationTime");
+
+                    b.ToTable("Payments");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PaymentAllocation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("CostObjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("PaymentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CostObjectId", "PaymentId");
+
+                    b.HasIndex("PaymentId", "CostObjectId")
+                        .IsUnique();
+
+                    b.ToTable("PaymentAllocations");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PaymentApprovalTask", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime?>("ActedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ActedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ActedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AssigneeDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("AssigneeUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("Attempt")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("PaymentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RequiredPermission")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StepType")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActedById");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("AssigneeUserId", "Status", "CreationTime");
+
+                    b.HasIndex("RequiredPermission", "Status", "CreationTime");
+
+                    b.HasIndex("PaymentId", "Attempt", "StepType", "ProjectId")
+                        .IsUnique();
+
+                    b.ToTable("PaymentApprovalTasks");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PaymentSettlement", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("PayableId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("PaymentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime?>("SettledAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PayableId", "Status");
+
+                    b.HasIndex("PaymentId", "PayableId")
+                        .IsUnique();
+
+                    b.ToTable("PaymentSettlements");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Payroll", b =>
@@ -1756,6 +5239,431 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.ToTable("Payrolls");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Project", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("ActualEndDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("BudgetAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<string>("CreatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ManagerId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int?>("OwningCompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PlannedEndDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("PlannedStartDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("ManagerId");
+
+                    b.HasIndex("OwningCompanyEntityId");
+
+                    b.ToTable("Projects");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectBudget", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("CreatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime>("EffectiveFrom")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("FinancialVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("VersionNumber")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("ProjectId", "Status");
+
+                    b.HasIndex("ProjectId", "VersionNumber")
+                        .IsUnique();
+
+                    b.ToTable("ProjectBudgets");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectBudgetCommitment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("ProjectBudgetId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime?>("ReleasedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("SourceId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SourceLineId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SourceType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjectBudgetId", "SourceType", "SourceId", "SourceLineId")
+                        .IsUnique();
+
+                    b.ToTable("ProjectBudgetCommitments");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectCost", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<decimal>("BaseAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("BaseCurrency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime>("CostDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("CostObjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasPrecision(19, 8)
+                        .HasColumnType("decimal(19,8)");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("ReversalOfId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("SourceId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SourceLineId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("SourceType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CostObjectId");
+
+                    b.HasIndex("ReversalOfId");
+
+                    b.HasIndex("ProjectId", "Status", "CostDate");
+
+                    b.HasIndex("SourceType", "SourceId", "SourceLineId")
+                        .IsUnique();
+
+                    b.ToTable("ProjectCosts");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectMember", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("JoinedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("LeftAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("UserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("ProjectId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("ProjectMembers");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectNode", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("ActualEndDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("ActualStartDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CompletionCondition")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<decimal>("CompletionPercentage")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("OwnerId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime?>("PlannedEndDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("PlannedStartDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("ProgressWeight")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OwnerId");
+
+                    b.HasIndex("ProjectId", "Sequence")
+                        .IsUnique();
+
+                    b.ToTable("ProjectNodes");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectStatusHistory", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("ChangedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ChangedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ChangedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int?>("FromStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("ToStatus")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChangedById");
+
+                    b.HasIndex("ProjectId", "ChangedAt");
+
+                    b.ToTable("ProjectStatusHistories");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PromotionHistory", b =>
                 {
                     b.Property<int>("Id")
@@ -1817,6 +5725,713 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Providers");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseContract", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("AccountsPayableOwnerId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int?>("ArchiveContractId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BuyerCompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConfirmationAssigneeId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ConfirmationReturnReason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<DateTime?>("ConfirmationSubmittedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("ContractAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("ContractNo")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("CreatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<int>("DutyStage")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EffectiveUntil")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ExternalContractNo")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("FinanceReviewedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<long>("FinancialVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<DateTime?>("OwnerConfirmedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("OwnerConfirmedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("PaymentPlanJson")
+                        .HasMaxLength(8000)
+                        .HasColumnType("varchar(8000)");
+
+                    b.Property<string>("PaymentTerms")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<int>("PaymentTiming")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProcurementReviewedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("RequiresOwnerConfirmation")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("SignedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("UsesDutyWorkflow")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ArchiveContractId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("SupplierId");
+
+                    b.HasIndex("BuyerCompanyEntityId", "ContractNo")
+                        .IsUnique();
+
+                    b.HasIndex("ProjectId", "Status");
+
+                    b.ToTable("PurchaseContracts");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseContractPaymentMilestone", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTime?>("DueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("InvoiceRequirementConfirmed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("PaymentTiming")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PurchaseContractId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("PurchaseOrderId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<bool>("RequiresInvoiceBeforePayment")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Trigger")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PurchaseOrderId");
+
+                    b.HasIndex("PurchaseContractId", "PurchaseOrderId");
+
+                    b.ToTable("PurchaseContractPaymentMilestones");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrder", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("ApprovalStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ApprovedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("BusinessStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BuyerCompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("OrderNo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<Guid?>("PurchaseContractId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Purpose")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<long>("ReceivingVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("RequestedByDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("RequestedById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime?>("SubmittedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PurchaseContractId");
+
+                    b.HasIndex("RequestedById");
+
+                    b.HasIndex("SupplierId");
+
+                    b.HasIndex("BusinessStatus", "CreationTime");
+
+                    b.HasIndex("BuyerCompanyEntityId", "OrderNo")
+                        .IsUnique();
+
+                    b.ToTable("PurchaseOrders");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrderAllocation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("CostObjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("PurchaseOrderLineId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CostObjectId");
+
+                    b.HasIndex("PurchaseOrderLineId", "CostObjectId")
+                        .IsUnique();
+
+                    b.ToTable("PurchaseOrderAllocations");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrderApprovalTask", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime?>("ActedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ActedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ActedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AssigneeDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("AssigneeUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("Attempt")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PurchaseOrderId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("RequiredPermission")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StepType")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActedById");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("AssigneeUserId", "Status", "CreationTime");
+
+                    b.HasIndex("RequiredPermission", "Status", "CreationTime");
+
+                    b.HasIndex("PurchaseOrderId", "Attempt", "StepType", "ProjectId")
+                        .IsUnique();
+
+                    b.ToTable("PurchaseOrderApprovalTasks");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrderDeliveryClaim", b =>
+                {
+                    b.Property<long>("PurchaseOrderLineId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("ClaimedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ClaimedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ClaimedById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<Guid>("HeldDeliveryAcceptanceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("ReleaseReason")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime?>("ReleasedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ReleasedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ReleasedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("PurchaseOrderLineId");
+
+                    b.HasIndex("HeldDeliveryAcceptanceId");
+
+                    b.ToTable("PurchaseOrderDeliveryClaims");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrderLine", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal>("AcceptedAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<bool>("CreatesAsset")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<decimal>("GrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid>("PurchaseOrderId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(19, 6)
+                        .HasColumnType("decimal(19,6)");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Specification")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PurchaseOrderId", "Sequence")
+                        .IsUnique();
+
+                    b.ToTable("PurchaseOrderLines");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Receipt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<long>("AllocationVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("BankReference")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<int>("CompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ConfirmedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ConfirmedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("CreatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<int?>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("FinanceAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("LedgerTransactionId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LegacyId")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("LegacyMigrationMetadataJson")
+                        .HasMaxLength(4000)
+                        .HasColumnType("varchar(4000)");
+
+                    b.Property<string>("LegacySource")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ReceiptNo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<DateTime>("ReceivedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BankReference");
+
+                    b.HasIndex("ConfirmedById");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("FinanceAccountId");
+
+                    b.HasIndex("LedgerTransactionId")
+                        .IsUnique();
+
+                    b.HasIndex("ReceiptNo")
+                        .IsUnique();
+
+                    b.HasIndex("LegacySource", "LegacyId")
+                        .IsUnique();
+
+                    b.HasIndex("CompanyEntityId", "Status", "ReceivedAt");
+
+                    b.ToTable("Receipts");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ReceiptAllocation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("AllocatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("AllocatedByDisplayName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("AllocatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTime?>("CancelledAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("ReceiptId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("ReceivableId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AllocatedById");
+
+                    b.HasIndex("ReceiptId", "ReceivableId")
+                        .IsUnique();
+
+                    b.HasIndex("ReceivableId", "Status");
+
+                    b.ToTable("ReceiptAllocations");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Receivable", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("LegacyId")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("LegacyMigrationMetadataJson")
+                        .HasMaxLength(4000)
+                        .HasColumnType("varchar(4000)");
+
+                    b.Property<string>("LegacySource")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<decimal>("OriginalAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("SalesInvoiceId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("SettledAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("SalesInvoiceId")
+                        .IsUnique();
+
+                    b.HasIndex("LegacySource", "LegacyId")
+                        .IsUnique();
+
+                    b.HasIndex("ProjectId", "Status", "DueDate");
+
+                    b.ToTable("Receivables");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Reimbursement", b =>
@@ -1903,10 +6518,22 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<DateTime?>("ConvertedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ConvertedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
                     b.Property<DateTime>("CreationTime")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<int?>("ProjectId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
                     b.Property<int>("Status")
+                        .IsConcurrencyToken()
                         .HasColumnType("int");
 
                     b.Property<string>("SubmitterId")
@@ -1922,6 +6549,10 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ConvertedById");
+
+                    b.HasIndex("ProjectId");
 
                     b.HasIndex("SubmitterId");
 
@@ -1962,6 +6593,251 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasIndex("RequirementId");
 
                     b.ToTable("RequirementComments");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SalesContract", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<int?>("ArchiveContractId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("ContractAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("ContractNo")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("CreatedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EffectiveUntil")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("FinancialVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("InvoiceTitle")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("OwnerId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("PaymentTerms")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SellerCompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("SignedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("TaxIncluded")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<decimal>("TaxRate")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("decimal(9,6)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ArchiveContractId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("OwnerId");
+
+                    b.HasIndex("ProjectId", "Status");
+
+                    b.HasIndex("SellerCompanyEntityId", "ContractNo")
+                        .IsUnique();
+
+                    b.ToTable("SalesContracts");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SalesInvoice", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("GrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid>("InvoiceApplicationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("InvoiceDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("InvoiceNo")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("IssuedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<Guid?>("IssuedInvoiceAttachmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid?>("IssuedInvoiceDocumentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("NetAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<Guid>("SalesContractId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("SellerCompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("TaxAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("IssuedById");
+
+                    b.HasIndex("IssuedInvoiceAttachmentId")
+                        .IsUnique();
+
+                    b.HasIndex("IssuedInvoiceDocumentId")
+                        .IsUnique();
+
+                    b.HasIndex("InvoiceApplicationId", "Status");
+
+                    b.HasIndex("SalesContractId", "Status");
+
+                    b.HasIndex("SellerCompanyEntityId", "InvoiceNo")
+                        .IsUnique();
+
+                    b.ToTable("SalesInvoices");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SalesInvoiceIssuanceBatch", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("ExpectedGrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("FailureReason")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<DateTime?>("FinalizedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("InvoiceApplicationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal?>("RecognizedGrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("SubmittedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("SubmittedByDisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("SubmittedById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceApplicationId")
+                        .IsUnique();
+
+                    b.HasIndex("SubmittedById");
+
+                    b.HasIndex("Status", "SubmittedAt");
+
+                    b.ToTable("SalesInvoiceIssuanceBatches");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Server", b =>
@@ -2269,6 +7145,460 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasIndex("OwnerId");
 
                     b.ToTable("SshKeys");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Supplier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BankAccount")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("BankAccountName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("BankName")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<string>("ContactInfo")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("ContactName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("LegalName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("ShortName")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("TaxIdentifier")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("TaxIdentifier");
+
+                    b.ToTable("Suppliers");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierAdvanceOffset", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTime?>("ConfirmedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ConfirmedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("LedgerTransactionId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PayableId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("PrepaymentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("ProposedById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LedgerTransactionId")
+                        .IsUnique();
+
+                    b.HasIndex("PayableId");
+
+                    b.HasIndex("PrepaymentId", "PayableId", "Status");
+
+                    b.ToTable("SupplierAdvanceOffsets");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierInvoice", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("AttachmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<decimal>("GrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("InvoiceNumber")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<bool>("IsUatSimulation")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("IssueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("PurchaseOrderId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("RegisteredAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("RegisteredById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("ReviewNote")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttachmentId")
+                        .IsUnique();
+
+                    b.HasIndex("PurchaseOrderId");
+
+                    b.HasIndex("RegisteredById");
+
+                    b.HasIndex("SupplierId", "InvoiceNumber")
+                        .IsUnique();
+
+                    b.ToTable("SupplierInvoices");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierInvoiceExtraction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("AttachmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CompletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("Error")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<decimal?>("GrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("InvoiceNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime?>("IssueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("PurchaseOrderId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Seller")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("SourceSha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TriggeredById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttachmentId");
+
+                    b.HasIndex("PurchaseOrderId", "AttachmentId")
+                        .IsUnique();
+
+                    b.ToTable("SupplierInvoiceExtractions");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierInvoicePreparation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("AttachmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<decimal>("GrossAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("InvoiceNumber")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<bool>("IsUatSimulation")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("IssueDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("PreparedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PreparedById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<Guid>("PurchaseOrderId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttachmentId")
+                        .IsUnique();
+
+                    b.HasIndex("PreparedById");
+
+                    b.HasIndex("PurchaseOrderId");
+
+                    b.HasIndex("SupplierId", "InvoiceNumber")
+                        .IsUnique();
+
+                    b.ToTable("SupplierInvoicePreparations");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierPrepayment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<int?>("AdvanceAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<string>("BankTransferReference")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("CashierOwnerId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("CompanyEntityId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("ExecutedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("FinanceApprovedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("FinanceOwnerId")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int?>("LedgerTransactionId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("MilestoneId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<decimal>("OffsetAmount")
+                        .HasPrecision(19, 4)
+                        .HasColumnType("decimal(19,4)");
+
+                    b.Property<DateTime?>("PaidAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PaymentVoucherPath")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("ProjectApprovedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("RecipientAccountNameSnapshot")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("RecipientBankAccountSnapshot")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("RecipientBankNameSnapshot")
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("RequestedById")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdvanceAccountId");
+
+                    b.HasIndex("LedgerTransactionId")
+                        .IsUnique();
+
+                    b.HasIndex("MilestoneId")
+                        .IsUnique();
+
+                    b.ToTable("SupplierPrepayments");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierPrepaymentApprovalTask", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime?>("ActedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ActedById")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<bool?>("Approved")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("AssigneeId")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<Guid>("PrepaymentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Step")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PrepaymentId", "Step")
+                        .IsUnique();
+
+                    b.ToTable("SupplierPrepaymentApprovalTasks");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Transaction", b =>
@@ -2690,6 +8020,11 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Asset", b =>
                 {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.AssetCandidate", "AssetCandidate")
+                        .WithOne()
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.Asset", "AssetCandidateId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "Assignee")
                         .WithMany("AssignedAssets")
                         .HasForeignKey("AssigneeId");
@@ -2711,6 +8046,8 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.Vendor", "Vendor")
                         .WithMany("Assets")
                         .HasForeignKey("VendorId");
+
+                    b.Navigation("AssetCandidate");
 
                     b.Navigation("Assignee");
 
@@ -2751,6 +8088,34 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Attachment", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "UploadedBy")
+                        .WithMany()
+                        .HasForeignKey("UploadedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("UploadedBy");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.AttachmentLink", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Attachment", "Attachment")
+                        .WithMany("Links")
+                        .HasForeignKey("AttachmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Attachment");
+
+                    b.Navigation("CreatedBy");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Audio", b =>
@@ -2857,18 +8222,19 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                 {
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.Contract", "Contract")
                         .WithMany("CollectionChannels")
-                        .HasForeignKey("ContractId");
+                        .HasForeignKey("ContractId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "Payee")
                         .WithMany()
                         .HasForeignKey("PayeeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "Payer")
                         .WithMany()
                         .HasForeignKey("PayerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Contract");
@@ -2883,7 +8249,7 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.CollectionChannel", "Channel")
                         .WithMany("Records")
                         .HasForeignKey("ChannelId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Channel");
@@ -2935,6 +8301,33 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Navigation("Contract");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.CostObject", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "CompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("CompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithOne("CostObject")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.CostObject", "ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CompanyEntity");
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Customer", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "CompanyEntity")
+                        .WithOne("Customer")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.Customer", "CompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CompanyEntity");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.CustomerRelationship", b =>
                 {
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "CompanyEntity")
@@ -2942,6 +8335,104 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .HasForeignKey("CompanyEntityId");
 
                     b.Navigation("CompanyEntity");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptance", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "AcceptedBy")
+                        .WithMany()
+                        .HasForeignKey("AcceptedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseOrder", "PurchaseOrder")
+                        .WithMany("Acceptances")
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "SubmittedBy")
+                        .WithMany()
+                        .HasForeignKey("SubmittedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("AcceptedBy");
+
+                    b.Navigation("PurchaseOrder");
+
+                    b.Navigation("SubmittedBy");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptanceApprovalTask", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ActedBy")
+                        .WithMany()
+                        .HasForeignKey("ActedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "AssigneeUser")
+                        .WithMany()
+                        .HasForeignKey("AssigneeUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptance", "DeliveryAcceptance")
+                        .WithMany("ApprovalTasks")
+                        .HasForeignKey("DeliveryAcceptanceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ActedBy");
+
+                    b.Navigation("AssigneeUser");
+
+                    b.Navigation("DeliveryAcceptance");
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptanceLine", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptance", "DeliveryAcceptance")
+                        .WithMany("Lines")
+                        .HasForeignKey("DeliveryAcceptanceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseOrderLine", "PurchaseOrderLine")
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DeliveryAcceptance");
+
+                    b.Navigation("PurchaseOrderLine");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DocumentExtraction", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", "InvoiceDocument")
+                        .WithMany("Extractions")
+                        .HasForeignKey("InvoiceDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("InvoiceDocument");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DocumentProcessingJob", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", "InvoiceDocument")
+                        .WithOne("ProcessingJob")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.DocumentProcessingJob", "InvoiceDocumentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("InvoiceDocument");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DomainAlias", b =>
@@ -2953,6 +8444,370 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .IsRequired();
 
                     b.Navigation("TargetService");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExchangeRateDefinition", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CurrencyDefinition", "FromCurrency")
+                        .WithMany("RatesFrom")
+                        .HasForeignKey("FromCurrencyCode")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CurrencyDefinition", "ToCurrency")
+                        .WithMany("RatesTo")
+                        .HasForeignKey("ToCurrencyCode")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FromCurrency");
+
+                    b.Navigation("ToCurrency");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseApprovalTask", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ActedBy")
+                        .WithMany()
+                        .HasForeignKey("ActedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "AssigneeUser")
+                        .WithMany()
+                        .HasForeignKey("AssigneeUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseClaim", "ExpenseClaim")
+                        .WithMany("ApprovalTasks")
+                        .HasForeignKey("ExpenseClaimId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ActedBy");
+
+                    b.Navigation("AssigneeUser");
+
+                    b.Navigation("ExpenseClaim");
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseClaim", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "CompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("CompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "PaidBy")
+                        .WithMany()
+                        .HasForeignKey("PaidById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "Submitter")
+                        .WithMany()
+                        .HasForeignKey("SubmitterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CompanyEntity");
+
+                    b.Navigation("PaidBy");
+
+                    b.Navigation("Submitter");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseClaimStatusHistory", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseClaim", "ExpenseClaim")
+                        .WithMany("StatusHistory")
+                        .HasForeignKey("ExpenseClaimId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExpenseClaim");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseCostAllocation", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CostObject", "CostObject")
+                        .WithMany()
+                        .HasForeignKey("CostObjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithMany("CostAllocations")
+                        .HasForeignKey("ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CostObject");
+
+                    b.Navigation("ExpenseItem");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseDetailDefinition", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "CompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("CompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CompanyEntity");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseDetailValue", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseDetailDefinition", "Definition")
+                        .WithMany("Values")
+                        .HasForeignKey("DefinitionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithMany("DetailValues")
+                        .HasForeignKey("ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Definition");
+
+                    b.Navigation("ExpenseItem");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseFuelDetail", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithOne("FuelDetail")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.ExpenseFuelDetail", "ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExpenseItem");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseInvoiceValidationIssue", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseClaim", "ExpenseClaim")
+                        .WithMany("InvoiceValidationIssues")
+                        .HasForeignKey("ExpenseClaimId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithMany()
+                        .HasForeignKey("ExpenseItemId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", "InvoiceDocument")
+                        .WithMany()
+                        .HasForeignKey("InvoiceDocumentId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("ExpenseClaim");
+
+                    b.Navigation("ExpenseItem");
+
+                    b.Navigation("InvoiceDocument");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseItem", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CostObject", "CostObject")
+                        .WithMany()
+                        .HasForeignKey("CostObjectId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseClaim", "ExpenseClaim")
+                        .WithMany("Items")
+                        .HasForeignKey("ExpenseClaimId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "PaidBy")
+                        .WithMany()
+                        .HasForeignKey("PaidById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("CostObject");
+
+                    b.Navigation("ExpenseClaim");
+
+                    b.Navigation("PaidBy");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseItemEvidenceLink", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.AttachmentLink", "AttachmentLink")
+                        .WithMany()
+                        .HasForeignKey("AttachmentLinkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithMany()
+                        .HasForeignKey("ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AttachmentLink");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("ExpenseItem");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseLodgingDetail", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithOne("LodgingDetail")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.ExpenseLodgingDetail", "ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExpenseItem");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseMealDetail", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithOne("MealDetail")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.ExpenseMealDetail", "ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExpenseItem");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseNoInvoiceException", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithOne("NoInvoiceException")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.ExpenseNoInvoiceException", "ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "RequestedBy")
+                        .WithMany()
+                        .HasForeignKey("RequestedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ReviewedBy")
+                        .WithMany()
+                        .HasForeignKey("ReviewedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("ExpenseItem");
+
+                    b.Navigation("RequestedBy");
+
+                    b.Navigation("ReviewedBy");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseParkingDetail", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithOne("ParkingDetail")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.ExpenseParkingDetail", "ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExpenseItem");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpensePrivateCarDetail", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithOne("PrivateCarDetail")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.ExpensePrivateCarDetail", "ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExpenseItem");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseRideHailingDetail", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithOne("RideHailingDetail")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.ExpenseRideHailingDetail", "ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExpenseItem");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseStandard", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "CompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("CompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CompanyEntity");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseStandardEvaluation", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseClaim", "ExpenseClaim")
+                        .WithMany("StandardEvaluations")
+                        .HasForeignKey("ExpenseClaimId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithMany("StandardEvaluations")
+                        .HasForeignKey("ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseStandard", "ExpenseStandard")
+                        .WithMany()
+                        .HasForeignKey("ExpenseStandardId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ExpenseClaim");
+
+                    b.Navigation("ExpenseItem");
+
+                    b.Navigation("ExpenseStandard");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseTollDetail", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithOne("TollDetail")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.ExpenseTollDetail", "ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExpenseItem");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseTransportDetail", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithOne("TransportDetail")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.ExpenseTransportDetail", "ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExpenseItem");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.FinanceAccount", b =>
@@ -3013,6 +8868,227 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Navigation("CompanyEntity");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceAllocation", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "AllocatedBy")
+                        .WithMany()
+                        .HasForeignKey("AllocatedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithMany()
+                        .HasForeignKey("ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", "InvoiceDocument")
+                        .WithMany("Allocations")
+                        .HasForeignKey("InvoiceDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AllocatedBy");
+
+                    b.Navigation("ExpenseItem");
+
+                    b.Navigation("InvoiceDocument");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceApplication", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "Applicant")
+                        .WithMany()
+                        .HasForeignKey("ApplicantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoicePlan", "InvoicePlan")
+                        .WithMany("InvoiceApplications")
+                        .HasForeignKey("InvoicePlanId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "IssuedInvoiceAcknowledgedBy")
+                        .WithMany()
+                        .HasForeignKey("IssuedInvoiceAcknowledgedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "IssuedInvoiceBatchSubmittedBy")
+                        .WithMany()
+                        .HasForeignKey("IssuedInvoiceBatchSubmittedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.SalesContract", "SalesContract")
+                        .WithMany("InvoiceApplications")
+                        .HasForeignKey("SalesContractId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Applicant");
+
+                    b.Navigation("InvoicePlan");
+
+                    b.Navigation("IssuedInvoiceAcknowledgedBy");
+
+                    b.Navigation("IssuedInvoiceBatchSubmittedBy");
+
+                    b.Navigation("SalesContract");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceApplicationLine", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceApplication", "InvoiceApplication")
+                        .WithMany("Lines")
+                        .HasForeignKey("InvoiceApplicationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("InvoiceApplication");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceApprovalTask", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ActedBy")
+                        .WithMany()
+                        .HasForeignKey("ActedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "AssigneeUser")
+                        .WithMany()
+                        .HasForeignKey("AssigneeUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceApplication", "InvoiceApplication")
+                        .WithMany("ApprovalTasks")
+                        .HasForeignKey("InvoiceApplicationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ActedBy");
+
+                    b.Navigation("AssigneeUser");
+
+                    b.Navigation("InvoiceApplication");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceConfirmationRecord", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", "InvoiceDocument")
+                        .WithMany("ConfirmationRecords")
+                        .HasForeignKey("InvoiceDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("InvoiceDocument");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ConfirmedBy")
+                        .WithMany()
+                        .HasForeignKey("ConfirmedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseClaim", "ExpenseClaim")
+                        .WithMany()
+                        .HasForeignKey("ExpenseClaimId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseItem", "ExpenseItem")
+                        .WithMany("InvoiceDocuments")
+                        .HasForeignKey("ExpenseItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceApplication", "InvoiceApplication")
+                        .WithMany()
+                        .HasForeignKey("InvoiceApplicationId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "OperationallyRemovedBy")
+                        .WithMany()
+                        .HasForeignKey("OperationallyRemovedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Attachment", "PrimaryAttachment")
+                        .WithOne()
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", "PrimaryAttachmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.SalesInvoiceIssuanceBatch", "SalesInvoiceIssuanceBatch")
+                        .WithMany("Documents")
+                        .HasForeignKey("SalesInvoiceIssuanceBatchId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ConfirmedBy");
+
+                    b.Navigation("ExpenseClaim");
+
+                    b.Navigation("ExpenseItem");
+
+                    b.Navigation("InvoiceApplication");
+
+                    b.Navigation("OperationallyRemovedBy");
+
+                    b.Navigation("PrimaryAttachment");
+
+                    b.Navigation("SalesInvoiceIssuanceBatch");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceDuplicateCandidate", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", "FirstDocument")
+                        .WithMany("DuplicateCandidatesAsFirst")
+                        .HasForeignKey("FirstDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ReviewedBy")
+                        .WithMany()
+                        .HasForeignKey("ReviewedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", "SecondDocument")
+                        .WithMany("DuplicateCandidatesAsSecond")
+                        .HasForeignKey("SecondDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FirstDocument");
+
+                    b.Navigation("ReviewedBy");
+
+                    b.Navigation("SecondDocument");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceExtractionCandidate", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.DocumentExtraction", "DocumentExtraction")
+                        .WithMany("Candidates")
+                        .HasForeignKey("DocumentExtractionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DocumentExtraction");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoicePlan", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ProjectNode", "ProjectNode")
+                        .WithMany()
+                        .HasForeignKey("ProjectNodeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.SalesContract", "SalesContract")
+                        .WithMany("InvoicePlans")
+                        .HasForeignKey("SalesContractId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ProjectNode");
+
+                    b.Navigation("SalesContract");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LeaveApplication", b =>
                 {
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ReviewedBy")
@@ -3039,6 +9115,103 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyAttachmentRegistration", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Attachment", "Attachment")
+                        .WithMany()
+                        .HasForeignKey("AttachmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Attachment");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyCutoverMarker", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "FinalizedBy")
+                        .WithMany()
+                        .HasForeignKey("FinalizedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FinalizedBy");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyMigrationBatch", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "LeaseRevokedBy")
+                        .WithMany()
+                        .HasForeignKey("LeaseRevokedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "Operator")
+                        .WithMany()
+                        .HasForeignKey("OperatorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("LeaseRevokedBy");
+
+                    b.Navigation("Operator");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyMigrationFailure", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.LegacyMigrationBatch", "Batch")
+                        .WithMany("Failures")
+                        .HasForeignKey("BatchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.LegacyMigrationRecord", "Record")
+                        .WithMany("Failures")
+                        .HasForeignKey("RecordId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ResolvedBy")
+                        .WithMany()
+                        .HasForeignKey("ResolvedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.LegacyMigrationRecord", "SupersededByRecord")
+                        .WithMany()
+                        .HasForeignKey("SupersededByRecordId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Batch");
+
+                    b.Navigation("Record");
+
+                    b.Navigation("ResolvedBy");
+
+                    b.Navigation("SupersededByRecord");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyMigrationRecord", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.LegacyMigrationBatch", "Batch")
+                        .WithMany("Records")
+                        .HasForeignKey("BatchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ResolvedBy")
+                        .WithMany()
+                        .HasForeignKey("ResolvedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.LegacyMigrationRecord", "SupersededByRecord")
+                        .WithMany()
+                        .HasForeignKey("SupersededByRecordId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Batch");
+
+                    b.Navigation("ResolvedBy");
+
+                    b.Navigation("SupersededByRecord");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.MarketChannel", b =>
@@ -3110,6 +9283,168 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Navigation("SharedWithUser");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Payable", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "BuyerCompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("BuyerCompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptance", "DeliveryAcceptance")
+                        .WithOne("Payable")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.Payable", "DeliveryAcceptanceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Supplier", "Supplier")
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("BuyerCompanyEntity");
+
+                    b.Navigation("DeliveryAcceptance");
+
+                    b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Payment", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "CompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("CompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "EvidenceSubmittedBy")
+                        .WithMany()
+                        .HasForeignKey("EvidenceSubmittedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ExecutedBy")
+                        .WithMany()
+                        .HasForeignKey("ExecutedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("ExecutionExceptionResolvedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ExpenseClaim", "ExpenseClaim")
+                        .WithOne()
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.Payment", "ExpenseClaimId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Transaction", "LedgerTransaction")
+                        .WithOne()
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.Payment", "LedgerTransactionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "PayeeUser")
+                        .WithMany()
+                        .HasForeignKey("PayeeUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "RequestedBy")
+                        .WithMany()
+                        .HasForeignKey("RequestedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Supplier", "Supplier")
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CompanyEntity");
+
+                    b.Navigation("EvidenceSubmittedBy");
+
+                    b.Navigation("ExecutedBy");
+
+                    b.Navigation("ExpenseClaim");
+
+                    b.Navigation("LedgerTransaction");
+
+                    b.Navigation("PayeeUser");
+
+                    b.Navigation("RequestedBy");
+
+                    b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PaymentAllocation", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CostObject", "CostObject")
+                        .WithMany()
+                        .HasForeignKey("CostObjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Payment", "Payment")
+                        .WithMany("Allocations")
+                        .HasForeignKey("PaymentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CostObject");
+
+                    b.Navigation("Payment");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PaymentApprovalTask", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ActedBy")
+                        .WithMany()
+                        .HasForeignKey("ActedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "AssigneeUser")
+                        .WithMany()
+                        .HasForeignKey("AssigneeUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Payment", "Payment")
+                        .WithMany("ApprovalTasks")
+                        .HasForeignKey("PaymentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ActedBy");
+
+                    b.Navigation("AssigneeUser");
+
+                    b.Navigation("Payment");
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PaymentSettlement", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Payable", "Payable")
+                        .WithMany("Settlements")
+                        .HasForeignKey("PayableId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Payment", "Payment")
+                        .WithMany("Settlements")
+                        .HasForeignKey("PaymentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Payable");
+
+                    b.Navigation("Payment");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Payroll", b =>
                 {
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "Owner")
@@ -3119,6 +9454,147 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .IsRequired();
 
                     b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Project", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Customer", "Customer")
+                        .WithMany("Projects")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "Manager")
+                        .WithMany()
+                        .HasForeignKey("ManagerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "OwningCompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("OwningCompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Manager");
+
+                    b.Navigation("OwningCompanyEntity");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectBudget", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectBudgetCommitment", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ProjectBudget", "ProjectBudget")
+                        .WithMany("Commitments")
+                        .HasForeignKey("ProjectBudgetId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ProjectBudget");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectCost", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CostObject", "CostObject")
+                        .WithMany()
+                        .HasForeignKey("CostObjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.ProjectCost", "ReversalOf")
+                        .WithMany()
+                        .HasForeignKey("ReversalOfId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CostObject");
+
+                    b.Navigation("Project");
+
+                    b.Navigation("ReversalOf");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectMember", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany("Members")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Project");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectNode", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany("Nodes")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Owner");
+
+                    b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectStatusHistory", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ChangedBy")
+                        .WithMany()
+                        .HasForeignKey("ChangedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany("StatusHistory")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ChangedBy");
+
+                    b.Navigation("Project");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PromotionHistory", b =>
@@ -3138,16 +9614,292 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseContract", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Contract", "ArchiveContract")
+                        .WithMany()
+                        .HasForeignKey("ArchiveContractId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "BuyerCompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("BuyerCompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Supplier", "Supplier")
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ArchiveContract");
+
+                    b.Navigation("BuyerCompanyEntity");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Project");
+
+                    b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseContractPaymentMilestone", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseContract", "PurchaseContract")
+                        .WithMany()
+                        .HasForeignKey("PurchaseContractId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseOrder", "PurchaseOrder")
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("PurchaseContract");
+
+                    b.Navigation("PurchaseOrder");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrder", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "BuyerCompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("BuyerCompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseContract", "PurchaseContract")
+                        .WithMany("PurchaseOrders")
+                        .HasForeignKey("PurchaseContractId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "RequestedBy")
+                        .WithMany()
+                        .HasForeignKey("RequestedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Supplier", "Supplier")
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("BuyerCompanyEntity");
+
+                    b.Navigation("PurchaseContract");
+
+                    b.Navigation("RequestedBy");
+
+                    b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrderAllocation", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CostObject", "CostObject")
+                        .WithMany()
+                        .HasForeignKey("CostObjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseOrderLine", "PurchaseOrderLine")
+                        .WithMany("Allocations")
+                        .HasForeignKey("PurchaseOrderLineId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CostObject");
+
+                    b.Navigation("PurchaseOrderLine");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrderApprovalTask", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ActedBy")
+                        .WithMany()
+                        .HasForeignKey("ActedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "AssigneeUser")
+                        .WithMany()
+                        .HasForeignKey("AssigneeUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseOrder", "PurchaseOrder")
+                        .WithMany("ApprovalTasks")
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ActedBy");
+
+                    b.Navigation("AssigneeUser");
+
+                    b.Navigation("Project");
+
+                    b.Navigation("PurchaseOrder");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrderDeliveryClaim", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptance", "HeldDeliveryAcceptance")
+                        .WithMany()
+                        .HasForeignKey("HeldDeliveryAcceptanceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseOrderLine", "PurchaseOrderLine")
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("HeldDeliveryAcceptance");
+
+                    b.Navigation("PurchaseOrderLine");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrderLine", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseOrder", "PurchaseOrder")
+                        .WithMany("Lines")
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PurchaseOrder");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Receipt", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "CompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("CompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ConfirmedBy")
+                        .WithMany()
+                        .HasForeignKey("ConfirmedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.FinanceAccount", "FinanceAccount")
+                        .WithMany()
+                        .HasForeignKey("FinanceAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Transaction", "LedgerTransaction")
+                        .WithOne()
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.Receipt", "LedgerTransactionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CompanyEntity");
+
+                    b.Navigation("ConfirmedBy");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("FinanceAccount");
+
+                    b.Navigation("LedgerTransaction");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ReceiptAllocation", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "AllocatedBy")
+                        .WithMany()
+                        .HasForeignKey("AllocatedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Receipt", "Receipt")
+                        .WithMany("Allocations")
+                        .HasForeignKey("ReceiptId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Receivable", "Receivable")
+                        .WithMany()
+                        .HasForeignKey("ReceivableId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AllocatedBy");
+
+                    b.Navigation("Receipt");
+
+                    b.Navigation("Receivable");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Receivable", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.SalesInvoice", "SalesInvoice")
+                        .WithOne("Receivable")
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.Receivable", "SalesInvoiceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Project");
+
+                    b.Navigation("SalesInvoice");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Reimbursement", b =>
                 {
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ReviewedBy")
                         .WithMany()
-                        .HasForeignKey("ReviewedById");
+                        .HasForeignKey("ReviewedById")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "Submitter")
                         .WithMany()
                         .HasForeignKey("SubmitterId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("ReviewedBy");
@@ -3157,11 +9909,25 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Requirement", b =>
                 {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "ConvertedBy")
+                        .WithMany()
+                        .HasForeignKey("ConvertedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany("Requirements")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "Submitter")
                         .WithMany()
                         .HasForeignKey("SubmitterId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("ConvertedBy");
+
+                    b.Navigation("Project");
 
                     b.Navigation("Submitter");
                 });
@@ -3189,6 +9955,129 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Navigation("ParentComment");
 
                     b.Navigation("Requirement");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SalesContract", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Contract", "ArchiveContract")
+                        .WithMany()
+                        .HasForeignKey("ArchiveContractId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "SellerCompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("SellerCompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ArchiveContract");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("Owner");
+
+                    b.Navigation("Project");
+
+                    b.Navigation("SellerCompanyEntity");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SalesInvoice", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceApplication", "InvoiceApplication")
+                        .WithMany("SalesInvoices")
+                        .HasForeignKey("InvoiceApplicationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "IssuedBy")
+                        .WithMany()
+                        .HasForeignKey("IssuedById")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Attachment", "IssuedInvoiceAttachment")
+                        .WithMany()
+                        .HasForeignKey("IssuedInvoiceAttachmentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", "IssuedInvoiceDocument")
+                        .WithMany()
+                        .HasForeignKey("IssuedInvoiceDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.SalesContract", "SalesContract")
+                        .WithMany("SalesInvoices")
+                        .HasForeignKey("SalesContractId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.CompanyEntity", "SellerCompanyEntity")
+                        .WithMany()
+                        .HasForeignKey("SellerCompanyEntityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("InvoiceApplication");
+
+                    b.Navigation("IssuedBy");
+
+                    b.Navigation("IssuedInvoiceAttachment");
+
+                    b.Navigation("IssuedInvoiceDocument");
+
+                    b.Navigation("SalesContract");
+
+                    b.Navigation("SellerCompanyEntity");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SalesInvoiceIssuanceBatch", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.InvoiceApplication", "InvoiceApplication")
+                        .WithMany("IssuanceBatches")
+                        .HasForeignKey("InvoiceApplicationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "SubmittedBy")
+                        .WithMany()
+                        .HasForeignKey("SubmittedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("InvoiceApplication");
+
+                    b.Navigation("SubmittedBy");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Server", b =>
@@ -3317,6 +10206,157 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                         .IsRequired();
 
                     b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierAdvanceOffset", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Transaction", "LedgerTransaction")
+                        .WithOne()
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.SupplierAdvanceOffset", "LedgerTransactionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Payable", "Payable")
+                        .WithMany()
+                        .HasForeignKey("PayableId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.SupplierPrepayment", "Prepayment")
+                        .WithMany()
+                        .HasForeignKey("PrepaymentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("LedgerTransaction");
+
+                    b.Navigation("Payable");
+
+                    b.Navigation("Prepayment");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierInvoice", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Attachment", "Attachment")
+                        .WithMany()
+                        .HasForeignKey("AttachmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseOrder", "PurchaseOrder")
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "RegisteredBy")
+                        .WithMany()
+                        .HasForeignKey("RegisteredById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Supplier", "Supplier")
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Attachment");
+
+                    b.Navigation("PurchaseOrder");
+
+                    b.Navigation("RegisteredBy");
+
+                    b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierInvoiceExtraction", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Attachment", "Attachment")
+                        .WithMany()
+                        .HasForeignKey("AttachmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseOrder", "PurchaseOrder")
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Attachment");
+
+                    b.Navigation("PurchaseOrder");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierInvoicePreparation", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Attachment", "Attachment")
+                        .WithMany()
+                        .HasForeignKey("AttachmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.User", "PreparedBy")
+                        .WithMany()
+                        .HasForeignKey("PreparedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseOrder", "PurchaseOrder")
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Supplier", "Supplier")
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Attachment");
+
+                    b.Navigation("PreparedBy");
+
+                    b.Navigation("PurchaseOrder");
+
+                    b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierPrepayment", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.FinanceAccount", "AdvanceAccount")
+                        .WithMany()
+                        .HasForeignKey("AdvanceAccountId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.Transaction", "LedgerTransaction")
+                        .WithOne()
+                        .HasForeignKey("Aiursoft.EmployeeCenter.Entities.SupplierPrepayment", "LedgerTransactionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.PurchaseContractPaymentMilestone", "Milestone")
+                        .WithMany()
+                        .HasForeignKey("MilestoneId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AdvanceAccount");
+
+                    b.Navigation("LedgerTransaction");
+
+                    b.Navigation("Milestone");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SupplierPrepaymentApprovalTask", b =>
+                {
+                    b.HasOne("Aiursoft.EmployeeCenter.Entities.SupplierPrepayment", "Prepayment")
+                        .WithMany()
+                        .HasForeignKey("PrepaymentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Prepayment");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Transaction", b =>
@@ -3460,6 +10500,11 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Navigation("Assets");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Attachment", b =>
+                {
+                    b.Navigation("Links");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Audio", b =>
                 {
                     b.Navigation("AsrResult");
@@ -3481,6 +10526,11 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Navigation("Records");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.CompanyEntity", b =>
+                {
+                    b.Navigation("Customer");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Contract", b =>
                 {
                     b.Navigation("CollectionChannels");
@@ -3493,14 +10543,130 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Navigation("SubFolders");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.CurrencyDefinition", b =>
+                {
+                    b.Navigation("RatesFrom");
+
+                    b.Navigation("RatesTo");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Customer", b =>
+                {
+                    b.Navigation("Projects");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DeliveryAcceptance", b =>
+                {
+                    b.Navigation("ApprovalTasks");
+
+                    b.Navigation("Lines");
+
+                    b.Navigation("Payable");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DnsProvider", b =>
                 {
                     b.Navigation("Services");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.DocumentExtraction", b =>
+                {
+                    b.Navigation("Candidates");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseClaim", b =>
+                {
+                    b.Navigation("ApprovalTasks");
+
+                    b.Navigation("InvoiceValidationIssues");
+
+                    b.Navigation("Items");
+
+                    b.Navigation("StandardEvaluations");
+
+                    b.Navigation("StatusHistory");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseDetailDefinition", b =>
+                {
+                    b.Navigation("Values");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ExpenseItem", b =>
+                {
+                    b.Navigation("CostAllocations");
+
+                    b.Navigation("DetailValues");
+
+                    b.Navigation("FuelDetail");
+
+                    b.Navigation("InvoiceDocuments");
+
+                    b.Navigation("LodgingDetail");
+
+                    b.Navigation("MealDetail");
+
+                    b.Navigation("NoInvoiceException");
+
+                    b.Navigation("ParkingDetail");
+
+                    b.Navigation("PrivateCarDetail");
+
+                    b.Navigation("RideHailingDetail");
+
+                    b.Navigation("StandardEvaluations");
+
+                    b.Navigation("TollDetail");
+
+                    b.Navigation("TransportDetail");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Incident", b =>
                 {
                     b.Navigation("Comments");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceApplication", b =>
+                {
+                    b.Navigation("ApprovalTasks");
+
+                    b.Navigation("IssuanceBatches");
+
+                    b.Navigation("Lines");
+
+                    b.Navigation("SalesInvoices");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoiceDocument", b =>
+                {
+                    b.Navigation("Allocations");
+
+                    b.Navigation("ConfirmationRecords");
+
+                    b.Navigation("DuplicateCandidatesAsFirst");
+
+                    b.Navigation("DuplicateCandidatesAsSecond");
+
+                    b.Navigation("Extractions");
+
+                    b.Navigation("ProcessingJob");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.InvoicePlan", b =>
+                {
+                    b.Navigation("InvoiceApplications");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyMigrationBatch", b =>
+                {
+                    b.Navigation("Failures");
+
+                    b.Navigation("Records");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.LegacyMigrationRecord", b =>
+                {
+                    b.Navigation("Failures");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Location", b =>
@@ -3518,9 +10684,65 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
                     b.Navigation("PasswordShares");
                 });
 
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Payable", b =>
+                {
+                    b.Navigation("Settlements");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Payment", b =>
+                {
+                    b.Navigation("Allocations");
+
+                    b.Navigation("ApprovalTasks");
+
+                    b.Navigation("Settlements");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Project", b =>
+                {
+                    b.Navigation("CostObject");
+
+                    b.Navigation("Members");
+
+                    b.Navigation("Nodes");
+
+                    b.Navigation("Requirements");
+
+                    b.Navigation("StatusHistory");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.ProjectBudget", b =>
+                {
+                    b.Navigation("Commitments");
+                });
+
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Provider", b =>
                 {
                     b.Navigation("Servers");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseContract", b =>
+                {
+                    b.Navigation("PurchaseOrders");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrder", b =>
+                {
+                    b.Navigation("Acceptances");
+
+                    b.Navigation("ApprovalTasks");
+
+                    b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.PurchaseOrderLine", b =>
+                {
+                    b.Navigation("Allocations");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Receipt", b =>
+                {
+                    b.Navigation("Allocations");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Requirement", b =>
@@ -3531,6 +10753,25 @@ namespace Aiursoft.EmployeeCenter.MySql.Migrations
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.RequirementComment", b =>
                 {
                     b.Navigation("Replies");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SalesContract", b =>
+                {
+                    b.Navigation("InvoiceApplications");
+
+                    b.Navigation("InvoicePlans");
+
+                    b.Navigation("SalesInvoices");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SalesInvoice", b =>
+                {
+                    b.Navigation("Receivable");
+                });
+
+            modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.SalesInvoiceIssuanceBatch", b =>
+                {
+                    b.Navigation("Documents");
                 });
 
             modelBuilder.Entity("Aiursoft.EmployeeCenter.Entities.Server", b =>

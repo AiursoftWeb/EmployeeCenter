@@ -21,7 +21,9 @@ public class CompanyEntityTests : TestBase
         Assert.AreEqual(HttpStatusCode.Found, createResponse.StatusCode);
 
         // 3. Verify in Manage page (as admin)
-        var manageResponse = await Http.GetAsync("/CompanyEntity/Manage");
+        var legacyResponse = await Http.GetAsync("/CompanyEntity/Manage");
+        AssertRedirect(legacyResponse, "/CompanyEntity/Index?tab=companies&role=all&page=1");
+        var manageResponse = await Http.GetAsync("/CompanyEntity/Index?keyword=Test%20Company");
         manageResponse.EnsureSuccessStatusCode();
         var manageHtml = await manageResponse.Content.ReadAsStringAsync();
         Assert.Contains("Test Company", manageHtml);
@@ -136,7 +138,7 @@ public class CompanyEntityTests : TestBase
 
         var response = await PostForm("/CompanyEntity/Create", formData);
 
-        AssertRedirect(response, "/CompanyEntity/Manage");
+        AssertRedirect(response, "/CompanyEntity/Index?tab=companies&role=all&page=1");
 
         // Verify in DB
         using var scope = Server!.Services.CreateScope();
@@ -254,7 +256,7 @@ public class CompanyEntityTests : TestBase
             // 4. Delete the entity
             var deleteResponse = await PostForm($"/CompanyEntity/Delete/{entityId}", new Dictionary<string, string>());
             Assert.AreEqual(HttpStatusCode.Found, deleteResponse.StatusCode);
-            AssertRedirect(deleteResponse, "/CompanyEntity/Manage");
+            AssertRedirect(deleteResponse, "/CompanyEntity/Index?tab=companies&role=all&page=1");
 
             // 5. Verify it's gone from DB
             await db.Entry(entity).ReloadAsync();

@@ -11,4 +11,5 @@ public class DetailsViewModel : UiStackLayoutViewModel
     }
 
     public CollectionChannel Channel { get; set; } = null!;
+    public bool WritesEnabled { get; set; } = true;
 }

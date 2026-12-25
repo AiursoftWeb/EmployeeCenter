@@ -5,7 +5,7 @@
 <div class="container-fluid">
     <h1 class="h3 mb-4 text-gray-800">@Localizer["Issue Invoice"]</h1>
 
-    <form asp-action="Preview" method="post">
+    <form asp-action="Preview" method="post" data-money-confirm data-money-confirm-title="Preview and generate invoice" data-money-confirm-reference="BuyerName">
         @Html.AntiForgeryToken()
         <input type="hidden" asp-for="SellerId" />
         <input type="hidden" asp-for="SellerCode" />
@@ -107,7 +107,10 @@
                         </div>
                         <div class="form-group mb-3">
                             <label asp-for="Currency" class="control-label">@Localizer["Currency"]</label>
-                            <input asp-for="Currency" class="form-control" />
+                            <select asp-for="Currency" class="form-select" data-currency-select>@foreach(var option in Model.CurrencyOptions)
+{
+    <option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol">@option.Label</option>
+}</select>
                             <span asp-validation-for="Currency" class="text-danger"></span>
                         </div>
                     </div>
@@ -170,8 +173,8 @@
                         </thead>
                         <tbody>
                             @for (int i = 0; i < Model.Items.Count; i++)
-                            {
-                                <tr>
+{
+    <tr>
                                     <td>
                                         <input asp-for="Items[i].Description" class="form-control" />
                                     </td>
@@ -179,7 +182,7 @@
                                         <input asp-for="Items[i].Quantity" class="form-control" type="number" step="any" />
                                     </td>
                                     <td>
-                                        <input asp-for="Items[i].UnitPrice" class="form-control" type="number" step="any" />
+                                        <input asp-for="Items[i].UnitPrice" class="form-control" type="number" step="0.0001" data-money-input data-currency-source="Currency" data-money-label="Unit Price" />
                                     </td>
                                     <td>
                                         <button type="button" class="btn btn-danger btn-circle btn-sm removeItem">
@@ -187,7 +190,7 @@
                                         </button>
                                     </td>
                                 </tr>
-                            }
+}
                         </tbody>
                     </table>
                 </div>
@@ -198,7 +201,7 @@
              <div class="card-body">
                  <div class="form-group mb-3">
                      <label asp-for="Tax" class="control-label">@Localizer["Tax Amount"]</label>
-                     <input asp-for="Tax" class="form-control" type="number" step="any" />
+                     <input asp-for="Tax" class="form-control" type="number" step="0.0001" data-money-input data-currency-source="Currency" data-money-label="Tax Amount" />
                  </div>
                  <button type="submit" class="btn btn-primary btn-lg btn-block">
                      <i class="fas fa-eye"></i> @Localizer["Preview & Generate HTML"]
@@ -223,7 +226,7 @@
                         <input name="Items[${itemIndex}].Quantity" class="form-control" type="number" step="any" value="1" />
                     </td>
                     <td>
-                        <input name="Items[${itemIndex}].UnitPrice" class="form-control" type="number" step="any" value="0" />
+                        <input name="Items[${itemIndex}].UnitPrice" class="form-control" type="number" step="0.0001" value="0" data-money-input data-currency-source="Currency" data-money-label="Unit Price" />
                     </td>
                     <td>
                         <button type="button" class="btn btn-danger btn-circle btn-sm removeItem">
@@ -232,6 +235,7 @@
                     </td>
                 </tr>`;
                 $('#itemsTable tbody').append(row);
+                EmployeeCenterMoney.init(document.getElementById('itemsTable'));
                 itemIndex++;
             });
 
@@ -247,6 +251,8 @@
                         if (name) {
                             let newName = name.replace(/Items\[\d+\]/, `Items[${index}]`);
                             $(this).attr('name', newName);
+                            const hidden = this._moneyHidden || this;
+                            if (hidden.name && hidden._moneyInvariantMarker) hidden._moneyInvariantMarker.value = hidden.name;
                         }
                     });
                 });

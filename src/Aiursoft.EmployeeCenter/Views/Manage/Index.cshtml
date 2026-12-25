@@ -58,7 +58,7 @@
                     </span>
                     <i class="align-middle" data-lucide="chevron-right"></i>
                 </a>
-            }
+}
             <a asp-controller="Manage" asp-action="ChangePassword" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                 <span>
                     <i class="align-middle me-2" data-lucide="lock"></i>
@@ -66,18 +66,17 @@
                 </span>
                 <i class="align-middle" data-lucide="chevron-right"></i>
             </a>
-
-        }
-        else
-        {
-            <a asp-controller="Manage" asp-action="ChangeBankInfo" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+}
+else
+{
+    <a asp-controller="Manage" asp-action="ChangeBankInfo" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                 <span>
                     <i class="align-middle me-2" data-lucide="credit-card"></i>
                     @Localizer["Change bank information"]
                 </span>
                 <i class="align-middle" data-lucide="chevron-right"></i>
             </a>
-        }
+}
         <a asp-controller="SshKeys" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
             <span>
                 <i class="align-middle me-2" data-lucide="key"></i>

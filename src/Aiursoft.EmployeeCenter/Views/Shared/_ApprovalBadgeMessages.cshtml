@@ -1,0 +1,40 @@
+@using System.Text.Json
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@{
+    var messages = new Dictionary<string, string>
+    {
+        ["singular"] = FinanceLocalizer["{0} pending {1} approval"],
+        ["plural"] = FinanceLocalizer["{0} pending {1} approvals"],
+        ["returnSingular"] = FinanceLocalizer["{0} {1} returned for changes"],
+        ["returnPlural"] = FinanceLocalizer["{0} {1} items returned for changes"],
+        ["groupSingular"] = FinanceLocalizer["{0} pending approval in {1}"],
+        ["groupPlural"] = FinanceLocalizer["{0} pending approvals in {1}"],
+        ["attentionGroupSingular"] = FinanceLocalizer["{0} item needs attention in {1}"],
+        ["attentionGroupPlural"] = FinanceLocalizer["{0} items need attention in {1}"],
+        ["expense"] = FinanceLocalizer["Expense"],
+        ["billing"] = FinanceLocalizer["billing"],
+        ["invoiceConfirmation"] = FinanceLocalizer["issued invoice confirmation"],
+        ["purchaseOrder"] = FinanceLocalizer["Purchase Order"],
+        ["purchaseOrderReturn"] = FinanceLocalizer["Purchase Order"],
+        ["assetCandidate"] = FinanceLocalizer["asset item awaiting review or registration"],
+        ["payment"] = FinanceLocalizer["Payment"],
+        ["supplierInvoice"] = FinanceLocalizer["Supplier invoice"],
+        ["purchaseContract"] = "采购合同确认 / 退回",
+        ["supplierPrepayment"] = FinanceLocalizer["Supplier prepayment"],
+        ["procurementInvoice"] = FinanceLocalizer["Supplier invoice procurement follow-up"],
+        ["requirement"] = FinanceLocalizer["requirement"],
+        ["leave"] = FinanceLocalizer["leave"],
+        ["legacyReimbursement"] = FinanceLocalizer["legacy reimbursement"],
+        ["expenseClaims"] = FinanceLocalizer["Expense Claims"],
+        ["projectBilling"] = FinanceLocalizer["Project Billing"],
+        ["procurement"] = FinanceLocalizer["Procurement"],
+        ["assets"] = FinanceLocalizer["Assets"],
+        ["finance"] = FinanceLocalizer["Finance"],
+        ["projectRequirements"] = FinanceLocalizer["Project Requirements"],
+        ["leaveManagement"] = FinanceLocalizer["Leave Management"],
+        ["reimbursement"] = FinanceLocalizer["Reimbursement"]
+    };
+}
+<script type="application/json" id="approval-badge-messages">@Html.Raw(JsonSerializer.Serialize(messages))</script>

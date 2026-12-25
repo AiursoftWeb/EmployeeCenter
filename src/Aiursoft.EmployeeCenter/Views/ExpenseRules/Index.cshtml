@@ -1,0 +1,48 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ExpenseClaimViewModels.ExpenseRuleManagementViewModel
+<div class="row mb-3"><div class="col"><h3>@FinanceLocalizer["Expense Rules"]</h3><p class="text-muted">@FinanceLocalizer["Effective-dated limits and safe project-purchase fields."]</p></div></div>
+<div class="row"><div class="col-lg-6">
+<div class="card"><div class="card-header"><h5 class="mb-0">@FinanceLocalizer["Create Expense Standard"]</h5></div><div class="card-body"><form asp-action="CreateStandard" method="post"><div class="row g-2">
+<div class="col-6"><label class="form-label">@FinanceLocalizer["Company"]</label><select name="CompanyEntityId" class="form-select">@foreach(var company in Model.Companies){<option value="@company.Id">@company.CompanyName</option>
+}</select></div><div class="col-6"><label class="form-label">@FinanceLocalizer["Category"]</label><select name="CategoryCode" required class="form-select">@foreach (var category in Model.SupportedCategories)
+{
+    <option value="@category">@FinanceLocalizer[ExpenseCategoryCodes.GetDisplayLabel(category)]</option>
+}</select></div>
+<div class="col-4"><label class="form-label">@FinanceLocalizer["Currency"]</label><select name="Currency" required class="form-select" data-currency-select>@foreach(var option in Model.CurrencyOptions)
+{
+    <option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol">@option.Label</option>
+}</select></div><div class="col-4"><label class="form-label">@FinanceLocalizer["Basis"]</label><select name="LimitBasis" asp-items="@(FinanceUiSelectList.ForEnum<ExpenseLimitBasis>(FinanceLocalizer))" class="form-select"></select></div><div class="col-4"><label class="form-label">@FinanceLocalizer["Severity"]</label><select name="Severity" asp-items="@(FinanceUiSelectList.ForEnum<ExpenseStandardSeverity>(FinanceLocalizer))" class="form-select"></select></div>
+<div class="col-4"><label class="form-label">@FinanceLocalizer["Limit"]</label><input name="LimitAmount" type="number" min="0.0001" step="0.0001" required class="form-control" data-money-input data-currency-source="Currency" data-money-label="@FinanceLocalizer["Limit"]" /></div><div class="col-4"><label class="form-label">@FinanceLocalizer["Effective From"]</label><input name="EffectiveFrom" type="date" required value="@DateTime.UtcNow.ToString("yyyy-MM-dd")" class="form-control" /></div><div class="col-4"><label class="form-label">@FinanceLocalizer["Effective To"]</label><input name="EffectiveTo" type="date" class="form-control" /></div></div><button class="btn btn-primary mt-3">@FinanceLocalizer["Create"]</button></form></div>
+<div class="list-group list-group-flush">
+@foreach (var standard in Model.Standards)
+{
+    <div class="list-group-item"><strong>@(standard.CompanyEntity?.CompanyName) · @standard.CategoryCode</strong><div>@standard.Currency @standard.LimitAmount / @standard.LimitBasis · @standard.Severity · v@standard.RuleVersion · @standard.EffectiveFrom.ToString("yyyy-MM-dd")</div>
+    @if (standard.IsActive)
+{
+    <form asp-action="DeactivateStandard" method="post" class="mt-1"><input type="hidden" name="id" value="@standard.Id"/><input type="hidden" name="version" value="@standard.Version"/><button class="btn btn-sm btn-outline-danger">@FinanceLocalizer["Deactivate"]</button></form>
+}
+    </div>
+}
+</div></div>
+</div><div class="col-lg-6">
+<div class="card"><div class="card-header"><h5 class="mb-0">@FinanceLocalizer["Create Project-Purchase Field"]</h5></div><div class="card-body"><form asp-action="CreateDefinition" method="post"><div class="row g-2"><div class="col-6"><label class="form-label">@FinanceLocalizer["Company"]</label><select name="CompanyEntityId" class="form-select">@foreach(var company in Model.Companies)
+{
+    <option value="@company.Id">@company.CompanyName</option>
+}</select></div><div class="col-6"><label class="form-label">@FinanceLocalizer["Stable Key"]</label><input name="Key" pattern="[A-Z][A-Z0-9_]{0,49}" required class="form-control" /></div><div class="col-6"><label class="form-label">@FinanceLocalizer["Display Name"]</label><input name="DisplayName" maxlength="100" required class="form-control" /></div><div class="col-3"><label class="form-label">@FinanceLocalizer["Type"]</label><select name="DataType" asp-items="@(FinanceUiSelectList.ForEnum<ExpenseFieldDataType>(FinanceLocalizer))" class="form-select"></select></div><div class="col-3"><label class="form-label">@FinanceLocalizer["Max Length"]</label><input name="MaxLength" type="number" min="1" max="1000" class="form-control" /></div><div class="col-6"><label class="form-label">@FinanceLocalizer["Effective From"]</label><input name="EffectiveFrom" type="date" required value="@DateTime.UtcNow.ToString("yyyy-MM-dd")" class="form-control" /></div><div class="col-6 form-check mt-4"><input name="IsRequired" value="true" type="checkbox" class="form-check-input"/><label class="form-check-label">@FinanceLocalizer["Required"]</label></div></div><button class="btn btn-primary mt-3">@FinanceLocalizer["Create"]</button></form></div>
+<div class="list-group list-group-flush">
+@foreach (var definition in Model.Definitions)
+{
+    <div class="list-group-item"><strong>@(definition.CompanyEntity?.CompanyName) · @definition.Key</strong><div>@definition.DisplayName · @definition.DataType @if (definition.IsRequired)
+{
+    <span class="badge bg-warning">@FinanceLocalizer["Required"]</span>
+}</div>
+    @if (definition.IsActive)
+{
+    <form asp-action="DeactivateDefinition" method="post" class="mt-1"><input type="hidden" name="id" value="@definition.Id"/><input type="hidden" name="version" value="@definition.Version"/><button class="btn btn-sm btn-outline-danger">@FinanceLocalizer["Deactivate"]</button></form>
+}
+    </div>
+}
+</div></div>
+</div></div>

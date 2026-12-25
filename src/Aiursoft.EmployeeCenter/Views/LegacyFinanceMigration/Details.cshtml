@@ -1,0 +1,20 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.LegacyFinanceMigrationViewModels.DetailsViewModel
+<div class="container-xl"><div class="page-header"><h2 class="page-title">@FinanceLocalizer["Migration batch {0}", Model.Batch.Id]</h2></div>
+<div class="card mt-3"><div class="card-body"><dl class="row"><dt class="col-3">@FinanceLocalizer["Source / mode / status"]</dt><dd class="col-9">@Model.Batch.SourceKind / @Model.Batch.Mode / @Model.Batch.Status</dd><dt class="col-3">@FinanceLocalizer["Counts"]</dt><dd class="col-9">@FinanceLocalizer["Counts processed {0}; succeeded {1}; skipped {2}; failed {3}; warnings {4}", Model.Batch.ProcessedCount, Model.Batch.SucceededCount, Model.Batch.SkippedCount, Model.Batch.FailedCount, Model.Batch.WarningCount]</dd><dt class="col-3">@FinanceLocalizer["Operator"]</dt><dd class="col-9">@Model.Batch.OperatorDisplayName</dd><dt class="col-3">@FinanceLocalizer["Mapping/config"]</dt><dd class="col-9">@Model.Batch.MappingVersion / <code>@Model.Batch.ConfigHash</code></dd></dl>
+<a asp-action="Failures" asp-route-id="@Model.Batch.Id" class="btn btn-outline-danger">@FinanceLocalizer["Failures"]</a><a asp-action="Reconciliation" asp-route-id="@Model.Batch.Id" class="btn btn-outline-primary">@FinanceLocalizer["Reconciliation"]</a><a asp-action="ExportJson" asp-route-id="@Model.Batch.Id" class="btn btn-outline-secondary">JSON</a><a asp-action="ExportCsv" asp-route-id="@Model.Batch.Id" class="btn btn-outline-secondary">CSV</a>
+@if (Model.Batch.Status is Aiursoft.EmployeeCenter.Entities.LegacyMigrationBatchStatus.Created or Aiursoft.EmployeeCenter.Entities.LegacyMigrationBatchStatus.Running)
+{
+    <form asp-action="Abandon" asp-route-id="@Model.Batch.Id" method="post" class="d-inline"><button type="submit" class="btn btn-outline-danger">@FinanceLocalizer["Abandon unfinished batch"]</button></form>
+}</div></div>
+<div class="card mt-3"><div class="table-responsive"><table class="table card-table"><thead><tr><th>@FinanceLocalizer["Legacy"]</th><th>@FinanceLocalizer["Outcome"]</th><th>@FinanceLocalizer["Target"]</th><th>@FinanceLocalizer["Fingerprint"]</th><th>@FinanceLocalizer["Warning/error"]</th></tr></thead><tbody>@foreach (var record in Model.Records)
+{
+    <tr><td>@record.SourceType / @record.LegacyId</td><td>@record.Outcome</td><td>@record.TargetType / @record.TargetId</td><td><code>@record.SourceFingerprint</code></td><td>@record.WarningSummary @record.ErrorSummary</td></tr>
+}</tbody></table></div></div>
+@if (Model.Batch.Mode == Aiursoft.EmployeeCenter.Entities.LegacyMigrationMode.Apply && Model.Batch.Status == Aiursoft.EmployeeCenter.Entities.LegacyMigrationBatchStatus.Completed && Model.Batch.FailedCount == 0)
+{
+    <form asp-action="FinalizeCutover" method="post" class="card card-body mt-3"><input type="hidden" name="SourceKind" value="@Model.Batch.SourceKind" /><label class="form-label">@FinanceLocalizer["Type FINALIZE-READ-ONLY after reviewing backups and reconciliation"]</label><input name="Confirmation" class="form-control mb-2" /><button type="submit" class="btn btn-danger">@FinanceLocalizer["Finalize read-only cutover"]</button></form>
+}
+</div>

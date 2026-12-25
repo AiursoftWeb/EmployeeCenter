@@ -1,0 +1,182 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.BillingViewModels.InvoiceApplicationDetailsViewModel
+@{ var application = Model.Application; var contract = application.SalesContract!; var issued = application.SalesInvoices.Where(invoice => invoice.Status == SalesInvoiceStatus.Issued).Sum(invoice => invoice.GrossAmount); var remaining = application.RequestedAmount - issued; }
+<script type="application/json" id="billing-approval-messages">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, string> {
+    ["approve"] = FinanceLocalizer["Approve"], ["confirmApproval"] = FinanceLocalizer["Confirm approval"], ["approvalComment"] = FinanceLocalizer["Approval comment (optional)"],
+    ["returnForChanges"] = FinanceLocalizer["Return for Changes"], ["confirmReturn"] = FinanceLocalizer["Confirm return for changes"], ["returnReason"] = FinanceLocalizer["Reason for return"],
+    ["rejectPermanently"] = FinanceLocalizer["Reject Permanently"], ["confirmRejection"] = FinanceLocalizer["Confirm permanent rejection"], ["rejectionReason"] = FinanceLocalizer["Reason for permanent rejection"],
+    ["authorizeInvoice"] = FinanceLocalizer["This authorizes issuing an invoice for this application."], ["advanceFinance"] = FinanceLocalizer["This advances the application to finance review."],
+    ["returnConsequence"] = FinanceLocalizer["This sends the application back for changes and cancels all remaining approval tasks."], ["rejectConsequence"] = FinanceLocalizer["This permanently rejects the current application attempt and cancels all remaining approval tasks."],
+    ["invalidAction"] = FinanceLocalizer["Select a valid approval action."], ["tooLong"] = FinanceLocalizer["Comments and reasons cannot exceed 500 characters."], ["reasonRequired"] = FinanceLocalizer["Enter a reason before confirming."],
+    ["permanentRequired"] = FinanceLocalizer["Confirm that you understand this rejection is permanent."], ["permanentOnly"] = FinanceLocalizer["Permanent rejection confirmation is only valid when rejecting."], ["processing"] = FinanceLocalizer["Processing..."]
+}))</script>
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@application.ApplicationNo</h3><div class="text-muted">@application.SalesContract?.ContractNo · @application.ApplicantDisplayName</div></div><div class="col-auto">@if (Model.CanSubmit) { <a asp-action="EditApplication" asp-route-id="@application.Id" class="btn btn-warning">@FinanceLocalizer["Edit Draft"]</a>
+} <a asp-action="InvoiceApplications" class="btn btn-secondary">@FinanceLocalizer["Back"]</a></div></div>@if (TempData["BillingError"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+@if (TempData["BillingNotice"] is string notice)
+{
+    <div class="alert alert-info" role="status">@notice</div>
+}
+<div class="row"><div class="col-lg-8"><div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Application Summary"]</h5></div><div class="card-body"><div class="datagrid"><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Status"]</div><div class="datagrid-content">@FinanceLocalizer[application.BusinessStatus.ToString()]</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Requested"]</div><div class="datagrid-content">@application.Currency @application.RequestedAmount.ToString("N2")</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Issued"]</div><div class="datagrid-content">@issued.ToString("N2")</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Remaining"]</div><div class="datagrid-content">@remaining.ToString("N2")</div></div></div><div class="mt-3">@application.Reason</div></div></div>
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Invoice party information"]</h5></div><div class="card-body"><dl class="row mb-0"><dt class="col-sm-3">@FinanceLocalizer["Seller"]</dt><dd class="col-sm-9">@contract.SellerCompanyEntity?.CompanyName</dd><dt class="col-sm-3">@FinanceLocalizer["Seller Tax ID"]</dt><dd class="col-sm-9">@contract.SellerCompanyEntity?.EntityCode</dd><dt class="col-sm-3">@FinanceLocalizer["Buyer"]</dt><dd class="col-sm-9">@contract.Customer?.LegalName</dd><dt class="col-sm-3">@FinanceLocalizer["Buyer Tax ID"]</dt><dd class="col-sm-9">@contract.Customer?.TaxIdentifier</dd><dt class="col-sm-3">@FinanceLocalizer["Invoice Title"]</dt><dd class="col-sm-9">@contract.InvoiceTitle</dd><dt class="col-sm-3">@FinanceLocalizer["Contract tax rate"]</dt><dd class="col-sm-9">@contract.TaxRate.ToString("P2")</dd></dl><div class="small text-muted mt-3">@FinanceLocalizer["The finance approver must verify the buyer and seller invoicing details, invoice title, tax rate, and requested gross amount before approving."]</div></div></div>
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Invoice Lines"]</h5></div><div class="table-responsive"><table class="table mb-0"><thead><tr><th>@FinanceLocalizer["Description"]</th><th>@FinanceLocalizer["Net"]</th><th>@FinanceLocalizer["Tax"]</th><th>@FinanceLocalizer["Gross"]</th></tr></thead><tbody>@foreach (var line in application.Lines)
+{
+    <tr><td>@line.Description</td><td>@line.NetAmount.ToString("N2")</td><td>@line.TaxAmount.ToString("N2")</td><td>@line.GrossAmount.ToString("N2")</td></tr>
+}</tbody></table></div></div>
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Issued Invoices and Receivables"]</h5></div><div class="table-responsive"><table class="table mb-0"><tbody>@foreach (var invoice in application.SalesInvoices)
+{
+    <tr><td>@invoice.InvoiceNo</td><td>@invoice.InvoiceDate.ToShortDateString()</td><td>@invoice.GrossAmount.ToString("N2")</td><td>@FinanceLocalizer[invoice.Status.ToString()]</td><td>@FinanceLocalizer["Receivable"]: @invoice.Receivable?.OriginalAmount.ToString("N2")</td><td>@if (invoice.IssuedInvoiceAttachmentId.HasValue && Model.IssuedInvoiceAttachments.TryGetValue(invoice.IssuedInvoiceAttachmentId.Value, out var issuedAttachment)) { <a asp-action="SalesInvoiceAttachment" asp-route-id="@invoice.Id" asp-route-attachmentId="@issuedAttachment.AttachmentId">@issuedAttachment.Attachment?.OriginalFileName</a> } else { <span class="text-danger">@FinanceLocalizer["Missing"]</span> }</td></tr>
+}</tbody></table></div></div></div>
+<div class="col-lg-4">
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Approval"]</h5></div><div class="list-group list-group-flush">@foreach (var task in application.ApprovalTasks.OrderBy(task => task.Attempt).ThenBy(task => task.Sequence))
+{
+    <div class="list-group-item">@FinanceLocalizer[task.StepType.ToString()] · @FinanceLocalizer[task.Status.ToString()]<div class="small text-muted">@task.AssigneeDisplayName @task.Comment</div></div>
+}</div></div>
+@if (Model.CanSubmit)
+{
+    <div class="card"><div class="card-body"><form asp-action="SubmitApplication" asp-route-id="@application.Id" method="post"><input type="hidden" name="version" value="@application.Version" /><button class="btn btn-success w-100">@FinanceLocalizer["Submit"]</button></form></div></div>
+}
+@if (Model.CanWithdraw)
+{
+    <div class="card"><div class="card-body"><form asp-action="WithdrawApplication" asp-route-id="@application.Id" method="post"><button class="btn btn-warning w-100">@FinanceLocalizer["Withdraw"]</button></form></div></div>
+}
+@if (Model.CanAcknowledgeIssuedInvoice)
+{
+    <div class="card border-success"><div class="card-body"><p class="mb-3">@FinanceLocalizer["The issued invoices and receivables are already financial facts. Confirm that you received and reviewed the issued invoice result; any later error must use the correction or red-invoice process."]</p><form asp-action="AcknowledgeIssuedInvoice" asp-route-id="@application.Id" method="post"><button class="btn btn-success w-100">@FinanceLocalizer["Confirm receipt and review of issued invoice result"]</button></form></div></div>
+}
+@if (Model.CurrentTask != null)
+{
+    <div class="card" data-billing-approval-section>
+    <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Approval Action"]</h5></div>
+    <div class="card-body">
+        <form asp-action="Act" method="post" data-billing-approval-form
+              data-approval-step="@Model.CurrentTask.StepType"
+              data-application-number="@application.ApplicationNo"
+              data-applicant-name="@application.ApplicantDisplayName"
+              data-contract-number="@application.SalesContract?.ContractNo"
+              data-requested-amount="@application.RequestedAmount.ToString("N2")"
+              data-currency="@application.Currency">
+            <input type="hidden" name="TaskId" value="@Model.CurrentTask.Id" />
+            <input type="hidden" name="Action" value="" data-billing-action-input />
+            <input type="hidden" name="PermanentRejectConfirmed" value="false" data-billing-permanent-input />
+
+            <div class="mb-4">
+                <p class="text-muted">@FinanceLocalizer["Approve this application when the current review is complete."]</p>
+                <button type="button" class="btn btn-success" data-billing-action="Approved">@FinanceLocalizer["Approve"]</button>
+            </div>
+            <div class="border-top pt-3">
+                <p class="text-muted">@FinanceLocalizer["Send the application back when the applicant must make changes."]</p>
+                <button type="button" class="btn btn-warning" data-billing-action="Returned">@FinanceLocalizer["Return for Changes"]</button>
+            </div>
+
+            <section class="card border-danger mt-4 mb-0" data-billing-danger-zone aria-labelledby="billing-danger-zone-title">
+                <div class="card-header text-bg-danger"><h6 id="billing-danger-zone-title" class="mb-0">@FinanceLocalizer["Danger Zone"]</h6></div>
+                <div class="card-body">
+                    <p class="mb-3">@FinanceLocalizer["Permanent rejection ends this application attempt and cannot be undone."]</p>
+                    <button type="button" class="btn btn-danger" data-billing-action="Rejected">@FinanceLocalizer["Reject Permanently"]</button>
+                </div>
+            </section>
+            <noscript><div class="alert alert-warning mt-3 mb-0">@FinanceLocalizer["JavaScript is required to safely confirm billing approval actions. No action has been submitted."]</div></noscript>
+
+            <dialog class="rounded border-0 shadow p-0" data-billing-approval-dialog aria-labelledby="billing-approval-dialog-title" aria-describedby="billing-approval-consequence">
+                <div class="card mb-0" style="min-width:min(36rem,90vw)">
+                    <div class="card-header"><h2 id="billing-approval-dialog-title" class="h4 mb-0" data-billing-dialog-title></h2></div>
+                    <div class="card-body">
+                        <dl class="row mb-3">
+                            <dt class="col-sm-5">@FinanceLocalizer["Application number"]</dt><dd class="col-sm-7" data-billing-summary="application-number">@application.ApplicationNo</dd>
+                            <dt class="col-sm-5">@FinanceLocalizer["Applicant"]</dt><dd class="col-sm-7" data-billing-summary="applicant-name">@application.ApplicantDisplayName</dd>
+                            <dt class="col-sm-5">@FinanceLocalizer["Contract Number"]</dt><dd class="col-sm-7" data-billing-summary="contract-number">@application.SalesContract?.ContractNo</dd>
+                            <dt class="col-sm-5">@FinanceLocalizer["Requested Amount"]</dt><dd class="col-sm-7" data-billing-summary="requested-amount">@application.Currency @application.RequestedAmount.ToString("N2")</dd>
+                            <dt class="col-sm-5">@FinanceLocalizer["Current approval step"]</dt><dd class="col-sm-7" data-billing-summary="approval-step">@FinanceLocalizer[Model.CurrentTask.StepType.ToString()]</dd>
+                            <dt class="col-sm-5">@FinanceLocalizer["Selected action"]</dt><dd class="col-sm-7 fw-bold" data-billing-selected-action></dd>
+                        </dl>
+                        <div class="alert alert-warning" id="billing-approval-consequence" data-billing-consequence></div>
+                        <div class="mb-3">
+                            <label for="billing-approval-comment" class="form-label" data-billing-comment-label></label>
+                            <textarea id="billing-approval-comment" name="Comment" maxlength="500" rows="4" class="form-control" data-billing-comment></textarea>
+                            <div class="form-text">@FinanceLocalizer["Maximum 500 characters."]</div>
+                        </div>
+                        <div class="form-check mb-3" data-billing-reject-confirmation hidden>
+                            <input class="form-check-input" type="checkbox" id="billing-permanent-reject-confirmed" data-billing-reject-checkbox />
+                            <label class="form-check-label" for="billing-permanent-reject-confirmed">@FinanceLocalizer["I understand this permanently rejects the invoice application."]</label>
+                        </div>
+                        <div class="text-danger mb-2" role="alert" aria-live="polite" data-billing-validation></div>
+                    </div>
+                    <div class="card-footer d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" data-billing-cancel>@FinanceLocalizer["Cancel"]</button>
+                        <button type="submit" class="btn" data-billing-confirm disabled></button>
+                    </div>
+                </div>
+            </dialog>
+        </form>
+    </div>
+</div>
+}
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Issued invoice recognition"]</h5></div><div class="list-group list-group-flush">@foreach (var document in Model.IssuedInvoiceDocuments) { <div class="list-group-item d-flex align-items-center gap-2"><span>@document.PrimaryAttachment?.OriginalFileName · @FinanceLocalizer[document.ProcessingStatus.ToString()] · @document.GrossAmount?.ToString("N2")</span>@if (Model.CanIssue && !document.SalesInvoiceIssuanceBatchId.HasValue && (document.ProcessingStatus is InvoiceDocumentProcessingStatus.NeedsReview or InvoiceDocumentProcessingStatus.Failed)) { <form asp-action="OperationallyRemoveIssuedInvoiceEvidence" method="post" class="ms-auto"><input type="hidden" name="applicationId" value="@application.Id" /><input type="hidden" name="invoiceDocumentId" value="@document.Id" /><button class="btn btn-sm btn-outline-secondary">@FinanceLocalizer["Remove from operational display"]</button></form> }</div>
+}</div></div>
+@if (Model.CanIssue && application.BusinessStatus == InvoiceApplicationBusinessStatus.Approved && !application.IssuedInvoiceBatchSubmittedAt.HasValue)
+{
+    <div class="card">
+    <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Upload issued sales invoice batch for OCR"]</h5></div>
+    <div class="card-body">
+        <form asp-action="QueueIssuedSalesInvoice" method="post" id="queue-issued-sales-invoice-form">
+            <input type="hidden" name="ApplicationId" value="@application.Id" />
+            <div id="issued-invoice-file-inputs"></div>
+            <label for="issued-invoice-file" class="form-label">@FinanceLocalizer["Issued invoice files"]</label>
+            <input id="issued-invoice-file" type="file" accept=".pdf,.ofd,application/pdf" class="form-control mb-2" multiple required />
+            <div class="form-text mb-2">@FinanceLocalizer["Submit one immutable batch. OCR must validate every PDF or OFD file and the total gross amount must exactly equal this application before sales invoices and receivables are created."]</div>
+            <button id="queue-issued-sales-invoice" class="btn btn-success w-100" disabled>@FinanceLocalizer["Submit invoice batch for recognition"]</button>
+        </form>
+    </div>
+</div>
+}
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Attachments"]</h5></div><div class="list-group list-group-flush">@foreach (var link in Model.Attachments) { <a asp-action="Attachment" asp-route-id="@application.Id" asp-route-attachmentId="@link.AttachmentId" class="list-group-item list-group-item-action">@FinanceLocalizer[link.Category.ToString()] — @link.Attachment?.OriginalFileName</a>
+}</div>@if (Model.CanSubmit && Model.AttachmentUploadUrl != null)
+{
+    <div class="card-body border-top"><form asp-action="AddAttachment" asp-route-id="@application.Id" method="post" id="billing-attachment-form"><input type="hidden" name="storagePath" id="billing-attachment-path" /><input type="file" id="billing-attachment-file" class="form-control mb-2" /><select name="category" asp-items="@(FinanceUiSelectList.ForEnum<AttachmentCategory>(FinanceLocalizer))" class="form-select mb-2"></select><button type="button" id="billing-upload" class="btn btn-primary w-100">@FinanceLocalizer["Upload and Attach"]</button></form></div>
+}</div>
+</div></div>
+@section scripts {
+@if (Model.CanIssue && application.BusinessStatus == InvoiceApplicationBusinessStatus.Approved && !application.IssuedInvoiceBatchSubmittedAt.HasValue)
+{
+    <script>
+        document.getElementById('issued-invoice-file')?.addEventListener('change', async function () {
+            const files = Array.from(this.files);
+            const submit = document.getElementById('queue-issued-sales-invoice');
+            const inputs = document.getElementById('issued-invoice-file-inputs');
+            submit.disabled = true;
+            inputs.replaceChildren();
+            if (!files.length) return;
+            try {
+                for (let index = 0; index < files.length; index++) {
+                    const body = new FormData();
+                    body.append('file', files[index]);
+                    const response = await fetch(@Json.Serialize(Model.IssuedInvoiceUploadUrl), { method: 'POST', body });
+                    if (!response.ok) throw new Error(await response.text());
+                    const result = await response.json();
+                    for (const [name, value] of [[`Files[${index}].StoragePath`, result.Path], [`Files[${index}].OriginalFileName`, files[index].name]]) {
+                        const input = document.createElement('input');
+                        input.type = 'hidden'; input.name = name; input.value = value; inputs.appendChild(input);
+                    }
+                }
+                submit.disabled = false;
+            } catch (error) {
+                alert(error.message || error);
+                inputs.replaceChildren();
+            }
+        });
+    </script>
+}
+@if (Model.CurrentTask != null)
+{
+    <script src="~/scripts/billing-approval-actions.js" asp-append-version="true"></script>
+}
+@if (Model.CanSubmit && Model.AttachmentUploadUrl != null)
+{
+    <script>document.getElementById('billing-upload')?.addEventListener('click', async function(){ const file=document.getElementById('billing-attachment-file').files[0]; if(!file)return; const body=new FormData(); body.append('file',file); const response=await fetch(@Json.Serialize(Model.AttachmentUploadUrl),{method:'POST',body}); if(!response.ok){alert(await response.text());return;} const result=await response.json(); document.getElementById('billing-attachment-path').value=result.Path; document.getElementById('billing-attachment-form').submit(); });</script>
+}
+}

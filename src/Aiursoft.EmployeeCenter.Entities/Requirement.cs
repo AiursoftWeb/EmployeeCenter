@@ -24,6 +24,19 @@ public class Requirement
     [ForeignKey(nameof(SubmitterId))]
     public User? Submitter { get; set; }
 
+    public int? ProjectId { get; set; }
+
+    [ForeignKey(nameof(ProjectId))]
+    public Project? Project { get; set; }
+
+    public DateTime? ConvertedAt { get; set; }
+
+    [MaxLength(255)]
+    public string? ConvertedById { get; set; }
+
+    [ForeignKey(nameof(ConvertedById))]
+    public User? ConvertedBy { get; set; }
+
     [InverseProperty(nameof(RequirementComment.Requirement))]
     public IEnumerable<RequirementComment> Comments { get; init; } = new List<RequirementComment>();
 }

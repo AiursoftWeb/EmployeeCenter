@@ -1,0 +1,11 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.LegacyFinanceMigrationViewModels.CollectionRunViewModel
+<div class="mb-2"><label asp-for="BatchSize" class="form-label"></label><input asp-for="BatchSize" class="form-control" /></div>
+<div class="mb-2"><label asp-for="Cursor" class="form-label"></label><input asp-for="Cursor" class="form-control" /></div>
+<div class="mb-2"><label asp-for="LegacyIds" class="form-label">@FinanceLocalizer["Legacy IDs (optional)"]</label><textarea asp-for="LegacyIds" class="form-control"></textarea></div>
+<div class="mb-2"><label asp-for="MappingVersion" class="form-label"></label><input asp-for="MappingVersion" class="form-control" /></div>
+<div class="mb-2"><label asp-for="RecordMappingsJson" class="form-label">@FinanceLocalizer["Per-record mappings JSON"]</label><textarea asp-for="RecordMappingsJson" class="form-control" rows="7"></textarea><small class="text-muted">@FinanceLocalizer["Key each mapping by legacy record ID; include legacyRecordId, salesInvoiceId, customerId, projectId, companyEntityId, financeAccountId, currencyExponent."]</small></div>
+<div class="mb-2"><label asp-for="ApprovedAttachmentRoots" class="form-label">@FinanceLocalizer["Approved attachment roots (one per line)"]</label><textarea asp-for="ApprovedAttachmentRoots" class="form-control" rows="2"></textarea></div>
+<div class="mb-3"><label asp-for="EvidenceBatchId" class="form-label">@FinanceLocalizer["Dry-run evidence batch (required by apply when attachments exist)"]</label><input asp-for="EvidenceBatchId" class="form-control" /></div>

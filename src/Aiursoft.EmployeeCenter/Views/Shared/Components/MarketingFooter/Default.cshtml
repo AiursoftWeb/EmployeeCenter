@@ -19,12 +19,12 @@
                     <form asp-controller="Culture" asp-action="Set" method="post" class="d-inline" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">
                         <select name="culture" onchange="this.form.submit()" class="form-select form-select-sm w-auto">
                             @foreach (var culture in Aiursoft.WebTools.OfficialPlugins.LocalizationPlugin.SupportedCultures)
-                            {
-                                <option value="@culture.Key"
+{
+    <option value="@culture.Key"
                                         selected="@(culture.Key == currentCulture ? "selected" : null)">
                                     @culture.Value
                                 </option>
-                            }
+}
                         </select>
                     </form>
                 </div>
@@ -80,10 +80,10 @@
                 <p class="text-white-50 mt-4 text-center mb-0">
                     © @DateTime.Now.Year <a href="@Model.BrandHomeUrl" target="_blank">@Model.BrandName</a>
                     @if (!string.IsNullOrWhiteSpace(Model.Icp) && System.Globalization.CultureInfo.CurrentCulture.Name == "zh-CN")
-                    {
-                        <span> | </span>
+{
+    <span> | </span>
                         <a href="https://beian.miit.gov.cn/" target="_blank">@Model.Icp</a>
-                    }
+}
                 </p>
             </div>
         </div>

@@ -14,6 +14,8 @@ public class DetailsViewModel : UiStackLayoutViewModel
     [Display(Name = "Entity")]
     public required CompanyEntity Entity { get; set; }
 
+    public IEnumerable<CustomerRelationship> Contacts { get; set; } = [];
+
     [Display(Name = "Servers")]
     public IEnumerable<Server> Servers { get; set; } = new List<Server>();
 

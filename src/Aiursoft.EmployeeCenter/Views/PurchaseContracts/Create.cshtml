@@ -1,0 +1,31 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.PurchaseContractEditorViewModel
+<details class="mb-3"><summary>@FinanceLocalizer["Prepayment workflow guidance"]</summary>
+<p class="alert alert-info">@FinanceLocalizer["Confirmed prepayment arrangements still require orders, budget checks and payment approval."]</p>
+<p>@FinanceLocalizer["Use procurement prepayments for full advance payment or stages including an advance; use purchase orders for acceptance-first purchases. Supplier Prepayments handles actual requests, approval and execution. Historical records remain unchanged."]</p>
+</details>
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Create Procurement Prepayment Arrangement"]</h3></div></div><form id="stage-editor" asp-action="Create" method="post" data-money-confirm data-money-confirm-title="@FinanceLocalizer["Create prepayment arrangement draft"]" data-money-confirm-reference="ProjectId"><div asp-validation-summary="All" class="text-danger"></div><div class="card"><div class="card-body"><div class="row"><div class="col-md-4"><label class="form-label">@FinanceLocalizer["Project"]</label><select asp-for="ProjectId" class="form-select">@foreach (var item in Model.Projects) { <option value="@item.Id" data-buyer="@item.OwningCompanyEntityId" data-currency="@item.Currency" data-budget="@System.Text.Json.JsonSerializer.Serialize(Model.ProjectBudgets[item.Id])" data-available="@Model.ProjectBudgets[item.Id].Available.ToString(System.Globalization.CultureInfo.InvariantCulture)">@item.Code — @item.Name</option>
+}</select></div><div class="col-md-4"><label class="form-label">@FinanceLocalizer["Supplier"]</label><select asp-for="SupplierId" class="form-select">@foreach (var item in Model.Suppliers) { <option value="@item.Id">@item.Code — @item.LegalName</option>
+}</select></div><div class="col-md-4"><label class="form-label">@FinanceLocalizer["Buyer Company"]</label><input type="hidden" asp-for="BuyerCompanyEntityId" /><select id="project-buyer-display" class="form-select" disabled>@foreach (var item in Model.Companies) { <option value="@item.Id">@item.CompanyName</option>
+}</select></div></div><div class="row mt-2"><div class="col-md-4"><label class="form-label">系统合同编号</label><input class="form-control" value="保存草稿时自动生成：PC-C公司ID-年月-流水号" readonly /><small class="form-text text-muted">按公司每月独立编号；此编号不是签署合同原件号。</small></div><div class="col-md-4"><label asp-for="ExternalContractNo" class="form-label">签署合同原件编号（选填）</label><input asp-for="ExternalContractNo" class="form-control" maxlength="100" /><span asp-validation-for="ExternalContractNo" class="text-danger"></span></div><div class="col-md-4"><label class="form-label">@FinanceLocalizer["Name"]</label><input asp-for="Name" class="form-control" /></div></div><div class="row mt-2"><div class="col-md-3"><label class="form-label">合同含税金额</label><input asp-for="ContractAmount" type="number" step="0.0001" class="form-control" data-money-input data-currency-source="project-currency-display" data-money-label="合同含税金额" aria-describedby="contract-budget-error" /><div id="contract-budget-error" class="text-danger" role="alert" aria-live="polite" hidden data-exceeded="@FinanceLocalizer["Prepayment draft exceeds budget: available {0} {3}; entered {1} {3}; shortfall {2} {3}. Drafts do not reserve budget. Adjust the amount before saving."]" data-unavailable="@FinanceLocalizer["Activate a project budget before saving a procurement prepayment draft."]"></div></div><div class="col-md-2"><label class="form-label">@FinanceLocalizer["Currency"]</label><input type="hidden" asp-for="Currency" /><select id="project-currency-display" class="form-select" data-currency-select disabled>@foreach(var option in Model.CurrencyOptions){<option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol">@option.Label</option>
+}</select></div><div class="col-md-3"><label class="form-label">@FinanceLocalizer["Signed Date"]</label><input asp-for="SignedAt" type="date" class="form-control" /></div></div>@{
+    ViewData["NewPrepaymentArrangement"] = true;
+    ViewData["PlanCurrency"] = Model.Currency;
+    ViewData["PlanAmount"] = Model.ContractAmount;
+}
+<div class="alert alert-info" id="project-budget-summary" aria-live="polite" data-summary="@FinanceLocalizer["Project budget: {0} {1}; committed: {2}; actual costs: {3}; available: {4}."]" data-unavailable="@FinanceLocalizer["Activate a project budget before saving a procurement prepayment draft."]"></div>
+<details><summary>@FinanceLocalizer["Budget and approval guidance"]</summary>
+<p>@FinanceLocalizer["Procurement commitment budget policy"]</p>
+<p>@FinanceLocalizer["Prepayment draft budget check policy"]</p>
+<p class="alert alert-info">@FinanceLocalizer["Project manager creates and uploads the signed original; procurement independently approves. Orders, finance and payments are unchanged."]</p>
+</details>
+<h5 class="mt-3">一次填写完整合同付款计划</h5>
+<p>按原件填写完整付款条款、节点触发条件及明确的发票要求；保存不发起付款。已签署原件在创建后到详情页上传。</p>
+<partial name="_PaymentPlanEditor" model="@(new Aiursoft.EmployeeCenter.Models.ProcurementViewModels.ContractPaymentPlanInput { Timing = Model.PaymentTiming, Terms = Model.PaymentTerms, Stages = Model.Stages })" />
+<button type="submit" id="create-prepayment-draft" class="btn btn-primary mt-3">@FinanceLocalizer["Create Draft"]</button></div></div></form>
+
+<script src="~/scripts/contract-payment-plan-editor.js" asp-append-version="true"></script>
+
+<script src="~/scripts/purchase-contract-budget.js" asp-append-version="true"></script>

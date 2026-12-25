@@ -1,0 +1,9 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+<dialog class="rounded border-0 shadow p-0" id="procurement-attachment-preview-dialog" aria-labelledby="procurement-attachment-preview-title">
+    <div class="card mb-0" style="width:min(90vw,70rem);height:min(90vh,52rem)">
+        <div class="card-header d-flex align-items-center"><h2 class="h5 mb-0" id="procurement-attachment-preview-title"></h2><button type="button" class="btn-close ms-auto" data-procurement-preview-close aria-label="@FinanceLocalizer["Close preview"]"></button></div>
+        <div class="card-body p-0"><iframe class="w-100 border-0" title="@FinanceLocalizer["Attachment preview"]" style="height:calc(min(90vh,52rem) - 4rem)" data-procurement-preview-frame></iframe></div>
+    </div>
+</dialog>

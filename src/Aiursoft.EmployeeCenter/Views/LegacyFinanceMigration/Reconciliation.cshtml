@@ -1,0 +1,11 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.LegacyFinanceMigrationViewModels.ReconciliationViewModel
+<div class="container-xl"><div class="page-header"><h2 class="page-title">@FinanceLocalizer["Reconciliation {0}", Model.Report.BatchId]</h2></div><div class="alert @(Model.Report.InvariantErrors.Count == 0 ? "alert-success" : "alert-danger") mt-3">@FinanceLocalizer["Succeeded {0}; skipped {1}; failed {2}; warnings {3}; missing attachments {4}; unresolved references {5}.", Model.Report.Succeeded, Model.Report.Skipped, Model.Report.Failed, Model.Report.Warnings, Model.Report.MissingAttachments, Model.Report.UnresolvedReferences]</div><div class="row"><div class="col-md-6"><div class="card"><div class="card-header">@FinanceLocalizer["Source"]</div><table class="table card-table"><thead><tr><th>@FinanceLocalizer["Status"]</th><th>@FinanceLocalizer["Currency"]</th><th>@FinanceLocalizer["Count"]</th><th>@FinanceLocalizer["Total"]</th></tr></thead><tbody>@foreach (var item in Model.Report.Source) { <tr><td>@item.Status</td><td>@item.Currency</td><td>@item.Count</td><td>@item.Total</td></tr>
+}</tbody></table></div></div><div class="col-md-6"><div class="card"><div class="card-header">@FinanceLocalizer["Target"]</div><table class="table card-table"><thead><tr><th>@FinanceLocalizer["Status"]</th><th>@FinanceLocalizer["Currency"]</th><th>@FinanceLocalizer["Count"]</th><th>@FinanceLocalizer["Total"]</th></tr></thead><tbody>@foreach (var item in Model.Report.Target) { <tr><td>@item.Status</td><td>@item.Currency</td><td>@item.Count</td><td>@item.Total</td></tr>
+}</tbody></table></div></div></div>@if (Model.Report.InvariantErrors.Count > 0) { <div class="card mt-3"><div class="card-header">@FinanceLocalizer["Invariant failures"]</div><ul class="list-group list-group-flush">@foreach (var error in Model.Report.InvariantErrors)
+{
+    <li class="list-group-item text-danger">@error</li>
+}</ul></div>
+}</div>

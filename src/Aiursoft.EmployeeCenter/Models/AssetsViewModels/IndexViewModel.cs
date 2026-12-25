@@ -16,5 +16,7 @@ public class IndexViewModel : UiStackLayoutViewModel
 
     public int? SelectedCompanyEntityId { get; set; }
 
+    public int PendingAssetCandidateCount { get; set; }
+
     public List<CompanyEntity> AllCompanyEntities { get; set; } = new();
 }

@@ -1,6 +1,9 @@
 @using Aiursoft.EmployeeCenter.Services.FileStorage
 @using Aiursoft.EmployeeCenter.Services
 @model Aiursoft.EmployeeCenter.Models.AssetsViewModels.DetailsViewModel
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
 @inject StorageService Storage
 @inject AssetFileService AssetFiles
 
@@ -53,16 +56,16 @@
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         @Localizer["Assignee"]
                         @if (Model.Asset.Assignee != null)
-                        {
-                            <a asp-controller="Users" asp-action="Details" asp-route-id="@Model.Asset.AssigneeId" class="text-body d-flex align-items-center">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@Model.Asset.AssigneeId" class="text-body d-flex align-items-center">
                                 <img src="@Storage.RelativePathToInternetUrl(Model.Asset.Assignee.AvatarRelativePath)?w=40&square=true" class="rounded-circle me-2" width="20" height="20" />
                                 @Model.Asset.Assignee.DisplayName
                             </a>
-                        }
-                        else
-                        {
-                            <span>@Localizer["N/A"]</span>
-                        }
+}
+else
+{
+    <span>@Localizer["N/A"]</span>
+}
                     </li>
                 </ul>
             </div>
@@ -80,29 +83,68 @@
                     </li>
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         @Localizer["Purchase Price"]
-                        <span>@(Model.Asset.PurchasePrice?.ToString("C") ?? Localizer["N/A"].Value)</span>
+                        <span>@(Model.Asset.PurchasePrice.HasValue ? $"{Model.Asset.Currency} {Model.Asset.PurchasePrice.Value:N2}" : Localizer["N/A"].Value)</span>
                     </li>
+                    @if (Model.Asset.AssetCandidate != null)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            @FinanceLocalizer["Source acceptance"]
+                            <span>@Model.Asset.AssetCandidate.AcceptanceNo · @Model.Asset.AssetCandidate.PurchaseOrderNo / @Model.Asset.AssetCandidate.PurchaseOrderLineSequence</span>
+                        </li>
+                    }
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         @Localizer["Vendor"]
-                        <span>@(Model.Asset.Vendor?.Name ?? Localizer["N/A"].Value)</span>
+                        <span>@(Model.Asset.AssetCandidate?.SupplierName ?? Model.Asset.Vendor?.Name ?? Localizer["N/A"].Value)</span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         @Localizer["Warranty Expire"]
                         <span>@(Model.Asset.WarrantyExpireDate.HasValue ? Html.Raw($"<label data-utc-time=\"{Model.Asset.WarrantyExpireDate.Value.ToHtmlDateTime()}\"></label>") : Localizer["N/A"].Value)</span>
                     </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        @Localizer["Reimbursed"]
-                        <span class="badge @(Model.Asset.IsReimbursed ? "bg-success" : "bg-warning")">@(Model.Asset.IsReimbursed ? Localizer["Yes"] : Localizer["No"])</span>
-                    </li>
+                    @if (Model.Asset.AssetCandidate == null)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            @Localizer["Reimbursed"]
+                            <span class="badge @(Model.Asset.IsReimbursed ? "bg-success" : "bg-warning")">@(Model.Asset.IsReimbursed ? Localizer["Yes"] : Localizer["No"])</span>
+                        </li>
+                    }
                 </ul>
-                @if (!string.IsNullOrEmpty(Model.Asset.InvoiceFileUrl))
+                @if (Model.Asset.AssetCandidate != null)
                 {
-                    <div class="mt-3 text-center">
+                    <div class="mt-3">@FinanceLocalizer["Receiving photos"]:
+                        @foreach (var photo in Model.ReceiptPhotos)
+                        {
+                            if (photo.FileAvailable)
+                            {
+                                <a asp-action="ReceiptPhoto" asp-route-id="@Model.Asset.Id" asp-route-acceptanceId="@photo.AcceptanceId" asp-route-attachmentId="@photo.AttachmentId" target="_blank" class="d-inline-block me-2">@photo.AcceptanceNo · @photo.FileName — @FinanceLocalizer["View photo"]</a>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">@photo.AcceptanceNo · @photo.FileName — @FinanceLocalizer["Original receipt photo unavailable"]</span>
+                            }
+                        }
+                    </div>
+                    <div class="mt-3">@FinanceLocalizer["Supplier invoice"]:
+                        @if (Model.SourceInvoices.Count == 0)
+                        {
+                            <span class="badge bg-warning text-dark">@FinanceLocalizer["Awaiting supplier invoice"]</span>
+                        }
+                        else
+                        {
+                            @foreach (var invoice in Model.SourceInvoices)
+                            {
+                                <a asp-action="SourceInvoice" asp-route-id="@Model.Asset.Id" asp-route-attachmentId="@invoice.AttachmentId" class="btn btn-sm btn-outline-info">@invoice.FileName</a>
+                            }
+                        }
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Asset.InvoiceFileUrl))
+{
+    <div class="mt-3 text-center">
                         <a href="@AssetFiles.GetInternetUrl(Model.Asset.InvoiceFileUrl)" target="_blank" class="btn btn-outline-info">
                             <i class="align-middle me-1" data-lucide="file-text"></i> @Localizer["View Invoice"]
                         </a>
                     </div>
-                }
+}
             </div>
         </div>
     </div>
@@ -127,8 +169,8 @@
                         </thead>
                         <tbody>
                             @foreach (var history in Model.Asset.Histories.OrderByDescending(h => h.Timestamp))
-                            {
-                                <tr>
+{
+    <tr>
                                     <td><label class="text-muted" data-utc-time="@history.Timestamp.ToHtmlDateTime()"></label></td>
                                     <td>
                                         <a asp-controller="Users" asp-action="Details" asp-route-id="@history.OperatorId" class="text-body">
@@ -142,14 +184,14 @@
                                         {
                                             @history.NewValue
                                         }
-                                        else
-                                        {
-                                            <span class="text-truncate d-inline-block" style="max-width: 150px;" title="@history.NewValue">@history.NewValue</span>
-                                        }
+else
+{
+    <span class="text-truncate d-inline-block" style="max-width: 150px;" title="@history.NewValue">@history.NewValue</span>
+}
                                     </td>
                                     <td>@history.Reason</td>
                                 </tr>
-                            }
+}
                         </tbody>
                     </table>
                 </div>

@@ -1,0 +1,16 @@
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.CorrectSupplierInvoiceNumberViewModel
+<h3>更正供应商发票号码 · @Model.Invoice?.PurchaseOrder?.OrderNo</h3>
+<div class="alert alert-warning">仅更正号码。金额、日期、供应商、原件和 UAT 模拟标识保持不变。已有付款或结算使用的发票不可更正；本操作不会发起付款。</div>
+<p>当前号码：@Model.Invoice?.InvoiceNumber · @Model.Invoice?.Currency @Model.Invoice?.GrossAmount.ToString("N2") · @Model.Invoice?.IssueDate.ToString("yyyy-MM-dd")</p>
+<p><a asp-action="Evidence" asp-route-invoiceId="@Model.InvoiceId" target="_blank" rel="noopener">重新打开原始发票</a>，请从原票手工抄录正确号码，不得使用文件名或未经复核的 OCR 候选值。</p>
+<form asp-action="CorrectNumber" method="post">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <input asp-for="InvoiceId" type="hidden" />
+    <input asp-for="OrderVersion" type="hidden" />
+    <input asp-for="OriginalNumber" type="hidden" />
+    <div class="mb-3"><label asp-for="NewNumber" class="form-label">原票正确号码</label><input asp-for="NewNumber" class="form-control" maxlength="100" required autocomplete="off" /></div>
+    <div class="mb-3"><label asp-for="Reason" class="form-label">更正原因（5–500 字符）</label><textarea asp-for="Reason" class="form-control" minlength="5" maxlength="500" required></textarea></div>
+    <div class="form-check mb-3"><input asp-for="ReviewedOriginal" class="form-check-input" /><label asp-for="ReviewedOriginal" class="form-check-label">我已重新查看原始发票，确认仅号码录入错误，原票及其他事实正确。</label></div>
+    <button type="submit" class="btn btn-primary">确认更正号码并留存审计</button>
+    <a asp-action="Index" asp-route-orderId="@Model.Invoice?.PurchaseOrderId" class="btn btn-secondary">返回订单</a>
+</form>

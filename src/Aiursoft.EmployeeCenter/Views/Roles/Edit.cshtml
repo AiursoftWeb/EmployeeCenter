@@ -50,8 +50,8 @@
                     @* A List Group is used for a cleaner and more structured presentation of claims. *@
                     <div class="list-group list-group-flush border rounded">
                         @for (var i = 0; i < Model.Claims.Count; i++)
-                        {
-                            <div class="list-group-item">
+{
+    <div class="list-group-item">
                                 <div class="form-check">
                                     @* All hidden fields and the checkbox are preserved exactly as required for model binding. *@
                                     <input type="hidden" asp-for="@Model.Claims[i].Key" />
@@ -67,7 +67,7 @@
                                     </div>
                                 </div>
                             </div>
-                        }
+}
                     </div>
                 </div>
                 <div class="card-footer">

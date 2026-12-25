@@ -28,7 +28,7 @@ public class AssetTests
     {
         _server = await AppAsync<Startup>([], port: _port);
         await _server.UpdateDbAsync<EmployeeCenterDbContext>();
-        await _server.SeedAsync();
+        await _server.SeedWithTestAdministratorAsync();
         await _server.StartAsync();
     }
 
@@ -62,7 +62,7 @@ public class AssetTests
         var loginContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         });
         await _http.PostAsync("/Account/Login", loginContent);
@@ -115,7 +115,6 @@ public class AssetTests
         var createAssetToken = await GetAntiCsrfToken("/Assets/Create");
         await _http.PostAsync("/Assets/Create", new FormUrlEncodedContent(new Dictionary<string, string>
         {
-            { "AssetTag", "LAP-001" },
             { "ModelId", modelId.ToString() },
             { "Status", ((int)AssetStatus.Idle).ToString() },
             { "__RequestVerificationToken", createAssetToken }
@@ -125,7 +124,8 @@ public class AssetTests
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            var asset = await db.Assets.FirstAsync(a => a.AssetTag == "LAP-001");
+            var asset = await db.Assets.OrderByDescending(a => a.CreatedAt).FirstAsync();
+            Assert.StartsWith("ASM-", asset.AssetTag);
             assetId = asset.Id;
         }
 
@@ -159,7 +159,7 @@ public class AssetTests
         await _http.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         }));
 
@@ -201,7 +201,7 @@ public class AssetTests
         await _http.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         }));
 
@@ -230,7 +230,7 @@ public class AssetTests
         var loginContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         });
         await _http.PostAsync("/Account/Login", loginContent);
@@ -258,7 +258,6 @@ public class AssetTests
         var createAssetToken = await GetAntiCsrfToken("/Assets/Create");
         await _http.PostAsync("/Assets/Create", new FormUrlEncodedContent(new Dictionary<string, string>
         {
-            { "AssetTag", "ASSIGN-ON-CREATE" },
             { "ModelId", modelId.ToString() },
             { "Status", ((int)AssetStatus.PendingAccept).ToString() },
             { "AssigneeId", userId },
@@ -269,7 +268,7 @@ public class AssetTests
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            var asset = await db.Assets.FirstOrDefaultAsync(a => a.AssetTag == "ASSIGN-ON-CREATE");
+            var asset = await db.Assets.OrderByDescending(a => a.CreatedAt).FirstAsync();
             Assert.IsNotNull(asset);
             Assert.AreEqual(userId, asset.AssigneeId);
             Assert.AreEqual(AssetStatus.PendingAccept, asset.Status);
@@ -284,7 +283,7 @@ public class AssetTests
         var loginContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         });
         await _http.PostAsync("/Account/Login", loginContent);
@@ -319,7 +318,6 @@ public class AssetTests
         var createAssetToken = await GetAntiCsrfToken("/Assets/Create");
         await _http.PostAsync("/Assets/Create", new FormUrlEncodedContent(new Dictionary<string, string>
         {
-            { "AssetTag", "ENTITY-ASSET" },
             { "ModelId", modelId.ToString() },
             { "Status", ((int)AssetStatus.Idle).ToString() },
             { "CompanyEntityId", entityId.ToString() },
@@ -327,11 +325,14 @@ public class AssetTests
         }));
 
         // 4. Verify in DB
+        string generatedTag;
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            var asset = await db.Assets.Include(a => a.CompanyEntity).FirstOrDefaultAsync(a => a.AssetTag == "ENTITY-ASSET");
+            var asset = await db.Assets.Include(a => a.CompanyEntity).OrderByDescending(a => a.CreatedAt).FirstAsync();
             Assert.IsNotNull(asset);
+            generatedTag = asset.AssetTag;
+            Assert.StartsWith("ASM-", generatedTag);
             Assert.AreEqual(entityId, asset.CompanyEntityId);
             Assert.AreEqual("Test Entity", asset.CompanyEntity!.CompanyName);
         }
@@ -339,18 +340,18 @@ public class AssetTests
         // 5. Verify in Index UI
         var indexResponse = await _http.GetAsync("/Assets/Index");
         var indexHtml = await indexResponse.Content.ReadAsStringAsync();
-        Assert.Contains("ENTITY-ASSET", indexHtml);
+        Assert.Contains(generatedTag, indexHtml);
         Assert.Contains("Test Entity", indexHtml);
 
         // 6. Verify in Details UI
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            var asset = await db.Assets.FirstAsync(a => a.AssetTag == "ENTITY-ASSET");
+            var asset = await db.Assets.OrderByDescending(a => a.CreatedAt).FirstAsync();
 
             var detailsResponse = await _http.GetAsync($"/Assets/Details/{asset.Id}");
             var detailsHtml = await detailsResponse.Content.ReadAsStringAsync();
-            Assert.Contains("ENTITY-ASSET", detailsHtml);
+            Assert.Contains(generatedTag, detailsHtml);
             Assert.Contains("Test Entity", detailsHtml);
         }
 
@@ -358,7 +359,7 @@ public class AssetTests
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            var asset = await db.Assets.FirstAsync(a => a.AssetTag == "ENTITY-ASSET");
+            var asset = await db.Assets.OrderByDescending(a => a.CreatedAt).FirstAsync();
             modelId = asset.ModelId;
 
             // 7. Update Company Entity
@@ -405,7 +406,7 @@ public class AssetTests
         await _http.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         }));
 
@@ -442,7 +443,6 @@ public class AssetTests
         var createAssetToken = await GetAntiCsrfToken("/Assets/Create");
         await _http.PostAsync("/Assets/Create", new FormUrlEncodedContent(new Dictionary<string, string>
         {
-            { "AssetTag", "U1-ASSET" },
             { "ModelId", modelId.ToString() },
             { "Status", ((int)AssetStatus.InUse).ToString() },
             { "AssigneeId", user1Id },
@@ -453,7 +453,7 @@ public class AssetTests
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            assetId = (await db.Assets.FirstAsync(a => a.AssetTag == "U1-ASSET")).Id;
+            assetId = (await db.Assets.OrderByDescending(a => a.CreatedAt).FirstAsync()).Id;
         }
 
         // 4. Login as user1 and view details
@@ -469,7 +469,7 @@ public class AssetTests
         var detailsResponse = await _http.GetAsync($"/MyAssets/Details/{assetId}");
         detailsResponse.EnsureSuccessStatusCode();
         var detailsHtml = await detailsResponse.Content.ReadAsStringAsync();
-        Assert.Contains("U1-ASSET", detailsHtml);
+        Assert.Contains("ASM-", detailsHtml);
         Assert.Contains("DetailsTest Model", detailsHtml);
 
         // 5. Login as user2 and try to view user1's asset details

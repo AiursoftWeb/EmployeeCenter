@@ -1,0 +1,110 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.SupplierInvoiceViewModel
+@{
+    var order = Model.Order!;
+}
+<h3>@FinanceLocalizer["Supplier Invoices"] · @order.OrderNo</h3>
+@if (TempData["SupplierInvoiceError"] is string registrationError)
+{
+    <div class="alert alert-danger" role="alert">@registrationError</div>
+}
+@if (TempData["SupplierInvoiceNotice"] is string notice)
+{
+    <div class="alert alert-success" role="status">@notice</div>
+}
+<p>@FinanceLocalizer["Supplier"]: @order.Supplier?.LegalName · @FinanceLocalizer["Order amount"]: @order.Currency @order.TotalAmount.ToString("N2")</p>
+<div class="alert alert-info">@FinanceLocalizer["Registered invoice amount"]: @order.Currency @Model.RegisteredAmount.ToString("N2") · @FinanceLocalizer["Remaining invoice amount"]: @order.Currency @Model.RemainingAmount.ToString("N2"). @FinanceLocalizer["Review each supplier invoice separately; the task closes only after the order is fully covered."]</div>
+<p class="text-muted">@FinanceLocalizer["AP reviews the supplier invoice already attached to this purchase order. Open the original, check its supplier, number, date and gross amount, then confirm. A purchase contract or delivery receipt is not an invoice. This review does not claim automated authenticity or tax validation."]</p>
+<a asp-controller="PurchaseOrders" asp-action="Details" asp-route-id="@order.Id" class="btn btn-secondary mb-3">@FinanceLocalizer["Back to order"]</a>
+<table class="table"><thead><tr><th>@FinanceLocalizer["Invoice Number"]</th><th>@FinanceLocalizer["Issued"]</th><th>@FinanceLocalizer["Gross Amount"]</th><th>@FinanceLocalizer["Reviewed by"]</th><th>@FinanceLocalizer["Review note"]</th><th>@FinanceLocalizer["Evidence"]</th></tr></thead><tbody>
+@foreach (var invoice in Model.Invoices)
+{
+    <tr><td>@invoice.InvoiceNumber @if (invoice.IsUatSimulation) { <span class="badge bg-warning text-dark">UAT 模拟 · 禁止付款</span> }</td><td>@invoice.IssueDate.ToString("yyyy-MM-dd")</td><td>@invoice.Currency @invoice.GrossAmount.ToString("N2")</td><td>@invoice.RegisteredById · @invoice.RegisteredAt.ToString("yyyy-MM-dd")</td><td>@invoice.ReviewNote</td><td><a asp-action="Evidence" asp-route-invoiceId="@invoice.Id">@invoice.Attachment?.OriginalFileName</a>
+        @if (Model.CorrectableInvoiceIds.Contains(invoice.Id))
+        {
+            <a asp-action="CorrectNumber" asp-route-invoiceId="@invoice.Id" class="btn btn-sm btn-outline-secondary">更正号码</a>
+        }
+    </td></tr>
+}
+</tbody></table>
+<h4>@FinanceLocalizer["Invoice evidence awaiting AP registration"]</h4>
+@foreach (var link in Model.Evidence.Where(link => Model.Invoices.All(i => i.AttachmentId != link.AttachmentId)))
+{
+    var duplicate = Model.DuplicateUploads.Any(item => item.Id == link.AttachmentId);
+    <div class="mb-2">@link.Attachment?.OriginalFileName · @link.Attachment?.CreatedAt.ToString("yyyy-MM-dd HH:mm") — @(duplicate ? FinanceLocalizer["Duplicate copy retained for audit; not selectable"].Value : FinanceLocalizer["Pending independent AP review"].Value)</div>
+}
+@if (Model.UploadedEvidence.Count == 0)
+{
+    @if (Model.RemainingAmount <= 0)
+    {
+        <div class="alert alert-success" role="status">发票登记已完成，当前没有待独立 AP 登记的发票证据。</div>
+    }
+    else
+    {
+        <div class="alert alert-info" role="status">当前没有待独立 AP 登记的发票证据。仍有未覆盖金额，请采购补充真实发票并准备登记信息；AP 无需重复上传。</div>
+    }
+    @if (Model.Invoices.Any(invoice => invoice.IsUatSimulation))
+    {
+        <div class="alert alert-warning">上述登记含 UAT 模拟数据，仅表示测试覆盖，不代表真实发票覆盖或付款资格。真实已登记：@order.Currency @Model.GenuineRegisteredAmount.ToString("N2")；真实未覆盖：@order.Currency @Model.GenuineRemainingAmount.ToString("N2")。采购仍须跟进真实发票。</div>
+    }
+}
+@if (Model.CanRegister && Model.UploadedEvidence.Count > 0)
+{
+    <div class="card mt-3"><div class="card-header">@FinanceLocalizer["Independent AP verification and registration"]</div><div class="card-body"><form asp-action="Register" method="post" novalidate>
+        <input name="PurchaseOrderId" value="@order.Id" type="hidden" />
+        <div class="card border-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">@FinanceLocalizer["Review the original invoice first"]</h5>
+                @if (Model.SelectedAttachmentId is Guid previewAttachmentId)
+                {
+                    var selectedFile = Model.UploadedEvidence.FirstOrDefault(item => item.Id == previewAttachmentId);
+                    var previewUrl = Url.Action("ReviewEvidence", new { orderId = order.Id, attachmentId = previewAttachmentId });
+                    <p class="mb-2">@selectedFile?.OriginalFileName</p>
+                    @if (selectedFile?.OriginalFileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase) == true)
+                    {
+                        <iframe src="@previewUrl" title="@FinanceLocalizer["Invoice preview"]" class="w-100 border rounded mb-2" style="height: 640px"></iframe>
+                    }
+                    else if (selectedFile != null && new[] { ".png", ".jpg", ".jpeg" }.Contains(System.IO.Path.GetExtension(selectedFile.OriginalFileName).ToLowerInvariant()))
+                    {
+                        <img src="@previewUrl" alt="@FinanceLocalizer["Invoice preview"]" class="img-fluid border rounded mb-2" />
+                    }
+                    <div><a href="@previewUrl" target="_blank" rel="noopener" class="btn btn-outline-primary">@FinanceLocalizer["Open selected original invoice"]</a></div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">@FinanceLocalizer["Select an invoice file explicitly linked to this order before registering; no file is currently selected."]</p>
+                }
+            </div>
+        </div>
+        <p class="text-muted">@FinanceLocalizer["Procurement prepares the invoice details first. Open the original, check the prepared facts and confirm; AP does not upload or re-run OCR."]</p>
+        @if (Model.SelectedAttachmentId is Guid selectedAttachmentId && Model.Preparations.FirstOrDefault(item => item.AttachmentId == selectedAttachmentId) is { } prepared)
+        {
+            <div class="alert @(prepared.IsUatSimulation ? "alert-warning" : "alert-info")">@if (prepared.IsUatSimulation) { <strong>UAT 模拟数据 · 不能作为付款依据</strong><br /> }@FinanceLocalizer["Invoice Number"]: @prepared.InvoiceNumber · @FinanceLocalizer["Issue Date"]: @prepared.IssueDate.ToString("yyyy-MM-dd") · @FinanceLocalizer["Gross Amount"]: @prepared.Currency @prepared.GrossAmount.ToString("N2")</div>
+        }
+        else
+        {
+            <div class="alert alert-warning">@FinanceLocalizer["Procurement has not prepared the selected invoice. Ask procurement to complete its invoice number, date and amount first."]</div>
+        }
+        <div class="mb-2"><label for="AttachmentId">@FinanceLocalizer["Uploaded invoice file for this order"]</label>
+            <select id="AttachmentId" name="AttachmentId" class="form-select">
+                <option value="" selected="@(!Model.SelectedAttachmentId.HasValue)">@FinanceLocalizer["Select invoice evidence linked to this order"]</option>
+                @foreach (var evidence in Model.UploadedEvidence)
+                {
+                    <option value="@evidence.Id" selected="@(evidence.Id == Model.SelectedAttachmentId)">@evidence.OriginalFileName · @evidence.CreatedAt.ToString("yyyy-MM-dd HH:mm")</option>
+                }
+            </select>
+            <small class="text-muted">@FinanceLocalizer["Check the actual file before submitting. Repeated uploads may have similar names."]</small>
+        </div>
+        @if (!Model.SelectedAttachmentId.HasValue)
+        {
+            <div class="alert alert-warning">@FinanceLocalizer["Select an invoice file explicitly linked to this order before registering; no file is currently selected."]</div>
+        }
+        <div class="mb-2"><input id="ConfirmReviewed" name="ConfirmReviewed" value="true" type="checkbox" required /> <label for="ConfirmReviewed">@FinanceLocalizer["I reviewed the original invoice and confirm its supplier, number, date and gross amount match this order."]</label></div>
+        <button class="btn btn-primary" disabled="@(!Model.SelectedAttachmentId.HasValue || Model.RemainingAmount <= 0 || !Model.Preparations.Any(item => item.AttachmentId == Model.SelectedAttachmentId))">@FinanceLocalizer["Confirm supplier invoice after review"]</button>
+    </form></div></div>
+    <script>document.getElementById("AttachmentId").addEventListener("change", function () { const url = new URL(window.location.href); url.searchParams.set("attachmentId", this.value); window.location.assign(url); });</script>
+}
+
+@await Component.InvokeAsync("PayablePaymentContinuation", new { orderId = order.Id })

@@ -37,24 +37,24 @@
                     </thead>
                     <tbody>
                         @if (Model.PendingRequests.Count == 0)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td colspan="5" class="text-center text-muted">@Localizer["No pending requests."]</td>
                             </tr>
-                        }
+}
                         @foreach (var item in Model.PendingRequests)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>@item.Submitter.DisplayName</td>
                                 <td>@item.Purpose</td>
                                 <td>@item.Amount.ToString("N2") @item.Currency</td>
 								<td>
 									@if (item.InvoicePath is not null)
-									{
-										<a href="@StorageService.RelativePathToInternetUrl(@item.InvoicePath, isVault: true)" class="btn btn-sm btn-outline-info" target="_blank">
+{
+    <a href="@StorageService.RelativePathToInternetUrl(@item.InvoicePath, isVault: true)" class="btn btn-sm btn-outline-info" target="_blank">
 											<i class="align-middle" data-lucide="download"></i> @Localizer["Download"]
 										</a>
-									}
+}
 								</td>
                                 <td>@item.SubmittedAt.ToString("g")</td>
                                 <td>
@@ -68,7 +68,7 @@
                                     </div>
                                 </td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>
@@ -91,14 +91,14 @@
                     </thead>
                     <tbody>
                         @if (Model.AcknowledgedRequests.Count == 0)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td colspan="5" class="text-center text-muted">@Localizer["No acknowledged requests waiting for payment."]</td>
                             </tr>
-                        }
+}
                         @foreach (var item in Model.AcknowledgedRequests)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>@item.Submitter.DisplayName</td>
                                 <td>@item.Purpose</td>
                                 <td>@item.Amount.ToString("N2") @item.Currency</td>
@@ -109,7 +109,7 @@
                                     </a>
                                 </td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>
@@ -134,8 +134,8 @@
                     </thead>
                     <tbody>
                         @foreach (var item in Model.HistoryRequests)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>@item.Submitter.DisplayName</td>
                                 <td>@item.Purpose</td>
                                 <td>@item.Amount.ToString("N2") @item.Currency</td>
@@ -161,7 +161,7 @@
                                     </a>
                                 </td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>

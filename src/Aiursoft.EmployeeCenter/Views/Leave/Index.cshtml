@@ -86,19 +86,19 @@
                 <div class="row d-flex align-items-center mb-3">
                     <div class="col-12">
                         @if (Model.DaysUntilNextLeave.HasValue)
-                        {
-                            <h3 class="d-flex align-items-center mb-0 fw-light">
+{
+    <h3 class="d-flex align-items-center mb-0 fw-light">
                                 @Model.DaysUntilNextLeave.Value
                             </h3>
                             <small class="text-muted">@Localizer["days away"]</small>
-                        }
-                        else
-                        {
-                            <h3 class="d-flex align-items-center mb-0 fw-light text-muted">
+}
+else
+{
+    <h3 class="d-flex align-items-center mb-0 fw-light text-muted">
                                 -
                             </h3>
                             <small class="text-muted">@Localizer["no upcoming leave"]</small>
-                        }
+}
                     </div>
                 </div>
                 <div class="progress progress-sm shadow-sm mb-1">
@@ -181,11 +181,11 @@
                     </thead>
                     <tbody>
                         @if (Model.LeaveHistory.Count == 0)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td colspan="6" class="text-center text-muted">@Localizer["No leave history found."]</td>
                             </tr>
-                        }
+}
                         else
                         {
                             foreach (var item in Model.LeaveHistory)
@@ -193,74 +193,74 @@
                                 <tr>
                                     <td>
                                         @if (item.LeaveType == LeaveType.AnnualLeave)
-                                        {
-                                            <span class="badge bg-primary">@Localizer["Annual Leave"]</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-success">@Localizer["Sick Leave"]</span>
-                                        }
+{
+    <span class="badge bg-primary">@Localizer["Annual Leave"]</span>
+}
+else
+{
+    <span class="badge bg-success">@Localizer["Sick Leave"]</span>
+}
                                     </td>
                                     <td>
                                         @if (item.StartDate.Date == item.EndDate.Date)
-                                        {
-                                            <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label></div>
-                                        }
-                                        else
-                                        {
-                                            <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label> - <label data-utc-time="@item.EndDate.ToHtmlDateTime()" data-date-only="true"></label></div>
-                                        }
+{
+    <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label></div>
+}
+else
+{
+    <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label> - <label data-utc-time="@item.EndDate.ToHtmlDateTime()" data-date-only="true"></label></div>
+}
                                         <small class="text-muted">@Localizer["Submitted"] <label class="text-muted" data-utc-time="@item.SubmittedAt.ToHtmlDateTime()"></label></small>
                                     </td>
                                     <td>@item.TotalDays.ToString("0.##")</td>
                                     <td>
                                         @if (item.IsWithdrawn)
-                                        {
-                                            <span class="badge bg-secondary">@Localizer["Withdrawn"]</span>
-                                        }
+{
+    <span class="badge bg-secondary">@Localizer["Withdrawn"]</span>
+}
                                         else if (item.IsPending)
                                         {
                                             <span class="badge bg-warning">@Localizer["Pending"]</span>
-                                        }
+}
                                         else if (item.IsApproved)
                                         {
                                             <span class="badge bg-success">@Localizer["Approved"]</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-danger">@Localizer["Rejected"]</span>
-                                        }
+}
+else
+{
+    <span class="badge bg-danger">@Localizer["Rejected"]</span>
+}
                                     </td>
                                             <td>
                                                 @if (item.ReviewedBy != null)
-                                                {
-                                                    <a asp-controller="Users" asp-action="Details" asp-route-id="@item.ReviewedById" class="text-body">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@item.ReviewedById" class="text-body">
                                                         @item.ReviewedBy.DisplayName
                                                     </a>
-                                                }
-                                                else
-                                                {
-                                                    <span>-</span>
-                                                }
+}
+else
+{
+    <span>-</span>
+}
                                             </td>
                                     <td>
                                         @if (!item.IsWithdrawn && item.StartDate > DateTime.UtcNow.AddHours(24))
-                                        {
-                                            <form asp-action="Withdraw" method="post" class="d-inline">
+{
+    <form asp-action="Withdraw" method="post" class="d-inline">
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="id" value="@item.Id" />
                                                 <button type="submit" class="btn btn-sm btn-outline-danger">
                                                     <i class="align-middle" data-lucide="x"></i> @Localizer["Withdraw"]
                                                 </button>
                                             </form>
-                                        }
-                                        else
-                                        {
-                                            <span class="text-muted">-</span>
-                                        }
+}
+else
+{
+    <span class="text-muted">-</span>
+}
                                     </td>
                                 </tr>
-                            }
+}
                         }
                     </tbody>
                 </table>
@@ -271,8 +271,8 @@
     <div class="col-lg-4 col-xxl-4">
         <!-- Upcoming Leave Alert -->
         @if (Model.HasUpcomingLeaveWithin14Days && Model.NextUpcomingLeave != null)
-        {
-            <div class="card">
+{
+    <div class="card">
                 <div class="card-header">
                     <h5 class="card-title mb-0">@Localizer["Upcoming Leave"]</h5>
                 </div>
@@ -282,13 +282,13 @@
                     </div>
                     <h6 class="text-center mb-3">
                         @if (Model.NextUpcomingLeave.StartDate.Date == Model.NextUpcomingLeave.EndDate.Date)
-                        {
-                            <label data-utc-time="@Model.NextUpcomingLeave.StartDate.ToHtmlDateTime()" data-date-only="true"></label>
-                        }
-                        else
-                        {
-                            <label data-utc-time="@Model.NextUpcomingLeave.StartDate.ToHtmlDateTime()" data-date-only="true"></label><span> - </span><label data-utc-time="@Model.NextUpcomingLeave.EndDate.ToHtmlDateTime()" data-date-only="true"></label>
-                        }
+{
+    <label data-utc-time="@Model.NextUpcomingLeave.StartDate.ToHtmlDateTime()" data-date-only="true"></label>
+}
+else
+{
+    <label data-utc-time="@Model.NextUpcomingLeave.StartDate.ToHtmlDateTime()" data-date-only="true"></label><span> - </span><label data-utc-time="@Model.NextUpcomingLeave.EndDate.ToHtmlDateTime()" data-date-only="true"></label>
+}
                     </h6>
                     <p class="text-center text-muted mb-3">
                         @Localizer["in"] <strong>@Model.DaysUntilNextLeave</strong> @Localizer["days"]
@@ -300,7 +300,7 @@
                     </small>
                 </div>
             </div>
-        }
+}
 
         <!-- Quick Actions Card -->
         <div class="card">
@@ -329,14 +329,14 @@
                     </div>
                 </div>
                 @if (Model.CarriedOverAnnualLeave > 0)
-                {
-                    <div class="list-group-item">
+{
+    <div class="list-group-item">
                         <div class="row">
                             <strong class="col-6">@Localizer["Carried Over"]</strong>
                             <div class="col-6 text-end">@Model.CarriedOverAnnualLeave.ToString("0.##") @Localizer["days"]</div>
                         </div>
                     </div>
-                }
+}
                 <div class="list-group-item">
                     <div class="row">
                         <strong class="col-6">@Localizer["Sick Leave"]</strong>

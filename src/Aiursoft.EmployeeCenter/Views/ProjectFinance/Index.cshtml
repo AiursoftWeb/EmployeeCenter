@@ -1,0 +1,134 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.PaymentViewModels.ProjectFinanceViewModel
+@{ var dashboard = Model.Dashboard; }
+<div class="row mb-2 mb-xl-3">
+    <div class="col"><h3>@Model.Project.Code — @Model.Project.Name</h3><div class="text-muted">@FinanceLocalizer["Project Finance"]</div></div>
+    @if (dashboard != null)
+{
+    <div class="col-auto text-muted small">@FinanceLocalizer["As of"] @dashboard.AsOfTime.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</div>
+}
+</div>
+@if (TempData["ProjectFinanceError"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<div class="row row-cards mb-3">
+    <div class="col-sm-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Budget"]</div><div class="h2">@Model.Project.Currency @Model.Budget.ToString("N2")</div></div></div></div>
+    <div class="col-sm-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Committed"]</div><div class="h2">@Model.Project.Currency @Model.Committed.ToString("N2")</div></div></div></div>
+    <div class="col-sm-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Actual"]</div><div class="h2">@Model.Project.Currency @Model.Actual.ToString("N2")</div></div></div></div>
+    <div class="col-sm-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Available"]</div><div class="h2">@(Model.Controlled ? $"{Model.Project.Currency} {Model.Available:N2}" : FinanceLocalizer["Uncontrolled"].Value)</div></div></div></div>
+</div>
+
+@if (dashboard != null)
+{
+    @if (dashboard.CurrencyWarnings.Any())
+{
+    <div class="alert alert-warning"><strong>@FinanceLocalizer["Excluded currency mismatches"]:</strong> @string.Join("; ", dashboard.CurrencyWarnings.Select(item => $"{item.Source} {item.Currency} × {item.Count} ({item.Amount:N2})"))</div>
+}
+    @if (dashboard.RedAdjustedInvoiceCount > 0)
+{
+    <div class="alert alert-warning">@dashboard.RedAdjustedInvoiceCount @FinanceLocalizer["red-adjusted invoice records are excluded because their signed adjustment amounts are not modeled yet."]</div>
+}
+    <div class="row row-cards mb-3">
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Active Contract Gross"]</div><div class="h2">@dashboard.Currency @dashboard.ActiveContractGross.ToString("N2")</div></div></div></div>
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Issued Invoice Net"]</div><div class="h2">@dashboard.Currency @dashboard.IssuedInvoiceNet.ToString("N2")</div><div class="small text-muted">@FinanceLocalizer["Issued Invoice Gross"] @dashboard.IssuedInvoiceGross.ToString("N2")</div></div></div></div>
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Outstanding Receivable"]</div><div class="h2">@dashboard.Currency @dashboard.OutstandingReceivable.ToString("N2")</div><div class="small text-muted">@FinanceLocalizer["Gross amount basis"]</div></div></div></div>
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Cash Received"]</div><div class="h2">@dashboard.Currency @dashboard.CashReceived.ToString("N2")</div><div class="small text-muted">@FinanceLocalizer["Ledger-linked"] @dashboard.LedgerLinkedCashReceived.ToString("N2") · @FinanceLocalizer["Gross amount basis"]</div></div></div></div>
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Actual Cost"]</div><div class="h2">@dashboard.Currency @dashboard.ActualCost.ToString("N2")</div><div class="small text-muted">@FinanceLocalizer["Committed Cost"] @dashboard.CommittedCost.ToString("N2")</div></div></div></div>
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Outstanding Payable"]</div><div class="h2">@dashboard.Currency @dashboard.OutstandingPayable.ToString("N2")</div><div class="small text-muted">@FinanceLocalizer["Pending Payment"] @dashboard.PendingPayment.ToString("N2") · @FinanceLocalizer["Cash Paid"] @dashboard.CashPaid.ToString("N2")</div></div></div></div>
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Invoice-basis Gross Margin"]</div><div class="h2">@dashboard.Currency @dashboard.InvoiceBasisGrossMargin.ToString("N2")</div><div class="small text-muted">@FinanceLocalizer["Net revenue less actual cost"] · @(dashboard.InvoiceBasisGrossMarginPercent.HasValue ? $"{dashboard.InvoiceBasisGrossMarginPercent:N2}%" : FinanceLocalizer["N/A"].Value)</div></div></div></div>
+        <div class="col-md-3"><div class="card"><div class="card-body"><div class="text-muted">@FinanceLocalizer["Cash Net Flow"]</div><div class="h2">@dashboard.Currency @dashboard.CashNetFlow.ToString("N2")</div><div class="small text-muted">@FinanceLocalizer["Gross cash received less cash paid"] · @FinanceLocalizer["Budget utilization"] @(dashboard.BudgetUtilizationPercent.HasValue ? $"{dashboard.BudgetUtilizationPercent:N2}%" : FinanceLocalizer["Uncontrolled"].Value)</div></div></div></div>
+    </div>
+
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Contracts and Issued Invoices"]</h5></div><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Type"]</th><th>@FinanceLocalizer["Reference"]</th><th>@FinanceLocalizer["Date"]</th><th class="text-end">@FinanceLocalizer["Amount"]</th></tr></thead><tbody>
+    @foreach (var contract in dashboard.Contracts) { <tr><td>@FinanceLocalizer["Active Contract"]</td><td>@if (Model.CanOpenContracts)
+{
+    <a asp-controller="SalesContracts" asp-action="Details" asp-route-id="@contract.Id">@contract.ContractNo — @contract.Name</a>
+}
+else
+{
+    <span>@contract.ContractNo — @contract.Name</span>
+}</td><td>@contract.SignedAt.ToString("yyyy-MM-dd")</td><td class="text-end">@contract.Currency @contract.GrossAmount.ToString("N2")</td></tr>
+}
+    @foreach (var invoice in dashboard.Invoices)
+{
+    <tr><td>@FinanceLocalizer["Issued Invoice"]</td><td>@invoice.InvoiceNo<div class="small text-muted">@FinanceLocalizer["Net"] @invoice.NetAmount.ToString("N2") · @FinanceLocalizer["Tax"] @invoice.TaxAmount.ToString("N2")</div></td><td>@invoice.InvoiceDate.ToString("yyyy-MM-dd")</td><td class="text-end">@invoice.Currency @invoice.GrossAmount.ToString("N2")</td></tr>
+}
+    @foreach (var invoice in dashboard.RedAdjustedInvoices)
+{
+    <tr class="table-warning"><td>@FinanceLocalizer["Red-adjusted Invoice (excluded)"]</td><td>@invoice.InvoiceNo<div class="small text-muted">@FinanceLocalizer["Net"] @invoice.NetAmount.ToString("N2") · @FinanceLocalizer["Tax"] @invoice.TaxAmount.ToString("N2")</div></td><td>@invoice.InvoiceDate.ToString("yyyy-MM-dd")</td><td class="text-end">@invoice.Currency @invoice.GrossAmount.ToString("N2")</td></tr>
+}
+    @if (!dashboard.Contracts.Any() && !dashboard.Invoices.Any() && !dashboard.RedAdjustedInvoices.Any())
+{
+    <tr><td colspan="4" class="text-center text-muted">@FinanceLocalizer["No contract or invoice records."]</td></tr>
+}
+    </tbody></table></div></div>
+
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Receivables and Cash Receipts"]</h5></div><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Type"]</th><th>@FinanceLocalizer["Reference"]</th><th>@FinanceLocalizer["Date"]</th><th class="text-end">@FinanceLocalizer["Original receivable"]</th><th class="text-end">@FinanceLocalizer["Settled amount"]</th><th class="text-end">@FinanceLocalizer["Outstanding balance"]</th><th>@FinanceLocalizer["Status"]</th></tr></thead><tbody>
+    @foreach (var receivable in dashboard.Receivables)
+{
+    <tr><td>@FinanceLocalizer["Receivable"]</td><td>@receivable.InvoiceNo</td><td>@receivable.DueDate.ToString("yyyy-MM-dd")</td><td class="text-end">@receivable.Currency @receivable.OriginalAmount.ToString("N2")</td><td class="text-end">@receivable.Currency @receivable.SettledAmount.ToString("N2")</td><td class="text-end">@receivable.Currency @receivable.OutstandingAmount.ToString("N2")</td><td>@FinanceLocalizer[receivable.Status.ToString()]</td></tr>
+}
+    @foreach (var receipt in dashboard.Receipts) { <tr><td>@FinanceLocalizer["Receipt Allocation"]</td><td>@if (Model.CanOpenReceipts)
+{
+    <a asp-controller="Receipts" asp-action="Details" asp-route-id="@receipt.ReceiptId">@receipt.ReceiptNo</a>
+} else { @receipt.ReceiptNo } · @receipt.InvoiceNo</td><td>@receipt.ReceivedAt.ToString("yyyy-MM-dd")</td><td colspan="2" class="text-end">@FinanceLocalizer["Allocated amount"] @receipt.Currency @receipt.Amount.ToString("N2")</td><td class="text-end">—</td><td>@(receipt.IsLedgerLinked ? FinanceLocalizer["Confirmed and Ledger-linked"] : FinanceLocalizer["Confirmed without Ledger"])</td></tr>
+}
+    @if (!dashboard.Receivables.Any() && !dashboard.Receipts.Any())
+{
+    <tr><td colspan="7" class="text-center text-muted">@FinanceLocalizer["No receivable or receipt records."]</td></tr>
+}
+    </tbody></table></div></div>
+
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Budget Versions and Commitments"]</h5></div><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Type"]</th><th>@FinanceLocalizer["Reference"]</th><th>@FinanceLocalizer["Date"]</th><th class="text-end">@FinanceLocalizer["Amount"]</th><th>@FinanceLocalizer["Status"]</th></tr></thead><tbody>
+    @foreach (var budget in dashboard.Budgets)
+{
+    <tr><td>@FinanceLocalizer["Budget Version"]</td><td>@($"v{budget.VersionNumber}") @budget.Reason</td><td>@budget.EffectiveFrom.ToString("yyyy-MM-dd")</td><td class="text-end">@budget.Currency @budget.Amount.ToString("N2")</td><td>@FinanceLocalizer[budget.Status.ToString()]</td></tr>
+}
+    @foreach (var commitment in dashboard.Commitments)
+{
+    <tr><td>@FinanceLocalizer["Budget Commitment"]</td><td>@($"v{commitment.BudgetVersionNumber}") · @commitment.SourceType / @commitment.SourceId</td><td>@commitment.CreationTime.ToString("yyyy-MM-dd")</td><td class="text-end">@dashboard.Currency @commitment.Amount.ToString("N2")</td><td>@FinanceLocalizer[commitment.Status.ToString()]</td></tr>
+}
+    @if (!dashboard.Budgets.Any() && !dashboard.Commitments.Any())
+{
+    <tr><td colspan="5" class="text-center text-muted">@FinanceLocalizer["No budget records."]</td></tr>
+}
+    </tbody></table></div></div>
+
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Payments and Project Costs"]</h5></div><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Type"]</th><th>@FinanceLocalizer["Reference"]</th><th>@FinanceLocalizer["Date"]</th><th class="text-end">@FinanceLocalizer["Amount"]</th><th>@FinanceLocalizer["Status"]</th></tr></thead><tbody>
+    @foreach (var payable in dashboard.Payables) { <tr><td>@FinanceLocalizer["Payable"]</td><td>@if (Model.CanOpenPayables)
+{
+    <a asp-controller="Payables" asp-action="Index">@payable.AcceptanceNo</a>
+} else { @payable.AcceptanceNo } — @payable.SupplierName</td><td>@payable.DueDate.ToString("yyyy-MM-dd")</td><td class="text-end">@payable.Currency @payable.OutstandingAmount.ToString("N2")</td><td>@FinanceLocalizer[payable.Status.ToString()]</td></tr>
+}
+    @foreach (var payment in dashboard.Payments) { var canOpenPayment = payment.Status switch { PaymentBusinessStatus.Processing => Model.CanExecutePayments, PaymentBusinessStatus.Approved => Model.CanApprovePayments || Model.CanExecutePayments, PaymentBusinessStatus.Paid => Model.CanApprovePayments || Model.CanExecutePayments, _ => false }; <tr><td>@FinanceLocalizer["Payment Allocation"]</td><td>@if (canOpenPayment)
+{
+    <a asp-controller="Payments" asp-action="Details" asp-route-id="@payment.PaymentId">@payment.PaymentNo</a>
+} else { @payment.PaymentNo } — @payment.PayeeDisplayName</td><td>@payment.PaidAt?.ToString("yyyy-MM-dd")</td><td class="text-end">@payment.Currency @payment.Amount.ToString("N2")</td><td>@FinanceLocalizer[payment.Status.ToString()]</td></tr>
+}
+    @foreach (var cost in dashboard.Costs)
+{
+    <tr><td>@FinanceLocalizer["Project Cost"]</td><td>@cost.SourceType / @cost.SourceId</td><td>@cost.CostDate.ToString("yyyy-MM-dd")</td><td class="text-end">@cost.Currency @cost.Amount.ToString("N2")</td><td>@FinanceLocalizer[cost.Status.ToString()]</td></tr>
+}
+    @if (!dashboard.Payables.Any() && !dashboard.Payments.Any() && !dashboard.Costs.Any())
+{
+    <tr><td colspan="5" class="text-center text-muted">@FinanceLocalizer["No payment or cost records."]</td></tr>
+}
+    </tbody></table></div></div>
+}
+
+@if (Model.CanManageBudget)
+{
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Activate Budget Version"]</h5></div><div class="card-body"><form asp-action="ActivateBudget" asp-route-id="@Model.Project.Id" method="post" class="row g-2" data-money-confirm data-money-confirm-title="@FinanceLocalizer["Activate project budget"]"><div class="col-md-3"><input name="Amount" type="number" step="0.0001" class="form-control" data-money-input data-currency="@Model.Project.Currency" data-money-label="@FinanceLocalizer["Budget Amount"]" placeholder="@FinanceLocalizer["Amount"]" /></div><div class="col-md-3"><input name="EffectiveFrom" type="date" class="form-control" value="@DateTime.UtcNow.ToString("yyyy-MM-dd")" /></div><div class="col-md-4"><input name="Reason" maxlength="500" class="form-control" placeholder="@FinanceLocalizer["Reason"]" /></div><div class="col-md-2"><button class="btn btn-primary w-100">@FinanceLocalizer["Activate"]</button></div></form></div></div>
+}
+
+@if (!Model.CanViewDashboard)
+{
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Project Costs"]</h5></div><div class="table-responsive"><table class="table mb-0"><thead><tr><th>@FinanceLocalizer["Date"]</th><th>@FinanceLocalizer["Source"]</th><th>@FinanceLocalizer["Cost Object"]</th><th>@FinanceLocalizer["Amount"]</th><th>@FinanceLocalizer["Status"]</th></tr></thead><tbody>@foreach (var cost in Model.Costs)
+{
+    <tr><td>@cost.CostDate.ToShortDateString()</td><td>@cost.SourceType / @cost.SourceId</td><td>@cost.CostObject?.Name</td><td>@cost.Currency @cost.Amount.ToString("N2")</td><td>@FinanceLocalizer[cost.Status.ToString()]</td></tr>
+}</tbody></table></div></div>
+}

@@ -13,6 +13,8 @@ public class EditorViewModel : UiStackLayoutViewModel
 
     public int? Id { get; set; }
 
+    public bool ReturnToCompany { get; set; }
+
     [Display(Name = "Company Entity")]
     public int? CompanyEntityId { get; set; }
 

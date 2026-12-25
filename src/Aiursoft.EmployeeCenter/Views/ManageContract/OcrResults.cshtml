@@ -33,23 +33,23 @@
         <div class="tab-content">
             <div class="tab-pane fade show active" id="plain-text" role="tabpanel">
                 @if (string.IsNullOrEmpty(Model.PlainText))
-                {
-                    <div class="alert alert-info">@Localizer["No OCR text available for this contract. It might still be processing or failed."]</div>
-                }
-                else
-                {
-                    <pre class="bg-light p-3 border rounded" style="white-space: pre-wrap;">@Model.PlainText</pre>
-                }
+{
+    <div class="alert alert-info">@Localizer["No OCR text available for this contract. It might still be processing or failed."]</div>
+}
+else
+{
+    <pre class="bg-light p-3 border rounded" style="white-space: pre-wrap;">@Model.PlainText</pre>
+}
             </div>
             <div class="tab-pane fade" id="json-result" role="tabpanel">
                 @if (string.IsNullOrEmpty(Model.JsonResult))
-                {
-                    <div class="alert alert-info">@Localizer["No raw JSON data available."]</div>
-                }
-                else
-                {
-                    <pre class="bg-light p-3 border rounded"><code>@Model.JsonResult</code></pre>
-                }
+{
+    <div class="alert alert-info">@Localizer["No raw JSON data available."]</div>
+}
+else
+{
+    <pre class="bg-light p-3 border rounded"><code>@Model.JsonResult</code></pre>
+}
             </div>
             <div class="tab-pane fade" id="info" role="tabpanel">
                 <table class="table table-sm">
@@ -61,25 +61,25 @@
                         <th>@Localizer["Last Attempt"]</th>
                         <td>
                             @if (Model.Contract.LastOcrAttemptTime.HasValue)
-                            {
-                                <label data-utc-time="@Model.Contract.LastOcrAttemptTime.Value.ToHtmlDateTime()"></label>
-                            }
-                            else
-                            {
-                                <span>@Localizer["Never"]</span>
-                            }
+{
+    <label data-utc-time="@Model.Contract.LastOcrAttemptTime.Value.ToHtmlDateTime()"></label>
+}
+else
+{
+    <span>@Localizer["Never"]</span>
+}
                         </td>
                     </tr>
                 </table>
                 <div class="alert alert-warning mt-3">
                     @if (string.IsNullOrEmpty(Model.PlainText) && Model.Contract.OcrAttemptCount >= OcrSettings.Value.ContractOcrMaxRetryCount)
-                    {
-                        <p>@Localizer["OCR processing has failed after {0} attempts. You can reset the retry counter and try again.", Model.Contract.OcrAttemptCount]</p>
-                    }
-                    else
-                    {
-                        <p>@Localizer["If the OCR result is not ideal, you can reset the retry counter and re-trigger OCR."]</p>
-                    }
+{
+    <p>@Localizer["OCR processing has failed after {0} attempts. You can reset the retry counter and try again.", Model.Contract.OcrAttemptCount]</p>
+}
+else
+{
+    <p>@Localizer["If the OCR result is not ideal, you can reset the retry counter and re-trigger OCR."]</p>
+}
                     <form asp-action="ResetOcr" method="post">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="id" value="@Model.Contract.Id" />

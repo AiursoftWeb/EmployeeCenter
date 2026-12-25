@@ -9,8 +9,8 @@
 
 <div class="row">
     @foreach (var q in Model.ActiveQuestionnaires)
-    {
-        <div class="col-12 col-md-6 col-lg-4 mb-3">
+{
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
             <div class="card h-100">
                 <div class="card-body">
                     <h5 class="card-title">@q.Title</h5>
@@ -22,10 +22,10 @@
                 </div>
             </div>
         </div>
-    }
+}
     @if (!Model.ActiveQuestionnaires.Any())
-    {
-        <div class="col-12">
+{
+    <div class="col-12">
             <div class="card bg-light">
                 <div class="card-body text-center py-5">
                     <i class="mb-3 text-muted" data-lucide="check-circle" style="width: 48px; height: 48px;"></i>
@@ -34,5 +34,5 @@
                 </div>
             </div>
         </div>
-    }
+}
 </div>

@@ -78,8 +78,8 @@
             </div>
 
             @if (Model.IsViewingSelf || (await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanReadUsers)).Succeeded)
-            {
-                <div class="card mb-3">
+{
+    <div class="card mb-3">
                     <div class="card-header">
                         <h5 class="card-title mb-0">@Localizer["User Details"]</h5>
                     </div>
@@ -111,8 +111,8 @@
                                     <td>@(Model.TargetUser.PhoneNumber ?? "N/A")</td>
                                 </tr>
                                 @if (Model.IsViewingSelf || (await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanEditAndViewDetailsOfUsers)).Succeeded)
-                                {
-                                    <tr>
+{
+    <tr>
                                         <th>@Localizer["Bank Name (Branch)"]</th>
                                         <td>@(Model.TargetUser.BankName ?? "N/A")</td>
                                     </tr>
@@ -124,16 +124,16 @@
                                         <th>@Localizer["Bank Account Name"]</th>
                                         <td>@(Model.TargetUser.BankAccountName ?? "N/A")</td>
                                     </tr>
-                                }
+}
                                 <tr>
                                     <th>@Localizer["Manager"]</th>
                                     <td>
                                         @if (Model.TargetUser.Manager != null)
-                                        {
-                                            <a asp-controller="Users" asp-action="Details" asp-route-id="@Model.TargetUser.ManagerId">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@Model.TargetUser.ManagerId">
                                                 @Model.TargetUser.Manager.DisplayName
                                             </a>
-                                        }
+}
                                         else
                                         {
                                             @Localizer["None"]
@@ -144,7 +144,7 @@
                         </table>
                     </div>
                 </div>
-            }
+}
         </div>
 
         <div class="col-md-8">
@@ -168,7 +168,7 @@
                                 </text>
                                 <text>click @GetSafeId(m.Id) href "/ReportLine/Index/@m.Id"
                                 </text>
-                            }
+}
 
                             for (int i = 0; i < chain.Count; i++)
                             {
@@ -176,12 +176,12 @@
                                 {
                                     <text>@GetSafeId(chain[i].Id) --> @GetSafeId(chain[i+1].Id)
                                     </text>
-                                }
-                                else
-                                {
-                                    <text>@GetSafeId(chain[i].Id) --> @GetSafeId(Model.TargetUser.Id)
+}
+else
+{
+    <text>@GetSafeId(chain[i].Id) --> @GetSafeId(Model.TargetUser.Id)
                                     </text>
-                                }
+}
                             }
                         }
 
@@ -189,8 +189,8 @@
                         click @GetSafeId(Model.TargetUser.Id) href "/ReportLine/Index/@Model.TargetUser.Id"
 
                         @foreach (var peer in Model.Peers)
-                        {
-                            <text>@(GetSafeId(peer.Id))(@Html.Raw(GetNodeLabel(peer))):::peer
+{
+    <text>@(GetSafeId(peer.Id))(@Html.Raw(GetNodeLabel(peer))):::peer
                             </text>
                             <text>click @GetSafeId(peer.Id) href "/ReportLine/Index/@peer.Id"
                             </text>
@@ -198,18 +198,18 @@
                             {
                                 <text>@GetSafeId(Model.TargetUser.ManagerId) --> @GetSafeId(peer.Id)
                                 </text>
-                            }
+}
                         }
 
                         @foreach (var sub in Model.Subordinates)
-                        {
-                            <text>@(GetSafeId(sub.Id))(@Html.Raw(GetNodeLabel(sub))):::subordinate
+{
+    <text>@(GetSafeId(sub.Id))(@Html.Raw(GetNodeLabel(sub))):::subordinate
                             </text>
                             <text>click @GetSafeId(sub.Id) href "/ReportLine/Index/@sub.Id"
                             </text>
                             <text>@GetSafeId(Model.TargetUser.Id) --> @GetSafeId(sub.Id)
                             </text>
-                        }
+}
                     </div>
                 </div>
             </div>

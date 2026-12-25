@@ -5,7 +5,7 @@
 
 <div class="row">
     <div class="col-12">
-        <form asp-action="Create" id="payrollForm">
+        <form asp-action="Create" id="payrollForm" data-money-confirm data-money-confirm-title="Issue payroll" data-money-confirm-reference="UserId">
             <div class="card">
                 <div class="card-header">
                     <h5 class="card-title mb-0">@Localizer["Payroll Configuration"]</h5>
@@ -27,7 +27,10 @@
                         </div>
                         <div class="col-md-3 mb-3">
                             <label asp-for="Currency" class="form-label">@Localizer["Currency"]</label>
-                            <select asp-for="Currency" class="form-select" asp-items="@(new SelectList(Model.CurrencyOptions, "Key", "Value"))"></select>
+                            <select asp-for="Currency" class="form-select" data-currency-select>@foreach(var option in Model.CurrencyOptions)
+{
+    <option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol" disabled="@(!option.IsActive && option.Code != Model.Currency)">@option.Label</option>
+}</select>
                             <span asp-validation-for="Currency" class="text-danger"></span>
                         </div>
                         <div class="col-md-3 mb-3">
@@ -58,32 +61,32 @@
                                 <tr>
                                     <td rowspan="7" class="align-middle fw-bold text-center bg-light">@Localizer["Earnings"]</td>
                                     <td>@Localizer["Base Salary"]</td>
-                                    <td><input asp-for="BaseSalary" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="BaseSalary" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>@Localizer["Contracted basic salary"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Job Salary"]</td>
-                                    <td><input asp-for="JobSalary" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="JobSalary" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>@Localizer["Position-based salary"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Performance Bonus"]</td>
-                                    <td><input asp-for="PerformanceBonus" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="PerformanceBonus" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>@Localizer["Monthly performance evaluation"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Overtime Pay"]</td>
-                                    <td><input asp-for="Overtime" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="Overtime" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>@Localizer["Calculated based on overtime hours"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Full Attendance"]</td>
-                                    <td><input asp-for="FullAttendance" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="FullAttendance" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>@Localizer["Bonus for no absence"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Other Allowances"]</td>
-                                    <td><input asp-for="OtherAllowances" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="OtherAllowances" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>@Localizer["Meal, transport, etc."]</td>
                                 </tr>
                                 <tr class="table-primary fw-bold">
@@ -96,17 +99,17 @@
                                 <tr>
                                     <td rowspan="3" class="align-middle fw-bold text-center bg-light">@Localizer["Attendance & Penalties"]</td>
                                     <td>@Localizer["Late / Early Leave"]</td>
-                                    <td><input asp-for="LateEarly" class="form-control calc-trigger text-danger" /></td>
+                                    <td><input asp-for="LateEarly" data-money-input data-currency-source="Currency" data-money-allow-negative="true" class="form-control calc-trigger text-danger" /></td>
                                     <td>@Localizer["Enter as negative value"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Sick / Personal Leave"]</td>
-                                    <td><input asp-for="SickLeave" class="form-control calc-trigger text-danger" /></td>
+                                    <td><input asp-for="SickLeave" data-money-input data-currency-source="Currency" data-money-allow-negative="true" class="form-control calc-trigger text-danger" /></td>
                                     <td>@Localizer["Enter as negative value"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Administrative Fines"]</td>
-                                    <td><input asp-for="AdministrativeFines" class="form-control calc-trigger text-danger" /></td>
+                                    <td><input asp-for="AdministrativeFines" data-money-input data-currency-source="Currency" data-money-allow-negative="true" class="form-control calc-trigger text-danger" /></td>
                                     <td>@Localizer["Enter as negative value"]</td>
                                 </tr>
 
@@ -114,22 +117,22 @@
                                 <tr>
                                     <td rowspan="5" class="align-middle fw-bold text-center bg-light">@Localizer["Insurances (Personal)"]</td>
                                     <td>@Localizer["Pension"]</td>
-                                    <td><input asp-for="PensionPersonal" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="PensionPersonal" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>8% @Localizer["usually"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Medical"]</td>
-                                    <td><input asp-for="MedicalPersonal" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="MedicalPersonal" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>2% @Localizer["usually"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Unemployment"]</td>
-                                    <td><input asp-for="UnemploymentPersonal" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="UnemploymentPersonal" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>0.5% @Localizer["usually"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Housing Fund"]</td>
-                                    <td><input asp-for="HousingFundPersonal" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="HousingFundPersonal" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>12% @Localizer["usually"]</td>
                                 </tr>
                                 <tr class="table-warning fw-bold">
@@ -142,7 +145,7 @@
                                 <tr>
                                     <td rowspan="3" class="align-middle fw-bold text-center bg-light">@Localizer["Tax Information"]</td>
                                     <td>@Localizer["Special Additional Deduction"]</td>
-                                    <td><input asp-for="SpecialAdditionalDeduction" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="SpecialAdditionalDeduction" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>@Localizer["Education, housing, etc."]</td>
                                 </tr>
                                 <tr>
@@ -152,7 +155,7 @@
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Personal Income Tax"]</td>
-                                    <td><input asp-for="PersonalIncomeTax" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="PersonalIncomeTax" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>@Localizer["Calculated pre-paid tax"]</td>
                                 </tr>
 
@@ -160,7 +163,7 @@
                                 <tr class="table-success fw-bold">
                                     <td rowspan="3" class="align-middle fw-bold text-center bg-success text-white">@Localizer["Actual Payment"]</td>
                                     <td>@Localizer["Actual Salary (Net)"]</td>
-                                    <td><input asp-for="TotalAmount" class="form-control fw-bold fs-4" readonly /></td>
+                                    <td><input asp-for="TotalAmount" data-money-input data-currency-source="Currency" class="form-control fw-bold fs-4" readonly /></td>
                                     <td><code>Total Earnings + Deductions - Insurance - Tax</code></td>
                                 </tr>
                                 <tr>
@@ -178,32 +181,32 @@
                                 <tr>
                                     <td rowspan="7" class="align-middle fw-bold text-center bg-light">@Localizer["Company Cost"]</td>
                                     <td>@Localizer["Pension (Company)"]</td>
-                                    <td><input asp-for="PensionCompany" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="PensionCompany" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>16% @Localizer["usually"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Medical (Company)"]</td>
-                                    <td><input asp-for="MedicalCompany" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="MedicalCompany" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>9% @Localizer["usually"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Unemployment (Company)"]</td>
-                                    <td><input asp-for="UnemploymentCompany" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="UnemploymentCompany" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>0.8% @Localizer["usually"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Work Injury (Company)"]</td>
-                                    <td><input asp-for="WorkInjuryCompany" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="WorkInjuryCompany" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>0.4% @Localizer["usually"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Maternity (Company)"]</td>
-                                    <td><input asp-for="MaternityCompany" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="MaternityCompany" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>0.8% @Localizer["usually"]</td>
                                 </tr>
                                 <tr>
                                     <td>@Localizer["Housing Fund (Company)"]</td>
-                                    <td><input asp-for="HousingFundCompany" class="form-control calc-trigger" /></td>
+                                    <td><input asp-for="HousingFundCompany" data-money-input data-currency-source="Currency" class="form-control calc-trigger" /></td>
                                     <td>12% @Localizer["usually"]</td>
                                 </tr>
                                 <tr class="table-info fw-bold">
@@ -328,7 +331,7 @@
         })));
 
         function calculate() {
-            const getVal = (id) => parseFloat(document.getElementById(id).value) || 0;
+            const getVal = (id) => Number(EmployeeCenterMoney.parse(document.getElementById(id).value, 4, true).value) || 0;
             
             const baseSalary = getVal('BaseSalary');
             const jobSalary = getVal('JobSalary');
@@ -360,6 +363,7 @@
             
             const netSalary = totalEarnings + totalDeductions - totalPersonalInsurance - personalIncomeTax;
             document.getElementById('TotalAmount').value = netSalary.toFixed(2);
+            document.getElementById('TotalAmount').dispatchEvent(new Event('input', { bubbles: true }));
             
             const pensionCompany = getVal('PensionCompany');
             const medicalCompany = getVal('MedicalCompany');
@@ -382,6 +386,7 @@
             const user = usersData.find(u => u.id === userId);
             if (user) {
                 document.getElementById('BaseSalary').value = user.baseSalary;
+                document.getElementById('BaseSalary').dispatchEvent(new Event('input', { bubbles: true }));
                 document.getElementById('BankName').value = user.bankName || '';
                 document.getElementById('BankAccount').value = user.bankAccount || '';
                 calculate();
@@ -424,9 +429,9 @@
             
             document.getElementById('modalTotalEarnings').innerText = document.getElementById('totalEarnings').value;
             
-            const lateEarly = parseFloat(document.getElementById('LateEarly').value) || 0;
-            const sickLeave = parseFloat(document.getElementById('SickLeave').value) || 0;
-            const administrativeFines = parseFloat(document.getElementById('AdministrativeFines').value) || 0;
+            const lateEarly = Number(EmployeeCenterMoney.parse(document.getElementById('LateEarly').value, 4, true).value) || 0;
+            const sickLeave = Number(EmployeeCenterMoney.parse(document.getElementById('SickLeave').value, 4, true).value) || 0;
+            const administrativeFines = Number(EmployeeCenterMoney.parse(document.getElementById('AdministrativeFines').value, 4, true).value) || 0;
             document.getElementById('modalDeductions').innerText = (lateEarly + sickLeave + administrativeFines).toFixed(2);
             
             document.getElementById('modalPersonalInsurance').innerText = document.getElementById('totalPersonalInsurance').value;
@@ -439,7 +444,9 @@
         });
 
         document.getElementById('finalConfirmButton').addEventListener('click', function() {
-            document.getElementById('payrollForm').submit();
+            const form = document.getElementById('payrollForm');
+            if (typeof form.requestSubmit === 'function') form.requestSubmit();
+            else form.submit();
         });
     </script>
 }@* ReSharper restore Razor.ResourceNotResolved *@

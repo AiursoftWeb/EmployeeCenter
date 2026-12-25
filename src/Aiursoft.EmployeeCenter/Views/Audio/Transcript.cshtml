@@ -61,20 +61,20 @@ else if (Model.Audio.MediaProcessingError != null)
     </div>
     <div class="col-12 col-md-auto mt-2 mt-md-0 text-md-end">
         @if (hasPlayableMedia)
-        {
-            <a href="@audioUrl" class="btn btn-light bg-white shadow-sm" target="_blank">
+{
+    <a href="@audioUrl" class="btn btn-light bg-white shadow-sm" target="_blank">
                 <i class="align-middle me-1" data-lucide="download"></i> @Localizer["Download Audio"]
             </a>
-        }
+}
         @if (Model.Permission == SharePermission.Editable)
-        {
-            <a asp-action="Rename" asp-route-id="@Model.Audio.Id" class="btn btn-outline-primary shadow-sm">
+{
+    <a asp-action="Rename" asp-route-id="@Model.Audio.Id" class="btn btn-outline-primary shadow-sm">
                 <i class="align-middle me-1" data-lucide="pencil"></i> @Localizer["Rename"]
             </a>
             <a asp-action="Edit" asp-route-id="@Model.Audio.Id" class="btn btn-outline-primary shadow-sm">
                 <i class="align-middle me-1" data-lucide="refresh-cw"></i> @Localizer["Replace Recording"]
             </a>
-        }
+}
         <a asp-action="Index" class="btn btn-secondary shadow-sm">
             <i class="align-middle me-1" data-lucide="arrow-left"></i> @Localizer["Back to List"]
         </a>
@@ -132,34 +132,34 @@ else if (Model.Audio.MediaProcessingError != null)
                 <div class="card-header d-flex align-items-center">
                     <h5 class="card-title mb-0">@Localizer["Meeting Minutes"]</h5>
                     @if (Model.MeetingMinutesOutdated)
-                    {
-                        <span class="badge badge-subtle-warning ms-auto"><i class="align-middle me-1" data-lucide="alert-triangle"></i>@Localizer["Outdated"]</span>
-                    }
+{
+    <span class="badge badge-subtle-warning ms-auto"><i class="align-middle me-1" data-lucide="alert-triangle"></i>@Localizer["Outdated"]</span>
+}
                     else if (hasMeetingMinutes)
                     {
                         <span class="badge badge-subtle-success ms-auto"><i class="align-middle me-1" data-lucide="check"></i>@Localizer["Generated"]</span>
-                    }
+}
                     else if (meetingMinutesFailed)
                     {
                         <span class="badge badge-subtle-danger ms-auto"><i class="align-middle me-1" data-lucide="x-circle"></i>@Localizer["Failed"]</span>
-                    }
-                    else
-                    {
-                        <span class="badge badge-subtle-warning ms-auto">
+}
+else
+{
+    <span class="badge badge-subtle-warning ms-auto">
                             <i class="align-middle me-1" data-lucide="loader"></i>@Localizer[hasTranscript ? "Generating meeting summary" : "Waiting for speech-to-text"]
                         </span>
-                    }
+}
                     @if (hasMeetingMinutes)
-                    {
-                        <button id="copy-meeting-minutes" class="btn btn-sm btn-outline-secondary ms-2" type="button" onclick="copyMeetingMinutes(this)" title="@Localizer["Copy to clipboard"]">
+{
+    <button id="copy-meeting-minutes" class="btn btn-sm btn-outline-secondary ms-2" type="button" onclick="copyMeetingMinutes(this)" title="@Localizer["Copy to clipboard"]">
                             <i class="align-middle me-1" data-lucide="copy"></i> @Localizer["Copy"]
                         </button>
-                    }
+}
                 </div>
                 <div class="card-body">
                     @if (Model.MeetingMinutesOutdated)
-                    {
-                        <div class="alert alert-warning alert-outline-coloured" role="alert">
+{
+    <div class="alert alert-warning alert-outline-coloured" role="alert">
                             <div class="alert-icon"><i class="align-middle" data-lucide="alert-triangle"></i></div>
                             <div class="alert-message">
                                 <strong>@Localizer[hasMeetingMinutes ? "Meeting minutes may be outdated" : "Meeting minutes require manual generation"]</strong>
@@ -169,21 +169,21 @@ else if (Model.Audio.MediaProcessingError != null)
                                         : "The transcript was edited. Generate meeting minutes manually when the text is ready."]
                                 </div>
                                 @if (Model.Permission == SharePermission.Editable)
-                                {
-                                    <form asp-action="RegenerateMeetingMinutes" method="post" class="mt-3" onsubmit="this.querySelector('button[type=submit]').disabled = true;">
+{
+    <form asp-action="RegenerateMeetingMinutes" method="post" class="mt-3" onsubmit="this.querySelector('button[type=submit]').disabled = true;">
                                         <input type="hidden" name="id" value="@Model.Audio.Id" />
                                         <button type="submit" class="btn btn-sm btn-warning">
                                             <i class="align-middle me-1" data-lucide="refresh-cw"></i> @Localizer[hasMeetingMinutes ? "Regenerate Meeting Minutes" : "Generate Meeting Minutes"]
                                         </button>
                                     </form>
-                                }
+}
                             </div>
                         </div>
-                    }
+}
                     @if (hasMeetingMinutes)
-                    {
-                        <div class="markdown-content">@MarkdownDisplay.RenderMarkdown(Model.MeetingMinutesMarkdown)</div>
-                    }
+{
+    <div class="markdown-content">@MarkdownDisplay.RenderMarkdown(Model.MeetingMinutesMarkdown)</div>
+}
                     else if (!Model.MeetingMinutesOutdated && meetingMinutesFailed)
                     {
                         <div class="alert alert-danger alert-outline-coloured mb-0" role="alert">
@@ -192,17 +192,17 @@ else if (Model.Audio.MediaProcessingError != null)
                                 <strong>@Localizer["Minutes Generation Failed"]</strong>
                                 <div class="mt-1">@Localizer["Meeting minutes could not be generated after {0} attempts.", Model.MeetingMinutesAttemptCount]</div>
                                 @if (Model.Permission == SharePermission.Editable)
-                                {
-                                    <form asp-action="RegenerateMeetingMinutes" method="post" class="mt-3" onsubmit="this.querySelector('button[type=submit]').disabled = true;">
+{
+    <form asp-action="RegenerateMeetingMinutes" method="post" class="mt-3" onsubmit="this.querySelector('button[type=submit]').disabled = true;">
                                         <input type="hidden" name="id" value="@Model.Audio.Id" />
                                         <button type="submit" class="btn btn-sm btn-danger">
                                             <i class="align-middle me-1" data-lucide="refresh-cw"></i> @Localizer["Retry Meeting Minutes"]
                                         </button>
                                     </form>
-                                }
+}
                             </div>
                         </div>
-                    }
+}
                     else if (!Model.MeetingMinutesOutdated && hasTranscript)
                     {
                         <div class="alert alert-info alert-outline-coloured mb-0" role="alert">
@@ -215,10 +215,10 @@ else if (Model.Audio.MediaProcessingError != null)
                                 </div>
                             </div>
                         </div>
-                    }
-                    else
-                    {
-                        <div class="alert alert-secondary alert-outline-coloured mb-0" role="alert">
+}
+else
+{
+    <div class="alert alert-secondary alert-outline-coloured mb-0" role="alert">
                             <div class="alert-icon"><i class="align-middle" data-lucide="clock"></i></div>
                             <div class="alert-message">
                                 <strong>@Localizer["Waiting for speech-to-text to finish"]</strong>
@@ -228,7 +228,7 @@ else if (Model.Audio.MediaProcessingError != null)
                                 </div>
                             </div>
                         </div>
-                    }
+}
                 </div>
             </div>
         <div class="card flex-fill w-100">
@@ -238,14 +238,14 @@ else if (Model.Audio.MediaProcessingError != null)
                     <small class="text-muted">@Model.Audio.Name</small>
                 </div>
                 @if (hasTranscript)
-                {
-                    <div class="ms-auto d-flex gap-2">
+{
+    <div class="ms-auto d-flex gap-2">
                         @if (Model.Permission == SharePermission.Editable)
-                        {
-                            <a asp-action="EditTranscript" asp-route-id="@Model.Audio.Id" class="btn btn-sm btn-outline-primary" title="@Localizer["Correct transcription errors"]">
+{
+    <a asp-action="EditTranscript" asp-route-id="@Model.Audio.Id" class="btn btn-sm btn-outline-primary" title="@Localizer["Correct transcription errors"]">
                                 <i class="align-middle me-1" data-lucide="pencil"></i> @Localizer["Edit Transcript"]
                             </a>
-                        }
+}
                         <button class="btn btn-sm btn-outline-secondary" type="button" onclick="copyTranscript(this)" title="@Localizer["Copy to clipboard"]">
                             <i class="align-middle me-1" data-lucide="copy"></i> @Localizer["Copy"]
                         </button>
@@ -256,24 +256,24 @@ else if (Model.Audio.MediaProcessingError != null)
                             <i class="align-middle me-1" data-lucide="code"></i> @Localizer["Transcript API"]
                         </a>
                     </div>
-                }
+}
             </div>
             <div class="card-body">
                 @if (!hasTranscript)
-                {
-                    <div class="alert @(hasFailed ? "alert-danger" : "alert-info") alert-outline-coloured mb-0" role="alert">
+{
+    <div class="alert @(hasFailed ? "alert-danger" : "alert-info") alert-outline-coloured mb-0" role="alert">
                         <div class="alert-icon">
                             <i class="align-middle" data-lucide="@(hasFailed ? "x-circle" : "info")"></i>
                         </div>
                         <div class="alert-message">
                             @if (hasFailed)
-                            {
-                                <strong>@Localizer["Processing Failed"]</strong>
+{
+    <strong>@Localizer["Processing Failed"]</strong>
                                 <div class="mt-1">@Localizer["ASR processing has failed after {0} attempts. You can reset the retry counter and try again.", Model.Audio.AsrAttemptCount]</div>
-                            }
-                            else
-                            {
-                                <strong>@Localizer[isTranscribing ? "Transcribing audio" : "Waiting to transcribe audio"]</strong>
+}
+else
+{
+    <strong>@Localizer[isTranscribing ? "Transcribing audio" : "Waiting to transcribe audio"]</strong>
                                 <div class="mt-1">
                                     @Localizer[isTranscribing
                                         ? "Speech-to-text is processing the recording. The transcript will appear here automatically when it is ready."
@@ -282,14 +282,14 @@ else if (Model.Audio.MediaProcessingError != null)
                                 <div class="progress mt-3" style="height: 0.4rem;" role="progressbar" aria-label="@Localizer[isTranscribing ? "Transcribing audio" : "Waiting to transcribe audio"]">
                                     <div class="progress-bar @(isTranscribing ? "" : "bg-secondary") progress-bar-striped progress-bar-animated w-100"></div>
                                 </div>
-                            }
+}
                         </div>
                     </div>
-                }
-                else
-                {
-                    <pre id="transcript-text" class="bg-light border rounded p-3 mb-0" style="white-space: pre-wrap; max-height: 65vh; overflow-y: auto;">@Model.PlainText</pre>
-                }
+}
+else
+{
+    <pre id="transcript-text" class="bg-light border rounded p-3 mb-0" style="white-space: pre-wrap; max-height: 65vh; overflow-y: auto;">@Model.PlainText</pre>
+}
             </div>
         </div>
         </div>
@@ -300,34 +300,34 @@ else if (Model.Audio.MediaProcessingError != null)
                 <div class="card-header d-flex align-items-center">
                     <h5 class="card-title mb-0">@Localizer["Audio File"]</h5>
                     @if (hasTranscript)
-                    {
-                        <span class="badge badge-subtle-success ms-auto"><i class="align-middle me-1" data-lucide="check"></i>@Localizer["Transcribed"]</span>
-                    }
+{
+    <span class="badge badge-subtle-success ms-auto"><i class="align-middle me-1" data-lucide="check"></i>@Localizer["Transcribed"]</span>
+}
                     else if (hasFailed)
                     {
                         <span class="badge badge-subtle-danger ms-auto"><i class="align-middle me-1" data-lucide="x-circle"></i>@Localizer["Failed"]</span>
-                    }
+}
                     else if (Model.Audio.AsrAttemptCount > 0)
                     {
                         <span class="badge badge-subtle-warning ms-auto"><i class="align-middle me-1" data-lucide="loader"></i>@Localizer["Processing"]</span>
-                    }
-                    else
-                    {
-                        <span class="badge badge-subtle-secondary ms-auto"><i class="align-middle me-1" data-lucide="clock"></i>@Localizer["Pending"]</span>
-                    }
+}
+else
+{
+    <span class="badge badge-subtle-secondary ms-auto"><i class="align-middle me-1" data-lucide="clock"></i>@Localizer["Pending"]</span>
+}
                 </div>
                 <div class="card-body">
                     @if (hasPlayableMedia)
-                    {
-                        <audio controls preload="metadata" class="w-100">
+{
+    <audio controls preload="metadata" class="w-100">
                             <source src="@audioUrl">
                             @Localizer["Your browser does not support audio playback."]
                         </audio>
-                    }
-                    else
-                    {
-                        <span class="text-muted">@Localizer["No playable audio is available."]</span>
-                    }
+}
+else
+{
+    <span class="text-muted">@Localizer["No playable audio is available."]</span>
+}
                 </div>
             </div>
 
@@ -339,22 +339,22 @@ else if (Model.Audio.MediaProcessingError != null)
                     <div class="mb-3">
                         <div class="text-muted mb-1">@Localizer["Owner"]</div>
                         @if (Model.AccessContext.OwnerId != null && Model.AccessContext.OwnerDisplayName != null)
-                        {
-                            <a asp-controller="Users" asp-action="Details" asp-route-id="@Model.AccessContext.OwnerId" class="text-body fw-semibold">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@Model.AccessContext.OwnerId" class="text-body fw-semibold">
                                 @Model.AccessContext.OwnerDisplayName
                             </a>
-                        }
-                        else
-                        {
-                            <span class="text-muted">@Localizer["Unknown Owner"]</span>
-                        }
+}
+else
+{
+    <span class="text-muted">@Localizer["Unknown Owner"]</span>
+}
                     </div>
                     <div class="mb-3">
                         <div class="text-muted mb-1">@Localizer["Access Source"]</div>
                         <div class="d-flex flex-wrap gap-1">
                             @foreach (var source in Model.AccessContext.Sources)
-                            {
-                                <span class="badge badge-subtle-secondary" data-access-source="@source.Type">
+{
+    <span class="badge badge-subtle-secondary" data-access-source="@source.Type">
                                     @switch (source.Type)
                                     {
                                         case AudioAccessSourceType.Owner:
@@ -371,19 +371,19 @@ else if (Model.Audio.MediaProcessingError != null)
                                             break;
                                     }
                                 </span>
-                            }
+}
                         </div>
                     </div>
                     <div>
                         <div class="text-muted mb-1">@Localizer["My Permission"]</div>
                         @if (Model.AccessContext.EffectivePermission == SharePermission.Editable)
-                        {
-                            <span class="badge badge-subtle-success" data-effective-permission="Editable">@Localizer["Editable"]</span>
-                        }
-                        else
-                        {
-                            <span class="badge badge-subtle-secondary" data-effective-permission="ReadOnly">@Localizer["Read-only"]</span>
-                        }
+{
+    <span class="badge badge-subtle-success" data-effective-permission="Editable">@Localizer["Editable"]</span>
+}
+else
+{
+    <span class="badge badge-subtle-secondary" data-effective-permission="ReadOnly">@Localizer["Read-only"]</span>
+}
                     </div>
                 </div>
             </div>
@@ -401,9 +401,9 @@ else if (Model.Audio.MediaProcessingError != null)
                         <span class="text-muted">@Localizer["Last Attempt"]</span>
                         <span class="text-end">
                             @if (Model.Audio.LastAsrAttemptTime.HasValue)
-                            {
-                                <label data-utc-time="@Model.Audio.LastAsrAttemptTime.Value.ToHtmlDateTime()"></label>
-                            }
+{
+    <label data-utc-time="@Model.Audio.LastAsrAttemptTime.Value.ToHtmlDateTime()"></label>
+}
                             else
                             {
                                 @Localizer["Never"]
@@ -412,18 +412,18 @@ else if (Model.Audio.MediaProcessingError != null)
                     </div>
                 </div>
                 @if (Model.CanManageShares && Model.Audio.MediaStatus == AudioMediaStatus.Ready)
-                {
-                    <div class="card-footer">
+{
+    <div class="card-footer">
                         <button type="button" class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#resetAsrModal">
                             <i class="align-middle me-1" data-lucide="refresh-cw"></i> @Localizer["Reset & Retry ASR"]
                         </button>
                     </div>
-                }
+}
             </div>
 
             @if (Model.CanManageShares)
-            {
-                <div class="card mt-3">
+{
+    <div class="card mt-3">
                     <div class="card-header">
                         <h5 class="card-title mb-0">@Localizer["Sharing"]</h5>
                     </div>
@@ -433,7 +433,7 @@ else if (Model.Audio.MediaProcessingError != null)
                         </a>
                     </div>
                 </div>
-            }
+}
         </div>
     </div>
 </div>
@@ -470,8 +470,8 @@ else if (Model.Audio.MediaProcessingError != null)
 @* ReSharper disable once Razor.SectionNotResolved *@
 @section scripts {
     @if (hasMeetingMinutes)
-    {
-        <partial name="_MarkdownReaderAssets" />
+{
+    <partial name="_MarkdownReaderAssets" />
     }
     <script>
         async function copyToClipboard(button, text) {
@@ -508,14 +508,14 @@ else if (Model.Audio.MediaProcessingError != null)
         }
 
         @if (hasMeetingMinutes)
-        {
-            <text>
+{
+    <text>
         const meetingMinutesMarkdown = @Json.Serialize(Model.MeetingMinutesMarkdown);
 
         function copyMeetingMinutes(button) {
             copyToClipboard(button, meetingMinutesMarkdown);
         }
             </text>
-        }
+}
     </script>
 }

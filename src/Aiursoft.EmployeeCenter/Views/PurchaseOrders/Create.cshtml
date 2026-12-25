@@ -1,0 +1,11 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.PurchaseOrderEditorViewModel
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Create Purchase Order"]</h3></div></div><form asp-action="Create" method="post"><div asp-validation-summary="ModelOnly" class="text-danger"></div><div class="card"><div class="card-body"><div class="row"><div class="col-md-4"><label class="form-label">@FinanceLocalizer["Buyer Company"]</label><select asp-for="BuyerCompanyEntityId" class="form-select">@foreach (var item in Model.Companies) { <option value="@item.Id">@item.CompanyName</option>
+}</select></div><div class="col-md-4"><label class="form-label">@FinanceLocalizer["Supplier"]</label><select asp-for="SupplierId" class="form-select">@foreach (var item in Model.Suppliers) { <option value="@item.Id">@item.Code — @item.LegalName</option>
+}</select></div><div class="col-md-4"><label class="form-label">@FinanceLocalizer["Procurement Prepayment Arrangement"]</label><select asp-for="PurchaseContractId" class="form-select"><option value="">@FinanceLocalizer["No prepayment arrangement (ordinary purchase)"]</option>@foreach (var item in Model.Contracts) { <option value="@item.Id">@item.ContractNo — @item.Project?.Name</option>
+}</select></div></div><div class="row mt-2"><div class="col-md-3"><label class="form-label">@FinanceLocalizer["Currency"]</label><select asp-for="Currency" class="form-select" data-currency-select>@foreach(var option in Model.CurrencyOptions)
+{
+    <option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol">@option.Label</option>
+}</select></div><div class="col-md-9"><label class="form-label">@FinanceLocalizer["Purpose"]</label><input asp-for="Purpose" class="form-control" /></div></div><button class="btn btn-primary mt-3">@FinanceLocalizer["Create Draft"]</button></div></div></form>

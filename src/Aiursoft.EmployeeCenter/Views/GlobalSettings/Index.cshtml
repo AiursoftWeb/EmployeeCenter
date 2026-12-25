@@ -27,56 +27,56 @@
             </thead>
             <tbody>
             @foreach (var item in Model.Settings)
-            {
-                <tr>
+{
+    <tr>
                     <td>
                         <div class="fw-bold">@SettingsLocalizer[item.Name]</div>
                         <code class="small text-muted">@item.Key</code>
                         @if (item.IsOverriddenByConfig)
-                        {
-                            <span class="badge text-bg-warning ms-1" title="@Localizer["This setting is overridden by configuration."]"><i class="align-middle" data-lucide="shield-alert"></i> CFG</span>
-                        }
+{
+    <span class="badge text-bg-warning ms-1" title="@Localizer["This setting is overridden by configuration."]"><i class="align-middle" data-lucide="shield-alert"></i> CFG</span>
+}
                     </td>
                     <td>@SettingsLocalizer[item.Description]</td>
                     <td>
                         @if (item.IsOverriddenByConfig)
                         {
                             @if (item.Type == SettingType.Secret)
-                            {
-                                <span class="badge text-bg-success">@(item.IsConfigured ? Localizer["Configured"] : Localizer["Not configured"])</span>
-                            }
-                            else
-                            {
-                                <span class="text-muted">@item.Value</span>
-                            }
+{
+    <span class="badge text-bg-success">@(item.IsConfigured ? Localizer["Configured"] : Localizer["Not configured"])</span>
+}
+else
+{
+    <span class="text-muted">@item.Value</span>
+}
                         }
-                        else
-                        {
-                            <form asp-action="Edit" method="post" id="form-@item.Key">
+else
+{
+    <form asp-action="Edit" method="post" id="form-@item.Key">
                                 <input type="hidden" name="Key" value="@item.Key" />
                                 @if (item.Type == SettingType.Bool)
-                                {
-                                    <select name="Value" class="form-select form-select-sm" onchange="document.getElementById('form-@item.Key').submit()">
+{
+    <select name="Value" class="form-select form-select-sm" onchange="document.getElementById('form-@item.Key').submit()">
                                         <option value="True" selected="@(item.Value == "True" ? "selected" : null)">@Localizer["Enabled"]</option>
                                         <option value="False" selected="@(item.Value == "False" ? "selected" : null)">@Localizer["Disabled"]</option>
                                     </select>
-                                }
+}
                                 else if (item.Type == SettingType.Choice && item.ChoiceOptions != null)
                                 {
                                     <select name="Value" class="form-select form-select-sm" onchange="document.getElementById('form-@item.Key').submit()">
                                         @foreach (var option in item.ChoiceOptions)
-                                        {
-                                            <option value="@option.Key" selected="@(item.Value == option.Key ? "selected" : null)">@SettingsLocalizer[option.Value]</option>
-                                        }
+{
+    <option value="@option.Key" selected="@(item.Value == option.Key ? "selected" : null)">@SettingsLocalizer[option.Value]</option>
+}
                                     </select>
-                                }
+}
                                 else if (item.Type == SettingType.Number)
                                 {
                                     <div class="input-group input-group-sm">
                                         <input type="number" name="Value" value="@item.Value" class="form-control" />
                                         <button class="btn btn-outline-secondary" type="submit">@Localizer["Save"]</button>
                                     </div>
-                                }
+}
                                 else if (item.Type == SettingType.Secret)
                                 {
                                     <div class="input-group input-group-sm">
@@ -88,13 +88,13 @@
                                                class="form-control" />
                                         <button class="btn btn-outline-secondary" type="submit">@Localizer["Save"]</button>
                                     </div>
-                                }
+}
                                 else if (item.Type == SettingType.File)
                                 {
                                     <div class="d-flex flex-column gap-2">
                                         @if (!string.IsNullOrWhiteSpace(item.Value))
-                                        {
-                                            <div>
+{
+    <div>
                                                 <a href="@Storage.RelativePathToInternetUrl(item.Value)" 
                                                    target="_blank" 
                                                    class="btn btn-sm btn-outline-info">
@@ -102,7 +102,7 @@
                                                     @Localizer["View Current File"]
                                                 </a>
                                             </div>
-                                        }
+}
                                         
                                         <vc:file-upload 
                                             asp-for="@item.Value" 
@@ -116,22 +116,22 @@
                                             <button class="btn btn-outline-secondary btn-sm" type="submit">@Localizer["Save"]</button>
                                         </div>
                                     </div>
-                                }
-                                else
-                                {
-                                    <div class="input-group input-group-sm">
+}
+else
+{
+    <div class="input-group input-group-sm">
                                         <input type="text" name="Value" value="@item.Value" class="form-control" />
                                         <button class="btn btn-outline-secondary" type="submit">@Localizer["Save"]</button>
                                     </div>
-                                }
+}
                                 @Html.AntiForgeryToken()
                             </form>
-                        }
+}
                     </td>
                     <td class="text-end">
                         @if ((item.Type == SettingType.Secret ? item.IsConfigured : item.Value != item.DefaultValue) && !item.IsOverriddenByConfig)
-                        {
-                            <form asp-action="Edit" method="post" class="d-inline">
+{
+    <form asp-action="Edit" method="post" class="d-inline">
                                 <input type="hidden" name="Key" value="@item.Key" />
                                 <input type="hidden" name="Value" value="@item.DefaultValue" />
                                 @Html.AntiForgeryToken()
@@ -139,10 +139,10 @@
                                     <i class="align-middle" data-lucide="rotate-ccw"></i> @Localizer["Reset"]
                                 </button>
                             </form>
-                        }
+}
                     </td>
                 </tr>
-            }
+}
             </tbody>
         </table>
     </div>
@@ -153,7 +153,6 @@
     <div class="alert alert-danger mt-3">
         <div asp-validation-summary="All"></div>
     </div>
-
 }
 
 @* ReSharper disable once Razor.SectionNotResolved *@

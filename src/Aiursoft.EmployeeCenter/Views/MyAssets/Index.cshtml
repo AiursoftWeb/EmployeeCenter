@@ -7,8 +7,8 @@
         <h5 class="card-title mb-0">@Localizer["Assets assigned to me"]</h5>
     </div>
     @if (!Model.Assets.Any())
-    {
-        <div class="card-body">
+{
+    <div class="card-body">
             <div class="alert alert-info mb-0" role="alert">
                 <div class="alert-message">
                     <h4 class="alert-heading"><i class="align-middle" data-lucide="info"></i> @Localizer["It's empty here!"]</h4>
@@ -18,10 +18,10 @@
                 </div>
             </div>
         </div>
-    }
-    else
-    {
-        <div class="table-responsive">
+}
+else
+{
+    <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead>
                 <tr>
@@ -34,8 +34,8 @@
                 </thead>
                 <tbody>
                 @foreach (var item in Model.Assets)
-                {
-                    <tr>
+{
+    <tr>
                         <td><a asp-action="Details" asp-route-id="@item.Id"><code>@item.AssetTag</code></a></td>
                         <td><a asp-action="Details" asp-route-id="@item.Id">@item.Model.Brand @item.Model.ModelName</a></td>
                         <td>
@@ -55,8 +55,8 @@
                         <td>@(item.Location?.Name ?? Localizer["N/A"].Value)</td>
                         <td class="text-end">
                             @if (item.Status == AssetStatus.PendingAccept)
-                            {
-                                <form asp-action="Confirm" asp-route-id="@item.Id" method="post" class="d-inline">
+{
+    <form asp-action="Confirm" asp-route-id="@item.Id" method="post" class="d-inline">
                                     <button type="submit" class="btn btn-sm btn-success">
                                         <i class="align-middle" data-lucide="check"></i> @Localizer["Confirm Receipt"]
                                     </button>
@@ -64,14 +64,14 @@
                                 <button type="button" class="btn btn-sm btn-danger reject-btn" data-id="@item.Id" data-tag="@item.AssetTag">
                                     <i class="align-middle" data-lucide="x"></i> @Localizer["Reject"]
                                 </button>
-                            }
+}
                         </td>
                     </tr>
-                }
+}
                 </tbody>
             </table>
         </div>
-    }
+}
 </div>
 
 <!-- Reject Modal -->

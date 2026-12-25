@@ -69,18 +69,18 @@
                             <div class="input-group input-group-sm">
                                 <span class="input-group-text bg-white text-muted">@Localizer["Folder"]</span>
                                 @if (Model.IsEditing)
-                                {
-                                    <select asp-for="FolderId" class="form-select">
+{
+    <select asp-for="FolderId" class="form-select">
                                         <option value="">@Localizer["(Root)"]</option>
                                         @foreach (var folder in (IEnumerable<SelectListItem>)ViewData["Folders"]!)
-                                        {
-                                            <option value="@folder.Value" selected="@(folder.Selected ? "selected" : null)">@folder.Text</option>
-                                        }
+{
+    <option value="@folder.Value" selected="@(folder.Selected ? "selected" : null)">@folder.Text</option>
+}
                                     </select>
-                                }
-                                else
-                                {
-                                    <input type="hidden" asp-for="FolderId" />
+}
+else
+{
+    <input type="hidden" asp-for="FolderId" />
                                     <input type="text" class="form-control" value="@((ViewData["Folders"] as IEnumerable<SelectListItem>)?.FirstOrDefault(f => f.Selected)?.Text ?? Localizer["(Root)"].Value)" readonly disabled />
                                 }
                             </div>
@@ -162,12 +162,12 @@
     <link rel="stylesheet" href="~/styles/markdown-reader.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/styles/markdown-editor.css" asp-append-version="true" />
     @if (isDarkMode)
-    {
-        <link rel="stylesheet" href="~/node_modules/@@highlightjs/cdn-assets/styles/github-dark.min.css" asp-append-version="true" />
+{
+    <link rel="stylesheet" href="~/node_modules/@@highlightjs/cdn-assets/styles/github-dark.min.css" asp-append-version="true" />
     }
-    else
-    {
-        <link rel="stylesheet" href="~/node_modules/@@highlightjs/cdn-assets/styles/github.min.css" asp-append-version="true" />
+else
+{
+    <link rel="stylesheet" href="~/node_modules/@@highlightjs/cdn-assets/styles/github.min.css" asp-append-version="true" />
     }
     <style>
         .tab-content > .tab-pane.active {

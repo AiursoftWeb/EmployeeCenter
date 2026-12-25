@@ -68,6 +68,7 @@ public class EditViewModel : UiStackLayoutViewModel
     public string? PhoneNumber { get; set; }
 
     [Display(Name = "Base Salary")]
+    [Range(typeof(decimal), "0", "999999999999999.99", ParseLimitsInInvariantCulture = true)]
     public decimal BaseSalary { get; set; }
 
     [Display(Name = "Bank Account (Card Number)")]

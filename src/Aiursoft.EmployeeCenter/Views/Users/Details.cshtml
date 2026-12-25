@@ -11,14 +11,14 @@
     </div>
     <div class="col-auto ms-auto text-end mt-n1">
         @if (User.HasClaim(AppPermissions.Type, AppPermissionNames.CanViewContractHistory))
-        {
-            <a asp-controller="ManageContract" asp-action="Index" class="btn btn-outline-info">@Localizer["Manage Contracts"]</a>
-        }
+{
+    <a asp-controller="ManageContract" asp-action="Index" class="btn btn-outline-info">@Localizer["Manage Contracts"]</a>
+}
         <a asp-controller="SshKeys" asp-action="Index" asp-route-userId="@Model.User.Id" class="btn btn-outline-primary">@Localizer["Manage SSH Keys"]</a>
         @if (User.HasClaim(AppPermissions.Type, AppPermissionNames.CanEditAndViewDetailsOfUsers))
-        {
-            <a asp-controller="PromotionHistory" asp-action="Create" asp-route-userId="@Model.User.Id" class="btn btn-outline-success">@Localizer["Promote User"]</a>
-        }
+{
+    <a asp-controller="PromotionHistory" asp-action="Create" asp-route-userId="@Model.User.Id" class="btn btn-outline-success">@Localizer["Promote User"]</a>
+}
         <a asp-action="Edit" asp-route-id="@Model.User.Id" class="btn btn-primary">@Localizer["Edit this User"]</a>
         <a asp-action="Delete" asp-route-id="@Model.User.Id" class="btn btn-danger">@Localizer["Delete this User"]</a>
         <a asp-action="Index" class="btn btn-light">@Localizer["Back to list"]</a>
@@ -86,8 +86,8 @@
                     </div>
                 </div>
                 @if (User.HasClaim(AppPermissions.Type, AppPermissionNames.CanEditAndViewDetailsOfUsers))
-                {
-                    <div class="list-group-item">
+{
+    <div class="list-group-item">
                         <div class="row">
                             <strong class="col-sm-3">@Localizer["Base Salary"]</strong>
                             <div class="col-sm-9">@Model.User.BaseSalary.ToString("C")</div>
@@ -111,19 +111,19 @@
                             <div class="col-sm-9">@(Model.User.BankAccountName ?? "N/A")</div>
                         </div>
                     </div>
-                }
+}
                 <div class="list-group-item">
                     <div class="row">
                         <strong class="col-sm-3">@Localizer["Manager"]</strong>
                         <div class="col-sm-9">
                             @if (Model.User.Manager != null)
-                            {
-                                <a asp-action="Details" asp-route-id="@Model.User.ManagerId">@Model.User.Manager.DisplayName</a>
-                            }
-                            else
-                            {
-                                <span>N/A</span>
-                            }
+{
+    <a asp-action="Details" asp-route-id="@Model.User.ManagerId">@Model.User.Manager.DisplayName</a>
+}
+else
+{
+    <span>N/A</span>
+}
                         </div>
                     </div>
                 </div>
@@ -132,13 +132,13 @@
                         <strong class="col-sm-3">@Localizer["Signing Entity"]</strong>
                         <div class="col-sm-9">
                             @if (Model.User.SigningEntity != null)
-                            {
-                                <a asp-controller="CompanyEntity" asp-action="Details" asp-route-id="@Model.User.SigningEntityId">@Model.User.SigningEntity.CompanyName</a>
-                            }
-                            else
-                            {
-                                <span>N/A</span>
-                            }
+{
+    <a asp-controller="CompanyEntity" asp-action="Details" asp-route-id="@Model.User.SigningEntityId">@Model.User.SigningEntity.CompanyName</a>
+}
+else
+{
+    <span>N/A</span>
+}
                         </div>
                     </div>
                 </div>
@@ -168,16 +168,16 @@
                 @if (Model.Roles.Any())
                 {
                     @foreach (var role in Model.Roles)
-                    {
-                        <a asp-controller="Roles" asp-action="Details" asp-route-id="@role.Id" class="badge badge-subtle-primary me-1 my-1 fs-6">
+{
+    <a asp-controller="Roles" asp-action="Details" asp-route-id="@role.Id" class="badge badge-subtle-primary me-1 my-1 fs-6">
                             @role.Name
                         </a>
-                    }
+}
                 }
-                else
-                {
-                    <p class="text-muted">@Localizer["This user has not been assigned any roles."]</p>
-                }
+else
+{
+    <p class="text-muted">@Localizer["This user has not been assigned any roles."]</p>
+}
             </div>
         </div>
         <div class="card flex-fill">
@@ -188,19 +188,19 @@
                 @if (Model.Permissions.Any())
                 {
                     @foreach (var permission in Model.Permissions)
-                    {
-                        <div class="list-group-item">
+{
+    <div class="list-group-item">
                             <strong>@PermissionLocalizer[permission.Name]</strong>
                             <p class="text-muted mb-0">@PermissionLocalizer[permission.Description]</p>
                         </div>
-                    }
+}
                 }
-                else
-                {
-                    <div class="list-group-item">
+else
+{
+    <div class="list-group-item">
                         <p class="text-muted mb-0">@Localizer["This user has no effective permissions."]</p>
                     </div>
-                }
+}
             </div>
         </div>
 
@@ -208,9 +208,9 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="card-title mb-0"><i class="align-middle me-2" data-lucide="monitor"></i> @Localizer["Assigned Assets"]</h5>
                 @if (User.HasClaim(AppPermissions.Type, AppPermissionNames.CanManageAssets))
-                {
-                    <a asp-controller="Assets" asp-action="Index" class="btn btn-sm btn-outline-primary">@Localizer["Manage All Assets"]</a>
-                }
+{
+    <a asp-controller="Assets" asp-action="Index" class="btn btn-sm btn-outline-primary">@Localizer["Manage All Assets"]</a>
+}
             </div>
             <div class="table-responsive">
                 <table class="table table-hover my-0">
@@ -227,8 +227,8 @@
                     @if (Model.AssignedAssets.Any())
                     {
                         @foreach (var asset in Model.AssignedAssets)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td><code>@asset.AssetTag</code></td>
                                 <td>@asset.Model.Brand @asset.Model.ModelName</td>
                                 <td>
@@ -260,21 +260,21 @@
                                         <i class="align-middle" data-lucide="eye"></i>
                                     </a>
                                     @if (User.HasClaim(AppPermissions.Type, AppPermissionNames.CanManageAssets))
-                                    {
-                                        <a asp-controller="Assets" asp-action="Edit" asp-route-id="@asset.Id" class="btn btn-sm btn-outline-secondary" title="@Localizer["Edit"]">
+{
+    <a asp-controller="Assets" asp-action="Edit" asp-route-id="@asset.Id" class="btn btn-sm btn-outline-secondary" title="@Localizer["Edit"]">
                                             <i class="align-middle" data-lucide="edit"></i>
                                         </a>
-                                    }
+}
                                 </td>
                             </tr>
-                        }
+}
                     }
-                    else
-                    {
-                        <tr>
+else
+{
+    <tr>
                             <td colspan="5" class="text-center text-muted">@Localizer["No assets assigned to this user."]</td>
                         </tr>
-                    }
+}
                     </tbody>
                 </table>
             </div>
@@ -302,18 +302,18 @@
                             @if (Model.BankCardChangeLogs.Any())
                             {
                                 @foreach (var log in Model.BankCardChangeLogs)
-                                {
-                                    <tr>
+{
+    <tr>
                                         <td><label data-utc-time="@log.ChangeTime.ToHtmlDateTime()"></label></td>
                                         <td>
                                             @if (log.ChangedByUser != null)
-                                            {
-                                                <a asp-action="Details" asp-route-id="@log.ChangedByUserId">@log.ChangedByUser.DisplayName</a>
-                                            }
-                                            else
-                                            {
-                                                <span class="text-muted">@Localizer["System"]</span>
-                                            }
+{
+    <a asp-action="Details" asp-route-id="@log.ChangedByUserId">@log.ChangedByUser.DisplayName</a>
+}
+else
+{
+    <span class="text-muted">@Localizer["System"]</span>
+}
                                         </td>
                                         <td>
                                             <span class="text-muted small">@(log.OldBankName ?? "N/A")</span>
@@ -331,19 +331,19 @@
                                             <span class="text-primary font-weight-bold">@(log.NewBankAccountName ?? "N/A")</span>
                                         </td>
                                     </tr>
-                                }
+}
                             }
-                            else
-                            {
-                                <tr>
+else
+{
+    <tr>
                                     <td colspan="5" class="text-center text-muted">@Localizer["No change history found."]</td>
                                 </tr>
-                            }
+}
                         </tbody>
                     </table>
                 </div>
             </div>
-        }
+}
     </div>
 </div>
 @* ReSharper restore NotOverriddenInSpecificCulture *@

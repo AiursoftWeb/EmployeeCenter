@@ -30,7 +30,7 @@ public class CollectionChannelsTests
         {
             var context = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
             await context.Database.EnsureCreatedAsync();
-            await _server.SeedAsync();
+            await _server.SeedWithTestAdministratorAsync();
         }
         await _server.StartAsync();
     }
@@ -65,7 +65,7 @@ public class CollectionChannelsTests
         var loginContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         });
         await _http.PostAsync("/Account/Login", loginContent);
@@ -75,8 +75,8 @@ public class CollectionChannelsTests
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            var payer = new CompanyEntity { CompanyName = "Payer Co", EntityCode = "P001" };
-            var payee = new CompanyEntity { CompanyName = "Payee Co", EntityCode = "E001" };
+            var payer = new CompanyEntity { CompanyName = "Payer Co", EntityCode = "P001", CanOwnProjects = true };
+            var payee = new CompanyEntity { CompanyName = "Payee Co", EntityCode = "E001", CanOwnProjects = true };
             var contract = new Contract { Name = "Service Contract", FilePath = "contracts/test.pdf", Status = ContractStatus.Active };
             
             db.CompanyEntities.AddRange(payer, payee);
@@ -169,6 +169,20 @@ public class CollectionChannelsTests
             Assert.AreEqual(CollectionRecordStatus.Settled, record!.Status);
             Assert.AreEqual("TX12345", record.TransactionId);
             Assert.AreEqual("Phase 1 payment - updated", record.Remark);
+        }
+
+        // Over-precision must be rejected rather than truncated into legacy cents.
+        var overPrecisionToken = await GetAntiCsrfToken($"/CollectionRecords/Create?channelId={channelId}");
+        var overPrecisionResponse = await _http.PostAsync("/CollectionRecords/Create", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            { "ChannelId", channelId.ToString() }, { "ExpectedAmount", "1.2345" }, { "ActualAmount", "0" },
+            { "DueDate", "2024-03-01" }, { "Status", "Pending" }, { "__RequestVerificationToken", overPrecisionToken }
+        }));
+        Assert.AreEqual(HttpStatusCode.OK, overPrecisionResponse.StatusCode);
+        using (var scope = _server.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            Assert.AreEqual(1, await db.CollectionRecords.CountAsync(r => r.ChannelId == channelId));
         }
 
         // 6. Terminate Channel

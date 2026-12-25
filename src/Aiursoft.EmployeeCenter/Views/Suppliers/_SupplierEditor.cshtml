@@ -1,0 +1,27 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.SupplierEditorViewModel
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger mb-2" role="alert"></div>
+    <div class="mb-2">
+        <label asp-for="Code" class="form-label">@FinanceLocalizer["Code"]</label>
+        <input asp-for="Code" class="form-control" required maxlength="30" aria-describedby="supplier-code-help supplier-code-error" />
+        <span asp-validation-for="Code" id="supplier-code-error" class="text-danger"></span>
+        <div id="supplier-code-help" class="form-text">@FinanceLocalizer["Supplier codes must be unique. If this supplier is already listed, use the existing record instead of creating it again."]</div>
+    </div>
+    <div class="mb-2">
+        <label asp-for="LegalName" class="form-label">@FinanceLocalizer["Legal Name"]</label>
+        <input asp-for="LegalName" class="form-control" required maxlength="200" />
+        <span asp-validation-for="LegalName" class="text-danger"></span>
+    </div>
+    <input asp-for="ShortName" class="form-control mb-2" placeholder="@FinanceLocalizer["Short Name"]" maxlength="100" />
+    <input asp-for="TaxIdentifier" class="form-control mb-2" placeholder="@FinanceLocalizer["Tax ID"]" maxlength="100" />
+    <input asp-for="ContactName" class="form-control mb-2" placeholder="@FinanceLocalizer["Contact"]" maxlength="100" />
+    <input asp-for="ContactInfo" class="form-control mb-2" placeholder="@FinanceLocalizer["Contact Info"]" maxlength="100" />
+    <input asp-for="BankName" class="form-control mb-2" placeholder="@FinanceLocalizer["Bank"]" maxlength="200" />
+    <input asp-for="BankAccount" class="form-control mb-2" placeholder="@FinanceLocalizer["Bank Account"]" maxlength="100" />
+    <input asp-for="BankAccountName" class="form-control mb-2" placeholder="@FinanceLocalizer["Account Name"]" maxlength="100" />
+    <button class="btn btn-primary w-100">@FinanceLocalizer["Create"]</button>
+</form>

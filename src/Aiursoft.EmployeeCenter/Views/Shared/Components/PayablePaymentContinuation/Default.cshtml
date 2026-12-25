@@ -1,0 +1,33 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model IReadOnlyList<Aiursoft.EmployeeCenter.Services.Payments.PayablePaymentEntry>
+@if (Model.Any())
+{
+    <section class="card" id="purchase-order-payment-continuation">
+        <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Supplier payable payment"]</h5></div>
+        <div class="card-body">
+        @foreach (var entry in Model)
+        {
+            if (entry.Eligible)
+            {
+                <a asp-controller="Payments" asp-action="CreateForPayable" asp-route-payableId="@entry.Payable.Id" class="btn btn-primary">@FinanceLocalizer["Apply for supplier payment"] · @entry.Payable.Currency @entry.AvailableAmount.ToString("N2")</a>
+            }
+            else
+            {
+                <div class="text-muted mb-2" data-payment-blocked>
+                    @FinanceLocalizer["Payment unavailable"]: @entry.BlockReason
+                    @if (entry.BlockReason!.Contains("supplier invoices", StringComparison.OrdinalIgnoreCase))
+                    { <div>@FinanceLocalizer["Next: procurement prepares missing invoice evidence; independent AP verifies and registers it."]</div> }
+                    else if (entry.BlockReason.Contains("银行", StringComparison.Ordinal) || entry.BlockReason.Contains("供应商已停用", StringComparison.Ordinal))
+                    { <div>@FinanceLocalizer["Next: authorised procurement supplier administrators verify supplier and bank details."]</div> }
+                    else
+                    { <div>@FinanceLocalizer["Next: AP and finance review the stated payable, acceptance, advance-offset or existing-payment issue."]</div> }
+                    <div>@FinanceLocalizer["AP prepares the payment application after the responsible team resolves the issue; finance approval and cashier execution remain independent."]</div>
+                    <a asp-controller="Payments" asp-action="CreateForPayable" asp-route-payableId="@entry.Payable.Id">@FinanceLocalizer["Review payment eligibility and continue existing applications"]</a>
+                </div>
+            }
+        }
+        </div>
+    </section>
+}

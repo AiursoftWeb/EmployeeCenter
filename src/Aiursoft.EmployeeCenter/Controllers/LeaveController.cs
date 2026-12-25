@@ -2,6 +2,7 @@ using Aiursoft.EmployeeCenter.Authorization;
 using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.LeaveViewModels;
 using Aiursoft.EmployeeCenter.Services;
+using Aiursoft.EmployeeCenter.Services.Approvals;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -19,7 +20,8 @@ public class LeaveController(
     LeaveBalanceService leaveBalanceService,
     HolidayService holidayService,
     IAuthorizationService authorizationService,
-    GlobalSettingsService globalSettingsService)
+    GlobalSettingsService globalSettingsService,
+    ApprovalCountService approvalCountService)
     : Controller
 {
     [RenderInNavBar(
@@ -400,20 +402,9 @@ public class LeaveController(
         // 2. Not Withdrawn (IsWithdrawn = false)
         // 3. User is in applicant's management chain (recursive) OR User has CanApproveAnyLeave
 
-        var query = context.LeaveApplications
-            .Include(l => l.User)
-            .Where(l => l.IsPending && !l.IsWithdrawn && l.UserId != user.Id);
-
-        if (!showAll)
-        {
-            // Get all subordinates recursively
-            var approverSubordinates = await GetAllSubordinatesRecursivelyAsync(user.Id);
-            query = query.Where(l => approverSubordinates.Contains(l.UserId));
-        }
-
-        var incomingLeaves = await query
-            .OrderBy(l => l.SubmittedAt)
-            .ToListAsync();
+        var incomingLeaves = showAll
+            ? await approvalCountService.GetActionableLeaveApplicationsAsync(user.Id, canApproveAny: true)
+            : await approvalCountService.GetActionableLeaveApplicationsAsync(user.Id, canApproveAny: false);
 
         // Get approval history
         var historyQuery = context.LeaveApplications
@@ -439,7 +430,7 @@ public class LeaveController(
         // Count members currently on leave
         var subordinateIds = showAll
             ? (await context.Users.Select(u => u.Id).ToListAsync()).ToHashSet()
-            : await GetAllSubordinatesRecursivelyAsync(user.Id);
+            : await approvalCountService.GetAllSubordinateUserIdsAsync(user.Id);
 
         var teamOnLeaveCount = await context.LeaveApplications
             .Where(l => subordinateIds.Contains(l.UserId)
@@ -461,38 +452,6 @@ public class LeaveController(
             CanApproveAnyLeave = canApproveAny,
             ShowAll = showAll
         });
-    }
-
-    /// <summary>
-    /// Recursively get all subordinates in the management tree below the given user
-    /// </summary>
-    private async Task<HashSet<string>> GetAllSubordinatesRecursivelyAsync(string userId)
-    {
-        var result = new HashSet<string>();
-        var toProcess = new Queue<string>();
-        toProcess.Enqueue(userId);
-
-        while (toProcess.Count > 0)
-        {
-            var currentUserId = toProcess.Dequeue();
-
-            // Get direct reports
-            var directReports = await context.Users
-                .Where(u => u.ManagerId == currentUserId)
-                .Select(u => u.Id)
-                .ToListAsync();
-
-            foreach (var reportId in directReports)
-            {
-                if (!result.Contains(reportId))
-                {
-                    result.Add(reportId);
-                    toProcess.Enqueue(reportId);
-                }
-            }
-        }
-
-        return result;
     }
 
     [HttpPost]
@@ -522,7 +481,7 @@ public class LeaveController(
         if (!canApproveAny)
         {
             // Check if current user is in the applicant's management chain
-            var subordinateIds = await GetAllSubordinatesRecursivelyAsync(user.Id);
+            var subordinateIds = await approvalCountService.GetAllSubordinateUserIdsAsync(user.Id);
             isInManagementChain = subordinateIds.Contains(leave.UserId);
         }
 

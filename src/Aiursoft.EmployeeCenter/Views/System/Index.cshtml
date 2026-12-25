@@ -27,21 +27,21 @@
             </thead>
             <tbody>
             @foreach (var m in Model.AppliedMigrations)
-            {
-                <tr>
+{
+    <tr>
                     <td>@m.Name</td>
                     <td class="text-end text-monospace small">
                         @if (m.AppliedAt.HasValue)
-                        {
-                            <label data-utc-time="@m.AppliedAt.Value.ToString("o")"></label>
-                        }
+{
+    <label data-utc-time="@m.AppliedAt.Value.ToString("o")"></label>
+}
                         else
                         {
                             @m.Id
                         }
                     </td>
                 </tr>
-            }
+}
             </tbody>
             <tfoot class="table-group-divider">
             <tr class="fw-semibold">
@@ -49,14 +49,14 @@
                 <td class="text-end">@Model.AppliedMigrations.Count / @Model.TotalDefinedMigrations</td>
             </tr>
             @if (Model.PendingMigrations.Count > 0)
-            {
-                <tr class="table-warning">
+{
+    <tr class="table-warning">
                     <td colspan="2">
                         <i class="align-middle me-1" data-lucide="alert-triangle"></i>
                         @string.Format(Localizer["Pending: {0}"].Value, string.Join(", ", Model.PendingMigrations))
                     </td>
                 </tr>
-            }
+}
             </tfoot>
         </table>
     </div>
@@ -76,12 +76,12 @@
             </thead>
             <tbody>
             @foreach (var kv in Model.TableCounts.OrderBy(kv => kv.Key))
-            {
-                <tr>
+{
+    <tr>
                     <td>@kv.Key</td>
                     <td class="text-end">@kv.Value.ToString("N0")</td>
                 </tr>
-            }
+}
             </tbody>
         </table>
     </div>
@@ -201,12 +201,12 @@
                     </thead>
                     <tbody>
                     @foreach (var item in Context.Request.Headers)
-                    {
-                        <tr>
+{
+    <tr>
                             <td>@item.Key</td>
                             <td>@item.Value.ToString().SafeSubstring(200)</td>
                         </tr>
-                    }
+}
                     </tbody>
                 </table>
             </div>
@@ -266,8 +266,8 @@
         </div>
 
         @if ((await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanRebootThisApp)).Succeeded)
-        {
-            <div class="card">
+{
+    <div class="card">
                 <div class="card-header bg-danger text-white">
                     <h5 class="card-title mb-0"><i class="align-middle me-2"
                                                    data-lucide="alert-triangle"></i>@Localizer["Danger Zone"]</h5>
@@ -283,7 +283,7 @@
                     </button>
                 </div>
             </div>
-        }
+}
     </div>
 </div>
 

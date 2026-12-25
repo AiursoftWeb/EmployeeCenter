@@ -1,3 +1,4 @@
+using System.Data.Common;
 using Aiursoft.EmployeeCenter.Authorization;
 using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.CompanyEntityViewModels;
@@ -11,6 +12,8 @@ using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
 using Aiursoft.EmployeeCenter.Services.FileStorage;
+using Aiursoft.EmployeeCenter.Services.LegacyMigration;
+using Aiursoft.EmployeeCenter.Services.Currencies;
 
 namespace Aiursoft.EmployeeCenter.Controllers;
 
@@ -19,7 +22,11 @@ namespace Aiursoft.EmployeeCenter.Controllers;
 public class CompanyEntityController(
     EmployeeCenterDbContext dbContext,
     StorageService storageService,
-    UserManager<User> userManager) : Controller
+    UserManager<User> userManager,
+    LegacyCutoverPolicy cutoverPolicy,
+    CompanyEntityCustomerSyncService customerSyncService,
+    ILogger<CompanyEntityController> logger,
+    CurrencyService currencyService) : Controller
 {
     [HttpGet]
     [RenderInNavBar(
@@ -28,41 +35,53 @@ public class CompanyEntityController(
         CascadedLinksGroupName = "Resources",
         CascadedLinksIcon = "briefcase",
         CascadedLinksOrder = 6,
-        LinkText = "Company Entity Info",
+        LinkText = "Companies and Contacts",
         LinkOrder = 1)]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? tab, string? role, string? keyword, int? companyEntityId, int page = 1)
     {
-        var entities = await dbContext.CompanyEntities
-            .OrderByDescending(t => t.CreationTime)
-            .ToListAsync();
+        if (!Request.Path.Equals("/CompanyEntity/Index", StringComparison.OrdinalIgnoreCase))
+            return Redirect(Url.CompanyContactHub(tab, role, keyword, companyEntityId, page));
+
+        tab = tab == "contacts" ? "contacts" : "companies";
+        role = role is "own" or "customer" ? role : "all";
+        keyword = keyword?.Trim();
         var model = new IndexViewModel
         {
-            Entities = entities
+            Tab = tab, Role = role, Keyword = keyword, CompanyEntityId = companyEntityId
         };
+        const int pageSize = 25;
+        if (tab == "contacts")
+        {
+            var query = dbContext.CustomerRelationships.AsNoTracking();
+            if (companyEntityId.HasValue) query = query.Where(c => c.CompanyEntityId == companyEntityId);
+            if (!string.IsNullOrEmpty(keyword))
+                query = query.Where(c => c.Name.Contains(keyword) || (c.CompanyEntity != null && c.CompanyEntity.CompanyName.Contains(keyword)));
+            model.TotalCount = await query.CountAsync();
+            model.Page = Math.Clamp(page, 1, Math.Max(1, (model.TotalCount + pageSize - 1) / pageSize));
+            model.Contacts = await query.Include(c => c.CompanyEntity).OrderBy(c => c.Name).ThenBy(c => c.Id)
+                .Skip((model.Page - 1) * pageSize).Take(pageSize).ToListAsync();
+        }
+        else
+        {
+            var query = dbContext.CompanyEntities.AsNoTracking();
+            if (role == "own") query = query.Where(c => c.CanOwnProjects);
+            if (role == "customer") query = query.Where(c => c.CanBeCustomer);
+            if (!string.IsNullOrEmpty(keyword))
+                query = query.Where(c => c.CompanyName.Contains(keyword) ||
+                    (c.CompanyNameEnglish != null && c.CompanyNameEnglish.Contains(keyword)) || c.EntityCode.Contains(keyword) ||
+                    (c.CustomerCode != null && c.CustomerCode.Contains(keyword)));
+            model.TotalCount = await query.CountAsync();
+            model.Page = Math.Clamp(page, 1, Math.Max(1, (model.TotalCount + pageSize - 1) / pageSize));
+            model.Entities = await query.OrderBy(c => c.CompanyName).ThenBy(c => c.Id)
+                .Skip((model.Page - 1) * pageSize).Take(pageSize).ToListAsync();
+        }
         return this.StackView(model);
     }
 
     [HttpGet]
     [Authorize(Policy = AppPermissionNames.CanManageCompanyEntities)]
-    [RenderInNavBar(
-        NavGroupName = "Administration",
-        NavGroupOrder = 3,
-        CascadedLinksGroupName = "Legal",
-        CascadedLinksIcon = "scale",
-        CascadedLinksOrder = 5,
-        LinkText = "Manage Company Entities",
-        LinkOrder = 3)]
-    public async Task<IActionResult> Manage()
-    {
-        var entities = await dbContext.CompanyEntities
-            .OrderByDescending(t => t.CreationTime)
-            .ToListAsync();
-        var model = new IndexViewModel
-        {
-            Entities = entities
-        };
-        return this.StackView(model, "Index");
-    }
+    public IActionResult Manage(string? tab, string? role, string? keyword, int? companyEntityId, int page = 1)
+        => Redirect(Url.CompanyContactHub(tab, role, keyword, companyEntityId, page));
 
     [HttpGet]
     public async Task<IActionResult> Details(int id)
@@ -93,15 +112,17 @@ public class CompanyEntityController(
             Entity = entity,
             Servers = servers,
             IntangibleAssets = intangibleAssets,
-            SignedEmployees = signedEmployees
+            SignedEmployees = signedEmployees,
+            Contacts = await dbContext.CustomerRelationships.AsNoTracking().Where(c => c.CompanyEntityId == id).OrderBy(c => c.Name).ThenBy(c => c.Id).ToListAsync()
         };
         return this.StackView(model);
     }
 
     [HttpGet]
     [Authorize(Policy = AppPermissionNames.CanManageCompanyEntities)]
-    public IActionResult Create()
+    public async Task<IActionResult> Create()
     {
+        ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync();
         return this.StackView(new CreateViewModel
         {
             CompanyName = string.Empty,
@@ -114,6 +135,7 @@ public class CompanyEntityController(
     [Authorize(Policy = AppPermissionNames.CanManageCompanyEntities)]
     public async Task<IActionResult> Create(CreateViewModel model)
     {
+        ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync(model.BaseCurrency);
         if (!ModelState.IsValid)
         {
             return this.StackView(model);
@@ -156,6 +178,14 @@ public class CompanyEntityController(
             }
         }
 
+        Normalize(model);
+        try { model.BaseCurrency = await currencyService.RequireActiveAsync(model.BaseCurrency); }
+        catch (InvalidOperationException exception)
+        {
+            ModelState.AddModelError(nameof(model.BaseCurrency), exception.Message);
+            ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync(model.BaseCurrency);
+            return this.StackView(model);
+        }
         var entity = new CompanyEntity
         {
             CompanyName = model.CompanyName,
@@ -185,25 +215,51 @@ public class CompanyEntityController(
             SCRLocation = model.SCRLocation,
             CompanySecretary = model.CompanySecretary,
             BaseCurrency = model.BaseCurrency,
+            CustomerCode = model.CustomerCode,
+            CanOwnProjects = model.CanOwnProjects,
+            CanBeCustomer = model.CanBeCustomer,
+            IsActive = model.IsActive,
             CreateLedger = model.CreateLedger
         };
 
+        if (!await customerSyncService.ValidateCustomerCodeAsync(entity))
+        {
+            ModelState.AddModelError(nameof(model.CustomerCode), CompanyEntityCustomerSyncService.DuplicateCustomerCodeMessage);
+            return this.StackView(model);
+        }
+
+        await using var transaction = dbContext.Database.IsRelational()
+            ? await dbContext.Database.BeginTransactionAsync()
+            : null;
         dbContext.CompanyEntities.Add(entity);
-        await dbContext.SaveChangesAsync();
+        await customerSyncService.SynchronizeAsync(entity);
 
         var user = await userManager.GetUserAsync(User);
         var log = new CompanyEntityLog
         {
-            CompanyEntityId = entity.Id,
+            CompanyEntity = entity,
             UserId = user!.Id,
             Action = "Create",
             Details = JsonConvert.SerializeObject(model),
-            Snapshot = JsonConvert.SerializeObject(entity)
+            Snapshot = JsonConvert.SerializeObject(entity, new JsonSerializerSettings
+            {
+                ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+            })
         };
         dbContext.CompanyEntityLogs.Add(log);
-        await dbContext.SaveChangesAsync();
+        try
+        {
+            await dbContext.SaveChangesAsync();
+            if (transaction != null) await transaction.CommitAsync();
+        }
+        catch (DbUpdateException)
+        {
+            if (transaction != null) await transaction.RollbackAsync();
+            ModelState.AddModelError(nameof(model.CustomerCode), CompanyEntityCustomerSyncService.DuplicateCustomerCodeMessage);
+            return this.StackView(model);
+        }
 
-        return RedirectToAction(nameof(Manage));
+        return Redirect(Url.CompanyContactHub());
     }
 
     [HttpGet]
@@ -216,6 +272,7 @@ public class CompanyEntityController(
             return NotFound();
         }
 
+        ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync(entity.BaseCurrency);
         var model = new EditViewModel
         {
             Id = entity.Id,
@@ -246,6 +303,10 @@ public class CompanyEntityController(
             SCRLocation = entity.SCRLocation,
             CompanySecretary = entity.CompanySecretary,
             BaseCurrency = entity.BaseCurrency,
+            CustomerCode = entity.CustomerCode,
+            CanOwnProjects = entity.CanOwnProjects,
+            CanBeCustomer = entity.CanBeCustomer,
+            IsActive = entity.IsActive,
             CreateLedger = entity.CreateLedger
         };
 
@@ -257,6 +318,7 @@ public class CompanyEntityController(
     [Authorize(Policy = AppPermissionNames.CanManageCompanyEntities)]
     public async Task<IActionResult> Edit(EditViewModel model)
     {
+        ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync(model.BaseCurrency);
         if (!ModelState.IsValid)
         {
             return this.StackView(model);
@@ -305,7 +367,18 @@ public class CompanyEntityController(
             return NotFound();
         }
 
-        var oldSnapshot = JsonConvert.SerializeObject(entity);
+        Normalize(model);
+        try { model.BaseCurrency = await currencyService.RequireActiveOrUnchangedAsync(model.BaseCurrency, entity.BaseCurrency); }
+        catch (InvalidOperationException exception)
+        {
+            ModelState.AddModelError(nameof(model.BaseCurrency), exception.Message);
+            ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync(entity.BaseCurrency);
+            return this.StackView(model);
+        }
+        var oldSnapshot = JsonConvert.SerializeObject(entity, new JsonSerializerSettings
+        {
+            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+        });
 
         entity.CompanyName = model.CompanyName;
         entity.CompanyNameEnglish = model.CompanyNameEnglish;
@@ -334,10 +407,23 @@ public class CompanyEntityController(
         entity.SCRLocation = model.SCRLocation;
         entity.CompanySecretary = model.CompanySecretary;
         entity.BaseCurrency = model.BaseCurrency;
+        entity.CustomerCode = model.CustomerCode;
+        entity.CanOwnProjects = model.CanOwnProjects;
+        entity.CanBeCustomer = model.CanBeCustomer;
+        entity.IsActive = model.IsActive;
         entity.CreateLedger = model.CreateLedger;
         entity.UpdateTime = DateTime.UtcNow;
 
-        await dbContext.SaveChangesAsync();
+        if (!await customerSyncService.ValidateCustomerCodeAsync(entity))
+        {
+            ModelState.AddModelError(nameof(model.CustomerCode), CompanyEntityCustomerSyncService.DuplicateCustomerCodeMessage);
+            return this.StackView(model);
+        }
+
+        await using var transaction = dbContext.Database.IsRelational()
+            ? await dbContext.Database.BeginTransactionAsync()
+            : null;
+        await customerSyncService.SynchronizeAsync(entity);
 
         var user = await userManager.GetUserAsync(User);
         var log = new CompanyEntityLog
@@ -345,13 +431,26 @@ public class CompanyEntityController(
             CompanyEntityId = entity.Id,
             UserId = user!.Id,
             Action = "Update",
-            Details = $"From: {oldSnapshot} To: {JsonConvert.SerializeObject(entity)}",
-            Snapshot = JsonConvert.SerializeObject(entity)
+            Details = $"From: {oldSnapshot} To: {JsonConvert.SerializeObject(entity, new JsonSerializerSettings { ReferenceLoopHandling = ReferenceLoopHandling.Ignore })}",
+            Snapshot = JsonConvert.SerializeObject(entity, new JsonSerializerSettings
+            {
+                ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+            })
         };
         dbContext.CompanyEntityLogs.Add(log);
-        await dbContext.SaveChangesAsync();
+        try
+        {
+            await dbContext.SaveChangesAsync();
+            if (transaction != null) await transaction.CommitAsync();
+        }
+        catch (DbUpdateException)
+        {
+            if (transaction != null) await transaction.RollbackAsync();
+            ModelState.AddModelError(nameof(model.CustomerCode), CompanyEntityCustomerSyncService.DuplicateCustomerCodeMessage);
+            return this.StackView(model);
+        }
 
-        return RedirectToAction(nameof(Manage));
+        return Redirect(Url.CompanyContactHub());
     }
 
     [HttpPost]
@@ -365,68 +464,150 @@ public class CompanyEntityController(
             return NotFound();
         }
 
-        // Check for required dependencies
-        var financeAccounts = await dbContext.FinanceAccounts.Where(f => f.CompanyEntityId == id).ToListAsync();
-        var collectionChannelsAsPayer = await dbContext.CollectionChannels.Where(c => c.PayerId == id).ToListAsync();
-        var collectionChannelsAsPayee = await dbContext.CollectionChannels.Where(c => c.PayeeId == id).ToListAsync();
-
-        if (financeAccounts.Any() || collectionChannelsAsPayer.Any() || collectionChannelsAsPayee.Any())
+        if (!await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.CollectionRecord) &&
+            await dbContext.CollectionChannels.AsNoTracking().AnyAsync(channel => channel.PayerId == id || channel.PayeeId == id))
         {
-            var dependencies = new List<string>();
-            if (financeAccounts.Any()) dependencies.Add($"{financeAccounts.Count} finance accounts (Ledger)");
-            if (collectionChannelsAsPayer.Any()) dependencies.Add($"{collectionChannelsAsPayer.Count} collection channels as payer");
-            if (collectionChannelsAsPayee.Any()) dependencies.Add($"{collectionChannelsAsPayee.Count} collection channels as payee");
-
-            ModelState.AddModelError(string.Empty, $"Cannot delete this company entity because it is referenced by: {string.Join(", ", dependencies)}. Please delete or reassign these references first.");
-            
-            var entities = await dbContext.CompanyEntities
-                .OrderByDescending(t => t.CreationTime)
-                .ToListAsync();
-            var model = new IndexViewModel
-            {
-                Entities = entities
-            };
-            return this.StackView(model, "Index");
+            return Conflict("This company is referenced by frozen legacy collection data and cannot be deleted.");
         }
 
-        // Handle optional dependencies (Set null)
-        var servers = await dbContext.Servers.Where(s => s.CompanyEntityId == id).ToListAsync();
-        foreach (var server in servers) server.CompanyEntityId = null;
-
-        var assets = await dbContext.Assets.Where(a => a.CompanyEntityId == id).ToListAsync();
-        foreach (var asset in assets) asset.CompanyEntityId = null;
-
-        var intangibleAssets = await dbContext.IntangibleAssets.Where(a => a.CompanyEntityId == id).ToListAsync();
-        foreach (var ia in intangibleAssets) ia.CompanyEntityId = null;
-
-        var relationships = await dbContext.CustomerRelationships.Where(r => r.CompanyEntityId == id).ToListAsync();
-        foreach (var r in relationships) r.CompanyEntityId = null;
-
-        var users = await dbContext.Users.Where(u => u.SigningEntityId == id).ToListAsync();
-        foreach (var u in users) u.SigningEntityId = null;
-
-        var services = await dbContext.Services.Where(s => s.OwnerId == id).ToListAsync();
-        foreach (var s in services) s.OwnerId = null;
-
-        // Handle logs (Recursive delete)
-        var logs = await dbContext.CompanyEntityLogs.Where(l => l.CompanyEntityId == id).ToListAsync();
-        dbContext.CompanyEntityLogs.RemoveRange(logs);
-
-        // Add a log for the deletion itself, but with CompanyEntityId = null to avoid FK constraint
-        var user = await userManager.GetUserAsync(User);
-        var deletionLog = new CompanyEntityLog
+        var dependencies = await GetRequiredDependencyCountsAsync(id);
+        var customerAdapter = await dbContext.Customers.SingleOrDefaultAsync(customer => customer.CompanyEntityId == id);
+        if (customerAdapter != null)
         {
-            CompanyEntityId = null,
-            UserId = user!.Id,
-            Action = "Delete",
-            Details = $"Deleted company entity: {entity.CompanyName} (ID: {id})",
-            Snapshot = JsonConvert.SerializeObject(entity)
-        };
-        dbContext.CompanyEntityLogs.Add(deletionLog);
+            dependencies.AddRange(await GetCustomerDependencyCountsAsync(customerAdapter.Id));
+        }
 
-        dbContext.CompanyEntities.Remove(entity);
-        await dbContext.SaveChangesAsync();
+        if (dependencies.Count > 0)
+        {
+            return await CompanyDeletionErrorAsync(
+                $"Cannot delete this company entity because it is referenced by: {string.Join(", ", dependencies)}. Please delete or reassign these references first.");
+        }
 
-        return RedirectToAction(nameof(Manage));
+        await using var transaction = dbContext.Database.IsRelational()
+            ? await dbContext.Database.BeginTransactionAsync()
+            : null;
+        try
+        {
+            if (customerAdapter != null)
+            {
+                dbContext.Customers.Remove(customerAdapter);
+            }
+
+            var servers = await dbContext.Servers.Where(server => server.CompanyEntityId == id).ToListAsync();
+            foreach (var server in servers) server.CompanyEntityId = null;
+
+            var assets = await dbContext.Assets.Where(asset => asset.CompanyEntityId == id).ToListAsync();
+            foreach (var asset in assets) asset.CompanyEntityId = null;
+
+            var intangibleAssets = await dbContext.IntangibleAssets.Where(asset => asset.CompanyEntityId == id).ToListAsync();
+            foreach (var asset in intangibleAssets) asset.CompanyEntityId = null;
+
+            var relationships = await dbContext.CustomerRelationships.Where(relationship => relationship.CompanyEntityId == id).ToListAsync();
+            foreach (var relationship in relationships) relationship.CompanyEntityId = null;
+
+            var users = await dbContext.Users.Where(candidate => candidate.SigningEntityId == id).ToListAsync();
+            foreach (var affectedUser in users) affectedUser.SigningEntityId = null;
+
+            var services = await dbContext.Services.Where(service => service.OwnerId == id).ToListAsync();
+            foreach (var service in services) service.OwnerId = null;
+
+            var logs = await dbContext.CompanyEntityLogs.Where(log => log.CompanyEntityId == id).ToListAsync();
+            dbContext.CompanyEntityLogs.RemoveRange(logs);
+
+            var user = await userManager.GetUserAsync(User);
+            var deletionLog = new CompanyEntityLog
+            {
+                CompanyEntityId = null,
+                UserId = user!.Id,
+                Action = "Delete",
+                Details = $"Deleted company entity: {entity.CompanyName} (ID: {id})",
+                Snapshot = JsonConvert.SerializeObject(entity, new JsonSerializerSettings
+                {
+                    ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+                })
+            };
+            dbContext.CompanyEntityLogs.Add(deletionLog);
+            dbContext.CompanyEntities.Remove(entity);
+
+            await dbContext.SaveChangesAsync();
+            if (transaction != null) await transaction.CommitAsync();
+            return Redirect(Url.CompanyContactHub());
+        }
+        catch (Exception exception) when (exception is DbUpdateException or DbException or InvalidOperationException)
+        {
+            try
+            {
+                if (transaction != null) await transaction.RollbackAsync();
+            }
+            catch (Exception rollbackException)
+            {
+                logger.LogWarning(rollbackException, "Failed to roll back company entity deletion {CompanyEntityId}.", id);
+            }
+
+            logger.LogWarning(exception, "Failed to delete company entity {CompanyEntityId}.", id);
+            dbContext.ChangeTracker.Clear();
+            return await CompanyDeletionErrorAsync(
+                "The company entity could not be deleted because its references changed or the database rejected the operation. Please refresh and try again.",
+                StatusCodes.Status409Conflict);
+        }
+    }
+
+    private async Task<List<string>> GetRequiredDependencyCountsAsync(int companyEntityId)
+    {
+        var dependencies = new List<string>();
+        AddDependency(dependencies, await dbContext.Projects.CountAsync(project => project.OwningCompanyEntityId == companyEntityId), "owning projects");
+        AddDependency(dependencies, await dbContext.CostObjects.CountAsync(costObject => costObject.CompanyEntityId == companyEntityId), "cost objects");
+        AddDependency(dependencies, await dbContext.ExpenseClaims.CountAsync(claim => claim.CompanyEntityId == companyEntityId), "expense claims");
+        AddDependency(dependencies, await dbContext.ExpenseDetailDefinitions.CountAsync(definition => definition.CompanyEntityId == companyEntityId), "expense detail definitions");
+        AddDependency(dependencies, await dbContext.ExpenseStandards.CountAsync(standard => standard.CompanyEntityId == companyEntityId), "expense standards");
+        AddDependency(dependencies, await dbContext.SalesContracts.CountAsync(contract => contract.SellerCompanyEntityId == companyEntityId), "sales contracts as seller");
+        AddDependency(dependencies, await dbContext.SalesInvoices.CountAsync(invoice => invoice.SellerCompanyEntityId == companyEntityId), "sales invoices as seller");
+        AddDependency(dependencies, await dbContext.Receipts.CountAsync(receipt => receipt.CompanyEntityId == companyEntityId), "receipts for company");
+        AddDependency(dependencies, await dbContext.Payments.CountAsync(payment => payment.CompanyEntityId == companyEntityId), "payments for company");
+        AddDependency(dependencies, await dbContext.PurchaseContracts.CountAsync(contract => contract.BuyerCompanyEntityId == companyEntityId), "purchase contracts as buyer");
+        AddDependency(dependencies, await dbContext.PurchaseOrders.CountAsync(order => order.BuyerCompanyEntityId == companyEntityId), "purchase orders as buyer");
+        AddDependency(dependencies, await dbContext.Payables.CountAsync(payable => payable.BuyerCompanyEntityId == companyEntityId), "payables as buyer");
+        AddDependency(dependencies, await dbContext.FinanceAccounts.CountAsync(account => account.CompanyEntityId == companyEntityId), "finance accounts (Ledger)");
+        AddDependency(dependencies, await dbContext.CollectionChannels.CountAsync(channel => channel.PayerId == companyEntityId), "collection channels as payer");
+        AddDependency(dependencies, await dbContext.CollectionChannels.CountAsync(channel => channel.PayeeId == companyEntityId), "collection channels as payee");
+        return dependencies;
+    }
+
+    private async Task<List<string>> GetCustomerDependencyCountsAsync(int customerId)
+    {
+        var dependencies = new List<string>();
+        AddDependency(dependencies, await dbContext.Projects.CountAsync(project => project.CustomerId == customerId), "projects as customer");
+        AddDependency(dependencies, await dbContext.SalesContracts.CountAsync(contract => contract.CustomerId == customerId), "sales contracts as customer");
+        AddDependency(dependencies, await dbContext.SalesInvoices.CountAsync(invoice => invoice.CustomerId == customerId), "sales invoices as customer");
+        AddDependency(dependencies, await dbContext.Receivables.CountAsync(receivable => receivable.CustomerId == customerId), "receivables as customer");
+        AddDependency(dependencies, await dbContext.Receipts.CountAsync(receipt => receipt.CustomerId == customerId), "receipts as customer");
+        return dependencies;
+    }
+
+    private async Task<IActionResult> CompanyDeletionErrorAsync(string message, int? statusCode = null)
+    {
+        ModelState.AddModelError(string.Empty, message);
+        if (statusCode.HasValue) Response.StatusCode = statusCode.Value;
+        var entities = await dbContext.CompanyEntities
+            .AsNoTracking()
+            .OrderByDescending(entity => entity.CreationTime)
+            .ToListAsync();
+        return this.StackView(new IndexViewModel { Entities = entities }, "Index");
+    }
+
+    private static void AddDependency(ICollection<string> dependencies, int count, string label)
+    {
+        if (count > 0) dependencies.Add($"{count} {label}");
+    }
+
+    private static void Normalize(CreateViewModel model)
+    {
+        model.CompanyName = model.CompanyName.Trim();
+        model.CompanyNameEnglish = string.IsNullOrWhiteSpace(model.CompanyNameEnglish) ? null : model.CompanyNameEnglish.Trim();
+        model.EntityCode = model.EntityCode.Trim();
+        model.BaseCurrency = model.BaseCurrency.Trim().ToUpperInvariant();
+        model.CustomerCode = string.IsNullOrWhiteSpace(model.CustomerCode)
+            ? null
+            : CompanyEntityCustomerSyncService.NormalizeCustomerCode(model.CustomerCode);
     }
 }

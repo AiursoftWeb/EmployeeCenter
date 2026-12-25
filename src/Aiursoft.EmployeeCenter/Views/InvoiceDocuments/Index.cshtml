@@ -1,0 +1,9 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.InvoiceDocumentViewModels.InvoiceDocumentIndexViewModel
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Invoice Documents"]</h3></div></div><div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Claim"]</th><th>@FinanceLocalizer["File"]</th><th>@FinanceLocalizer["Processing"]</th><th>@FinanceLocalizer["Verification"]</th><th>@FinanceLocalizer["Duplicate Check"]</th><th>@FinanceLocalizer["Amount"]</th><th></th></tr></thead><tbody>@if (!Model.Documents.Any()) { <tr><td colspan="7" class="text-center text-muted">@FinanceLocalizer["No invoice documents."]</td></tr>
+}@foreach (var document in Model.Documents)
+{
+    <tr><td>@document.ExpenseClaim?.ClaimNo — @document.ExpenseClaim?.Title</td><td>@document.PrimaryAttachment?.OriginalFileName</td><td>@FinanceLocalizer[document.ProcessingStatus.ToString()]</td><td>@FinanceLocalizer[document.VerificationStatus.ToString()]</td><td>@FinanceLocalizer[document.DuplicateStatus.ToString()]</td><td>@document.Currency @document.GrossAmount?.ToString("N2")</td><td class="text-end"><a asp-action="Details" asp-route-id="@document.Id" class="btn btn-sm btn-primary">@FinanceLocalizer["Details"]</a></td></tr>
+}</tbody></table></div></div>

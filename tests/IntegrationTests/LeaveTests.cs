@@ -28,7 +28,7 @@ public class LeaveTests
     {
         _server = await AppAsync<Startup>([], port: _port);
         await _server.UpdateDbAsync<EmployeeCenterDbContext>();
-        await _server.SeedAsync();
+        await _server.SeedWithTestAdministratorAsync();
         await _server.StartAsync();
     }
 
@@ -96,7 +96,7 @@ public class LeaveTests
     public async Task CanSearchAnyoneLeaveHistoryWithPermissionTest()
     {
         // 1. Login as admin (who has CanApproveAnyLeave)
-        await Login("admin@default.com", "Admin@123456!");
+        await Login("admin@default.com", TestBootstrapAdministrator.Password);
 
         // 2. Create another user (target user)
         var targetUserEmail = $"target-{Guid.NewGuid()}@aiursoft.com";
@@ -253,6 +253,31 @@ public class LeaveTests
         while (today.DayOfWeek == DayOfWeek.Saturday || today.DayOfWeek == DayOfWeek.Sunday)
         {
             today = today.AddDays(-1);
+        }
+        using (var scope = _server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            for (var date = today; date <= today.AddDays(14); date = date.AddDays(1))
+            {
+                var adjustment = await db.AdjustedHolidays.SingleOrDefaultAsync(item => item.Date == date);
+                var type = date.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday
+                    ? HolidayType.RestDay
+                    : HolidayType.WorkDay;
+                if (adjustment == null)
+                {
+                    db.AdjustedHolidays.Add(new AdjustedHoliday
+                    {
+                        Date = date,
+                        Type = type,
+                        Reason = "Deterministic calendar for started-leave withdrawal test"
+                    });
+                }
+                else
+                {
+                    adjustment.Type = type;
+                }
+            }
+            await db.SaveChangesAsync();
         }
 
         var applyToken = await GetAntiCsrfToken("/Leave/Apply");
@@ -433,25 +458,30 @@ public class LeaveTests
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            db.AdjustedHolidays.AddRange(
-                new AdjustedHoliday
+            var adjustments = new[]
+            {
+                (Date: startDate, Type: HolidayType.WorkDay, Reason: "Regular work day for deterministic leave calculation"),
+                (Date: targetSaturday, Type: HolidayType.WorkDay, Reason: "Compensatory work day"),
+                (Date: endDate, Type: HolidayType.RestDay, Reason: "Weekend rest day for deterministic leave calculation")
+            };
+            foreach (var value in adjustments)
+            {
+                var existing = await db.AdjustedHolidays.SingleOrDefaultAsync(item => item.Date == value.Date);
+                if (existing == null)
                 {
-                    Date = startDate,
-                    Type = HolidayType.WorkDay,
-                    Reason = "Regular work day for deterministic leave calculation"
-                },
-                new AdjustedHoliday
+                    db.AdjustedHolidays.Add(new AdjustedHoliday
+                    {
+                        Date = value.Date,
+                        Type = value.Type,
+                        Reason = value.Reason
+                    });
+                }
+                else
                 {
-                    Date = targetSaturday,
-                    Type = HolidayType.WorkDay,
-                    Reason = "Compensatory work day"
-                },
-                new AdjustedHoliday
-                {
-                    Date = endDate,
-                    Type = HolidayType.RestDay,
-                    Reason = "Weekend rest day for deterministic leave calculation"
-                });
+                    existing.Type = value.Type;
+                    existing.Reason = value.Reason;
+                }
+            }
             await db.SaveChangesAsync();
         }
 

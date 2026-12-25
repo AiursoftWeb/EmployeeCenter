@@ -16,7 +16,8 @@ namespace Aiursoft.EmployeeCenter.Controllers;
 [LimitPerMin]
 public class ManagePayrollController(
     EmployeeCenterDbContext context,
-    GlobalSettingsService globalSettingsService)
+    GlobalSettingsService globalSettingsService,
+    Services.Currencies.CurrencyService currencyService)
     : Controller
 {
     [RenderInNavBar(
@@ -110,7 +111,7 @@ public class ManagePayrollController(
             UserId = userId ?? string.Empty,
             Content = string.Empty,
             Currency = await globalSettingsService.GetSettingValueAsync(SettingsMap.DefaultPayrollCurrency),
-            CurrencyOptions = SettingsMap.Definitions.First(d => d.Key == SettingsMap.DefaultPayrollCurrency).ChoiceOptions!,
+            CurrencyOptions = await currencyService.GetOptionsAsync(),
             AllUsers = await context.Users.ToListAsync()
         });
     }
@@ -119,6 +120,15 @@ public class ManagePayrollController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreateViewModel model)
     {
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                model.Currency = await currencyService.RequireActiveAsync(model.Currency);
+                await ValidatePayrollAmountsAsync(model);
+            }
+            catch (InvalidOperationException exception) { ModelState.AddModelError(nameof(model.Currency), exception.Message); }
+        }
         if (ModelState.IsValid)
         {
             var payroll = new Payroll
@@ -166,7 +176,7 @@ public class ManagePayrollController(
         }
 
         model.AllUsers = await context.Users.ToListAsync();
-        model.CurrencyOptions = SettingsMap.Definitions.First(d => d.Key == SettingsMap.DefaultPayrollCurrency).ChoiceOptions!;
+        model.CurrencyOptions = await currencyService.GetOptionsAsync(model.Currency);
         return this.StackView(model);
     }
 
@@ -231,7 +241,7 @@ public class ManagePayrollController(
             HousingFundCompany = payroll.HousingFundCompany,
 
             AllUsers = await context.Users.ToListAsync(),
-            CurrencyOptions = SettingsMap.Definitions.First(d => d.Key == SettingsMap.DefaultPayrollCurrency).ChoiceOptions!
+            CurrencyOptions = await currencyService.GetOptionsAsync(payroll.Currency)
         });
     }
 
@@ -245,6 +255,18 @@ public class ManagePayrollController(
                 .FirstOrDefaultAsync(p => p.Id == model.Id);
 
             if (payroll == null) return NotFound();
+            try
+            {
+                model.Currency = await currencyService.RequireActiveOrUnchangedAsync(model.Currency, payroll.Currency);
+                await ValidatePayrollAmountsAsync(model);
+            }
+            catch (InvalidOperationException exception)
+            {
+                ModelState.AddModelError(nameof(model.Currency), exception.Message);
+                model.AllUsers = await context.Users.ToListAsync();
+                model.CurrencyOptions = await currencyService.GetOptionsAsync(payroll.Currency);
+                return this.StackView(model);
+            }
 
             payroll.OwnerId = model.UserId;
             payroll.TargetMonth = model.TargetMonth;
@@ -286,7 +308,45 @@ public class ManagePayrollController(
         }
 
         model.AllUsers = await context.Users.ToListAsync();
-        model.CurrencyOptions = SettingsMap.Definitions.First(d => d.Key == SettingsMap.DefaultPayrollCurrency).ChoiceOptions!;
+        model.CurrencyOptions = await currencyService.GetOptionsAsync(model.Currency);
         return this.StackView(model);
+    }
+
+    private Task ValidatePayrollAmountsAsync(CreateViewModel model) =>
+        ValidatePayrollAmountsAsync(model.Currency,
+        [
+            (nameof(model.BaseSalary), model.BaseSalary, false), (nameof(model.JobSalary), model.JobSalary, false),
+            (nameof(model.PerformanceBonus), model.PerformanceBonus, false), (nameof(model.Overtime), model.Overtime, false),
+            (nameof(model.FullAttendance), model.FullAttendance, false), (nameof(model.OtherAllowances), model.OtherAllowances, false),
+            (nameof(model.LateEarly), model.LateEarly, true), (nameof(model.SickLeave), model.SickLeave, true),
+            (nameof(model.AdministrativeFines), model.AdministrativeFines, true), (nameof(model.PensionPersonal), model.PensionPersonal, false),
+            (nameof(model.MedicalPersonal), model.MedicalPersonal, false), (nameof(model.UnemploymentPersonal), model.UnemploymentPersonal, false),
+            (nameof(model.HousingFundPersonal), model.HousingFundPersonal, false), (nameof(model.SpecialAdditionalDeduction), model.SpecialAdditionalDeduction, false),
+            (nameof(model.PersonalIncomeTax), model.PersonalIncomeTax, false), (nameof(model.TotalAmount), model.TotalAmount, false),
+            (nameof(model.PensionCompany), model.PensionCompany, false), (nameof(model.MedicalCompany), model.MedicalCompany, false),
+            (nameof(model.UnemploymentCompany), model.UnemploymentCompany, false), (nameof(model.WorkInjuryCompany), model.WorkInjuryCompany, false),
+            (nameof(model.MaternityCompany), model.MaternityCompany, false), (nameof(model.HousingFundCompany), model.HousingFundCompany, false)
+        ]);
+
+    private Task ValidatePayrollAmountsAsync(EditViewModel model) =>
+        ValidatePayrollAmountsAsync(model.Currency,
+        [
+            (nameof(model.BaseSalary), model.BaseSalary, false), (nameof(model.JobSalary), model.JobSalary, false),
+            (nameof(model.PerformanceBonus), model.PerformanceBonus, false), (nameof(model.Overtime), model.Overtime, false),
+            (nameof(model.FullAttendance), model.FullAttendance, false), (nameof(model.OtherAllowances), model.OtherAllowances, false),
+            (nameof(model.LateEarly), model.LateEarly, true), (nameof(model.SickLeave), model.SickLeave, true),
+            (nameof(model.AdministrativeFines), model.AdministrativeFines, true), (nameof(model.PensionPersonal), model.PensionPersonal, false),
+            (nameof(model.MedicalPersonal), model.MedicalPersonal, false), (nameof(model.UnemploymentPersonal), model.UnemploymentPersonal, false),
+            (nameof(model.HousingFundPersonal), model.HousingFundPersonal, false), (nameof(model.SpecialAdditionalDeduction), model.SpecialAdditionalDeduction, false),
+            (nameof(model.PersonalIncomeTax), model.PersonalIncomeTax, false), (nameof(model.TotalAmount), model.TotalAmount, false),
+            (nameof(model.PensionCompany), model.PensionCompany, false), (nameof(model.MedicalCompany), model.MedicalCompany, false),
+            (nameof(model.UnemploymentCompany), model.UnemploymentCompany, false), (nameof(model.WorkInjuryCompany), model.WorkInjuryCompany, false),
+            (nameof(model.MaternityCompany), model.MaternityCompany, false), (nameof(model.HousingFundCompany), model.HousingFundCompany, false)
+        ]);
+
+    private async Task ValidatePayrollAmountsAsync(string currency, IEnumerable<(string Field, decimal Amount, bool AllowNegative)> amounts)
+    {
+        foreach (var value in amounts)
+            await currencyService.ValidateAmountScaleOrHistoricalAsync(currency, value.Amount, value.Field, value.AllowNegative, allowZero: true);
     }
 }

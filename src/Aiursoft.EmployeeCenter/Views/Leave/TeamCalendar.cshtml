@@ -33,8 +33,8 @@
 <div class="row">
     <div class="col-12 col-xl-9">
         @if (Model.SearchedUser != null)
-        {
-            <div class="card border-primary mb-4">
+{
+    <div class="card border-primary mb-4">
                 <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
                     <h5 class="card-title text-white mb-0">@Localizer["Leave History: {0}", Model.SearchedUser.DisplayName]</h5>
                     <a asp-action="TeamCalendar" class="btn btn-sm btn-light">@Localizer["Close Search"]</a>
@@ -53,11 +53,11 @@
                         </thead>
                         <tbody>
                             @if (Model.SearchedUserLeaves.Count == 0)
-                            {
-                                <tr>
+{
+    <tr>
                                     <td colspan="6" class="text-center text-muted py-4">@Localizer["No leave records found for this user in the specified range."]</td>
                                 </tr>
-                            }
+}
                             else
                             {
                                 foreach (var leave in Model.SearchedUserLeaves)
@@ -68,59 +68,59 @@
                                         </td>
                                         <td>
                                             @if (leave.StartDate.Date == leave.EndDate.Date)
-                                            {
-                                                <span data-utc-time="@leave.StartDate.ToHtmlDateTime()" data-date-only="true"></span>
-                                            }
-                                            else
-                                            {
-                                                <span data-utc-time="@leave.StartDate.ToHtmlDateTime()" data-date-only="true"></span><span> - </span><span data-utc-time="@leave.EndDate.ToHtmlDateTime()" data-date-only="true"></span>
-                                            }
+{
+    <span data-utc-time="@leave.StartDate.ToHtmlDateTime()" data-date-only="true"></span>
+}
+else
+{
+    <span data-utc-time="@leave.StartDate.ToHtmlDateTime()" data-date-only="true"></span><span> - </span><span data-utc-time="@leave.EndDate.ToHtmlDateTime()" data-date-only="true"></span>
+}
                                         </td>
                                         <td>@leave.TotalDays.ToString("0.##")</td>
                                         <td>@leave.Reason</td>
                                         <td>
                                             @if (leave.IsWithdrawn)
-                                            {
-                                                <span class="badge bg-secondary">@Localizer["Withdrawn"]</span>
-                                            }
+{
+    <span class="badge bg-secondary">@Localizer["Withdrawn"]</span>
+}
                                             else if (leave.IsPending)
                                             {
                                                 <span class="badge text-bg-info">@Localizer["Pending"]</span>
-                                            }
+}
                                             else if (leave.IsApproved)
                                             {
                                                 <span class="badge bg-success">@Localizer["Approved"]</span>
-                                            }
-                                            else
-                                            {
-                                                <span class="badge bg-danger">@Localizer["Rejected"]</span>
-                                            }
+}
+else
+{
+    <span class="badge bg-danger">@Localizer["Rejected"]</span>
+}
                                         </td>
                                         <td>
                                             @if (leave.ReviewedBy != null)
-                                            {
-                                                <div class="d-flex align-items-center">
+{
+    <div class="d-flex align-items-center">
                                                     <img src="@StorageService.RelativePathToInternetUrl(leave.ReviewedBy.AvatarRelativePath)?w=40&square=true" class="rounded-circle me-2" alt="@leave.ReviewedBy.DisplayName" width="20" height="20">
                                                     <span class="small">@leave.ReviewedBy.DisplayName</span>
                                                 </div>
-                                            }
+}
                                             else if (!leave.IsPending && !leave.IsWithdrawn)
                                             {
                                                 <span class="text-muted small">@Localizer["System"]</span>
-                                            }
-                                            else
-                                            {
-                                                <span class="text-muted small">-</span>
-                                            }
+}
+else
+{
+    <span class="text-muted small">-</span>
+}
                                         </td>
                                     </tr>
-                                }
+}
                             }
                         </tbody>
                     </table>
                 </div>
             </div>
-        }
+}
 
         <div class="card">
             <div class="card-header">
@@ -138,11 +138,11 @@
                     </thead>
                     <tbody>
                         @if (Model.TeamLeaves.Count == 0)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td colspan="3" class="text-center text-muted py-4">@Localizer["No team members found."]</td>
                             </tr>
-                        }
+}
                         else
                         {
                             foreach (var member in Model.TeamLeaves)
@@ -164,12 +164,12 @@
                                     </td>
                                     <td>
                                         @if (member.Leaves.Count == 0)
-                                        {
-                                            <span class="text-muted small">@Localizer["No upcoming or past leave records."]</span>
-                                        }
-                                        else
-                                        {
-                                            <div class="d-flex flex-wrap gap-2">
+{
+    <span class="text-muted small">@Localizer["No upcoming or past leave records."]</span>
+}
+else
+{
+    <div class="d-flex flex-wrap gap-2">
                                                 @foreach (var leave in member.Leaves.OrderByDescending(l => l.StartDate))
                                                 {
                                                     var today = DateTime.UtcNow.Date;
@@ -196,22 +196,22 @@
                                                         <div class="fw-bold small">@statusText</div>
                                                         <div class="small">
                                                             @if (leave.StartDate.Date == leave.EndDate.Date)
-                                                            {
-                                                                <label data-utc-time="@leave.StartDate.ToHtmlDateTime()" data-date-only="true"></label>
-                                                            }
-                                                            else
-                                                            {
-                                                                <label data-utc-time="@leave.StartDate.ToHtmlDateTime()" data-date-only="true"></label><span> - </span><label data-utc-time="@leave.EndDate.ToHtmlDateTime()" data-date-only="true"></label>
-                                                            }
+{
+    <label data-utc-time="@leave.StartDate.ToHtmlDateTime()" data-date-only="true"></label>
+}
+else
+{
+    <label data-utc-time="@leave.StartDate.ToHtmlDateTime()" data-date-only="true"></label><span> - </span><label data-utc-time="@leave.EndDate.ToHtmlDateTime()" data-date-only="true"></label>
+}
                                                         </div>
                                                         <div class="small opacity-75">@(leave.LeaveType == LeaveType.AnnualLeave ? Localizer["Annual"] : Localizer["Sick"]) (@leave.TotalDays.ToString("0.##") @Localizer["Days label"])</div>
                                                     </div>
-                                                }
+}
                                             </div>
-                                        }
+}
                                     </td>
                                 </tr>
-                            }
+}
                         }
                     </tbody>
                 </table>

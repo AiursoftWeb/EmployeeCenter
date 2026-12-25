@@ -3,6 +3,7 @@ using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.UsersViewModels;
 using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.FileStorage;
+using Aiursoft.EmployeeCenter.Services.LegacyMigration;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Mvc;
@@ -21,7 +22,9 @@ public class UsersController(
     RoleManager<IdentityRole> roleManager,
     UserManager<User> userManager,
     StorageService storageService,
-    EmployeeCenterDbContext context)
+    EmployeeCenterDbContext context,
+    LegacyCutoverPolicy cutoverPolicy,
+    Services.Currencies.CurrencyService currencyService)
     : Controller
 {
     [HttpGet]
@@ -164,6 +167,11 @@ public class UsersController(
     {
         if (ModelState.IsValid)
         {
+            try { await currencyService.NormalizeAndValidateAmountAsync("CNY", newUser.BaseSalary, "Base salary", allowZero: true); }
+            catch (InvalidOperationException exception) { ModelState.AddModelError(nameof(newUser.BaseSalary), exception.Message); }
+        }
+        if (ModelState.IsValid)
+        {
             var user = new User
             {
                 UserName = newUser.UserName,
@@ -250,11 +258,17 @@ public class UsersController(
     [Authorize(Policy = AppPermissionNames.CanEditAndViewDetailsOfUsers)]
     public async Task<IActionResult> Edit(EditViewModel model)
     {
+        if (ModelState.IsValid)
+        {
+            try { await currencyService.ValidateAmountScaleOrHistoricalAsync("CNY", model.BaseSalary, "Base salary", allowZero: true); }
+            catch (InvalidOperationException exception) { ModelState.AddModelError(nameof(model.BaseSalary), exception.Message); }
+        }
         if (!ModelState.IsValid)
         {
             model.AllCompanyEntities = await context.CompanyEntities.ToListAsync();
             return this.StackView(model);
         }
+
         var userInDb = await userManager.FindByIdAsync(model.Id);
         if (userInDb == null) return NotFound();
 
@@ -381,7 +395,14 @@ public class UsersController(
         {
             return NotFound();
         }
-        await userManager.DeleteAsync(user);
+        if (!await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.Reimbursement) &&
+            await context.Reimbursements.AsNoTracking().AnyAsync(item => item.SubmitterId == id))
+        {
+            return Conflict("This user owns legacy reimbursements and cannot be deleted after legacy reimbursement writes are frozen or finalized.");
+        }
+        var result = await userManager.DeleteAsync(user);
+        if (!result.Succeeded)
+            return Conflict(string.Join(" ", result.Errors.Select(error => error.Description)));
         return RedirectToAction(nameof(Index));
     }
 }

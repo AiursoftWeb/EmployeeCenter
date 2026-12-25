@@ -1,4 +1,5 @@
 using Aiursoft.EmployeeCenter.Authorization;
+using System.Text.Json;
 
 namespace Aiursoft.EmployeeCenter.Tests.IntegrationTests;
 
@@ -8,6 +9,7 @@ public class ReimbursementTests
     private readonly int _port;
     private readonly HttpClient _http;
     private IHost? _server;
+    private bool _restoreLegacyWrites = false;
 
     public ReimbursementTests()
     {
@@ -29,7 +31,7 @@ public class ReimbursementTests
     {
         _server = await AppAsync<Startup>([], port: _port);
         await _server.UpdateDbAsync<EmployeeCenterDbContext>();
-        await _server.SeedAsync();
+        await _server.SeedWithTestAdministratorAsync();
         await _server.StartAsync();
     }
 
@@ -37,6 +39,12 @@ public class ReimbursementTests
     public async Task CleanServer()
     {
         if (_server == null) return;
+        if (_restoreLegacyWrites)
+        {
+            using var scope = _server.Services.CreateScope();
+            await scope.ServiceProvider.GetRequiredService<Aiursoft.EmployeeCenter.Services.GlobalSettingsService>()
+                .UpdateSettingAsync(Aiursoft.EmployeeCenter.Configuration.SettingsMap.LegacyReimbursementWritesEnabled, "True");
+        }
         await _server.StopAsync();
         _server.Dispose();
     }
@@ -133,7 +141,7 @@ public class ReimbursementTests
         }
 
         // 4. Login as admin/approver
-        await Login("admin@default.com", "Admin@123456!");
+        await Login("admin@default.com", TestBootstrapAdministrator.Password);
 
         // 5. Acknowledge the request
         var manageToken = await GetAntiCsrfToken("/Reimbursement/Manage");
@@ -171,10 +179,78 @@ public class ReimbursementTests
     }
 
     [TestMethod]
+    public async Task ManageRendersOnlyActionableLegacyRowsAndMatchesCount()
+    {
+        await Login("admin@default.com", TestBootstrapAdministrator.Password);
+        using (var scope = _server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+            var adminId = await db.Users.Where(user => user.UserName == "admin").Select(user => user.Id).SingleAsync();
+            var other = new User
+            {
+                UserName = $"legacy-actionable-{Guid.NewGuid():N}",
+                Email = $"legacy-actionable-{Guid.NewGuid():N}@example.com",
+                DisplayName = "Legacy Actionable Submitter",
+                AvatarRelativePath = User.DefaultAvatarPath
+            };
+            Assert.IsTrue((await userManager.CreateAsync(other)).Succeeded);
+            db.Reimbursements.AddRange(
+                new Reimbursement { SubmitterId = adminId, Purpose = "SELF-LEGACY-ROW", Amount = 1, Category = "Travel", Status = ReimbursementStatus.Applying },
+                new Reimbursement { SubmitterId = other.Id, Purpose = "ACTIONABLE-LEGACY-ROW", Amount = 1, Category = "Travel", Status = ReimbursementStatus.Applying });
+            await db.SaveChangesAsync();
+        }
+
+        var countResponse = await _http.GetAsync("/api/approval-counts");
+        countResponse.EnsureSuccessStatusCode();
+        using var json = JsonDocument.Parse(await countResponse.Content.ReadAsStringAsync());
+        var count = json.RootElement.GetProperty("legacyReimbursements").GetInt32();
+        var html = await _http.GetStringAsync("/Reimbursement/Manage");
+
+        Assert.AreEqual(1, count);
+        Assert.AreEqual(count, Regex.Matches(html, ">Acknowledge</button>").Count);
+        StringAssert.Contains(html, "ACTIONABLE-LEGACY-ROW");
+        Assert.IsFalse(html.Contains("SELF-LEGACY-ROW", StringComparison.Ordinal));
+    }
+
+    [TestMethod]
+    public async Task FrozenLegacyManageHasNoActionableRowsOrButtons()
+    {
+        await Login("admin@default.com", TestBootstrapAdministrator.Password);
+        using (var scope = _server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+            var settings = scope.ServiceProvider.GetRequiredService<Aiursoft.EmployeeCenter.Services.GlobalSettingsService>();
+            var other = new User
+            {
+                UserName = $"legacy-frozen-{Guid.NewGuid():N}",
+                Email = $"legacy-frozen-{Guid.NewGuid():N}@example.com",
+                DisplayName = "Legacy Frozen Submitter",
+                AvatarRelativePath = User.DefaultAvatarPath
+            };
+            Assert.IsTrue((await userManager.CreateAsync(other)).Succeeded);
+            db.Reimbursements.Add(new Reimbursement { SubmitterId = other.Id, Purpose = "FROZEN-LEGACY-ROW", Amount = 1, Category = "Travel", Status = ReimbursementStatus.Applying });
+            await db.SaveChangesAsync();
+            await settings.UpdateSettingAsync(Aiursoft.EmployeeCenter.Configuration.SettingsMap.LegacyReimbursementWritesEnabled, "False");
+            _restoreLegacyWrites = true;
+        }
+
+        var countResponse = await _http.GetAsync("/api/approval-counts");
+        countResponse.EnsureSuccessStatusCode();
+        using var json = JsonDocument.Parse(await countResponse.Content.ReadAsStringAsync());
+        var html = await _http.GetStringAsync("/Reimbursement/Manage");
+
+        Assert.AreEqual(0, json.RootElement.GetProperty("legacyReimbursements").GetInt32());
+        Assert.IsFalse(html.Contains("FROZEN-LEGACY-ROW", StringComparison.Ordinal));
+        Assert.IsFalse(html.Contains(">Acknowledge</button>", StringComparison.Ordinal));
+    }
+
+    [TestMethod]
     public async Task CannotApproveSelfTest()
     {
         // 1. Login as admin (who has both Submit and Approve permissions)
-        await Login("admin@default.com", "Admin@123456!");
+        await Login("admin@default.com", TestBootstrapAdministrator.Password);
 
         // 2. Submit a reimbursement request
         var createToken = await GetAntiCsrfToken("/Reimbursement/Create");

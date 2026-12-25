@@ -69,13 +69,13 @@
                             }
                         }
                         @if (!string.IsNullOrWhiteSpace(displayRoles))
-                        {
-                            <label>@displayRoles</label>
-                        }
-                        else
-                        {
-                            <span class="text-muted">@Localizer["(no role assigned)"]</span>
-                        }
+{
+    <label>@displayRoles</label>
+}
+else
+{
+    <span class="text-muted">@Localizer["(no role assigned)"]</span>
+}
                     </td>
                     <td class="text-end">
                         <a asp-action="Edit" asp-route-id="@item.User.Id" class="btn btn-sm btn-outline-primary">
@@ -86,7 +86,7 @@
                         </a>
                     </td>
                 </tr>
-            }
+}
             </tbody>
         </table>
     </div>

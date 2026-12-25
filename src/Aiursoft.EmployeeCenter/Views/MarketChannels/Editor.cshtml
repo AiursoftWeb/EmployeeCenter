@@ -10,8 +10,8 @@
 
 <form asp-action="@(Model.IsNew ? "Create" : "Edit")" method="post">
     @if (!Model.IsNew)
-    {
-        <input type="hidden" asp-for="Id" />
+{
+    <input type="hidden" asp-for="Id" />
     }
 
     <div class="card shadow-sm">
@@ -32,9 +32,9 @@
                         @if (Model.Users != null)
                         {
                             @foreach (var user in Model.Users)
-                            {
-                                <option value="@user.Id">@user.DisplayName (@user.UserName)</option>
-                            }
+{
+    <option value="@user.Id">@user.DisplayName (@user.UserName)</option>
+}
                         }
                     </select>
                     <span asp-validation-for="ManagerId" class="text-danger"></span>

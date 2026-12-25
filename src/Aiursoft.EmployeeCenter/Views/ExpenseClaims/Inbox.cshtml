@@ -1,0 +1,37 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ExpenseClaimViewModels.ExpenseApprovalInboxViewModel
+
+@using Aiursoft.WebTools
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Expense Approval Inbox"]</h3></div></div>
+<ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item" role="presentation"><button class="nav-link active" id="expense-pending-tab" data-bs-toggle="tab" data-bs-target="#expense-pending" type="button" role="tab">@FinanceLocalizer["Pending Approval Tasks"] <span class="badge text-bg-secondary">@Model.Tasks.Count</span></button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" id="expense-history-tab" data-bs-toggle="tab" data-bs-target="#expense-history" type="button" role="tab">@FinanceLocalizer["Approval History"] <span class="badge text-bg-secondary">@Model.History.Count</span></button></li>
+</ul>
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="expense-pending" role="tabpanel" aria-labelledby="expense-pending-tab">
+        <div class="card mb-3"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Pending Approval Tasks"]</h5></div><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Claim"]</th><th>@FinanceLocalizer["Submitter"]</th><th>@FinanceLocalizer["Step"]</th><th>@FinanceLocalizer["Project"]</th><th></th></tr></thead><tbody>
+        @if (!Model.Tasks.Any())
+        {
+            <tr><td colspan="5" class="text-center text-muted">@FinanceLocalizer["No pending approval tasks."]</td></tr>
+        }
+        @foreach (var task in Model.Tasks)
+        {
+            <tr><td>@task.ExpenseClaim?.ClaimNo — @task.ExpenseClaim?.Title</td><td>@task.ExpenseClaim?.SubmitterDisplayName</td><td>@FinanceLocalizer[task.StepType.ToString()]</td><td>@task.Project?.Name</td><td class="text-end"><a asp-action="Details" asp-route-id="@task.ExpenseClaimId" class="btn btn-sm btn-primary">@FinanceLocalizer["Review"]</a></td></tr>
+        }
+        </tbody></table></div></div>
+    </div>
+    <div class="tab-pane fade" id="expense-history" role="tabpanel" aria-labelledby="expense-history-tab">
+        <div class="card mb-3"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Approval History"]</h5></div><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Claim"]</th><th>@FinanceLocalizer["Submitter"]</th><th>@FinanceLocalizer["Step"]</th><th>@FinanceLocalizer["Status"]</th><th>@FinanceLocalizer["Comment"]</th><th>@FinanceLocalizer["Action time"]</th><th></th></tr></thead><tbody>
+        @if (!Model.History.Any())
+        {
+            <tr><td colspan="7" class="text-center text-muted">@FinanceLocalizer["No approval history."]</td></tr>
+        }
+        @foreach (var task in Model.History)
+        {
+            <tr><td>@task.ExpenseClaim?.ClaimNo — @task.ExpenseClaim?.Title</td><td>@task.ExpenseClaim?.SubmitterDisplayName</td><td>@FinanceLocalizer[task.StepType.ToString()]</td><td>@FinanceLocalizer[task.Status.ToString()]</td><td>@task.Comment</td><td data-utc-time="@task.ActedAt?.ToHtmlDateTime()"></td><td class="text-end"><a asp-action="Details" asp-route-id="@task.ExpenseClaimId" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["View"]</a></td></tr>
+        }
+        </tbody></table></div></div>
+    </div>
+</div>

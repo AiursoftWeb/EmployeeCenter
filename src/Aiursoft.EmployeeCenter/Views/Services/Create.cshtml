@@ -138,9 +138,9 @@
                             <label asp-for="Status" class="form-label"></label>
                             <select asp-for="Status" class="form-select">
                                 @foreach (var item in Html.GetEnumSelectList<ServiceStatus>())
-                                {
-                                    <option value="@item.Value" selected="@item.Selected">@Localizer[item.Text]</option>
-                                }
+{
+    <option value="@item.Value" selected="@item.Selected">@Localizer[item.Text]</option>
+}
                             </select>
                             <span asp-validation-for="Status" class="text-danger"></span>
                         </div>
@@ -148,9 +148,9 @@
                             <label asp-for="Purpose" class="form-label"></label>
                             <select asp-for="Purpose" class="form-select">
                                 @foreach (var item in Html.GetEnumSelectList<ServicePurpose>())
-                                {
-                                    <option value="@item.Value" selected="@item.Selected">@Localizer[item.Text]</option>
-                                }
+{
+    <option value="@item.Value" selected="@item.Selected">@Localizer[item.Text]</option>
+}
                             </select>
                             <span asp-validation-for="Purpose" class="text-danger"></span>
                         </div>

@@ -86,16 +86,16 @@
                         </div>
 
                         @if (!string.IsNullOrEmpty(reimbursement.SupportingEmail))
-                        {
-                            <div class="mt-4">
+{
+    <div class="mt-4">
                                 <h4>@Localizer["Supporting Context / Email"]</h4>
                                 <div class="p-3 bg-light border rounded pre-wrap">@reimbursement.SupportingEmail</div>
                             </div>
-                        }
+}
 
                         @if (!string.IsNullOrEmpty(reimbursement.InvoiceSourceUrl))
-                        {
-                            <div class="mt-4">
+{
+    <div class="mt-4">
                                 <h4>@Localizer["Invoice Source Website (发票来源网站)"]</h4>
                                 <div class="p-3 bg-light border rounded">
                                     <a href="@reimbursement.InvoiceSourceUrl" target="_blank" rel="noopener noreferrer" class="text-truncate d-block">
@@ -103,11 +103,11 @@
                                     </a>
                                 </div>
                             </div>
-                        }
+}
 
                         @if (reimbursement.ReviewedById != null)
-                        {
-                            <hr />
+{
+    <hr />
                             <div class="datagrid">
                                 <div class="datagrid-item">
                                     <div class="datagrid-title">@Localizer["Reviewed By"]</div>
@@ -119,12 +119,12 @@
                                 </div>
                             </div>
                             @if (!string.IsNullOrEmpty(reimbursement.Comment))
-                            {
-                                <div class="mt-3">
+{
+    <div class="mt-3">
                                     <h4>@Localizer["Reviewer Comment"]</h4>
                                     <p>@reimbursement.Comment</p>
                                 </div>
-                            }
+}
                         }
                     </div>
                 </div>
@@ -137,39 +137,39 @@
                     </div>
                     <div class="card-body">
                         @if (!string.IsNullOrEmpty(reimbursement.InvoicePath))
-                        {
-                            <div class="mb-3">
+{
+    <div class="mb-3">
                                 <a href="@Model.InvoiceUrl" target="_blank" class="btn btn-outline-primary w-100">
                                     <i class="ti ti-download me-2"></i> @Localizer["View/Download Invoice"]
                                 </a>
                             </div>
                             @if (reimbursement.InvoicePath.EndsWith(".jpg") || reimbursement.InvoicePath.EndsWith(".png") || reimbursement.InvoicePath.EndsWith(".jpeg") || reimbursement.InvoicePath.EndsWith(".webp"))
-                            {
-                                <img src="@Model.InvoiceUrl" class="img-fluid rounded border" alt="@Localizer["Invoice Preview"]" />
+{
+    <img src="@Model.InvoiceUrl" class="img-fluid rounded border" alt="@Localizer["Invoice Preview"]" />
                             }
                         }
-                        else
-                        {
-                            <p class="text-muted text-center">@Localizer["No invoice attached."]</p>
-                        }
+else
+{
+    <p class="text-muted text-center">@Localizer["No invoice attached."]</p>
+}
                     </div>
                 </div>
 
                 @if (Model.CanApprove && (reimbursement.Status == ReimbursementStatus.Applying || reimbursement.Status == ReimbursementStatus.Acknowledged))
-                {
-                    <div class="card card-stacked">
+{
+    <div class="card card-stacked">
                         <div class="card-header">
                             <h3 class="card-title">@Localizer["Actions"]</h3>
                         </div>
                         <div class="card-body">
                             @if (reimbursement.Status == ReimbursementStatus.Applying)
-                            {
-                                <form asp-action="Acknowledge" asp-route-id="@reimbursement.Id" method="post" class="mb-3">
+{
+    <form asp-action="Acknowledge" asp-route-id="@reimbursement.Id" method="post" class="mb-3">
                                     <button type="submit" class="btn btn-info w-100">
                                         @Localizer["Mark as Acknowledged (知道了)"]
                                     </button>
                                 </form>
-                            }
+}
 
                             <div class="hr-text text-muted">@Localizer["Finalize"]</div>
 
@@ -182,7 +182,7 @@
                             </button>
                         </div>
                     </div>
-                }
+}
             </div>
         </div>
     </div>

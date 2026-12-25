@@ -1,19 +1,23 @@
 @model Aiursoft.EmployeeCenter.Models.LedgerViewModels.IndexViewModel
-@{
-}
+@using Aiursoft.EmployeeCenter.Services
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
 
 <div class="container-fluid">
     <div class="d-sm-flex align-items-center justify-content-between mb-4">
         <h1 class="h3 mb-0 text-gray-800">@Localizer["Manage Ledger"]</h1>
-        <a asp-controller="CompanyEntity" asp-action="Create" class="btn btn-primary shadow-sm">
-            <i class="fas fa-plus fa-sm text-white-50"></i> @Localizer["Create New Entity"]
+        <a href="@Url.CompanyContactHub(role: "own")" class="btn btn-outline-secondary">
+            @FinanceLocalizer["Company Register"]
         </a>
     </div>
 
+    <p class="text-muted">@FinanceLocalizer["Active owned companies have a ledger automatically."]</p>
+
     <div class="row">
         @foreach (var entity in Model.Entities)
-        {
-            <div class="col-xl-4 col-md-6 mb-4">
+{
+    <div class="col-xl-4 col-md-6 mb-4">
                 <div class="card border-left-primary shadow h-100 py-2">
                     <div class="card-body">
                         <div class="row no-gutters align-items-center">
@@ -36,6 +40,6 @@
                     </div>
                 </div>
             </div>
-        }
+}
     </div>
 </div>

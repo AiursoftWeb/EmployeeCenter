@@ -28,7 +28,7 @@ public class SshKeyTests
     {
         _server = await AppAsync<Startup>([], port: _port);
         await _server.UpdateDbAsync<EmployeeCenterDbContext>();
-        await _server.SeedAsync();
+        await _server.SeedWithTestAdministratorAsync();
         await _server.StartAsync();
     }
 
@@ -62,7 +62,7 @@ public class SshKeyTests
         var loginContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         });
         var loginResponse = await _http.PostAsync("/Account/Login", loginContent);

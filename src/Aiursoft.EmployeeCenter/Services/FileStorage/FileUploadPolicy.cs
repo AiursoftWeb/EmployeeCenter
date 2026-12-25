@@ -3,7 +3,10 @@ namespace Aiursoft.EmployeeCenter.Services.FileStorage;
 public enum FileValidationKind
 {
     ExtensionOnly,
-    RasterImage
+    RasterImage,
+    OfdContainer,
+    ExpenseEvidence,
+    ProcurementEvidence
 }
 
 public sealed record FileUploadPolicy(
@@ -20,6 +23,24 @@ public sealed record FileUploadPolicy(
     {
         "bmp", "gif", "jpeg", "jpg", "png", "webp"
     };
+
+    public static FileUploadPolicy CreateExpenseEvidence(
+        int maxSizeInMb,
+        bool requireAuthenticatedUser = false,
+        bool replaceSpacesWithHyphens = false) =>
+        Create(maxSizeInMb, "pdf ofd jpg jpeg png", requireAuthenticatedUser, replaceSpacesWithHyphens) with
+        {
+            ValidationKind = FileValidationKind.ExpenseEvidence
+        };
+
+    public static FileUploadPolicy CreateProcurementEvidence(
+        int maxSizeInMb,
+        bool requireAuthenticatedUser = false,
+        bool replaceSpacesWithHyphens = false) =>
+        Create(maxSizeInMb, ProcurementEvidenceFilePolicy.AllowedExtensions, requireAuthenticatedUser, replaceSpacesWithHyphens) with
+        {
+            ValidationKind = FileValidationKind.ProcurementEvidence
+        };
 
     public static FileUploadPolicy Create(
         int maxSizeInMb,
@@ -50,7 +71,9 @@ public sealed record FileUploadPolicy(
 
         var validationKind = extensions.All(RasterImageExtensions.Contains)
             ? FileValidationKind.RasterImage
-            : FileValidationKind.ExtensionOnly;
+            : extensions.Length == 1 && extensions[0].Equals("ofd", StringComparison.OrdinalIgnoreCase)
+                ? FileValidationKind.OfdContainer
+                : FileValidationKind.ExtensionOnly;
 
         return new FileUploadPolicy(
             MaxBytes: checked((long)maxSizeInMb * 1024 * 1024),
@@ -81,8 +104,18 @@ public sealed record FileUploadPolicy(
                    (extension.Length > 0 && extension.All(character => char.IsLetterOrDigit(character)))) &&
                Enum.IsDefined(ValidationKind) &&
                (ValidationKind != FileValidationKind.RasterImage ||
-                AllowedExtensions.All(RasterImageExtensions.Contains));
+                AllowedExtensions.All(RasterImageExtensions.Contains)) &&
+               (ValidationKind != FileValidationKind.OfdContainer ||
+                (AllowedExtensions.Length == 1 && AllowedExtensions[0] == "ofd")) &&
+               (ValidationKind != FileValidationKind.ExpenseEvidence ||
+                AllowedExtensions.Order(StringComparer.OrdinalIgnoreCase).SequenceEqual(new[] { "jpeg", "jpg", "ofd", "pdf", "png" }, StringComparer.OrdinalIgnoreCase)) &&
+               (ValidationKind != FileValidationKind.ExpenseEvidence || RequireAuthenticatedUser) &&
+               (ValidationKind != FileValidationKind.ProcurementEvidence ||
+                AllowedExtensions.Order(StringComparer.OrdinalIgnoreCase).SequenceEqual(new[] { "jpeg", "jpg", "pdf", "png" }, StringComparer.OrdinalIgnoreCase)) &&
+               (ValidationKind != FileValidationKind.ProcurementEvidence || RequireAuthenticatedUser);
     }
+
+    public bool IsExpenseEvidencePolicy => ValidationKind == FileValidationKind.ExpenseEvidence;
 
     private static string NormalizeExtension(string extension)
     {

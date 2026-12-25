@@ -11,11 +11,27 @@ Employee Center is a project for managing employee information, attendance, leav
 
 ![screenshot](./screenshot.png)
 
-Default user name is `admin@default.com` and default password is `Admin@123456!`.
-
 ## Try
 
 Try a running Employee Center [here](https://employee.aiursoft.com).
+
+## First startup: provision an administrator
+
+When the database has no users or roles, startup requires all three settings below from the deployment configuration. There is no built-in account or password.
+
+| Configuration key | Environment variable |
+| --- | --- |
+| `BootstrapAdministrator:UserName` | `BootstrapAdministrator__UserName` |
+| `BootstrapAdministrator:Email` | `BootstrapAdministrator__Email` |
+| `BootstrapAdministrator:Password` | `BootstrapAdministrator__Password` |
+
+Supply a valid username and email and a unique, generated password that meets the deployment's Identity password policy. Inject the values into the application process using your secret manager or protected service/container environment. Do not put the password in source, shell history, launch profiles, or deployment logs. Start one instance for initial provisioning and remove the bootstrap settings after verifying that the account can sign in. If any setting is missing or the account fails validation, startup stops; correct the configuration and retry. For local sign-in, the deployment must allow local authentication.
+
+Databases that already have users or roles do not need these settings. Setting them does not change existing credentials or roles. If a deployment still uses the old default credential, an authorized operator should rotate it through normal account management.
+
+### Legacy purchase-contract corrections
+
+The **Correct Legacy Purchase Contracts** permission (`CanCorrectLegacyPurchaseContracts`) controls payment-term amendments and classification of payment timing or signed evidence. In **Roles → Edit**, explicitly select this permission for an approved role and ensure the intended operator is assigned that role. Have the operator sign in again to refresh permissions. Startup does not grant it to **Administrators** or any other role, nor does it add previously unassigned project or accounts-payable permissions on upgrade. Roles and permissions already in the database are preserved; configure any missing accounts-payable duties through normal role management.
 
 ## Run in Ubuntu
 
@@ -33,7 +49,7 @@ Of course it is suggested that append a custom port number to the command:
 curl -sL https://github.com/aiursoftweb/employeeCenter/raw/master/install.sh | sudo bash -s 8080
 ```
 
-It will install the app as a systemd service, and start it automatically. Binary files will be located at `/opt/apps`. Service files will be located at `/etc/systemd/system`.
+It will install the app as a systemd service and attempt to start it automatically. For a fresh database, arrange for the service to receive the bootstrap environment from a protected systemd configuration before it can start successfully. Binary files will be located at `/opt/apps`. Service files will be located at `/etc/systemd/system`.
 
 ## Run manually
 
@@ -41,19 +57,28 @@ Requirements about how to run
 
 1. Install [.NET 10 SDK](http://dot.net/) and [Node.js](https://nodejs.org/).
 2. Execute `npm install` at `wwwroot` folder to install the dependencies.
-3. Execute `dotnet run` to run the app.
+3. Provide the bootstrap settings if this is a fresh database, then run from the repository root with a persistent local storage directory:
+   ```bash
+   export Storage__Path="$HOME/.local/share/employeecenter-uat/storage"
+   mkdir -p "$Storage__Path"
+   bash tools/run-local.sh
+   ```
+   Keep this directory alongside the UAT database across restarts (or set `Storage__Path` to the existing absolute UAT storage root). `Storage__Path` maps to `Storage:Path`; originals are under `Vault/<StoragePath>` and public files under `Workspace/<StoragePath>`. Do not use disposable storage for a persistent database. When migrating storage, copy all existing files without overwriting different bytes, and verify evidence against its recorded SHA-256 and size before restarting. Never alter database hashes or bypass integrity checks to repair missing files.
+
+   For a missing draft purchase-contract original, re-upload the exact original in the same attachment category. An authorized upload with matching size and SHA-256 restores missing vault bytes and records `AttachmentFileRestored`; it does not approve or submit the contract. Different content does not replace the missing original, and corrupt existing files are not overwritten.
 4. Use your browser to view [http://localhost:5000](http://localhost:5000).
 
 ## Run in Microsoft Visual Studio
 
 1. Open the `.sln` file in the project path.
-2. Press `F5` to run the app.
+2. If this is a fresh database, supply the bootstrap settings to the debug process without saving credentials in a shared launch profile.
+3. Press `F5` to run the app.
 
 ## Run in Docker
 
 First, install Docker [here](https://docs.docker.com/get-docker/).
 
-Then run the following commands in a Linux shell:
+For a fresh database, configure the container to receive the bootstrap environment from your deployment secret store. The following commands show how to start the container for an already initialized database in a Linux shell:
 
 ```bash
 image=aiursoft/employeecenter

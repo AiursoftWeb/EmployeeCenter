@@ -6,8 +6,8 @@
         <h3>@Localizer["Approval Center"]</h3>
     </div>
     @if (Model.CanApproveAnyLeave)
-    {
-        <div class="col-auto ms-auto text-end mt-n1">
+{
+    <div class="col-auto ms-auto text-end mt-n1">
             <div class="btn-group" role="group">
                 <a asp-action="Incoming" asp-route-showAll="false" class="btn btn-outline-primary @(!Model.ShowAll ? "active" : "")">
                     <i class="align-middle" data-lucide="users"></i> @Localizer["My Team"]
@@ -17,7 +17,7 @@
                 </a>
             </div>
         </div>
-    }
+}
 </div>
 
 <!-- Statistics Cards -->
@@ -150,18 +150,18 @@
                 <a class="nav-link active" data-bs-toggle="tab" href="#pending" role="tab">
                     @Localizer["Pending Approval"] 
                     @if (Model.PendingCount > 0)
-                    {
-                        <span class="badge bg-warning ms-1">@Model.PendingCount</span>
-                    }
+{
+    <span class="badge bg-warning ms-1">@Model.PendingCount</span>
+}
                 </a>
             </li>
             <li class="nav-item" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#history" role="tab">
                     @Localizer["Approval History"]
                     @if (Model.ApprovalHistory.Count > 0)
-                    {
-                        <span class="badge bg-secondary ms-1">@Model.ApprovalHistory.Count</span>
-                    }
+{
+    <span class="badge bg-secondary ms-1">@Model.ApprovalHistory.Count</span>
+}
                 </a>
             </li>
         </ul>
@@ -184,11 +184,11 @@
                     </thead>
                     <tbody>
                         @if (Model.IncomingLeaves.Count == 0)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td colspan="7" class="text-center text-muted py-4">@Localizer["No pending applications."]</td>
                             </tr>
-                        }
+}
                         else
                         {
                             foreach (var item in Model.IncomingLeaves)
@@ -204,24 +204,24 @@
                                     </td>
                                     <td>
                                         @if (item.LeaveType == LeaveType.AnnualLeave)
-                                        {
-                                            <span class="badge bg-primary">@Localizer["Annual Leave"]</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-success">@Localizer["Sick Leave"]</span>
-                                        }
+{
+    <span class="badge bg-primary">@Localizer["Annual Leave"]</span>
+}
+else
+{
+    <span class="badge bg-success">@Localizer["Sick Leave"]</span>
+}
                                     </td>
                                     <td>
                                         @if (item.StartDate.Date == item.EndDate.Date)
-                                        {
-                                            <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label></div>
-                                        }
-                                        else
-                                        {
-                                            <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label></div>
+{
+    <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label></div>
+}
+else
+{
+    <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label></div>
                                             <small class="text-muted">@Localizer["to"] <label data-utc-time="@item.EndDate.ToHtmlDateTime()" data-date-only="true"></label></small>
-                                        }
+}
                                     </td>
                                     <td>@item.TotalDays.ToString("0.##")</td>
                                     <td>@item.Reason</td>
@@ -247,7 +247,7 @@
                                         </div>
                                     </td>
                                 </tr>
-                            }
+}
                         }
                     </tbody>
                 </table>
@@ -271,11 +271,11 @@
                     </thead>
                     <tbody>
                         @if (Model.ApprovalHistory.Count == 0)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td colspan="7" class="text-center text-muted py-4">@Localizer["No approval history."]</td>
                             </tr>
-                        }
+}
                         else
                         {
                             foreach (var item in Model.ApprovalHistory)
@@ -291,50 +291,50 @@
                                     </td>
                                     <td>
                                         @if (item.LeaveType == LeaveType.AnnualLeave)
-                                        {
-                                            <span class="badge bg-primary">@Localizer["Annual Leave"]</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-success">@Localizer["Sick Leave"]</span>
-                                        }
+{
+    <span class="badge bg-primary">@Localizer["Annual Leave"]</span>
+}
+else
+{
+    <span class="badge bg-success">@Localizer["Sick Leave"]</span>
+}
                                     </td>
                                     <td>
                                         @if (item.StartDate.Date == item.EndDate.Date)
-                                        {
-                                            <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label></div>
-                                        }
-                                        else
-                                        {
-                                            <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label></div>
+{
+    <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label></div>
+}
+else
+{
+    <div><label data-utc-time="@item.StartDate.ToHtmlDateTime()" data-date-only="true"></label></div>
                                             <small class="text-muted">@Localizer["to"] <label data-utc-time="@item.EndDate.ToHtmlDateTime()" data-date-only="true"></label></small>
-                                        }
+}
                                     </td>
                                     <td>@item.TotalDays.ToString("0.##")</td>
                                     <td>
                                         @if (item.IsApproved)
-                                        {
-                                            <span class="badge bg-success">@Localizer["Approved"]</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-danger">@Localizer["Rejected"]</span>
-                                        }
+{
+    <span class="badge bg-success">@Localizer["Approved"]</span>
+}
+else
+{
+    <span class="badge bg-danger">@Localizer["Rejected"]</span>
+}
                                     </td>
                                                                                 <td>
                                                                                     @if (item.ReviewedBy != null)
-                                                                                    {
-                                                                                        <a asp-controller="Users" asp-action="Details" asp-route-id="@item.ReviewedById" class="text-body">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@item.ReviewedById" class="text-body">
                                                                                             @item.ReviewedBy.DisplayName
                                                                                         </a>
-                                                                                    }
-                                                                                    else
-                                                                                    {
-                                                                                        <span>-</span>
-                                                                                    }
+}
+else
+{
+    <span>-</span>
+}
                                                                                 </td>                                    <td><label class="text-muted" data-utc-time="@item.ReviewedAt?.ToHtmlDateTime()"></label></td>
                                 </tr>
-                            }
+}
                         }
                     </tbody>
                 </table>

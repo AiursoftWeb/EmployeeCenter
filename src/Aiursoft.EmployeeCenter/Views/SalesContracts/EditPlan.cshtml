@@ -1,0 +1,79 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.BillingViewModels.EditInvoicePlanViewModel
+<div class="row mb-2 mb-xl-3">
+    <div class="col">
+        <h3>@FinanceLocalizer["Edit Invoice Plan"]</h3>
+        <div class="text-muted">@Model.ContractNo</div>
+    </div>
+</div>
+@if (Model.CurrentNodeRequiresCorrection)
+{
+    <div class="alert alert-warning">
+        @FinanceLocalizer["The current project-node link ({0}) is duplicated, inactive, or outside the project. Select an available effective node to repair this plan.", Model.CurrentNodeLabel ?? FinanceLocalizer["Not linked"].Value]
+    </div>
+}
+<form asp-action="EditPlan" method="post" data-money-confirm data-money-confirm-title="@FinanceLocalizer["Save invoice plan changes"]" data-money-confirm-reference="StageName">
+    <input asp-for="ContractId" type="hidden" />
+    <input asp-for="PlanId" type="hidden" />
+    <input asp-for="Version" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <label asp-for="StageName" class="form-label">@FinanceLocalizer["Stage"]</label>
+                    <input asp-for="StageName" class="form-control" maxlength="200" />
+                    <span asp-validation-for="StageName" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="ProjectNodeId" class="form-label">@FinanceLocalizer["Project Node"]</label>
+                    @if (Model.HasEffectiveProjectNodes)
+{
+    <select asp-for="ProjectNodeId" class="form-select" required>
+                            <option value="">@FinanceLocalizer["-- Select Project Node --"]</option>
+                            @foreach (var node in Model.ProjectNodeOptions)
+{
+    <option value="@node.Id">#@node.Sequence @node.Name</option>
+}
+                        </select>
+}
+else
+{
+    <select asp-for="ProjectNodeId" class="form-select">
+                            <option value="">@FinanceLocalizer["No project nodes available"]</option>
+                        </select>
+}
+                    <span asp-validation-for="ProjectNodeId" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="PlannedAmount" class="form-label">@FinanceLocalizer["Planned Amount"] (@Model.Currency)</label>
+                    <input asp-for="PlannedAmount" type="number" step="any" class="form-control" data-money-input data-currency="@Model.Currency" data-money-decimals="@Model.CurrencyDecimalPlaces" data-money-label="@FinanceLocalizer["Planned Amount"]" />
+                    <span asp-validation-for="PlannedAmount" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="PlannedInvoiceDate" class="form-label">@FinanceLocalizer["Planned Invoice Date"]</label>
+                    <input asp-for="PlannedInvoiceDate" type="date" class="form-control" />
+                    <span asp-validation-for="PlannedInvoiceDate" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="ExpectedReceiptDate" class="form-label">@FinanceLocalizer["Expected Receipt Date"]</label>
+                    <input asp-for="ExpectedReceiptDate" type="date" class="form-control" />
+                    <span asp-validation-for="ExpectedReceiptDate" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TriggerDescription" class="form-label">@FinanceLocalizer["Trigger Description"]</label>
+                <textarea asp-for="TriggerDescription" class="form-control" maxlength="500"></textarea>
+                <span asp-validation-for="TriggerDescription" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="mt-3">
+        <a asp-action="Details" asp-route-id="@Model.ContractId" class="btn btn-secondary">@FinanceLocalizer["Cancel"]</a>
+        <button class="btn btn-primary">@FinanceLocalizer["Save Changes"]</button>
+    </div>
+</form>

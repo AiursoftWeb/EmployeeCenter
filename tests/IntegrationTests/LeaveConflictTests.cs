@@ -27,7 +27,7 @@ public class LeaveConflictTests
     {
         _server = await AppAsync<Startup>([], port: _port);
         await _server.UpdateDbAsync<EmployeeCenterDbContext>();
-        await _server.SeedAsync();
+        await _server.SeedWithTestAdministratorAsync();
         await _server.StartAsync();
     }
 
@@ -86,6 +86,29 @@ public class LeaveConflictTests
         var startDate1 = DateTime.UtcNow.Date.AddDays(7);
         while (startDate1.DayOfWeek != DayOfWeek.Monday) startDate1 = startDate1.AddDays(1);
         var endDate1 = startDate1.AddDays(4); // Friday
+        using (var scope = _server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            for (var date = startDate1; date <= endDate1; date = date.AddDays(1))
+            {
+                var adjustment = await db.AdjustedHolidays.SingleOrDefaultAsync(item => item.Date == date);
+                if (adjustment == null)
+                {
+                    db.AdjustedHolidays.Add(new AdjustedHoliday
+                    {
+                        Date = date,
+                        Type = HolidayType.WorkDay,
+                        Reason = "Deterministic calendar for overlapping-leave test"
+                    });
+                }
+                else
+                {
+                    adjustment.Type = HolidayType.WorkDay;
+                    adjustment.Reason = "Deterministic calendar for overlapping-leave test";
+                }
+            }
+            await db.SaveChangesAsync();
+        }
 
         var applyToken = await GetAntiCsrfToken("/Leave/Apply");
         var applyContent1 = new FormUrlEncodedContent(new Dictionary<string, string>

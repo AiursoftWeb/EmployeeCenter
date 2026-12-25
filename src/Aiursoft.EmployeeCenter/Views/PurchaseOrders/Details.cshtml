@@ -1,0 +1,269 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Aiursoft.EmployeeCenter.Services.FileStorage
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.PurchaseOrderDetailsViewModel
+@{
+    var order = Model.Order;
+    var showsReceiptColumns = order.BusinessStatus is PurchaseOrderBusinessStatus.Approved or PurchaseOrderBusinessStatus.PartiallyAccepted or PurchaseOrderBusinessStatus.Accepted;
+    string DeliveryEvidenceLabel(AttachmentCategory category) => category switch
+    {
+        AttachmentCategory.Receipt => FinanceLocalizer["On-site receipt photo"].Value,
+        AttachmentCategory.Delivery => FinanceLocalizer["Delivery receipt note"].Value,
+        _ => FinanceLocalizer[category.ToString()].Value
+    };
+}
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@order.OrderNo</h3><div class="text-muted">@if (!Model.HideFinancialDetails) { @order.Supplier?.LegalName <span> · </span> } @FinanceLocalizer[order.BusinessStatus.ToString()]</div></div><div class="col-auto"><a asp-action="Index" class="btn btn-secondary">@FinanceLocalizer["Back"]</a></div></div>
+@if (TempData["PurchaseOrderError"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+@if (TempData["PurchaseOrderAttachmentNotice"] is string attachmentNotice)
+{
+    <div class="alert alert-success" role="status">@attachmentNotice</div>
+}
+@if (order.BusinessStatus == PurchaseOrderBusinessStatus.Returned)
+{
+    var returnTask = order.ApprovalTasks.Where(task => task.Status == PurchaseOrderApprovalTaskStatus.Returned)
+        .OrderByDescending(task => task.ActedAt).FirstOrDefault();
+    <div class="alert alert-warning" role="alert"><strong>@FinanceLocalizer["Purchase order returned for changes."]</strong>@if (returnTask?.Comment == "BudgetInsufficient") { <span> @FinanceLocalizer["This purchase order cannot be submitted because the project budget is insufficient. Adjust the order amount or activate a higher budget before resubmitting."]</span> } else if (!string.IsNullOrWhiteSpace(returnTask?.Comment)) { <span> @returnTask.Comment</span> }</div>
+}
+<div class="row"><div class="col-lg-8">@if (!Model.HideFinancialDetails) { <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Purchase Order Summary"]</h5></div><div class="card-body"><div class="datagrid"><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Amount"]</div><div class="datagrid-content">@order.Currency @order.TotalAmount.ToString("N2")</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Procurement Prepayment Arrangement"]</div><div class="datagrid-content">@if (order.PurchaseContract != null) { <a asp-controller="PurchaseContracts" asp-action="Details" asp-route-id="@order.PurchaseContract.Id">@order.PurchaseContract.ContractNo</a> }</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Approval"]</div><div class="datagrid-content">@FinanceLocalizer[order.ApprovalStatus.ToString()]</div></div></div><div class="mt-2">@order.Purpose</div></div></div> }
+@if (!Model.HideFinancialDetails && order.PurchaseContract != null)
+{
+    <div class="card border-info mb-3"><div class="card-header">合同交付与付款顺序</div><div class="card-body">
+        <div><strong>合同原文：</strong>@(string.IsNullOrWhiteSpace(order.PurchaseContract.PaymentTerms) ? "未登记付款条款，不能推断先款或先货。" : order.PurchaseContract.PaymentTerms)</div>
+        <div><strong>本订单金额：</strong>@order.Currency @order.TotalAmount.ToString("N2")（合同总额 @order.Currency @order.PurchaseContract.ContractAmount.ToString("N2")）</div>
+        <div class="small text-muted">是否先款后货、付款前发票要求以合同原件及下方结构化节点为准。订单审批不等于付款执行。</div>
+        @if (!Model.PaymentMilestones.Any())
+        {
+            @if (Model.CanEdit && order.PurchaseContract.RequiresOwnerConfirmation && order.PurchaseContract.OwnerConfirmedAt.HasValue && !string.IsNullOrWhiteSpace(order.PurchaseContract.PaymentPlanJson))
+            { <div class="alert alert-info mt-2 mb-0">@FinanceLocalizer["Submitting this order generates payment milestones from the confirmed arrangement."]</div> }
+            else
+            { <div class="alert alert-warning mt-2 mb-0">尚未配置该订单的合同付款节点；财务审批前须核对付款与交付顺序。</div> }
+        }
+        else
+        { <table class="table mt-2"><thead><tr><th>触发条件／交付顺序</th><th>计划付款日期（非合同到期日）</th><th>金额</th><th>付款前发票</th></tr></thead><tbody>
+            @foreach (var milestone in Model.PaymentMilestones)
+            { <tr><td>@milestone.Trigger</td><td>@(milestone.DueDate?.ToString("yyyy-MM-dd") ?? "未安排计划日期")</td><td>@order.Currency @milestone.Amount.ToString("N2")</td><td>@(milestone.RequiresInvoiceBeforePayment ? "必须先有已登记的真实发票" : "该节点不要求先票")</td></tr> }
+          </tbody></table> }
+        @if (Model.CanConfigurePaymentMilestones)
+        { <a asp-controller="SupplierPrepayments" asp-action="Index" class="btn btn-outline-primary mt-2">前往配置合同付款节点</a> }
+    </div></div>
+}
+@if (Model.BudgetValidation.Any())
+{
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Project budget validation"]</h5></div><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Project"]</th><th class="text-end">@FinanceLocalizer["Budget"]</th><th class="text-end">@FinanceLocalizer["Committed and actual"]</th><th class="text-end">@FinanceLocalizer["Order allocation"]</th><th class="text-end">@FinanceLocalizer["Covered by arrangement reservation"]</th><th class="text-end">@FinanceLocalizer["Available after order"]</th><th>@FinanceLocalizer["Status"]</th></tr></thead><tbody>@foreach (var budget in Model.BudgetValidation)
+    {
+        <tr data-budget-project-id="@budget.ProjectId" class="@(budget.IsOverBudget ? "table-danger" : string.Empty)"><td>@budget.ProjectCode — @budget.ProjectName</td><td class="text-end">@order.Currency @budget.Budget.ToString("N2")</td><td class="text-end">@order.Currency @((budget.Committed + budget.Actual).ToString("N2"))</td><td class="text-end">@order.Currency @budget.OrderAllocation.ToString("N2")</td><td class="text-end">@order.Currency @budget.CoveredByArrangement.ToString("N2")</td><td class="text-end">@(budget.IsBudgetControlled ? $"{order.Currency} {budget.AvailableAfterOrder:N2}" : FinanceLocalizer["Uncontrolled"].Value)</td><td>@(budget.IsOverBudget ? FinanceLocalizer["Over budget"] : FinanceLocalizer["Within budget"])</td></tr>
+    }</tbody></table></div>@if (Model.BudgetValidation.Any(budget => budget.IsOverBudget)) { <div class="card-body text-danger">@FinanceLocalizer["This order exceeds the available project budget and cannot be submitted until its amount is reduced or a higher budget is activated."]</div> }</div>
+}
+<div class="card">
+    <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Order Lines"]</h5></div>
+    @if (Model.CanEdit)
+    {
+        <form asp-action="AddLine" asp-route-id="@order.Id" method="post" id="purchase-order-line-form"
+              data-money-confirm data-money-confirm-title="@FinanceLocalizer["Order Lines"]" data-money-confirm-reference="purchase-order-cost-object">
+            <span hidden id="purchase-order-confirm-line-amount" data-money-confirm-calculated data-money-confirm-label="@FinanceLocalizer["Proposed line amount"]"></span>
+        </form>
+    }
+    <div class="table-responsive">
+        <table class="table mb-0">
+            @if (showsReceiptColumns) { <colgroup><col style="width:5%" /><col style="width:20%" /><col style="width:22%" /><col style="width:10%" /><col style="width:12%" /><col style="width:10%" /><col style="width:10%" /><col style="width:11%" /></colgroup> } else { <colgroup><col style="width:5%" /><col style="width:23%" /><col style="width:37%" /><col style="width:13%" /><col style="width:14%" /><col style="width:8%" /></colgroup> }
+            <thead><tr><th>#</th>@if (!Model.HideFinancialDetails) { <th>@FinanceLocalizer["Project"]</th> }<th>@FinanceLocalizer["Description"]</th><th>@FinanceLocalizer["Quantity"]</th>@if (!Model.HideFinancialDetails) { <th>@FinanceLocalizer["Amount"]</th> }@if (showsReceiptColumns) { <th>@FinanceLocalizer["Received"]</th><th>@FinanceLocalizer["Remaining"]</th> }<th class="text-end text-nowrap">@FinanceLocalizer["Action"]</th></tr></thead>
+            <tbody>
+            @if (Model.CanEdit)
+            {
+                <tr class="table-active align-top">
+                    <td></td>
+                    <td><select form="purchase-order-line-form" name="CostObjectId" id="purchase-order-cost-object" class="form-select" required><option value="">@FinanceLocalizer["Select associated project"]</option>@foreach (var item in Model.CostObjects)
+                    {
+                        <option value="@item.Id" data-project-id="@item.ProjectId" data-remaining-line-budget="@(item.ProjectId.HasValue && Model.AvailableBudgetByProjectId.TryGetValue(item.ProjectId.Value, out var availableBudget) ? availableBudget.ToString(System.Globalization.CultureInfo.InvariantCulture) : string.Empty)">@item.Project?.Code — @item.Project?.Name</option>
+                    }</select><div class="small text-muted mt-1" id="purchase-order-budget-hint" aria-live="polite"></div></td>
+                    <td><input form="purchase-order-line-form" name="Description" class="form-control" placeholder="@FinanceLocalizer["Description"]" required /></td>
+                    <td><div class="input-group"><input form="purchase-order-line-form" name="Quantity" type="number" min="0.000001" step="0.000001" class="form-control" value="1" /><select form="purchase-order-line-form" name="Unit" id="purchase-order-unit" class="form-select" style="max-width:5rem"><option value="台">台</option><option value="件" selected>件</option><option value="个">个</option><option value="套">套</option><option value="张">张</option><option value="箱">箱</option><option value="批">批</option><option value="小时">小时</option><option value="天">天</option><option value="月">月</option><option value="Other">@FinanceLocalizer["Other"]</option></select></div><input form="purchase-order-line-form" name="OtherUnit" id="purchase-order-other-unit" class="form-control mt-1 d-none" maxlength="100" placeholder="@FinanceLocalizer["Unit"]" /></td>
+                    <td><input form="purchase-order-line-form" name="UnitPrice" type="number" min="0.0001" step="0.0001" class="form-control" data-money-input data-currency="@order.Currency" data-money-label="@FinanceLocalizer["Unit Price"]" placeholder="@FinanceLocalizer["Unit Price"]" /></td>
+                    @if (showsReceiptColumns) { <td></td><td></td> }
+                    <td class="text-end text-nowrap"><button id="purchase-order-add-line" form="purchase-order-line-form" class="btn btn-primary text-nowrap">@FinanceLocalizer["Add"]</button></td>
+                </tr>
+            }
+            @foreach (var line in order.Lines.OrderBy(item => item.Sequence))
+            {
+                <tr><td>@line.Sequence</td>@if (!Model.HideFinancialDetails) { <td>@string.Join(", ", line.Allocations.Select(item => item.CostObject?.Code))</td> }<td>@line.Description<div class="small text-muted">@line.Specification</div></td><td>@line.Quantity</td>@if (!Model.HideFinancialDetails) { <td>@line.GrossAmount.ToString("N2")</td> }@if (showsReceiptColumns) { <td>@order.Acceptances.Where(acceptance => acceptance.Status is DeliveryAcceptanceStatus.ProjectManagerApproved or DeliveryAcceptanceStatus.FinanceReview or DeliveryAcceptanceStatus.Approved).SelectMany(acceptance => acceptance.Lines).Where(acceptanceLine => acceptanceLine.PurchaseOrderLineId == line.Id).Sum(acceptanceLine => acceptanceLine.ReceivedQuantity)</td><td>@(line.Quantity - order.Acceptances.Where(acceptance => acceptance.Status is DeliveryAcceptanceStatus.ProjectManagerApproved or DeliveryAcceptanceStatus.FinanceReview or DeliveryAcceptanceStatus.Approved).SelectMany(acceptance => acceptance.Lines).Where(acceptanceLine => acceptanceLine.PurchaseOrderLineId == line.Id).Sum(acceptanceLine => acceptanceLine.ReceivedQuantity))</td> }<td class="text-end text-nowrap">@if (Model.CanEdit) { <form asp-action="DeleteLine" asp-route-id="@order.Id" method="post" class="d-inline"><input type="hidden" name="lineId" value="@line.Id" /><button class="btn btn-sm btn-outline-danger text-nowrap">@FinanceLocalizer["Delete"]</button></form> }</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+@if (!Model.HideFinancialDetails) { <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Purchase Order Attachments"]</h5><a asp-controller="PurchaseContracts" asp-action="Index" asp-fragment="order-contract-originals" class="ms-auto">@FinanceLocalizer["View order contract originals in procurement management"]</a></div><div class="list-group list-group-flush" id="purchase-order-attachments">@foreach (var link in Model.Attachments) { <div class="list-group-item d-flex align-items-center gap-2"><span>@FinanceLocalizer[link.Category.ToString()] — @link.Attachment?.OriginalFileName</span>@if (ProcurementEvidenceFilePolicy.IsInlinePreviewable(link.Attachment?.OriginalFileName)) { <button type="button" class="btn btn-sm btn-outline-primary ms-auto procurement-preview" data-preview-url="@Url.Action("PreviewAttachment", new { id = order.Id, attachmentId = link.AttachmentId, ownerType = AttachmentOwnerType.PurchaseOrder })">@FinanceLocalizer["Preview"]</button> } else { <a asp-action="Attachment" asp-route-id="@order.Id" asp-route-attachmentId="@link.AttachmentId" asp-route-ownerType="PurchaseOrder" class="btn btn-sm btn-outline-secondary ms-auto">@FinanceLocalizer["Download"]</a> }</div>
+}</div>@if (Model.CanEdit && Model.AttachmentUploadUrl != null)
+{
+    <div class="card-body"><form asp-action="AddAttachment" asp-route-id="@order.Id" method="post" id="purchase-order-attachment-form" data-multiple-evidence-upload data-attachment-list="purchase-order-attachments" data-upload-url="@Model.AttachmentUploadUrl"><input type="hidden" name="storagePath" id="purchase-order-attachment-path" /><input type="file" multiple id="purchase-order-attachment-file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" class="form-control mb-2" /><select name="category" class="form-select mb-2">@foreach (var category in Enum.GetValues<AttachmentCategory>().Where(category => category != AttachmentCategory.Invoice)) { <option value="@category">@FinanceLocalizer[category.ToString()]</option> }</select><div class="form-text mb-2">@FinanceLocalizer["Only PDF, JPG, JPEG, and PNG files are accepted for procurement evidence."]</div><div data-upload-status role="status" aria-live="polite"></div><button type="button" data-upload-retry hidden class="btn btn-outline-primary">重试失败文件</button></form></div>
+}</div> }
+<div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Delivery Acceptances"]</h5></div>@if (Model.ActiveDeliveryClaimsByLineId.Any()) { <div class="list-group list-group-flush">@foreach (var claim in Model.ActiveDeliveryClaimsByLineId.OrderBy(item => order.Lines.Single(line => line.Id == item.Key).Sequence)) { var line = order.Lines.Single(item => item.Id == claim.Key); <div class="list-group-item text-warning">@FinanceLocalizer["Delivery acceptance application in progress ({0})", claim.Value.ClaimedByDisplayName ?? FinanceLocalizer["Unknown"].Value] · #@line.Sequence @line.Description</div> }</div> }<div class="list-group list-group-flush">@foreach (var acceptance in order.Acceptances.Where(item => Model.AcceptanceAttachments.ContainsKey(item.Id)).OrderBy(item=>item.CreationTime)) { <div class="list-group-item"><div>@acceptance.AcceptanceNo · @acceptance.AcceptedAt.ToString("yyyy-MM-dd")@if (!Model.HideFinancialDetails) { <span> · @acceptance.Currency @acceptance.Amount.ToString("N2")</span> }<span class="float-end">@FinanceLocalizer[acceptance.Status.ToString()]</span></div><div class="small text-muted">@FinanceLocalizer["Submitter"]: @acceptance.SubmittedByDisplayName</div>@if (acceptance.Status == DeliveryAcceptanceStatus.Returned) { <div class="small text-warning">@FinanceLocalizer["Returned for resubmission"]</div> }@if (Model.AcceptanceAttachments.TryGetValue(acceptance.Id, out var acceptanceLinks)) { foreach (var link in acceptanceLinks.Where(link => link.Category is AttachmentCategory.Receipt or AttachmentCategory.Delivery)) { <div class="d-flex align-items-center gap-2 small mt-1"><span>@DeliveryEvidenceLabel(link.Category) — @link.Attachment?.OriginalFileName</span>@if (ProcurementEvidenceFilePolicy.IsInlinePreviewable(link.Attachment?.OriginalFileName)) { <button type="button" class="btn btn-sm btn-outline-primary ms-auto procurement-preview" data-preview-url="@Url.Action("PreviewAttachment", new { id = order.Id, acceptanceId = acceptance.Id, attachmentId = link.AttachmentId, ownerType = AttachmentOwnerType.DeliveryAcceptance })">@FinanceLocalizer["Preview"]</button> } else { <a asp-action="Attachment" asp-route-id="@order.Id" asp-route-acceptanceId="@acceptance.Id" asp-route-attachmentId="@link.AttachmentId" asp-route-ownerType="DeliveryAcceptance" class="btn btn-sm btn-outline-secondary ms-auto">@FinanceLocalizer["Download"]</a> }</div>
+} }@if (acceptance.SubmittedById == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value && acceptance.Status is DeliveryAcceptanceStatus.Draft or DeliveryAcceptanceStatus.Returned && Model.AttachmentUploadUrl != null)
+{
+    <form asp-action="AddAcceptanceAttachment" asp-route-id="@order.Id" method="post" class="acceptance-attachment-form mt-2"><input type="hidden" name="acceptanceId" value="@acceptance.Id" /><input type="hidden" name="storagePath" class="acceptance-attachment-path" /><input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" class="form-control form-control-sm acceptance-attachment-file mb-1" /><select name="category" asp-items="@(FinanceUiSelectList.ForEnum<AttachmentCategory>(FinanceLocalizer))" class="form-select form-select-sm mb-1"></select><div class="form-text mb-1">@FinanceLocalizer["Only PDF, JPG, JPEG, and PNG files are accepted for procurement evidence."]</div><button type="button" class="btn btn-sm btn-outline-primary acceptance-upload">@FinanceLocalizer["Upload Acceptance Evidence"]</button></form>
+    <form asp-action="SubmitAcceptance" asp-route-id="@order.Id" method="post" class="mt-2"><input type="hidden" name="acceptanceId" value="@acceptance.Id" /><button class="btn btn-sm btn-success">@FinanceLocalizer["Submit Delivery Acceptance"]</button></form>
+}</div>
+}</div></div></div>
+<div class="col-lg-4">@if (!Model.HidePurchaseOrderApprovalHistory) { <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Current approval step"]</h5></div><div class="card-body">@if (Model.NextApprovalTask != null) { <div><strong>@FinanceLocalizer[Model.NextApprovalTask.StepType.ToString()]</strong><div class="text-muted small">@(Model.NextApprovalTask.StepType == PurchaseOrderApprovalStepType.Procurement ? FinanceLocalizer["Waiting for procurement execution"].Value : Model.NextApprovalTask.AssigneeDisplayName ?? FinanceLocalizer["Waiting for finance approval"].Value)</div></div> } else if (order.BusinessStatus == PurchaseOrderBusinessStatus.Approved) { <span class="text-success">@FinanceLocalizer["Purchase order approval completed"]</span> } else { <span class="text-muted">@FinanceLocalizer["No pending approval step"]</span> }</div></div><div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Approval Tasks"]</h5></div><div class="list-group list-group-flush">@foreach (var task in order.ApprovalTasks.OrderBy(item=>item.Attempt).ThenBy(item=>item.Sequence))
+{
+    <div class="list-group-item">@FinanceLocalizer[task.StepType.ToString()] · @FinanceLocalizer[task.Status.ToString()]<div class="small text-muted">@task.AssigneeDisplayName @task.Comment</div></div>
+}</div></div> }
+@if (Model.CanEdit && order.Lines.Any())
+{
+    <div class="card"><div class="card-body"><form asp-action="Submit" asp-route-id="@order.Id" method="post" data-money-confirm data-money-confirm-title="@FinanceLocalizer["Submit Purchase Order"]"><input type="hidden" name="version" value="@order.Version" /><span hidden data-money-confirm-calculated data-money-confirm-label="@FinanceLocalizer["Total"]" data-money-confirm-value="@order.Currency @order.TotalAmount.ToString("N2")"></span><button class="btn btn-success w-100">@FinanceLocalizer["Submit Purchase Order"]</button></form></div></div>
+}
+@if (Model.CurrentDeliveryAcceptanceTask != null)
+{
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Current delivery acceptance approval (attempt {0})", Model.CurrentDeliveryAcceptanceTask.Attempt]</h5></div><div class="card-body"><form asp-action="ActAcceptance" method="post"><input type="hidden" name="TaskId" value="@Model.CurrentDeliveryAcceptanceTask.Id" /><textarea name="Comment" required class="form-control mb-2" placeholder="@FinanceLocalizer["Comment"]"></textarea><button name="Action" value="Approved" class="btn btn-success">@FinanceLocalizer["Approve"]</button><button name="Action" value="Returned" class="btn btn-warning">@FinanceLocalizer["Return"]</button><button name="Action" value="Rejected" class="btn btn-danger">@FinanceLocalizer["Reject"]</button></form></div></div>
+}
+@if (Model.DeliveryAcceptanceTasks.Any(task => task.Status is not (DeliveryAcceptanceApprovalTaskStatus.Pending or DeliveryAcceptanceApprovalTaskStatus.Waiting)))
+{
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Delivery Acceptance Approval History"]</h5></div><div class="list-group list-group-flush">@foreach (var attempt in Model.DeliveryAcceptanceTasks.Where(task => task.Status is not (DeliveryAcceptanceApprovalTaskStatus.Pending or DeliveryAcceptanceApprovalTaskStatus.Waiting)).GroupBy(task => task.Attempt).OrderBy(group => group.Key)) { <div class="list-group-item"><strong>@FinanceLocalizer["Approval attempt {0}", attempt.Key]</strong>@foreach (var task in attempt.OrderBy(task => task.Sequence)) { <div>@FinanceLocalizer[task.StepType.ToString()] · @FinanceLocalizer[task.Status.ToString()] <span class="small text-muted">@task.AssigneeDisplayName @task.Comment</span></div> }</div> }</div></div>
+}
+@if (Model.CurrentTask != null)
+{
+    <div class="card"><div class="card-body"><form asp-action="Act" method="post" id="purchase-order-approval-form"><input type="hidden" name="TaskId" value="@Model.CurrentTask.Id" /><input type="hidden" name="PermanentRejectConfirmed" id="purchase-order-reject-confirmed" value="false" /><textarea name="Comment" required class="form-control mb-2" placeholder="@FinanceLocalizer["Comment"]"></textarea><button name="Action" value="Approved" class="btn btn-success">@FinanceLocalizer["Approve"]</button><button name="Action" value="Returned" class="btn btn-warning">@FinanceLocalizer["Return"]</button><button type="button" class="btn btn-danger" id="purchase-order-reject" data-reject-confirmation-message="@FinanceLocalizer["Reject this purchase order permanently? This cannot be undone."]">@FinanceLocalizer["Reject"]</button></form></div></div>
+}
+@if (Model.CanAccept)
+{
+    var receivableLines = order.Lines.Where(item => item.Quantity > order.Acceptances.Where(acceptance => acceptance.Status is DeliveryAcceptanceStatus.ProjectManagerApproved or DeliveryAcceptanceStatus.FinanceReview or DeliveryAcceptanceStatus.Approved).SelectMany(acceptance => acceptance.Lines).Where(acceptanceLine => acceptanceLine.PurchaseOrderLineId == item.Id).Sum(acceptanceLine => acceptanceLine.ReceivedQuantity) && !Model.ActiveDeliveryClaimsByLineId.ContainsKey(item.Id)).OrderBy(item => item.Sequence).ToList();
+    <div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Delivery Acceptance Application"]</h5></div><div class="card-body"><form asp-action="SubmitAcceptanceApplication" method="post" id="delivery-acceptance-application-form" enctype="multipart/form-data"><input type="hidden" name="PurchaseOrderId" value="@order.Id" /><input type="hidden" name="ReceiptPhotoStoragePath" id="delivery-acceptance-photo-path" /><input type="hidden" name="DeliveryNoteStoragePath" id="delivery-acceptance-note-path" /><div class="table-responsive mb-2"><table class="table table-sm"><thead><tr><th>@FinanceLocalizer["Product"]</th><th>@FinanceLocalizer["Description"]</th><th>@FinanceLocalizer["Specification"]</th><th>@FinanceLocalizer["Ordered"]</th><th>@FinanceLocalizer["Received"]</th><th>@FinanceLocalizer["Remaining"]</th><th>@FinanceLocalizer["Received this batch"]</th></tr></thead><tbody>@for (var index = 0; index < receivableLines.Count; index++) { var line = receivableLines[index]; var received = order.Acceptances.Where(acceptance => acceptance.Status is DeliveryAcceptanceStatus.ProjectManagerApproved or DeliveryAcceptanceStatus.FinanceReview or DeliveryAcceptanceStatus.Approved).SelectMany(acceptance => acceptance.Lines).Where(acceptanceLine => acceptanceLine.PurchaseOrderLineId == line.Id).Sum(acceptanceLine => acceptanceLine.ReceivedQuantity); <tr><td>#@line.Sequence<input type="hidden" name="Lines[@index].PurchaseOrderLineId" value="@line.Id" /></td><td>@line.Description</td><td>@line.Specification</td><td>@line.Quantity</td><td>@received</td><td>@(line.Quantity - received)</td><td><input name="Lines[@index].ReceivedQuantity" type="number" min="0" max="@(line.Quantity - received)" step="0.000001" value="0" class="form-control" aria-label="@FinanceLocalizer["Received this batch"]" /></td></tr> }</tbody></table></div><div class="form-text mb-2">@FinanceLocalizer["Enter a positive quantity for each product received in this batch. Leave products not delivered in this batch at 0."]</div><input name="AcceptedAt" type="date" value="@DateTime.UtcNow.ToString("yyyy-MM-dd")" class="form-control mb-2" required /><textarea name="Note" class="form-control mb-2" placeholder="@FinanceLocalizer["Note"]"></textarea><fieldset class="border rounded p-2 mb-2"><legend class="float-none w-auto px-1 fs-6 mb-0">@FinanceLocalizer["Are all ordered goods physically received after this batch?"]</legend><div class="form-check"><input class="form-check-input" type="radio" name="IsCompleteReceiptDeclared" id="delivery-receipt-partial" value="false" required /><label class="form-check-label" for="delivery-receipt-partial">@FinanceLocalizer["No — this is a partial receipt"]</label></div><div class="form-check"><input class="form-check-input" type="radio" name="IsCompleteReceiptDeclared" id="delivery-receipt-complete" value="true" required /><label class="form-check-label" for="delivery-receipt-complete">@FinanceLocalizer["Yes — all ordered goods have been received"]</label></div><div class="form-text">@FinanceLocalizer["This concerns only physical arrival, not project-manager or finance approval. The system verifies it against the confirmed quantities and this batch before submission."]</div></fieldset><label class="form-label" for="delivery-acceptance-photo-file">@FinanceLocalizer["On-site receipt photo (JPG, JPEG, or PNG)"]</label><input type="file" id="delivery-acceptance-photo-file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="form-control mb-2" required /><label class="form-label" for="delivery-acceptance-note-file">@FinanceLocalizer["Delivery / receipt / sign-off note (PDF)"]</label><input type="file" id="delivery-acceptance-note-file" accept=".pdf,application/pdf" class="form-control mb-1" required /><div class="form-text mb-2">@FinanceLocalizer["Both files are required to submit this delivery acceptance application."]</div><button type="button" id="delivery-acceptance-submit" class="btn btn-success w-100">@FinanceLocalizer["Submit delivery acceptance application"]</button></form></div></div>
+}
+</div></div>
+<partial name="_ProcurementAttachmentPreview" />
+@if (Model.AttachmentUploadUrl != null || Model.CurrentTask != null || Model.CanEdit || Model.CanAccept || Model.Attachments.Any() || Model.AcceptanceAttachments.Any())
+{
+@section scripts {
+<script src="~/scripts/purchase-contract-attachment-upload.js" asp-append-version="true"></script>
+<script src="~/scripts/procurement-attachment-preview.js" asp-append-version="true"></script>
+@if (Model.CanEdit)
+{
+    <script>
+        (() => {
+            const availableProjectBudgetLabel = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(FinanceLocalizer["Remaining budget for additional order lines"].Value));
+            const proposedLineAmountLabel = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(FinanceLocalizer["Proposed line amount"].Value));
+            const form = document.getElementById('purchase-order-line-form');
+            const costObject = document.getElementById('purchase-order-cost-object');
+            const originalPrice = form?.elements.namedItem('UnitPrice');
+            const quantity = form?.elements.namedItem('Quantity');
+            const button = document.getElementById('purchase-order-add-line');
+            const hint = document.getElementById('purchase-order-budget-hint');
+            const confirmationAmount = document.getElementById('purchase-order-confirm-line-amount');
+            if (!form || !costObject || !originalPrice || !quantity || !button || !hint) return;
+            const scaled = (value, places) => {
+                const [, sign, whole, fraction = ''] = /^(-?)(\d+)(?:\.(\d*))?$/.exec(value) || [];
+                return whole === undefined || fraction.length > places ? null
+                    : BigInt(`${sign}${whole}${fraction.padEnd(places, '0')}`);
+            };
+            const showAmount = value => {
+                const digits = (value < 0n ? -value : value).toString().padStart(5, '0');
+                const fraction = digits.slice(-4).replace(/0{1,2}$/, '');
+                return `${value < 0n ? '-' : ''}${digits.slice(0, -4)}.${fraction.padEnd(2, '0')}`;
+            };
+            const updateBudgetHint = () => {
+                const rawBudget = costObject.options[costObject.selectedIndex]?.dataset.remainingLineBudget;
+                const available = scaled(rawBudget ?? '', 4);
+                const input = originalPrice._moneyVisible || originalPrice;
+                const price = window.EmployeeCenterMoney?.parse(input.value, 4);
+                const unitAmount = price?.valid && !price.empty ? scaled(price.value, 4) : null;
+                const qty = scaled(quantity.value, 6);
+                const amount = unitAmount !== null && unitAmount > 0n && qty !== null && qty > 0n
+                    ? (unitAmount * qty + 500000n) / 1000000n : null;
+                const overBudget = available !== null && amount !== null && amount > available;
+                if (confirmationAmount) confirmationAmount.dataset.moneyConfirmValue = amount === null ? '' : `@order.Currency ${showAmount(amount)}`;
+                hint.textContent = available === null ? '' : `${availableProjectBudgetLabel}: @order.Currency ${showAmount(available)}` +
+                    (amount === null ? '' : ` · ${proposedLineAmountLabel}: @order.Currency ${showAmount(amount)}`);
+                hint.classList.toggle('text-danger', overBudget);
+                hint.classList.toggle('text-muted', !overBudget);
+                button.disabled = overBudget;
+                return overBudget;
+            };
+            const unit = document.getElementById('purchase-order-unit');
+            const otherUnit = document.getElementById('purchase-order-other-unit');
+            const updateUnit = () => {
+                const isOther = unit?.value === 'Other';
+                otherUnit?.classList.toggle('d-none', !isOther);
+                otherUnit?.toggleAttribute('required', Boolean(isOther));
+                if (!isOther && otherUnit) otherUnit.value = '';
+            };
+            costObject.addEventListener('change', updateBudgetHint);
+            document.addEventListener('input', event => {
+                if (event.target === originalPrice || event.target === originalPrice._moneyVisible) updateBudgetHint();
+            });
+            form.addEventListener('submit', event => { if (updateBudgetHint()) event.preventDefault(); });
+            quantity.addEventListener('input', updateBudgetHint);
+            unit?.addEventListener('change', updateUnit);
+            updateBudgetHint();
+            updateUnit();
+        })();
+    </script>
+}
+@if (Model.CurrentTask != null)
+{
+    <script src="~/scripts/purchase-order-approval-actions.js" asp-append-version="true"></script>
+}
+@if (Model.AttachmentUploadUrl != null)
+{
+<script>
+async function uploadProcurement(form, fileInput, pathInput) {
+    const file = fileInput.files[0]; if (!file) return;
+    const button = form.querySelector('button[type="button"]');
+    if (button) button.disabled = true;
+    const body = new FormData(); body.append('file', file);
+    const response = await fetch(@Json.Serialize(Model.AttachmentUploadUrl), { method: 'POST', body });
+    if (!response.ok) { alert(await response.text()); if (button) button.disabled = false; return; }
+    const result = await response.json(); pathInput.value = result.Path; form.submit();
+}
+
+document.querySelectorAll('.acceptance-upload').forEach(button => button.addEventListener('click', function () {
+    const form = button.closest('form'); uploadProcurement(form, form.querySelector('.acceptance-attachment-file'), form.querySelector('.acceptance-attachment-path'));
+}));
+document.getElementById('delivery-acceptance-submit')?.addEventListener('click', async function () {
+    const form = document.getElementById('delivery-acceptance-application-form');
+    const photo = document.getElementById('delivery-acceptance-photo-file');
+    const note = document.getElementById('delivery-acceptance-note-file');
+    if (!form?.reportValidity() || !photo?.files[0] || !note?.files[0]) return;
+    const upload = async (file, path) => {
+        const body = new FormData(); body.append('file', file);
+        const response = await fetch(@Json.Serialize(Model.AttachmentUploadUrl), { method: 'POST', body });
+        if (!response.ok) throw new Error(await response.text());
+        path.value = (await response.json()).Path;
+    };
+    const button = this; button.disabled = true;
+    try {
+        await upload(photo.files[0], document.getElementById('delivery-acceptance-photo-path'));
+        await upload(note.files[0], document.getElementById('delivery-acceptance-note-path'));
+        form.submit();
+    } catch (error) { alert(error.message || error); button.disabled = false; }
+});
+</script>
+}
+}
+}
+@if (Model.InvoiceSummary is { } invoice)
+{
+    <section class="card" id="purchase-order-supplier-invoices" aria-labelledby="supplier-invoice-heading">
+        <div class="card-header"><h5 class="card-title mb-0" id="supplier-invoice-heading">@FinanceLocalizer["Supplier Invoices"]</h5></div>
+        <div class="card-body">
+            <div data-registered-coverage="@invoice.RegisteredAmount.ToString(System.Globalization.CultureInfo.InvariantCulture)">@FinanceLocalizer["Independently registered invoice coverage: {0} {1} of {2}", order.Currency, invoice.RegisteredAmount.ToString("N2"), order.TotalAmount.ToString("N2")]</div>
+            @if (invoice.RegisteredAmount >= order.TotalAmount && order.TotalAmount > 0)
+            { <div>@FinanceLocalizer["Registered invoice coverage is complete. Payment remains subject to its separate checks."]</div> }
+            else
+            {
+                @if (invoice.HasPendingReview)
+                { <div>@FinanceLocalizer["Prepared originals awaiting independent AP verification: {0} {1}. Preparation is not registered coverage.", order.Currency, invoice.PreparedAmount.ToString("N2")]</div> }
+                @if (invoice.CanPrepare)
+                { <a asp-controller="ProcurementInvoicePreparation" asp-action="Index" asp-route-orderId="@order.Id" class="btn btn-outline-primary mt-2">@FinanceLocalizer["Procurement: prepare remaining invoice evidence"]</a> }
+                else if (!invoice.HasPendingReview)
+                { <div>@FinanceLocalizer["Procurement prepares supplier invoices according to the contract and actual invoicing progress."]</div> }
+                @if (invoice.CanReview)
+                { <a asp-controller="SupplierInvoices" asp-action="Index" asp-route-orderId="@order.Id" class="btn btn-outline-primary mt-2">@FinanceLocalizer["Independent AP: verify prepared invoices"]</a> }
+            }
+            <div class="small text-muted mt-2">@FinanceLocalizer["Contracts and receipt evidence support the business transaction; they do not replace supplier invoices."]</div>
+        </div>
+    </section>
+}
+@await Component.InvokeAsync("PayablePaymentContinuation", new { orderId = order.Id })

@@ -1,0 +1,8 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.BillingViewModels.ReceivableIndexViewModel
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Receivables"]</h3></div></div><div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Invoice No."]</th><th>@FinanceLocalizer["Project"]</th><th>@FinanceLocalizer["Customer"]</th><th>@FinanceLocalizer["Original Amount"]</th><th>@FinanceLocalizer["Settled"]</th><th>@FinanceLocalizer["Due Date"]</th><th>@FinanceLocalizer["Status"]</th></tr></thead><tbody>@foreach (var item in Model.Receivables)
+{
+    <tr><td>@item.SalesInvoice?.InvoiceNo</td><td>@item.Project?.Name</td><td>@item.Customer?.LegalName</td><td>@item.Currency @item.OriginalAmount.ToString("N2")</td><td>@item.SettledAmount.ToString("N2")</td><td>@item.DueDate.ToShortDateString()</td><td><span class="badge bg-info">@FinanceLocalizer[item.Status.ToString()]</span></td></tr>
+}</tbody></table></div></div>

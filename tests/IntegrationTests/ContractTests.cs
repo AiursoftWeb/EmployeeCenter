@@ -30,7 +30,7 @@ public class ContractTests
     {
         _server = await AppAsync<Startup>([], port: _port);
         await _server.UpdateDbAsync<EmployeeCenterDbContext>();
-        await _server.SeedAsync();
+        await _server.SeedWithTestAdministratorAsync();
         await _server.StartAsync();
     }
 
@@ -71,7 +71,7 @@ public class ContractTests
         var loginContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         });
         var loginResponse = await _http.PostAsync("/Account/Login", loginContent);
@@ -191,7 +191,7 @@ public class ContractTests
         await _http.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         }));
 
@@ -219,7 +219,7 @@ public class ContractTests
         var loginContent = new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         });
         var loginResponse = await _http.PostAsync("/Account/Login", loginContent);
@@ -326,7 +326,7 @@ public class ContractTests
         var loginResponse = await _http.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string>
         {
             { "EmailOrUserName", "admin" },
-            { "Password", "Admin@123456!" },
+            { "Password", TestBootstrapAdministrator.Password },
             { "__RequestVerificationToken", loginToken }
         }));
         Assert.AreEqual(HttpStatusCode.Found, loginResponse.StatusCode);

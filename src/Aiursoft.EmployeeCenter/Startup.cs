@@ -19,6 +19,8 @@ using Aiursoft.Canon.BackgroundJobs;
 using Aiursoft.Canon.ScheduledTasks;
 using Ganss.Xss;
 using Markdig;
+using Microsoft.AspNetCore.Mvc.DataAnnotations;
+using Aiursoft.EmployeeCenter.Localization;
 
 namespace Aiursoft.EmployeeCenter;
 
@@ -83,6 +85,8 @@ public class Startup : IWebStartup
 
         // Ledger Services
         services.AddScoped<Services.LedgerExchangeRateService>();
+        services.AddScoped<Services.Currencies.CurrencyService>();
+        services.AddScoped<Services.Currencies.ExchangeRateService>();
         services.AddScoped<Services.LedgerBalanceService>();
         services.AddScoped<Services.LedgerStatisticsService>();
 
@@ -136,6 +140,12 @@ public class Startup : IWebStartup
         var transactionOcrJob = services.RegisterBackgroundJob<Services.BackgroundJobs.TransactionOcrJob>();
         services.RegisterScheduledTask(registration: transactionOcrJob, period: TimeSpan.FromHours(12), startDelay: TimeSpan.FromMinutes(20));
 
+        var documentProcessingJob = services.RegisterBackgroundJob<Services.BackgroundJobs.DocumentProcessingJobRunner>();
+        services.RegisterScheduledTask(
+            registration: documentProcessingJob,
+            period: TimeSpan.FromMinutes(2),
+            startDelay: EntryExtends.IsInUnitTests() ? TimeSpan.FromDays(1) : TimeSpan.FromMinutes(1));
+
         var audioAsrJob = services.RegisterBackgroundJob<Services.BackgroundJobs.AudioAsrJob>();
         services.RegisterScheduledTask(registration: audioAsrJob, period: TimeSpan.FromHours(12), startDelay: TimeSpan.FromMinutes(25));
 
@@ -170,8 +180,12 @@ public class Startup : IWebStartup
             return sanitizer;
         });
 
+        // Decimal RangeAttribute limits in the models are invariant schema values, not localized user text.
+        services.AddSingleton<IValidationAttributeAdapterProvider, Services.InvariantRangeValidationAttributeAdapterProvider>();
+
         // Controllers and localization
-        services.AddControllersWithViews()
+        services.AddScoped<FinanceUiLocalizer>();
+        services.AddControllersWithViews(options => options.Filters.Add<FinancePageTitleFilter>())
             .AddNewtonsoftJson(options =>
             {
                 options.SerializerSettings.DateTimeZoneHandling = DateTimeZoneHandling.Utc;
@@ -198,11 +212,23 @@ public class Startup : IWebStartup
     {
         app.UseExceptionHandler("/Error/Code500");
         app.UseStatusCodePagesWithReExecute("/Error/Code{0}");
+        app.Use(async (context, next) =>
+        {
+            if (context.Request.Path.StartsWithSegments("/artifacts", StringComparison.OrdinalIgnoreCase))
+            {
+                context.Response.StatusCode = StatusCodes.Status404NotFound;
+                return;
+            }
+            await next();
+        });
         app.UseUIStack();
         app.UseStaticFiles();
         app.UseRouting();
         app.UseAuthentication();
         app.UseAuthorization();
+        // Keep the hub action explicit, including when navigation uses Url.Action.
+        app.MapControllerRoute("CompanyContactHub", "CompanyEntity/Index",
+            new { controller = "CompanyEntity", action = "Index" });
         app.MapDefaultControllerRoute();
         app.MapHealthChecks("/health");
     }

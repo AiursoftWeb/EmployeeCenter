@@ -1,0 +1,44 @@
+@using System.Text.Json
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@{
+    var messages = new Dictionary<string, string>
+    {
+        ["amount"] = FinanceLocalizer["Amount"],
+        ["required"] = FinanceLocalizer["This amount is required."],
+        ["negative"] = FinanceLocalizer["Negative amounts are not allowed."],
+        ["oneSeparator"] = FinanceLocalizer["Use only one decimal separator."],
+        ["decimalOnly"] = FinanceLocalizer["Enter a decimal amount without letters or scientific notation."],
+        ["commaGroups"] = FinanceLocalizer["Use commas only as groups of three digits (for example, 10,000)."],
+        ["validAmount"] = FinanceLocalizer["Enter a valid amount."],
+        ["decimalPlaces"] = FinanceLocalizer["This currency allows {0} decimal places."],
+        ["oneDecimalPlace"] = FinanceLocalizer["This currency allows one decimal place."],
+        ["completeAmount"] = FinanceLocalizer["Enter a complete amount."],
+        ["minimumAmount"] = FinanceLocalizer["Enter an amount of at least {0}."],
+        ["maximumAmount"] = FinanceLocalizer["Enter an amount no greater than {0}."],
+        ["confirmTitle"] = FinanceLocalizer["Confirm amount"],
+        ["verifyAmounts"] = FinanceLocalizer["Verify the amount before continuing."],
+        ["cancel"] = FinanceLocalizer["Cancel"],
+        ["confirmSubmit"] = FinanceLocalizer["Confirm submit"],
+        ["submitQuestion"] = FinanceLocalizer["Submit this financial transaction?"],
+        ["reference"] = FinanceLocalizer["Reference"],
+        ["calculatedAmount"] = FinanceLocalizer["Calculated amount"],
+        ["tenThousand"] = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh" ? FinanceLocalizer["Ten-thousand unit"].Value : string.Empty,
+        ["hundredMillion"] = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh" ? FinanceLocalizer["Hundred-million unit"].Value : string.Empty,
+        ["million"] = FinanceLocalizer["Million unit"],
+        ["billion"] = FinanceLocalizer["Billion unit"],
+        ["employeeAdvanceHint"] = FinanceLocalizer["Paid personally by the claim submitter; included in employee reimbursement."],
+        ["companyTransferHint"] = FinanceLocalizer["Already paid by the company; recorded as project cost and excluded from employee reimbursement."],
+        ["paymentSourceHint"] = FinanceLocalizer["Select who funded this expense."],
+        ["loadingCities"] = FinanceLocalizer["Loading cities…"],
+        ["citySearchFailed"] = FinanceLocalizer["City search failed."],
+        ["citySearchUnavailable"] = FinanceLocalizer["City search is unavailable; enter a custom city."],
+        ["customCityOption"] = FinanceLocalizer["Use “{0}” as an unlisted/overseas city (pending normalization)"],
+        ["customCitySaved"] = FinanceLocalizer["Custom city will be saved pending normalization."],
+        ["customCityText"] = FinanceLocalizer["Custom text until a catalog city is selected."],
+        ["citySelected"] = FinanceLocalizer["{0} selected."],
+        ["noSpecificPlan"] = FinanceLocalizer["No specific plan"]
+    };
+}
+<script type="application/json" id="finance-ui-messages">@Html.Raw(JsonSerializer.Serialize(messages))</script>

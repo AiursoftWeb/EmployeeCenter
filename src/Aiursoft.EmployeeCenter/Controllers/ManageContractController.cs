@@ -3,6 +3,7 @@ using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.ContractViewModels;
 using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.FileStorage;
+using Aiursoft.EmployeeCenter.Services.LegacyMigration;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -18,7 +19,8 @@ public class ManageContractController(
     EmployeeCenterDbContext context,
     StorageService storageService,
     OcrService ocrService,
-    ILogger<ManageContractController> logger)
+    ILogger<ManageContractController> logger,
+    LegacyCutoverPolicy cutoverPolicy)
     : Controller
 {
     private async Task<List<SelectListItem>> GetFolderSelectList(int? selectedId, int? excludeId = null)
@@ -89,21 +91,21 @@ public class ManageContractController(
         {
             Contract = contract,
             TotalExpectedIncome = contract.CollectionChannels
-                .Where(cc => cc.Payee?.CreateLedger == true)
+                .Where(cc => cc.Payee?.HasLedger == true)
                 .SelectMany(cc => cc.Records)
                 .Where(r => r.Status != CollectionRecordStatus.Cancelled)
                 .Sum(r => r.ExpectedAmount),
             TotalActualIncome = contract.CollectionChannels
-                .Where(cc => cc.Payee?.CreateLedger == true)
+                .Where(cc => cc.Payee?.HasLedger == true)
                 .SelectMany(cc => cc.Records)
                 .Sum(r => r.ActualAmount),
             TotalExpectedExpense = contract.CollectionChannels
-                .Where(cc => cc.Payer?.CreateLedger == true)
+                .Where(cc => cc.Payer?.HasLedger == true)
                 .SelectMany(cc => cc.Records)
                 .Where(r => r.Status != CollectionRecordStatus.Cancelled)
                 .Sum(r => r.ExpectedAmount),
             TotalActualExpense = contract.CollectionChannels
-                .Where(cc => cc.Payer?.CreateLedger == true)
+                .Where(cc => cc.Payer?.HasLedger == true)
                 .SelectMany(cc => cc.Records)
                 .Sum(r => r.ActualAmount),
             Currency = contract.CollectionChannels.FirstOrDefault()?.Currency ?? "CNY"
@@ -139,21 +141,21 @@ public class ManageContractController(
                 {
                     Contract = c,
                     TotalExpectedIncome = c.CollectionChannels
-                        .Where(cc => cc.Payee?.CreateLedger == true)
+                        .Where(cc => cc.Payee?.HasLedger == true)
                         .SelectMany(cc => cc.Records)
                         .Where(r => r.Status != CollectionRecordStatus.Cancelled)
                         .Sum(r => r.ExpectedAmount),
                     TotalActualIncome = c.CollectionChannels
-                        .Where(cc => cc.Payee?.CreateLedger == true)
+                        .Where(cc => cc.Payee?.HasLedger == true)
                         .SelectMany(cc => cc.Records)
                         .Sum(r => r.ActualAmount),
                     TotalExpectedExpense = c.CollectionChannels
-                        .Where(cc => cc.Payer?.CreateLedger == true)
+                        .Where(cc => cc.Payer?.HasLedger == true)
                         .SelectMany(cc => cc.Records)
                         .Where(r => r.Status != CollectionRecordStatus.Cancelled)
                         .Sum(r => r.ExpectedAmount),
                     TotalActualExpense = c.CollectionChannels
-                        .Where(cc => cc.Payer?.CreateLedger == true)
+                        .Where(cc => cc.Payer?.HasLedger == true)
                         .SelectMany(cc => cc.Records)
                         .Sum(r => r.ActualAmount),
                     Currency = c.CollectionChannels.FirstOrDefault()?.Currency ?? "CNY"
@@ -510,6 +512,9 @@ public class ManageContractController(
         var contract = await context.Contracts.FindAsync(id);
         if (contract != null)
         {
+            if (!await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.CollectionRecord) &&
+                await context.CollectionChannels.AsNoTracking().AnyAsync(channel => channel.ContractId == id))
+                return Conflict("This contract is referenced by frozen legacy collection data and cannot be deleted.");
             var folderId = contract.FolderId;
             context.Contracts.Remove(contract);
             await context.SaveChangesAsync();

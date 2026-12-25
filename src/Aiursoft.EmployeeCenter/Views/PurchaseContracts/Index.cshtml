@@ -1,0 +1,99 @@
+@using Aiursoft.EmployeeCenter.Services.FileStorage
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.PurchaseContractIndexViewModel
+@if (TempData["ContractDraftSuccess"] is string deletionSuccess)
+{ <div class="alert alert-success" role="status">@deletionSuccess</div> }
+<p class="alert alert-info">@FinanceLocalizer["Confirmed prepayment arrangements still require orders, budget checks and payment approval."]</p>
+<p>@FinanceLocalizer["Use procurement prepayments for full advance payment or stages including an advance; use purchase orders for acceptance-first purchases. Supplier Prepayments handles actual requests, approval and execution. Historical records remain unchanged."]</p>
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Procurement Prepayments"]</h3></div><div class="col-auto">@if (Model.CanCreate) { <a asp-action="Create" class="btn btn-primary">@FinanceLocalizer["Create Procurement Prepayment Arrangement"]</a> }</div></div>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+    <thead><tr><th>@FinanceLocalizer["Procurement Prepayment Arrangement"]</th><th>@FinanceLocalizer["Project"]</th><th>@FinanceLocalizer["Supplier"]</th><th>合同含税金额</th><th>@FinanceLocalizer["Status"]</th><th>操作</th></tr></thead>
+    <tbody>@foreach (var contract in Model.Contracts)
+    {
+        <tr>
+            <td><a asp-action="Details" asp-route-id="@contract.Id">@contract.ContractNo — @contract.Name</a></td>
+            <td>@contract.Project?.Name</td><td>@contract.Supplier?.LegalName</td>
+            <td>@contract.Currency @contract.ContractAmount.ToString("N2")</td><td>@FinanceLocalizer[contract.UsesDutyWorkflow ? contract.DutyStage.ToString() : contract.Status == PurchaseContractStatus.Draft && contract.ConfirmationSubmittedAt != null && contract.ConfirmationAssigneeId != null ? "Pending procurement review" : contract.Status.ToString()]</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@contract.Id" class="btn btn-sm btn-outline-primary">@FinanceLocalizer[Model.ReviewableContractIds.Contains(contract.Id) ? "View and review" : "View details"]</a>
+                @if (Model.CanManage && Model.DeletableContractIds.Contains(contract.Id))
+                {
+                    <button type="button" class="btn btn-sm btn-outline-danger" aria-label="删除草稿 @contract.ContractNo"
+                            data-bs-toggle="modal" data-bs-target="#delete-contract-draft-modal"
+                            data-delete-url="@Url.Action("DeleteDraft", new { id = contract.Id })"
+                            data-contract-id="@contract.Id" data-contract-version="@contract.Version"
+                            data-contract-number="@contract.ContractNo" data-contract-name="@contract.Name">删除</button>
+                }
+            </td>
+        </tr>
+    }</tbody>
+</table></div></div>
+
+@if (Model.CanManage && Model.DeletableContractIds.Count > 0)
+{
+    <div class="modal fade" id="delete-contract-draft-modal" tabindex="-1" aria-labelledby="delete-contract-draft-title" aria-hidden="true">
+        <div class="modal-dialog"><div class="modal-content">
+            <form method="post" asp-antiforgery="true" id="delete-contract-draft-form">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="delete-contract-draft-title">删除采购预付安排草稿</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong id="delete-contract-draft-number"></strong> — <span id="delete-contract-draft-name"></span></p>
+                    <p id="delete-contract-draft-notice">删除后移出列表，合同数据、附件及审计记录均保留。</p>
+                    <input type="hidden" name="id" id="delete-contract-draft-id" />
+                    <input type="hidden" name="version" id="delete-contract-draft-version" />
+                    <label for="delete-contract-draft-reason" class="form-label">删除原因（必填）</label>
+                    <textarea id="delete-contract-draft-reason" name="reason" maxlength="1000" required class="form-control" aria-describedby="delete-contract-draft-notice"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="submit" class="btn btn-danger" id="delete-contract-draft-confirm" disabled>确认删除</button>
+                </div>
+            </form>
+        </div></div>
+    </div>
+}
+
+@section scripts {
+    <script src="~/scripts/purchase-contract-draft-deletion.js" asp-append-version="true"></script>
+}
+
+<h4>@FinanceLocalizer["My prepayment arrangement approvals and returns"]（@Model.ActionableContracts.Count）</h4>
+@foreach (var task in Model.ActionableContracts)
+{
+    <p><a asp-action="Details" asp-route-id="@task.Id">@task.ContractNo — @task.Name</a> · @(task.UsesDutyWorkflow ? FinanceLocalizer[task.DutyStage.ToString()] : task.ConfirmationAssigneeId == null ? FinanceLocalizer["Project manager supplements and resubmits"] : FinanceLocalizer["Procurement reviews signed original and payment plan"]) · @FinanceLocalizer[task.UsesDutyWorkflow ? task.DutyStage.ToString() : "Duty queue"] · <span data-utc-time="@((task.ConfirmationAssigneeId == null ? task.UpdateTime : task.ConfirmationSubmittedAt)?.ToHtmlDateTime())"></span></p>
+}
+
+<section class="card mt-3" id="order-contract-originals">
+    <div class="card-header"><h4 class="card-title mb-0">@FinanceLocalizer["Order contract originals / registration status"]</h4></div>
+    <div class="card-body"><p class="small text-muted">@FinanceLocalizer["These are existing order originals, not approved prepayment arrangements. Ordinary acceptance-first purchases do not require a prepayment arrangement or duplicate upload."]</p>
+    @if (Model.OrderOriginals.Count == 0)
+    { <p>@FinanceLocalizer["No accessible order contract originals."]</p> }
+    @foreach (var original in Model.OrderOriginals)
+    {
+        <div class="border-top py-2 order-contract-original" data-source-order="@original.OrderId">
+            <span>@original.FileName</span>
+            <a asp-controller="PurchaseOrders" asp-action="Details" asp-route-id="@original.OrderId">@FinanceLocalizer["Source order"]: @original.OrderNo</a>
+            @if (original.ContractId.HasValue)
+            {
+                <span class="ms-2">@FinanceLocalizer["Linked prepayment arrangement"]:
+                @if (Model.Contracts.Any(contract => contract.Id == original.ContractId))
+                { <a asp-action="Details" asp-route-id="@original.ContractId">@original.ContractNo</a> }
+                else { @original.ContractNo }
+                · @FinanceLocalizer["Lifecycle remains on the prepayment arrangement record."]</span>
+            }
+            else
+            { <span class="badge bg-secondary ms-2">@FinanceLocalizer["Order evidence only / no prepayment arrangement"]</span> }
+            @if (ProcurementEvidenceFilePolicy.IsInlinePreviewable(original.FileName))
+            { <button type="button" class="btn btn-sm btn-outline-primary procurement-preview ms-2" data-preview-url="@Url.Action("PreviewAttachment", "PurchaseOrders", new { id = original.OrderId, attachmentId = original.AttachmentId, ownerType = AttachmentOwnerType.PurchaseOrder })">@FinanceLocalizer["Preview"]</button> }
+            else
+            { <a asp-controller="PurchaseOrders" asp-action="Attachment" asp-route-id="@original.OrderId" asp-route-attachmentId="@original.AttachmentId" asp-route-ownerType="PurchaseOrder">@FinanceLocalizer["Download"]</a> }
+        </div>
+    }
+    </div>
+</section>
+<partial name="_ProcurementAttachmentPreview" />
+<script src="~/scripts/procurement-attachment-preview.js" asp-append-version="true"></script>

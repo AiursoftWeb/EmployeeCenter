@@ -1,0 +1,45 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.PaymentViewModels.PayablePaymentEditorViewModel
+<h3>@FinanceLocalizer["Supplier payable payment"]</h3>
+<p>采购付款从已验收应付继续；付款公司、供应商收款人、币种及项目归属由采购订单和验收成本自动带入，不能改选员工或其他公司。</p>
+<a asp-action="Index" class="btn btn-secondary mb-3">返回付款列表／继续已有草稿</a>
+@if (Model.Selected is { } entry)
+{
+    var payable = entry.Payable;
+    <div class="card"><div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">采购订单</dt><dd class="col-sm-9">@payable.DeliveryAcceptance?.PurchaseOrder?.OrderNo</dd>
+            <dt class="col-sm-3">付款公司（自有公司）</dt><dd class="col-sm-9">@payable.BuyerCompanyEntity?.CompanyName</dd>
+            <dt class="col-sm-3">收款供应商（外部）</dt><dd class="col-sm-9">@payable.Supplier?.LegalName</dd>
+            <dt class="col-sm-3">银行／户名／账号尾号</dt><dd class="col-sm-9">@payable.Supplier?.BankName / @payable.Supplier?.BankAccountName / @(string.IsNullOrWhiteSpace(payable.Supplier?.BankAccount) ? "未登记" : "•••• " + payable.Supplier.BankAccount[^Math.Min(4, payable.Supplier.BankAccount.Length)..])</dd>
+            <dt class="col-sm-3">项目（按验收归属分摊）</dt><dd class="col-sm-9">@string.Join("；", entry.Projects)</dd>
+            <dt class="col-sm-3">可申请余额</dt><dd class="col-sm-9">@payable.Currency @entry.AvailableAmount.ToString("N2")</dd>
+        </dl>
+        @if (entry.Eligible)
+        {
+            <form asp-action="CreateForPayable" method="post" data-money-confirm data-money-confirm-title="创建供应商付款草稿" data-money-confirm-reference="PayableId">
+                <input type="hidden" asp-for="PayableId" />
+                <label asp-for="Amount" class="form-label">本次付款金额（@payable.Currency）</label>
+                <input asp-for="Amount" data-money-input data-currency-code="@payable.Currency" type="number" min="0.0001" max="@entry.AvailableAmount.ToString(System.Globalization.CultureInfo.InvariantCulture)" step="0.0001" class="form-control mb-3" required />
+                <button class="btn btn-primary">创建供应商付款草稿</button>
+            </form>
+        }
+        else { <div class="alert alert-warning" role="alert">@entry.BlockReason 请核实应付、发票或已有付款后继续，不能通过直接付款绕过。 <a asp-controller="SupplierInvoices" asp-action="Index" asp-route-orderId="@payable.DeliveryAcceptance?.PurchaseOrderId">核实供应商发票</a> · <a asp-controller="Suppliers" asp-action="Index">联系授权供应商管理员核实银行资料</a></div> }
+    </div></div>
+}
+else
+{
+    <div class="card"><div class="table-responsive"><table class="table"><thead><tr><th>采购订单</th><th>付款公司</th><th>收款供应商</th><th>可用应付</th><th>下一步</th></tr></thead><tbody>
+    @foreach (var rowEntry in Model.Entries)
+    {
+        var payable = rowEntry.Payable;
+        <tr><td>@payable.DeliveryAcceptance?.PurchaseOrder?.OrderNo</td><td>@payable.BuyerCompanyEntity?.CompanyName</td><td>@payable.Supplier?.LegalName</td><td>@payable.Currency @rowEntry.AvailableAmount.ToString("N2")</td><td>
+        @if (rowEntry.Eligible) { <a asp-action="CreateForPayable" asp-route-payableId="@payable.Id" class="btn btn-primary btn-sm">申请供应商付款</a> }
+        else { <span class="text-warning">@rowEntry.BlockReason</span> }
+        </td></tr>
+    }
+    </tbody></table></div></div>
+    @if (Model.Entries.Count == 0) { <p>暂无未结清供应商应付。请先完成验收及独立发票登记；已结清或取消应付不再提供申请入口。</p> }
+}

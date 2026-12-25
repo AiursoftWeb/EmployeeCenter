@@ -1,0 +1,9 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.PayableIndexViewModel
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Payables"]</h3></div></div><div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Acceptance"]</th><th>@FinanceLocalizer["Supplier"]</th><th>@FinanceLocalizer["Buyer"]</th><th>@FinanceLocalizer["Original"]</th><th>@FinanceLocalizer["Settled"]</th><th>@FinanceLocalizer["Outstanding"]</th><th>@FinanceLocalizer["Due Date"]</th><th></th></tr></thead><tbody>@foreach (var payable in Model.Payables) { <tr><td>@payable.DeliveryAcceptance?.AcceptanceNo</td><td>@payable.Supplier?.LegalName</td><td>@payable.BuyerCompanyEntity?.CompanyName</td><td>@payable.Currency @payable.OriginalAmount.ToString("N2")</td><td>@payable.SettledAmount.ToString("N2")</td><td>@((payable.OriginalAmount-payable.SettledAmount).ToString("N2"))</td><td>@payable.DueDate.ToString("yyyy-MM-dd")</td><td>@if (Model.CanCreatePayments && payable.Status is PayableStatus.Open or PayableStatus.PartiallySettled)
+{
+    <a asp-controller="Payments" asp-action="CreateForPayable" asp-route-payableId="@payable.Id" class="btn btn-sm btn-primary">@FinanceLocalizer["Create Payment"]</a>
+}</td></tr>
+}</tbody></table></div></div>

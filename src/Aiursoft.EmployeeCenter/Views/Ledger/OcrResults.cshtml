@@ -23,8 +23,8 @@ else
 {
     <div class="row">
         @foreach (var result in Model.OcrResults.OrderBy(r => r.AttachmentType))
-        {
-            <div class="col-12 mb-4">
+{
+    <div class="col-12 mb-4">
                 <div class="card">
                     <div class="card-header">
                         <h5 class="card-title mb-0">
@@ -52,7 +52,7 @@ else
                     </div>
                 </div>
             </div>
-        }
+}
     </div>
 }
 
@@ -70,13 +70,13 @@ else
                 <th>@Localizer["Last Attempt"]</th>
                 <td>
                     @if (Model.Transaction.LastOcrAttemptTime.HasValue)
-                    {
-                        <label data-utc-time="@Model.Transaction.LastOcrAttemptTime.Value.ToHtmlDateTime()"></label>
-                    }
-                    else
-                    {
-                        <span>@Localizer["Never"]</span>
-                    }
+{
+    <label data-utc-time="@Model.Transaction.LastOcrAttemptTime.Value.ToHtmlDateTime()"></label>
+}
+else
+{
+    <span>@Localizer["Never"]</span>
+}
                 </td>
             </tr>
         </table>

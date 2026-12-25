@@ -1,3 +1,4 @@
+@using Aiursoft.EmployeeCenter.Services
 @model Aiursoft.EmployeeCenter.Models.CustomerRelationshipViewModels.EditorViewModel
 @{
 }
@@ -9,9 +10,10 @@
 </div>
 
 <form asp-action="@(Model.IsNew ? "Create" : "Edit")" method="post">
+    <input type="hidden" asp-for="ReturnToCompany" />
     @if (!Model.IsNew)
-    {
-        <input type="hidden" asp-for="Id" />
+{
+    <input type="hidden" asp-for="Id" />
     }
 
     <div class="card">
@@ -77,7 +79,7 @@
     </div>
 
     <div class="mb-3">
-        <a asp-action="Manage" class="btn btn-secondary">@Localizer["Cancel"]</a>
+        <a href="@(Model.ReturnToCompany && Model.CompanyEntityId.HasValue ? Url.Action("Details", "CompanyEntity", new { id = Model.CompanyEntityId }) : Url.CompanyContactHub(tab: "contacts", companyEntityId: Model.CompanyEntityId))" class="btn btn-secondary">@Localizer["Cancel"]</a>
         <button type="submit" class="btn btn-primary">@Localizer["Save"]</button>
     </div>
 </form>

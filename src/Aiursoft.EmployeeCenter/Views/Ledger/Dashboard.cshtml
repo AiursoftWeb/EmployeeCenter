@@ -1,3 +1,6 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
 @model Aiursoft.EmployeeCenter.Models.LedgerViewModels.DashboardViewModel
 @{
     // Query parameters for API calls
@@ -8,60 +11,55 @@
 }
 
 <div class="container-fluid">
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-        @if (Model.FilteredAccount != null)
-        {
-            <h1 class="h3 mb-0 text-gray-800">
-                <a asp-action="Dashboard" asp-route-id="@Model.Entity.Id" class="text-decoration-none text-gray-800">
-                    <i class="fas fa-chevron-left fa-sm mr-2"></i>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <h1 class="h3 mb-0 text-break">
+            @if (Model.FilteredAccount != null)
+            {
+                <a asp-action="Dashboard" asp-route-id="@Model.Entity.Id" class="text-decoration-none me-2" aria-label="@Localizer["Dashboard"]">
+                    <i class="fas fa-chevron-left fa-sm" aria-hidden="true"></i>
                 </a>
-                @Model.FilteredAccount.AccountName - @Localizer["Dashboard"]
-            </h1>
-        }
-        else
-        {
-            <h1 class="h3 mb-0 text-gray-800">@Model.Entity.CompanyName - @Localizer["Dashboard"]</h1>
-        }
-        <div class="d-flex align-items-center">
-            <form method="get" class="mr-3" style="display: flex; align-items: center; background: #f8f9fc; padding: 8px 16px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                @Model.FilteredAccount.AccountName
+            }
+            else
+            {
+                @Model.Entity.CompanyName
+            }
+            - @Localizer["Dashboard"]
+        </h1>
+        <div class="d-flex flex-wrap align-items-center gap-2 ms-md-auto" id="ledger-dashboard-toolbar">
+            <form method="get" id="ledger-period-filter" class="d-flex flex-wrap align-items-center gap-2 mb-0">
                 <input type="hidden" name="id" value="@Model.Entity.Id" />
                 @if (Model.FilteredAccount != null)
                 {
                     <input type="hidden" name="accountId" value="@Model.FilteredAccount.Id" />
                 }
-                <div class="d-flex align-items-center mr-3">
-                    <i class="fas fa-calendar-alt text-primary mr-2" style="font-size: 14px;"></i>
-                    <select name="year" class="form-control form-control-sm" onchange="this.form.submit()" style="border: 1px solid #e3e6f0; border-radius: 6px; padding: 6px 12px; min-width: 90px; font-weight: 500; cursor: pointer;">
-                        @for (int y = DateTime.UtcNow.Year; y >= 2020; y--)
-                        {
-                            <!option value="@y" @(Model.Year == y ? "selected" : "")>@y</!option>
-                        }
-                    </select>
-                </div>
-                <div class="d-flex align-items-center">
-                    <i class="fas fa-calendar-day text-info mr-2" style="font-size: 14px;"></i>
-                    <select name="month" class="form-control form-control-sm" onchange="this.form.submit()" style="border: 1px solid #e3e6f0; border-radius: 6px; padding: 6px 12px; min-width: 120px; font-weight: 500; cursor: pointer;">
-                        <!option value="">@Localizer["All Year"]</!option>
-                        @for (int m = 1; m <= 12; m++)
-                        {
-                            <!option value="@m" @(Model.Month == m ? "selected" : "")>@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m)</!option>
-                        }
-                    </select>
-                </div>
+                <select name="year" aria-label="@FinanceLocalizer["Filter by year"]" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                    @for (int y = DateTime.UtcNow.Year; y >= 2020; y--)
+                    {
+                        <option value="@y" selected="@(Model.Year == y)">@y</option>
+                    }
+                </select>
+                <select name="month" aria-label="@FinanceLocalizer["Filter by month"]" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                    <option value="">@Localizer["All Year"]</option>
+                    @for (int m = 1; m <= 12; m++)
+                    {
+                        <option value="@m" selected="@(Model.Month == m)">@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m)</option>
+                    }
+                </select>
             </form>
-            <a asp-controller="Ledger" asp-action="Accounts" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-info shadow-sm mr-2">
-                <i class="fas fa-list fa-sm text-white-50"></i> @Localizer["Manage Accounts"]
+            <a asp-controller="Ledger" asp-action="Accounts" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-list fa-sm" aria-hidden="true"></i> @Localizer["Manage Accounts"]
             </a>
-            <a asp-controller="Ledger" asp-action="CreateTransaction" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-primary shadow-sm">
-                <i class="fas fa-plus fa-sm text-white-50"></i> @Localizer["New Transaction"]
+            <a asp-controller="Ledger" asp-action="CreateTransaction" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-primary">
+                <i class="fas fa-plus fa-sm" aria-hidden="true"></i> @Localizer["New Transaction"]
             </a>
         </div>
     </div>
 
     @* ── Filtered Account Summary Cards ── *@
     @if (Model.FilteredAccount != null)
-    {
-        <div class="row" id="account-summary-cards">
+{
+    <div class="row" id="account-summary-cards">
             <div class="col-xl-3 col-md-6 mb-4">
                 @{
                     var colorClass = "primary";
@@ -146,12 +144,12 @@
                 </div>
             </div>
         </div>
-    }
+}
 
     @* ── Company Financial Overview Cards ── *@
     @if (Model.FilteredAccount == null)
-    {
-        <!-- Company Financial Overview -->
+{
+    <!-- Company Financial Overview -->
         <div class="row">
             <div class="col-xl-4 col-md-6 mb-4">
                 <div class="card border-left-primary shadow h-100 py-2">
@@ -287,7 +285,7 @@
                 </div>
             </div>
         </div>
-    }
+}
 
     <div class="row">
         <!-- Area Chart -->
@@ -309,8 +307,8 @@
 
     @* ── Asset & Liability Trend Chart (company-wide only) ── *@
     @if (Model.FilteredAccount == null)
-    {
-        <div class="row">
+{
+    <div class="row">
             <div class="col-xl-12 col-lg-12">
                 <div class="card shadow mb-4">
                     <div class="card-header py-3">
@@ -327,7 +325,7 @@
                 </div>
             </div>
         </div>
-    }
+}
 
     <div class="row">
         <!-- Transaction Feed -->
@@ -338,9 +336,9 @@
                         @(Model.FilteredAccount != null ? Localizer["Account Transactions"] : Localizer["Recent Transactions"])
                     </h6>
                     @if (Model.FilteredAccount == null)
-                    {
-                        <a asp-action="Transactions" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-link">@Localizer["View All"]</a>
-                    }
+{
+    <a asp-action="Transactions" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-link">@Localizer["View All"]</a>
+}
                 </div>
                 <div class="card-body">
                     <div class="table-responsive" id="transactions-container">
@@ -379,8 +377,8 @@
             </div>
 
             @if (Model.FilteredAccount != null)
-            {
-                <div class="card shadow mb-4">
+{
+    <div class="card shadow mb-4">
                     <div class="card-header py-3">
                         <h6 class="m-0 font-weight-bold text-primary">@Localizer["Inflow Distribution"]</h6>
                     </div>
@@ -401,7 +399,7 @@
                         </div>
                     </div>
                 </div>
-            }
+}
         </div>
     </div>
 </div>
@@ -711,8 +709,8 @@
 
             // ── 4. Load Distribution (pie charts) – only for filtered account ──
             @if (Model.FilteredAccount != null)
-            {
-                <text>
+{
+    <text>
                 $.getJSON(buildApiUrl('DashboardDistributionApi'), function (data) {
                     new Chart(document.getElementById("inflowPieChart"), {
                         type: 'doughnut',
@@ -749,7 +747,7 @@
                     });
                 });
                 </text>
-            }
+}
         });
     </script>
 }

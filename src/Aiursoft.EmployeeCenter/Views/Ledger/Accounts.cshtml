@@ -38,31 +38,31 @@
                     </thead>
                     <tbody>
                         @foreach (var ab in Model.Accounts)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>@ab.Account.AccountName</td>
                                 <td>@ab.Account.AccountType</td>
                                 <td>@ab.Account.Currency</td>
                                 <td class="font-weight-bold">@ab.Balance.ToString("N2")</td>
                                 <td>
                                     @if (ab.Account.IsArchived)
-                                    {
-                                        <span class="badge badge-secondary">@Localizer["Archived"]</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge badge-success">@Localizer["Active"]</span>
-                                    }
+{
+    <span class="badge badge-secondary">@Localizer["Archived"]</span>
+}
+else
+{
+    <span class="badge badge-success">@Localizer["Active"]</span>
+}
                                 </td>
                                 <td>
                                     @if (ab.Account.ShowInDashboard)
-                                    {
-                                        <span class="badge badge-info">@Localizer["Visible"]</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge badge-light">@Localizer["Hidden"]</span>
-                                    }
+{
+    <span class="badge badge-info">@Localizer["Visible"]</span>
+}
+else
+{
+    <span class="badge badge-light">@Localizer["Hidden"]</span>
+}
                                 </td>
                                 <td>
                                     <div class="btn-group">
@@ -75,7 +75,7 @@
                                     </div>
                                 </td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>

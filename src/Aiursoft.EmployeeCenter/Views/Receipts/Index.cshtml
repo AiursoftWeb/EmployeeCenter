@@ -1,0 +1,8 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ReceiptViewModels.ReceiptIndexViewModel
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Customer Receipts"]</h3></div><div class="col-auto"><a asp-action="Create" class="btn btn-primary">@FinanceLocalizer["Register Receipt"]</a></div></div><div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Receipt No."]</th><th>@FinanceLocalizer["Customer"]</th><th>@FinanceLocalizer["Account"]</th><th>@FinanceLocalizer["Amount"]</th><th>@FinanceLocalizer["Allocated"]</th><th>@FinanceLocalizer["Status"]</th><th></th></tr></thead><tbody>@foreach (var receipt in Model.Receipts)
+{
+    <tr><td>@receipt.ReceiptNo</td><td>@receipt.Customer?.LegalName</td><td>@receipt.FinanceAccount?.AccountName</td><td>@receipt.Currency @receipt.Amount.ToString("N2")</td><td>@receipt.Allocations.Where(item => item.Status == ReceiptAllocationStatus.Active).Sum(item => item.Amount).ToString("N2")</td><td><span class="badge bg-info">@FinanceLocalizer[receipt.Status.ToString()]</span></td><td class="text-end"><a asp-action="Details" asp-route-id="@receipt.Id" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["View"]</a></td></tr>
+}</tbody></table></div></div>

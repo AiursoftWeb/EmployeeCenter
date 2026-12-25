@@ -89,7 +89,7 @@
                 </div>
                 <div class="col-md-4 mb-3">
                     <label asp-for="BaseSalary" class="form-label">@Localizer["Base Salary"]</label>
-                    <input asp-for="BaseSalary" class="form-control" />
+                    <input asp-for="BaseSalary" class="form-control" data-money-input data-currency="CNY" />
                     <span asp-validation-for="BaseSalary" class="text-danger"></span>
                 </div>
                 <div class="col-md-4 mb-3">
@@ -155,7 +155,7 @@
                             </label>
                         </div>
                     </div>
-                }
+}
             </div>
         </div>
         <div class="card-footer">

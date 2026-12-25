@@ -25,6 +25,8 @@
     "monaco-editor": "min"
   },
   "scripts": {
-    "build": "node build.mjs"
+    "test:procurement": "node scripts/contract-payment-plan-editor.test.js && node scripts/purchase-contract-budget.test.js && node scripts/money-input.test.js",
+    "build": "node build.mjs",
+    "test": "node scripts/money-input.test.js && node scripts/expense-category-form.test.js && node scripts/lodging-city-combobox.test.js && node scripts/billing-invoice-split.test.js && node scripts/invoice-plan-select.test.js && node scripts/approval-badges.test.js && node scripts/billing-approval-actions.test.js && node scripts/expense-item-evidence.test.js && node scripts/expense-evidence-panels.test.js"
   }
 }

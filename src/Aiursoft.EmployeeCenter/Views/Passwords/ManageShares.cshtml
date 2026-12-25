@@ -51,9 +51,9 @@
                                 <select class="form-select" name="TargetRoleId" id="roleSelect">
                                     <option value="">@Localizer["Select a role..."]</option>
                                     @foreach (var role in Model.AvailableRoles)
-                                    {
-                                        <option value="@role.Id">@role.Name</option>
-                                    }
+{
+    <option value="@role.Id">@role.Name</option>
+}
                                 </select>
 
                                 @* Role Preview *@
@@ -131,15 +131,15 @@
             </div>
             <div class="card-body">
                 @if (!Model.ExistingShares.Any())
-                {
-                    <div class="text-center text-muted py-4">
+{
+    <div class="text-center text-muted py-4">
                         <i class="align-middle" data-lucide="inbox" style="width: 48px; height: 48px;"></i>
                         <p class="mt-3">@Localizer["No shares yet. Add one above to share this password."]</p>
                     </div>
-                }
-                else
-                {
-                    <div class="table-responsive">
+}
+else
+{
+    <div class="table-responsive">
                         <table class="table table-hover mb-0">
                             <thead>
                             <tr>
@@ -152,17 +152,18 @@
                             </thead>
                             <tbody>
                             @foreach (var share in Model.ExistingShares)
-                            {
-                                <tr>
+{
+    <tr>
                                     <td>
                                         @if (share.SharedWithUserId != null)
-                                        {
-                                                                        <div class="d-flex align-items-center">
+{
+    <div class="d-flex align-items-center">
                                                                             <a asp-controller="Users" asp-action="Details" asp-route-id="@share.SharedWithUserId" class="text-body d-flex align-items-center">
                                                                                 <img src="@(StorageService.RelativePathToInternetUrl(share.SharedWithUser.AvatarRelativePath))?w=128&square=true" alt="Avatar" class="rounded-circle me-2" style="width: 32px; height: 32px; object-fit: cover;">
                                                                                 <span>@share.SharedWithUser.DisplayName</span>
                                                                             </a>
-                                                                        </div>                                        }
+                                                                        </div>
+}
                                         else if (share.SharedWithRoleId != null)
                                         {
                                             var roleName = Model.AvailableRoles.FirstOrDefault(r => r.Id == share.SharedWithRoleId)?.Name ?? share.SharedWithRoleId;
@@ -170,27 +171,27 @@
                                                 <i class="align-middle me-2" data-lucide="users"></i>
                                                 <span>@roleName</span>
                                             </div>
-                                        }
+}
                                     </td>
                                     <td>
                                         @if (share.SharedWithUserId != null)
-                                        {
-                                            <span class="badge bg-info">@Localizer["User"]</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-primary">@Localizer["Role"]</span>
-                                        }
+{
+    <span class="badge bg-info">@Localizer["User"]</span>
+}
+else
+{
+    <span class="badge bg-primary">@Localizer["Role"]</span>
+}
                                     </td>
                                     <td>
                                         @if (share.Permission == SharePermission.ReadOnly)
-                                        {
-                                            <span class="badge bg-secondary">@Localizer["Read Only"]</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-success">@Localizer["Editable"]</span>
-                                        }
+{
+    <span class="badge bg-secondary">@Localizer["Read Only"]</span>
+}
+else
+{
+    <span class="badge bg-success">@Localizer["Editable"]</span>
+}
                                     </td>
                                     <td>
                                         <label class="text-muted" data-utc-time="@share.CreationTime.ToString("o")"></label>
@@ -204,11 +205,11 @@
                                         </form>
                                     </td>
                                 </tr>
-                            }
+}
                             </tbody>
                         </table>
                     </div>
-                }
+}
             </div>
         </div>
     </div>

@@ -23,9 +23,9 @@
                         <select asp-for="AssigneeId" class="form-select">
                             <option value="">@Localizer["Select User..."]</option>
                             @foreach (var user in Model.AllUsers)
-                            {
-                                <option value="@user.Id">@user.DisplayName</option>
-                            }
+{
+    <option value="@user.Id">@user.DisplayName</option>
+}
                         </select>
                         <span asp-validation-for="AssigneeId" class="text-danger"></span>
                     </div>

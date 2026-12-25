@@ -15,10 +15,12 @@ public class CreateViewModel : UiStackLayoutViewModel
     public int ChannelId { get; set; }
 
     [Required(ErrorMessage = "The {0} is required.")]
+    [Range(typeof(decimal), "0", "999999999999999.99", ParseLimitsInInvariantCulture = true)]
     [Display(Name = "Expected Amount")]
     public decimal ExpectedAmount { get; set; }
 
     [Required(ErrorMessage = "The {0} is required.")]
+    [Range(typeof(decimal), "0", "999999999999999.99", ParseLimitsInInvariantCulture = true)]
     [Display(Name = "Actual Amount")]
     public decimal ActualAmount { get; set; }
 

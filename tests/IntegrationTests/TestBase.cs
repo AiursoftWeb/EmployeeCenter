@@ -24,11 +24,13 @@ public abstract class TestBase
     [TestInitialize]
     public virtual async Task CreateServer()
     {
-        Server = await AppAsync<Startup>([], port: Port);
+        Server = await CreateHostAsync();
         await Server.UpdateDbAsync<EmployeeCenterDbContext>();
-        await Server.SeedAsync();
+        await Server.SeedWithTestAdministratorAsync();
         await Server.StartAsync();
     }
+
+    protected virtual async Task<IHost> CreateHostAsync() => await AppAsync<Startup>([], port: Port);
 
     [TestCleanup]
     public virtual async Task CleanServer()
@@ -92,8 +94,8 @@ public abstract class TestBase
     {
         var loginResponse = await PostForm("/Account/Login", new Dictionary<string, string>
         {
-            { "EmailOrUserName", "admin@default.com" },
-            { "Password", "Admin@123456!" }
+            { "EmailOrUserName", TestBootstrapAdministrator.Email },
+            { "Password", TestBootstrapAdministrator.Password }
         });
         Assert.AreEqual(HttpStatusCode.Found, loginResponse.StatusCode);
     }

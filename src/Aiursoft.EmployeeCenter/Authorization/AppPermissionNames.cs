@@ -52,6 +52,8 @@ public static class AppPermissionNames
 
     // Finance Management
     public const string CanManageLedger = nameof(CanManageLedger);
+    public const string CanManageCurrenciesAndExchangeRates = nameof(CanManageCurrenciesAndExchangeRates);
+    public const string CanMigrateLegacyFinance = nameof(CanMigrateLegacyFinance);
 
     // Asset Management
     public const string CanManageAssets = nameof(CanManageAssets);
@@ -67,6 +69,17 @@ public static class AppPermissionNames
     // Collection Channel Management
     public const string CanViewCollectionChannels = nameof(CanViewCollectionChannels);
     public const string CanManageCollectionChannels = nameof(CanManageCollectionChannels);
+
+    // Sales Contract and Billing
+    public const string CanManageSalesContracts = nameof(CanManageSalesContracts);
+    public const string CanSubmitInvoiceApplications = nameof(CanSubmitInvoiceApplications);
+    public const string CanApproveInvoiceApplications = nameof(CanApproveInvoiceApplications);
+    public const string CanIssueSalesInvoices = nameof(CanIssueSalesInvoices);
+    public const string CanViewReceivables = nameof(CanViewReceivables);
+    public const string CanViewReceipts = nameof(CanViewReceipts);
+    public const string CanManageReceipts = nameof(CanManageReceipts);
+    public const string CanConfirmReceipts = nameof(CanConfirmReceipts);
+    public const string CanAllocateReceipts = nameof(CanAllocateReceipts);
 
     // Feedback Management (Employee Signals)
     public const string CanSubmitFeedback = nameof(CanSubmitFeedback);
@@ -87,9 +100,31 @@ public static class AppPermissionNames
     public const string CanManageBlueprints = nameof(CanManageBlueprints);
     public const string CanApproveProjectRequirements = nameof(CanApproveProjectRequirements);
 
+    // Project Management
+    public const string CanCreateProjects = nameof(CanCreateProjects);
+    public const string CanManageCustomers = nameof(CanManageCustomers);
+    public const string CanAdministerProjects = nameof(CanAdministerProjects);
+    public const string CanViewAllProjects = nameof(CanViewAllProjects);
+    public const string CanManageProjectMembers = nameof(CanManageProjectMembers);
+    public const string CanManageProjectBudgets = nameof(CanManageProjectBudgets);
+    public const string CanViewProjectFinancials = nameof(CanViewProjectFinancials);
+    public const string CanManageSuppliers = nameof(CanManageSuppliers);
+    public const string CanCreatePurchaseContracts = nameof(CanCreatePurchaseContracts);
+    public const string CanManagePurchaseContracts = nameof(CanManagePurchaseContracts);
+    public const string CanCorrectLegacyPurchaseContracts = nameof(CanCorrectLegacyPurchaseContracts);
+    public const string CanCreatePurchaseOrders = nameof(CanCreatePurchaseOrders);
+    public const string CanExecuteProcurement = nameof(CanExecuteProcurement);
+    public const string CanApprovePurchaseOrders = nameof(CanApprovePurchaseOrders);
+    public const string CanAcceptDeliveries = nameof(CanAcceptDeliveries);
+    public const string CanViewPayables = nameof(CanViewPayables);
+    public const string CanRegisterSupplierInvoices = nameof(CanRegisterSupplierInvoices);
+
     // Reimbursement Management
     public const string CanSubmitReimbursement = nameof(CanSubmitReimbursement);
     public const string CanApproveReimbursement = nameof(CanApproveReimbursement);
+    public const string CanCreatePayments = nameof(CanCreatePayments);
+    public const string CanApprovePayments = nameof(CanApprovePayments);
+    public const string CanExecutePayments = nameof(CanExecutePayments);
 
     // AI Management
     public const string CanChatWithAi = nameof(CanChatWithAi);

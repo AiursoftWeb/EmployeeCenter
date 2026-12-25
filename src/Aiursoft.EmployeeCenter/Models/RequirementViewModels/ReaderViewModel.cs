@@ -15,4 +15,8 @@ public class ReaderViewModel : UiStackLayoutViewModel
     public string? NewCommentContent { get; set; }
 
     public int? ReplyToCommentId { get; set; }
+
+    public IReadOnlyList<Project> LinkableProjects { get; set; } = [];
+
+    public bool CanAccessLinkedProject { get; set; }
 }

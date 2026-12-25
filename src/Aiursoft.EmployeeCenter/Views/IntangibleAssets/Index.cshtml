@@ -24,7 +24,7 @@
                     {
                         var isSelected = entity.Id == Model.SelectedCompanyEntityId;
                         <option value="@entity.Id" selected="@isSelected">@entity.CompanyName</option>
-                    }
+}
                 </select>
             </div>
         </div>
@@ -45,8 +45,8 @@
             </thead>
             <tbody>
             @foreach (var item in Model.Assets)
-            {
-                <tr>
+{
+    <tr>
                     <td>@item.Name</td>
                     <td>@item.Type</td>
                     <td>
@@ -55,11 +55,11 @@
                     <td>@(item.Supplier ?? Localizer["N/A"].Value)</td>
                     <td>
                         @if (item.CompanyEntity != null)
-                        {
-                            <a asp-controller="CompanyEntity" asp-action="Details" asp-route-id="@item.CompanyEntityId" class="text-body">
+{
+    <a asp-controller="CompanyEntity" asp-action="Details" asp-route-id="@item.CompanyEntityId" class="text-body">
                                 @item.CompanyEntity.CompanyName
                             </a>
-                        }
+}
                         else
                         {
                             @Localizer["N/A"]
@@ -67,11 +67,11 @@
                     </td>
                     <td>
                         @if (item.Assignee != null)
-                        {
-                            <a asp-controller="Users" asp-action="Details" asp-route-id="@item.AssigneeId" class="text-body">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@item.AssigneeId" class="text-body">
                                 @item.Assignee.DisplayName
                             </a>
-                        }
+}
                         else
                         {
                             @Localizer["N/A"]
@@ -92,7 +92,7 @@
                         </div>
                     </td>
                 </tr>
-            }
+}
             </tbody>
         </table>
     </div>

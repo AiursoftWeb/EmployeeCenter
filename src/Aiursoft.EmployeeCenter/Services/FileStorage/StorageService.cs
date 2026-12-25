@@ -74,7 +74,8 @@ public class StorageService(
         string path,
         FilePermission permission,
         bool isVault = false,
-        FileUploadPolicy? uploadPolicy = null)
+        FileUploadPolicy? uploadPolicy = null,
+        string? subjectUserId = null)
     {
         var normalizedPath = NormalizeLogicalPath(path);
         if (permission == FilePermission.Upload)
@@ -96,7 +97,8 @@ public class StorageService(
             Permission: permission,
             StorageArea: isVault ? FileStorageArea.Vault : FileStorageArea.Workspace,
             AllowDescendants: permission == FilePermission.Upload,
-            UploadPolicy: uploadPolicy);
+            UploadPolicy: uploadPolicy,
+            SubjectUserId: subjectUserId);
 
         var protector = dataProtectionProvider
             .CreateProtector(ProtectorPurpose)
@@ -169,31 +171,74 @@ public class StorageService(
         }
     }
 
-    public string RelativePathToInternetUrl(string relativePath, HttpContext context, bool isVault = false)
+    public string RelativePathToInternetUrl(
+        string relativePath,
+        HttpContext context,
+        bool isVault = false,
+        string? subjectUserId = null)
     {
         var origin = GetPublicOrigin(configuration)?.GetLeftPart(UriPartial.Authority) ??
                      $"{context.Request.Scheme}://{context.Request.Host}";
-        return BuildDownloadUrlOrEmpty(relativePath, isVault, origin);
+        return BuildDownloadUrlOrEmpty(relativePath, isVault, origin, subjectUserId);
     }
 
-    public string RelativePathToInternetUrl(string relativePath, bool isVault = false)
+    public string RelativePathToInternetUrl(
+        string relativePath,
+        bool isVault = false,
+        string? subjectUserId = null)
     {
         var origin = GetPublicOrigin(configuration)?.GetLeftPart(UriPartial.Authority) ?? string.Empty;
-        return BuildDownloadUrlOrEmpty(relativePath, isVault, origin);
+        return BuildDownloadUrlOrEmpty(relativePath, isVault, origin, subjectUserId);
+    }
+
+    public string GetExpenseEvidenceUploadUrl(
+        string subfolder,
+        bool isVault = true,
+        int maxSizeInMb = 20,
+        string? subjectUserId = null)
+    {
+        var policy = FileUploadPolicy.CreateExpenseEvidence(
+            maxSizeInMb,
+            true,
+            configuration?.GetValue<bool>("Storage:UploadPolicy:ReplaceSpacesWithHyphens") ?? false);
+        var token = Uri.EscapeDataString(GetToken(subfolder, FilePermission.Upload, isVault, policy, subjectUserId));
+        return $"/{(isVault ? "upload-private" : "upload")}/{RelativePathToUriPath(subfolder)}?token={token}";
+    }
+
+    public string GetProcurementEvidenceUploadUrl(
+        string subfolder,
+        bool isVault = true,
+        int maxSizeInMb = 20,
+        string? subjectUserId = null)
+    {
+        var policy = FileUploadPolicy.CreateProcurementEvidence(
+            maxSizeInMb,
+            true,
+            configuration?.GetValue<bool>("Storage:UploadPolicy:ReplaceSpacesWithHyphens") ?? false);
+        var token = Uri.EscapeDataString(GetToken(subfolder, FilePermission.Upload, isVault, policy, subjectUserId));
+        return $"/{(isVault ? "upload-private" : "upload")}/{RelativePathToUriPath(subfolder)}?token={token}";
     }
 
     public string GetUploadUrl(
         string subfolder,
         bool isVault = false,
         int maxSizeInMb = FileUploadPolicy.DefaultMaxSizeInMb,
-        string? allowedExtensions = null)
+        string? allowedExtensions = null,
+        bool? requireAuthenticatedUser = null,
+        string? subjectUserId = null)
     {
         var policy = FileUploadPolicy.Create(
             maxSizeInMb,
             allowedExtensions,
+            requireAuthenticatedUser ??
             configuration?.GetValue<bool>("Storage:UploadPolicy:RequireAuthenticatedUser") ?? false,
             configuration?.GetValue<bool>("Storage:UploadPolicy:ReplaceSpacesWithHyphens") ?? false);
-        var token = Uri.EscapeDataString(GetToken(subfolder, FilePermission.Upload, isVault, policy));
+        var token = Uri.EscapeDataString(GetToken(
+            subfolder,
+            FilePermission.Upload,
+            isVault,
+            policy,
+            subjectUserId));
         var route = isVault ? "upload-private" : "upload";
         return $"/{route}/{RelativePathToUriPath(subfolder)}?token={token}";
     }
@@ -211,7 +256,11 @@ public class StorageService(
         return null;
     }
 
-    private string BuildDownloadUrl(string relativePath, bool isVault, string origin)
+    private string BuildDownloadUrl(
+        string relativePath,
+        bool isVault,
+        string origin,
+        string? subjectUserId = null)
     {
         var uriPath = RelativePathToUriPath(relativePath);
         if (!isVault)
@@ -219,15 +268,23 @@ public class StorageService(
             return $"{origin}/download/{uriPath}";
         }
 
-        var token = Uri.EscapeDataString(GetToken(relativePath, FilePermission.Download, isVault: true));
+        var token = Uri.EscapeDataString(GetToken(
+            relativePath,
+            FilePermission.Download,
+            isVault: true,
+            subjectUserId: subjectUserId));
         return $"{origin}/download-private/{uriPath}?token={token}";
     }
 
-    private string BuildDownloadUrlOrEmpty(string relativePath, bool isVault, string origin)
+    private string BuildDownloadUrlOrEmpty(
+        string relativePath,
+        bool isVault,
+        string origin,
+        string? subjectUserId = null)
     {
         try
         {
-            return BuildDownloadUrl(relativePath, isVault, origin);
+            return BuildDownloadUrl(relativePath, isVault, origin, subjectUserId);
         }
         catch (ArgumentException)
         {

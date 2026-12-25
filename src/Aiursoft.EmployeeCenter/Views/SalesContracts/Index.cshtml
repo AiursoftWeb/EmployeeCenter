@@ -1,0 +1,13 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@using Aiursoft.EmployeeCenter.Authorization
+@model Aiursoft.EmployeeCenter.Models.BillingViewModels.SalesContractIndexViewModel
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Sales Contracts"]</h3></div>@if (User.HasClaim(AppPermissions.Type, AppPermissionNames.CanManageSalesContracts))
+{
+    <div class="col-auto ms-auto"><a asp-action="Create" class="btn btn-primary">@FinanceLocalizer["Create Sales Contract"]</a></div>
+}</div>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Contract No."]</th><th>@FinanceLocalizer["Project"]</th><th>@FinanceLocalizer["Customer"]</th><th>@FinanceLocalizer["Amount"]</th><th>@FinanceLocalizer["Status"]</th><th></th></tr></thead><tbody>@foreach (var contract in Model.Contracts)
+{
+    <tr><td>@contract.ContractNo</td><td>@contract.Project?.Name</td><td>@contract.Customer?.LegalName</td><td>@contract.Currency @contract.ContractAmount.ToString("N2")</td><td><span class="badge bg-info">@FinanceLocalizer[contract.Status.ToString()]</span></td><td class="text-end"><a asp-action="Details" asp-route-id="@contract.Id" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["View"]</a></td></tr>
+}</tbody></table></div></div>

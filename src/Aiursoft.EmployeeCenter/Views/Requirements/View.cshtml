@@ -6,6 +6,7 @@
 @{
     var isDarkMode = Context.Request.Cookies[ThemeController.ThemeCookieKey] == true.ToString();
     var canApprove = User.HasClaim(AppPermissions.Type, AppPermissionNames.CanApproveProjectRequirements);
+    var canCreateProject = User.HasClaim(AppPermissions.Type, AppPermissionNames.CanCreateProjects);
     var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
     var isCreator = Model.Requirement.SubmitterId == userId;
     var canEdit = canApprove || (isCreator && Model.Requirement.Status != RequirementStatus.Approved);
@@ -16,14 +17,14 @@
     </div>
     <div class="col-auto ms-auto text-end mt-n1 text-nowrap">
         @if (canEdit)
-        {
-            <a asp-action="Edit" asp-route-id="@Model.Requirement.Id" class="btn btn-warning shadow-sm">
+{
+    <a asp-action="Edit" asp-route-id="@Model.Requirement.Id" class="btn btn-warning shadow-sm">
                 <i class="align-middle" data-lucide="edit"></i> @Localizer["Edit"]
             </a>
-        }
+}
         @if (canApprove && Model.Requirement.Status == RequirementStatus.PendingApproval)
-        {
-            <form asp-action="Approve" asp-route-id="@Model.Requirement.Id" method="post" class="d-inline">
+{
+    <form asp-action="Approve" asp-route-id="@Model.Requirement.Id" method="post" class="d-inline">
                 <button type="submit" class="btn btn-success shadow-sm">
                     <i class="align-middle" data-lucide="check"></i> @Localizer["Approve"]
                 </button>
@@ -38,9 +39,44 @@
                     <i class="align-middle" data-lucide="x"></i> @Localizer["Reject"]
                 </button>
             </form>
-        }
+}
     </div>
 </div>
+
+@if (Model.Requirement.Project != null && Model.CanAccessLinkedProject)
+{
+    <div class="alert alert-success d-flex align-items-center justify-content-between">
+        <span>@Localizer["Linked business project"]: @Model.Requirement.Project.Code — @Model.Requirement.Project.Name</span>
+        <a asp-controller="ProjectManagement" asp-action="Details" asp-route-id="@Model.Requirement.ProjectId" class="btn btn-sm btn-success">@Localizer["Open Project"]</a>
+    </div>
+}
+else if (canCreateProject && Model.Requirement.Status == RequirementStatus.Approved)
+{
+    <div class="card mb-3">
+        <div class="card-header"><h5 class="card-title mb-0">@Localizer["Create or Link Business Project"]</h5></div>
+        <div class="card-body">
+            <div class="row align-items-end">
+                <div class="col-md-4 mb-2">
+                    <a asp-action="CreateProject" asp-route-id="@Model.Requirement.Id" class="btn btn-primary w-100">
+                        <i class="align-middle" data-lucide="briefcase-business"></i> @Localizer["Create Project Draft"]
+                    </a>
+                </div>
+                <div class="col-md-8 mb-2">
+                    <form asp-action="LinkProject" asp-route-id="@Model.Requirement.Id" method="post" class="d-flex gap-2">
+                        <select name="projectId" class="form-select" required>
+                            <option value="">@Localizer["-- Select Existing Project --"]</option>
+                            @foreach (var project in Model.LinkableProjects)
+{
+    <option value="@project.Id">@project.Code — @project.Name</option>
+}
+                        </select>
+                        <button type="submit" class="btn btn-outline-primary">@Localizer["Link"]</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
 
 <div class="card mb-3">
     <div class="card-header d-flex align-items-center">
@@ -73,8 +109,8 @@
     </div>
     <div class="card-body">
         @foreach (var comment in Model.Requirement.Comments.Where(c => c.ParentCommentId == null).OrderBy(c => c.CreateTime))
-        {
-            <div class="d-flex mb-3">
+{
+    <div class="d-flex mb-3">
                 <img src="@StorageService.RelativePathToInternetUrl(comment.Author?.AvatarRelativePath ?? "images/default-avatar.jpg")?w=32&square=true" class="avatar img-fluid rounded me-2" alt="@comment.Author?.DisplayName" />
                 <div class="flex-grow-1">
                     <div class="d-flex align-items-center mb-1">
@@ -87,8 +123,8 @@
                     </div>
 
                     @foreach (var reply in comment.Replies.OrderBy(r => r.CreateTime))
-                    {
-                        <div class="d-flex mt-3">
+{
+    <div class="d-flex mt-3">
                             <img src="@StorageService.RelativePathToInternetUrl(reply.Author?.AvatarRelativePath ?? "images/default-avatar.jpg")?w=24&square=true" class="avatar img-fluid rounded me-2" alt="@reply.Author?.DisplayName" />
                             <div class="flex-grow-1">
                                 <div class="d-flex align-items-center mb-1">
@@ -98,10 +134,10 @@
                                 <div>@reply.Content</div>
                             </div>
                         </div>
-                    }
+}
                 </div>
             </div>
-        }
+}
 
         <hr />
 
@@ -123,12 +159,12 @@
 @section styles {
     <link rel="stylesheet" href="~/styles/markdown-reader.css" asp-append-version="true" />
     @if (isDarkMode)
-    {
-        <link rel="stylesheet" href="~/node_modules/@@highlightjs/cdn-assets/styles/github-dark.min.css" asp-append-version="true" />
+{
+    <link rel="stylesheet" href="~/node_modules/@@highlightjs/cdn-assets/styles/github-dark.min.css" asp-append-version="true" />
     }
-    else
-    {
-        <link rel="stylesheet" href="~/node_modules/@@highlightjs/cdn-assets/styles/github.min.css" asp-append-version="true" />
+else
+{
+    <link rel="stylesheet" href="~/node_modules/@@highlightjs/cdn-assets/styles/github.min.css" asp-append-version="true" />
     }
 }
 

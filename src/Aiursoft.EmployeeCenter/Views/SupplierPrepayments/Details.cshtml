@@ -1,0 +1,115 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.SupplierPrepaymentViewModels.SupplierPrepaymentDetailsViewModel
+@{ var p = Model.Request; var m = p.Milestone!; var reserved = Model.Offsets.Where(o => o.Status == SupplierAdvanceOffsetStatus.Proposed).Sum(o => o.Amount); }
+@{
+    var handoff = p.Status == SupplierPrepaymentStatus.PendingProjectApproval ? p.CreatedAt :
+        Model.Tasks.Where(task => task.ActedAt != null).Select(task => task.ActedAt!.Value).DefaultIfEmpty(p.CreatedAt).Max();
+    var responsible = p.Status == SupplierPrepaymentStatus.PendingProjectApproval
+        ? Model.Person(Model.Tasks.FirstOrDefault(task => task.Step == SupplierPrepaymentApprovalStep.ProjectManager)?.AssigneeId)
+        : p.Status == SupplierPrepaymentStatus.PendingFinanceApproval ? (p.FinanceOwnerId == null ? FinanceLocalizer["Independent finance review queue"].Value : Model.Person(p.FinanceOwnerId))
+        : p.Status == SupplierPrepaymentStatus.Approved ? (p.CashierOwnerId == null ? FinanceLocalizer["Independent cashier queue"].Value : Model.Person(p.CashierOwnerId))
+        : p.Status == SupplierPrepaymentStatus.Paid ? FinanceLocalizer["AP and independent finance: offset after acceptance"].Value : Model.Person(p.RequestedById);
+}
+<div class="alert alert-info">@FinanceLocalizer["Current owner or queue"]: @responsible · @FinanceLocalizer["Handoff time"]: <span data-utc-time="@handoff.ToHtmlDateTime()"></span> · @FinanceLocalizer["Hours waiting: {0}. No overdue threshold is configured.", (DateTime.UtcNow - handoff).TotalHours.ToString("N1")]</div>
+@if (Model.DutyAssignmentStatus != null) { <div class="alert alert-info">@FinanceLocalizer[Model.DutyAssignmentStatus] @responsible</div> }
+@if (Model.ReturnReason != null) { <div class="alert alert-warning">@Model.ReturnReason</div> }
+@if (m.PurchaseContract!.UsesDutyWorkflow && (Model.CanApproveProject || Model.CanApproveFinance || Model.CanExecute))
+{ <form asp-action="ReturnRequest" asp-route-id="@p.Id" method="post"><input type="hidden" name="version" value="@p.Version" /><label>@FinanceLocalizer["Return reason"]<input name="reason" required maxlength="1000" class="form-control" /></label><button class="btn btn-warning">@FinanceLocalizer["Return to AP"]</button></form> }
+@if (Model.CanResubmit)
+{ <form asp-action="Resubmit" asp-route-id="@p.Id" method="post"><input type="hidden" name="version" value="@p.Version" /><label>@FinanceLocalizer["Correction reason"]<input name="reason" required maxlength="1000" class="form-control" /></label><button class="btn btn-primary">@FinanceLocalizer["Resubmit for both payment approvals"]</button></form> }
+@if (Model.CanClaimFinance)
+{ <form asp-action="ClaimFinance" asp-route-id="@p.Id" method="post"><input type="hidden" name="version" value="@p.Version" /><button class="btn btn-primary">@FinanceLocalizer["Claim duty"]</button></form> }
+@if (Model.CanClaimCashier)
+{ <form asp-action="ClaimCashier" asp-route-id="@p.Id" method="post"><input type="hidden" name="version" value="@p.Version" /><button class="btn btn-primary">@FinanceLocalizer["Claim duty"]</button></form> }
+<a asp-controller="PurchaseContracts" asp-action="Details" asp-route-id="@m.PurchaseContractId">@m.PurchaseContract?.ContractNo</a>
+<a asp-controller="PurchaseOrders" asp-action="Details" asp-route-id="@m.PurchaseOrderId">@m.PurchaseOrder?.OrderNo</a>
+<h2>@FinanceLocalizer["Supplier prepayment"] · @FinanceLocalizer[p.Status.ToString()]</h2><a asp-action="Index">@FinanceLocalizer["Back to prepayments"]</a>
+<div class="card my-3"><div class="card-header">@FinanceLocalizer["Contract, order and amount review"]</div><div class="card-body"><dl class="row">
+<dt class="col-sm-4">@FinanceLocalizer["Contract / order"]</dt><dd class="col-sm-8">@m.PurchaseContract?.ContractNo / @m.PurchaseOrder?.OrderNo</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Supplier"]</dt><dd class="col-sm-8">@m.PurchaseContract?.Supplier?.LegalName</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Buyer"]</dt><dd class="col-sm-8">@(m.PurchaseContract?.BuyerCompanyEntity?.CompanyName ?? FinanceLocalizer["Unknown"].Value)</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Currency / advance amount"]</dt><dd class="col-sm-8">@p.Currency @p.Amount.ToString("N2")</dd>
+<dt class="col-sm-4">触发条件 / 计划付款日期</dt><dd class="col-sm-8">@m.Trigger / @(m.DueDate?.ToString("yyyy-MM-dd") ?? "未安排计划日期")</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Invoice before payment"]</dt><dd class="col-sm-8">@(m.RequiresInvoiceBeforePayment ? "Required; service verifies a matching real invoice" : "Not required")</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Paid / offset / available"]</dt><dd class="col-sm-8">@(p.Status == SupplierPrepaymentStatus.Paid ? p.Amount.ToString("N2") : "Not paid") / @p.OffsetAmount.ToString("N2") / @(p.Status == SupplierPrepaymentStatus.Paid ? (p.Amount-p.OffsetAmount).ToString("N2") : "Not available")</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Reserved by proposed offsets"]</dt><dd class="col-sm-8">@p.Currency @reserved.ToString("N2")</dd>
+<dt class="col-sm-4">收款账户快照</dt><dd class="col-sm-8">@p.RecipientBankNameSnapshot / @p.RecipientAccountNameSnapshot / 尾号 @(string.IsNullOrEmpty(p.RecipientBankAccountSnapshot) ? "未登记" : p.RecipientBankAccountSnapshot[^Math.Min(4, p.RecipientBankAccountSnapshot.Length)..])</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Requestor / PM / finance / cashier"]</dt><dd class="col-sm-8">@Model.Person(p.RequestedById) / @Model.Person(p.ProjectApprovedById) / @Model.Person(p.FinanceApprovedById) / @Model.Person(p.ExecutedById)</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Bank transfer reference"]</dt><dd class="col-sm-8">@(p.BankTransferReference ?? (p.Status == SupplierPrepaymentStatus.Paid ? FinanceLocalizer["Not recorded"].Value : "—"))</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Voucher"]</dt><dd class="col-sm-8">@(string.IsNullOrEmpty(p.PaymentVoucherPath) ? "—" : FinanceLocalizer["Recorded in private storage"].Value)</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Paid at / ledger transaction / advance account"]</dt><dd class="col-sm-8"><span data-utc-time="@p.PaidAt?.ToHtmlDateTime()"></span> / @p.LedgerTransactionId / @p.AdvanceAccountId</dd>
+</dl></div></div>
+<div class="card mb-3"><div class="card-header">@FinanceLocalizer["Approval stages and audit"]</div><div class="card-body"><ol><li>@FinanceLocalizer["AP request"]: <span data-utc-time="@p.CreatedAt.ToHtmlDateTime()"></span></li>
+@foreach (var t in Model.Tasks) { <li>@t.Step — @(t.Approved == true ? "Approved" : "Pending") · assigned @Model.Person(t.AssigneeId) · acted by @Model.Person(t.ActedById) <span data-utc-time="@t.ActedAt?.ToHtmlDateTime()"></span></li> }
+<li>@FinanceLocalizer["Cashier payment registration"]: @if (p.PaidAt.HasValue) { <span data-utc-time="@p.PaidAt.Value.ToHtmlDateTime()"></span> } else { @FinanceLocalizer["Pending"] }</li></ol>
+@if (Model.CanApproveProject) { <form asp-action="Approve" asp-route-id="@p.Id" method="post"><input type="hidden" name="step" value="ProjectManager" /><button class="btn btn-success">@FinanceLocalizer["Approve as assigned project manager"]</button></form> }
+@if (Model.CanApproveFinance) { <form asp-action="Approve" asp-route-id="@p.Id" method="post"><input type="hidden" name="step" value="Finance" /><button class="btn btn-success">@FinanceLocalizer["Approve as independent finance reviewer"]</button></form> }
+</div></div>
+@if (Model.CanExecute) {
+<div class="card mb-3"><div class="card-header">@FinanceLocalizer["Register external payment"]</div><div class="card-body">
+<p>@FinanceLocalizer["Register only after the transfer is complete. EmployeeCenter does not initiate bank transfers."]</p>
+<div class="alert alert-warning"><strong>@FinanceLocalizer["Recipient account"]</strong><dl class="row mb-0">
+<dt class="col-sm-4">@FinanceLocalizer["Bank name"]</dt><dd class="col-sm-8">@p.RecipientBankNameSnapshot</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Account Name"]</dt><dd class="col-sm-8">@p.RecipientAccountNameSnapshot</dd>
+<dt class="col-sm-4">@FinanceLocalizer["Bank Account"]</dt><dd class="col-sm-8"><span class="font-monospace">@p.RecipientBankAccountSnapshot</span></dd>
+<dt class="col-sm-4">@FinanceLocalizer["Currency / advance amount"]</dt><dd class="col-sm-8">@p.Currency @p.Amount.ToString("N2")</dd>
+</dl></div>
+@if (!Model.SourceAccounts.Any() || !Model.AdvanceAccounts.Any()) { <p>@FinanceLocalizer["Configure an active matching cash/bank asset account and a dedicated supplier prepayment asset account in Ledger before registration."]</p> }
+else { <form asp-action="Execute" asp-route-id="@p.Id" method="post">
+<label for="source">@FinanceLocalizer["Debited cash/bank account"]</label><select id="source" name="SourceAccountId" class="form-select mb-2" required><option value="">@FinanceLocalizer["Select the debited account"]</option>@foreach (var a in Model.SourceAccounts) { <option value="@a.Id">@a.AccountName (@a.Currency)</option> }</select>
+<label for="advance">@FinanceLocalizer["Dedicated supplier advance asset account"]</label><select id="advance" name="AdvanceAccountId" class="form-select mb-2" required>@foreach (var a in Model.AdvanceAccounts) { <option value="@a.Id">@a.AccountName (@a.Currency)</option> }</select>
+<div class="form-check mb-2"><input id="recipientVerified" name="RecipientVerified" type="checkbox" value="true" class="form-check-input" required /><label for="recipientVerified" class="form-check-label">@FinanceLocalizer["I verified that the recipient bank, account name, account number, amount and currency match the completed transfer."]</label></div>
+<label for="reference">@FinanceLocalizer["Bank transfer reference"] (@FinanceLocalizer["Optional"])</label><input id="reference" name="BankReference" maxlength="100" class="form-control mb-2" />
+<label for="voucher-file">@FinanceLocalizer["Payment voucher"]</label><input id="voucher-file" type="file" accept=".jpg,.jpeg,.png,.pdf" class="form-control mb-2" required /><input id="voucher-path" name="VoucherPath" type="hidden" /><p id="voucher-state" class="small text-muted" aria-live="polite">@FinanceLocalizer["Upload the original online-banking receipt or payment voucher."]</p>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const file = document.getElementById('voucher-file');
+    const path = document.getElementById('voucher-path');
+    const state = document.getElementById('voucher-state');
+    const submit = file?.closest('form')?.querySelector('button[type="submit"]');
+    const prompt = @Json.Serialize(FinanceLocalizer["Upload the original online-banking receipt or payment voucher."].Value);
+    const uploading = @Json.Serialize(FinanceLocalizer["Uploading file"].Value);
+    const uploaded = @Json.Serialize(FinanceLocalizer["Uploaded"].Value);
+    const failed = @Json.Serialize(FinanceLocalizer["Voucher upload failed. Choose the file and try again."].Value);
+    let uploadAttempt = 0;
+    if (!file || !path || !state || !submit) return;
+    submit.disabled = true;
+    file.addEventListener('change', async () => {
+        const attempt = ++uploadAttempt;
+        submit.disabled = true;
+        path.value = '';
+        state.textContent = prompt;
+        if (!file.files.length) return;
+        state.textContent = uploading;
+        const data = new FormData();
+        data.append('file', file.files[0]);
+        try {
+            const result = await fetch(@Json.Serialize(Model.VoucherUploadUrl), { method: 'POST', body: data, credentials: 'same-origin' });
+            if (!result.ok) throw new Error();
+            const upload = await result.json();
+            if (typeof upload.Path !== 'string' || !upload.Path) throw new Error();
+            if (attempt !== uploadAttempt) return;
+            path.value = upload.Path;
+            state.textContent = uploaded;
+            submit.disabled = false;
+        } catch {
+            if (attempt !== uploadAttempt) return;
+            file.value = '';
+            state.textContent = failed;
+        }
+    });
+});
+</script>
+<button type="submit" class="btn btn-danger mt-2" disabled>@FinanceLocalizer["Register external payment"]</button></form> }
+</div></div> }
+@if (p.Status == SupplierPrepaymentStatus.Paid) {
+<h3>@FinanceLocalizer["Offset against accepted order payables"]</h3>
+@if (Model.CanRequest && Model.Payables.Any() && p.Amount-p.OffsetAmount-reserved > 0) { <form asp-action="ProposeOffset" asp-route-id="@p.Id" method="post" class="card card-body mb-3"><label for="payable">Matching payable</label><select id="payable" name="PayableId" class="form-select mb-2" required>@foreach (var payable in Model.Payables) { <option value="@payable.Id">@payable.Id · @payable.Currency @(payable.OriginalAmount-payable.SettledAmount) outstanding · due @payable.DueDate.ToString("yyyy-MM-dd")</option> }</select><label for="offsetAmount">Offset amount (unreserved advance: @(p.Amount-p.OffsetAmount-reserved))</label><input id="offsetAmount" name="Amount" type="number" step="any" min="0.01" max="@(p.Amount-p.OffsetAmount-reserved)" class="form-control mb-2" required /><button class="btn btn-primary">@FinanceLocalizer["Propose offset"]</button></form> }
+<table class="table"><thead><tr><th>Payable</th><th>Amount</th><th>Stage</th><th>Proposed by / at</th><th>Confirmed by / at</th><th>Ledger</th><th></th></tr></thead><tbody>@foreach (var o in Model.Offsets) { <tr><td>@o.PayableId</td><td>@p.Currency @o.Amount.ToString("N2")</td><td>@o.Status</td><td>@o.ProposedById / @o.CreatedAt</td><td>@o.ConfirmedById / @o.ConfirmedAt</td><td>@o.LedgerTransactionId</td><td>
+@if (o.Status == SupplierAdvanceOffsetStatus.Proposed && Model.CanConfirmOffsets && o.ProposedById != User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value) {
+@if (!Model.AdvanceAccounts.Any() || !Model.PayableAccounts.Any()) { <span>Configure dedicated advance and payable liability accounts in Ledger.</span> }
+else { <form asp-action="ConfirmOffset" asp-route-id="@p.Id" method="post"><input type="hidden" name="offsetId" value="@o.Id" /><label>Advance account</label><select name="AdvanceAccountId" class="form-select">@foreach (var a in Model.AdvanceAccounts) { <option value="@a.Id">@a.AccountName</option> }</select><label>Payable liability account</label><select name="PayableAccountId" class="form-select">@foreach (var a in Model.PayableAccounts) { <option value="@a.Id">@a.AccountName</option> }</select><button class="btn btn-sm btn-success mt-2">@FinanceLocalizer["Confirm offset"]</button></form> }
+}</td></tr> }</tbody></table>
+}

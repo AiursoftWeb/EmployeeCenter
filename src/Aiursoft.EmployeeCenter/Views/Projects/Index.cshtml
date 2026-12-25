@@ -11,8 +11,8 @@
     @if (Model.ProjectsByTags.Any())
     {
         @foreach (var tagGroup in Model.ProjectsByTags.OrderByDescending(g => g.Projects.Count))
-        {
-            <div class="card mb-4">
+{
+    <div class="card mb-4">
                 <div class="card-header">
                     <h5 class="card-title mb-0">
                         <i class="align-middle" data-lucide="tag"></i>
@@ -35,46 +35,46 @@
                             </th>
                             <th style="min-width: 250px;">@Localizer["Project"]</th>
                             @for (var i = 0; i < maxBadges; i++)
-                            {
-                                <th>@Localizer["Badge"] @(i + 1)</th>
-                            }
+{
+    <th>@Localizer["Badge"] @(i + 1)</th>
+}
                         </tr>
                         </thead>
                         <tbody>
                         @foreach (var project in tagGroup.Projects.OrderBy(p => p.Name))
-                        {
-                            <tr>
+{
+    <tr>
                                 <td class="align-middle text-center">
                                     @if (project.IsStarredByRequiredUser)
-                                    {
-                                        <span title="⭐ Starred by @Model.RequiredStarUsername">
+{
+    <span title="⭐ Starred by @Model.RequiredStarUsername">
                                             <i class="align-middle" data-lucide="star"
                                                style="color: #ffc107; fill: #ffc107;"></i>
                                         </span>
-                                    }
-                                    else
-                                    {
-                                        <span title="☆ Not starred by @Model.RequiredStarUsername">
+}
+else
+{
+    <span title="☆ Not starred by @Model.RequiredStarUsername">
                                             <i class="align-middle" data-lucide="alert-triangle"
                                                style="color: #adb5bd;"></i>
                                         </span>
-                                    }
+}
                                 </td>
                                 <td class="align-middle text-center">
                                     @if (project.IsMirroredOnGitHub)
-                                    {
-                                        <span title="✓ Mirrored on github.com/@Model.RequiredGitHubOrgMirrored">
+{
+    <span title="✓ Mirrored on github.com/@Model.RequiredGitHubOrgMirrored">
                                             <i class="align-middle" data-lucide="github"
                                                style="color: #24292e;"></i>
                                         </span>
-                                    }
-                                    else
-                                    {
-                                        <span title="✗ Not mirrored on github.com/@Model.RequiredGitHubOrgMirrored">
+}
+else
+{
+    <span title="✗ Not mirrored on github.com/@Model.RequiredGitHubOrgMirrored">
                                             <i class="align-middle" data-lucide="alert-triangle"
                                                style="color: #adb5bd;"></i>
                                         </span>
-                                    }
+}
                                 </td>
                                 <td class="align-middle">
                                     <div class="mb-1">
@@ -94,8 +94,8 @@
                                     </div>
                                 </td>
                                 @for (var i = 0; i < maxBadges; i++)
-                                {
-                                    <td class="align-middle">
+{
+    <td class="align-middle">
                                         @if (i < project.Badges.Count)
                                         {
                                             var badge = project.Badges[i];
@@ -104,25 +104,25 @@
                                                 <a href="@badge.LinkUrl" target="_blank">
                                                     <img src="@badge.ImageUrl" alt="@badge.AltText" style="height: 20px;" />
                                                 </a>
-                                            }
-                                            else
-                                            {
-                                                <img src="@badge.ImageUrl" alt="@badge.AltText" style="height: 20px;" />
+}
+else
+{
+    <img src="@badge.ImageUrl" alt="@badge.AltText" style="height: 20px;" />
                                             }
                                         }
                                     </td>
-                                }
+}
                             </tr>
-                        }
+}
                         </tbody>
                     </table>
                 </div>
             </div>
-        }
+}
     }
-    else
-    {
-        <div class="alert alert-info" role="alert">
+else
+{
+    <div class="alert alert-info" role="alert">
             <div class="alert-icon">
                 <i class="align-middle" data-lucide="info"></i>
             </div>
@@ -130,6 +130,6 @@
                 @Localizer["No projects found."]
             </div>
         </div>
-    }
+}
 
 </div>

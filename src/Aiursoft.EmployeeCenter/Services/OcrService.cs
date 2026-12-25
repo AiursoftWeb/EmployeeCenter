@@ -27,6 +27,11 @@ public class OcrResultItem
     public int PageNum { get; set; }
 }
 
+public sealed record OcrRecognitionResult(
+    string JsonResult,
+    string PlainText,
+    IReadOnlyList<OcrResultItem> Items);
+
 public class OcrService(
     HttpClient httpClient,
     IOptions<OcrSettings> ocrSettings,
@@ -36,7 +41,9 @@ public class OcrService(
 {
     private readonly OcrSettings _ocrSettings = ocrSettings.Value;
 
-    private async Task<(string JsonResult, string PlainText)?> RecognizeAsync(string filePath)
+    public async Task<OcrRecognitionResult?> RecognizePdfFileAsync(
+        string filePath,
+        CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrEmpty(_ocrSettings.Endpoint) || string.IsNullOrEmpty(_ocrSettings.BearerToken))
         {
@@ -44,9 +51,10 @@ public class OcrService(
             return null;
         }
 
+        if (!_ocrSettings.Enabled) return null;
         if (!File.Exists(filePath))
         {
-            logger.LogError("File not found at {FilePath}", filePath);
+            logger.LogError("OCR input file does not exist.");
             return null;
         }
 
@@ -64,12 +72,12 @@ public class OcrService(
         fileContent.Headers.ContentType = MediaTypeHeaderValue.Parse("application/pdf");
         form.Add(fileContent, "file", Path.GetFileName(filePath));
 
-        var request = new HttpRequestMessage(HttpMethod.Post, _ocrSettings.Endpoint);
+        using var request = new HttpRequestMessage(HttpMethod.Post, _ocrSettings.Endpoint);
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _ocrSettings.BearerToken);
         request.Content = form;
 
-        var response = await httpClient.SendAsync(request);
-        var content = await response.Content.ReadAsStringAsync();
+        using var response = await httpClient.SendAsync(request, cancellationToken);
+        var content = await response.Content.ReadAsStringAsync(cancellationToken);
 
         if (response.IsSuccessStatusCode)
         {
@@ -79,16 +87,14 @@ public class OcrService(
                 var plainText = ocrResponse.Results != null
                     ? string.Join("\n", ocrResponse.Results.Select(r => r.Text))
                     : string.Empty;
-                return (content, plainText);
+                return new OcrRecognitionResult(content, plainText, ocrResponse.Results ?? []);
             }
 
-            logger.LogError("OCR API returned error status: {Status}, Error: {Error}",
-                ocrResponse?.Status, ocrResponse?.Error);
+            logger.LogError("OCR API returned error status {Status}.", ocrResponse?.Status);
         }
         else
         {
-            logger.LogError("OCR API request failed with status {StatusCode}: {Content}",
-                response.StatusCode, content);
+            logger.LogError("OCR API request failed with status {StatusCode}.", response.StatusCode);
         }
 
         return null;
@@ -115,10 +121,10 @@ public class OcrService(
         try
         {
             var filePath = storageService.GetFilePhysicalPath(contract.FilePath, isVault: true);
-            var result = await RecognizeAsync(filePath);
+            var result = await RecognizePdfFileAsync(filePath);
             if (result != null)
             {
-                if (string.IsNullOrWhiteSpace(result.Value.PlainText))
+                if (string.IsNullOrWhiteSpace(result.PlainText))
                 {
                     contract.EmptyResultCount++;
                     await dbContext.SaveChangesAsync();
@@ -128,7 +134,7 @@ public class OcrService(
                         var ocrResult = new ContractOcrResult
                         {
                             ContractId = contractId,
-                            JsonResult = result.Value.JsonResult,
+                            JsonResult = result.JsonResult,
                             PlainText = string.Empty
                         };
                         dbContext.ContractOcrResults.Add(ocrResult);
@@ -148,8 +154,8 @@ public class OcrService(
                     var ocrResult = new ContractOcrResult
                     {
                         ContractId = contractId,
-                        JsonResult = result.Value.JsonResult,
-                        PlainText = result.Value.PlainText
+                        JsonResult = result.JsonResult,
+                        PlainText = result.PlainText
                     };
                     dbContext.ContractOcrResults.Add(ocrResult);
                     await dbContext.SaveChangesAsync();
@@ -208,10 +214,10 @@ public class OcrService(
             try
             {
                 var filePath = storageService.GetFilePhysicalPath(path, isVault: true);
-                var result = await RecognizeAsync(filePath);
+                var result = await RecognizePdfFileAsync(filePath);
                 if (result != null)
                 {
-                    if (string.IsNullOrWhiteSpace(result.Value.PlainText))
+                    if (string.IsNullOrWhiteSpace(result.PlainText))
                     {
                         hadEmptyResult = true;
 
@@ -221,7 +227,7 @@ public class OcrService(
                             {
                                 TransactionId = transactionId,
                                 AttachmentType = type,
-                                JsonResult = result.Value.JsonResult,
+                                JsonResult = result.JsonResult,
                                 PlainText = string.Empty
                             };
                             dbContext.TransactionOcrResults.Add(ocrResult);
@@ -242,8 +248,8 @@ public class OcrService(
                         {
                             TransactionId = transactionId,
                             AttachmentType = type,
-                            JsonResult = result.Value.JsonResult,
-                            PlainText = result.Value.PlainText
+                            JsonResult = result.JsonResult,
+                            PlainText = result.PlainText
                         };
                         dbContext.TransactionOcrResults.Add(ocrResult);
                         await dbContext.SaveChangesAsync();

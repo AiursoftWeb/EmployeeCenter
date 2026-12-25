@@ -36,9 +36,9 @@
                         <div class="mb-3">
                             <label class="form-label">@Localizer["Project Associations"]</label>
                             @if(Model.ForceProjectAssociation)
-                            {
-                                <span class="badge bg-danger">@Localizer["Required"]</span>
-                            }
+{
+    <span class="badge bg-danger">@Localizer["Required"]</span>
+}
                             <div id="project-list" class="mb-2">
                                 @for (int i = 0; i < Model.Requirements.Count; i++)
                                 {
@@ -53,16 +53,16 @@
                                             <i data-lucide="trash-2"></i>
                                         </button>
                                     </div>
-                                }
+}
                             </div>
                             <div class="row g-2">
                                 <div class="col">
                                     <select class="form-select" id="new-project-select">
                                         <option value="">@Localizer["Select Project..."]</option>
                                         @foreach (var project in Model.ApprovedProjects)
-                                        {
-                                            <option value="@project.Id">@project.Title</option>
-                                        }
+{
+    <option value="@project.Id">@project.Title</option>
+}
                                     </select>
                                 </div>
                                 <div class="col-auto">

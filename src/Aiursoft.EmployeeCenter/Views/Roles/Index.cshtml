@@ -56,11 +56,11 @@
                                 : string.Join(", ", item.PermissionNames.Select(n => PermissionLocalizer[n].Value));
                             
                             <span>@displayPermissions (@item.PermissionCount)</span>
-                        }
-                        else
-                        {
-                            <span class="text-muted">@Localizer["No permissions"]</span>
-                        }
+}
+else
+{
+    <span class="text-muted">@Localizer["No permissions"]</span>
+}
                     </td>
                     <td>@item.UserCount</td>
                     <td class="text-end">
@@ -72,7 +72,7 @@
                         </a>
                     </td>
                 </tr>
-            }
+}
             </tbody>
         </table>
     </div>

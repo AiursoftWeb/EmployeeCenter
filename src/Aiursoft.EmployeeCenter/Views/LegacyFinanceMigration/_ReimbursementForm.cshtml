@@ -1,0 +1,13 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.LegacyFinanceMigrationViewModels.ReimbursementRunViewModel
+<div class="mb-2"><label asp-for="BatchSize" class="form-label"></label><input asp-for="BatchSize" class="form-control" /></div>
+<div class="mb-2"><label asp-for="Cursor" class="form-label"></label><input asp-for="Cursor" class="form-control" /></div>
+<div class="mb-2"><label asp-for="LegacyIds" class="form-label">@FinanceLocalizer["Legacy IDs (optional)"]</label><textarea asp-for="LegacyIds" class="form-control"></textarea></div>
+<div class="mb-2"><label asp-for="CostObjectId" class="form-label"></label><input asp-for="CostObjectId" class="form-control" /></div>
+<div class="mb-2"><label asp-for="MappingVersion" class="form-label"></label><input asp-for="MappingVersion" class="form-control" /></div>
+<div class="mb-2"><label asp-for="CategoryMappingsJson" class="form-label">@FinanceLocalizer["Category mappings JSON"]</label><textarea asp-for="CategoryMappingsJson" class="form-control" rows="3"></textarea></div>
+<div class="mb-2"><label asp-for="ExplicitFallbackCategory" class="form-label">@FinanceLocalizer["Explicit fallback (optional)"]</label><input asp-for="ExplicitFallbackCategory" class="form-control" /></div>
+<div class="mb-2"><label asp-for="ApprovedAttachmentRoots" class="form-label">@FinanceLocalizer["Approved attachment roots (one per line)"]</label><textarea asp-for="ApprovedAttachmentRoots" class="form-control" rows="2"></textarea></div>
+<div class="mb-3"><label asp-for="EvidenceBatchId" class="form-label">@FinanceLocalizer["Dry-run evidence batch (required by apply when attachments exist)"]</label><input asp-for="EvidenceBatchId" class="form-control" /></div>

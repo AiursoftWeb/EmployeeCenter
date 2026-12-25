@@ -26,19 +26,19 @@
                 @if (Model.Permissions.Any())
                 {
                     @foreach (var permission in Model.Permissions)
-                    {
-                        <div class="list-group-item">
+{
+    <div class="list-group-item">
                             <strong>@PermissionLocalizer[permission.Name]</strong>
                             <p class="text-muted mb-0">@PermissionLocalizer[permission.Description]</p>
                         </div>
-                    }
+}
                 }
-                else
-                {
-                    <div class="list-group-item">
+else
+{
+    <div class="list-group-item">
                         <p class="text-muted mb-0">@Localizer["This role has no specific permissions assigned."]</p>
                     </div>
-                }
+}
             </div>
         </div>
     </div>
@@ -53,8 +53,8 @@
                 @if (Model.UsersInRole.Any())
                 {
                     @foreach (var user in Model.UsersInRole)
-                    {
-                        <div class="list-group-item d-flex justify-content-between align-items-center">
+{
+    <div class="list-group-item d-flex justify-content-between align-items-center">
                             <span>
                                 <i class="align-middle me-2" data-lucide="user"></i>
                                 <a asp-controller="Users" asp-action="Details" asp-route-id="@user.Id" class="text-body">
@@ -66,14 +66,14 @@
                                 @Localizer["View"]
                             </a>
                         </div>
-                    }
+}
                 }
-                else
-                {
-                    <div class="list-group-item">
+else
+{
+    <div class="list-group-item">
                         <p class="text-muted mb-0">@Localizer["No users are currently assigned to this role."]</p>
                     </div>
-                }
+}
             </div>
         </div>
     </div>

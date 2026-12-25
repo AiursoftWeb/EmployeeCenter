@@ -1,0 +1,137 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ReceiptViewModels.ReceiptDetailsViewModel
+@{
+    var receipt = Model.Receipt;
+    var unallocated = receipt.Amount - Model.AllocatedAmount;
+    var canCreateLedgerTransaction = Model.CanManageLedger &&
+        !receipt.LedgerTransactionId.HasValue &&
+        receipt.Status is ReceiptStatus.Draft or ReceiptStatus.PendingConfirmation or ReceiptStatus.Confirmed;
+}
+<div class="row mb-2 mb-xl-3">
+    <div class="col">
+        <h3>@receipt.ReceiptNo</h3>
+        <div class="text-muted">@receipt.Customer?.LegalName · @receipt.CompanyEntity?.CompanyName</div>
+    </div>
+    <div class="col-auto"><a asp-action="Index" class="btn btn-secondary">@FinanceLocalizer["Back"]</a></div>
+</div>
+@if (TempData["ReceiptError"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Receipt Summary"]</h5></div>
+            <div class="card-body">
+                <div class="datagrid">
+                    <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Status"]</div><div class="datagrid-content">@FinanceLocalizer[receipt.Status.ToString()]</div></div>
+                    <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Amount"]</div><div class="datagrid-content">@receipt.Currency @receipt.Amount.ToString("N2")</div></div>
+                    <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Allocated"]</div><div class="datagrid-content">@Model.AllocatedAmount.ToString("N2")</div></div>
+                    <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Unallocated"]</div><div class="datagrid-content">@unallocated.ToString("N2")</div></div>
+                    <div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Deposit Account"]</div><div class="datagrid-content">@receipt.FinanceAccount?.AccountName</div></div>
+                    <div class="datagrid-item">
+                        <div class="datagrid-title">@FinanceLocalizer["Ledger Status"]</div>
+                        <div class="datagrid-content">
+                            @if (receipt.LedgerTransactionId.HasValue)
+{
+    <span class="badge bg-success">@FinanceLocalizer["Linked"]</span>
+                                <span>#@receipt.LedgerTransactionId · @receipt.LedgerTransaction?.Description</span>
+}
+else
+{
+    <span class="badge bg-warning text-dark">@FinanceLocalizer["Not linked"]</span>
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Allocations"]</h5></div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead><tr><th>@FinanceLocalizer["Invoice"]</th><th>@FinanceLocalizer["Amount"]</th><th>@FinanceLocalizer["Status"]</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach (var allocation in receipt.Allocations.OrderBy(item => item.AllocatedAt))
+{
+    <tr>
+                            <td>@allocation.Receivable?.SalesInvoice?.InvoiceNo</td>
+                            <td>@allocation.Amount.ToString("N2")</td>
+                            <td>@FinanceLocalizer[allocation.Status.ToString()]</td>
+                            <td class="text-end">
+                                @if (Model.CanAllocate && allocation.Status == ReceiptAllocationStatus.Active)
+{
+    <form asp-action="CancelAllocation" asp-route-id="@receipt.Id" method="post">
+                                        <input type="hidden" name="allocationId" value="@allocation.Id" />
+                                        <button class="btn btn-sm btn-outline-danger">@FinanceLocalizer["Cancel Allocation"]</button>
+                                    </form>
+}
+                            </td>
+                        </tr>
+}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        @if (Model.CanAllocate && receipt.Status == ReceiptStatus.Confirmed && unallocated > 0)
+{
+    <div class="card">
+                <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Allocate to Receivable"]</h5></div>
+                <div class="card-body">
+                    <form asp-action="Allocate" asp-route-id="@receipt.Id" method="post" class="row g-2">
+                        <div class="col-md-7">
+                            <select name="ReceivableId" class="form-select">
+                                @foreach (var item in Model.OpenReceivables)
+{
+    <option value="@item.Id">@item.SalesInvoice?.InvoiceNo · @item.Project?.Name · @((item.OriginalAmount-item.SettledAmount).ToString("N2"))</option>
+}
+                            </select>
+                        </div>
+                        <div class="col-md-3"><input name="Amount" type="number" max="@unallocated.ToString(System.Globalization.CultureInfo.InvariantCulture)" step="0.0001" class="form-control" data-money-input data-currency="@receipt.Currency" data-money-label="@FinanceLocalizer["Allocation Amount"]" /></div>
+                        <div class="col-md-2"><button class="btn btn-primary w-100">@FinanceLocalizer["Allocate"]</button></div>
+                    </form>
+                </div>
+            </div>
+}
+    </div>
+    <div class="col-lg-4">
+        @if (Model.CanConfirm && receipt.Status is ReceiptStatus.Draft or ReceiptStatus.PendingConfirmation)
+{
+    <div class="card"><div class="card-body"><form asp-action="Confirm" asp-route-id="@receipt.Id" method="post"><input type="hidden" name="version" value="@receipt.Version" /><button class="btn btn-success w-100">@FinanceLocalizer["Confirm Funds Received"]</button></form></div></div>
+}
+        @if (canCreateLedgerTransaction)
+{
+    <div class="card">
+                <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Create Ledger Transaction"]</h5></div>
+                <div class="card-body">
+                    @if (receipt.Status == ReceiptStatus.Confirmed)
+{
+    <div class="alert alert-warning" role="alert">
+                            @FinanceLocalizer["This receipt is confirmed and may already be allocated, but its Ledger posting is missing. Creating it only completes the accounting evidence and will not change receipt allocations or receivables."]
+                        </div>
+}
+                    @if (Model.SourceAccounts.Count == 0)
+{
+    <div class="alert alert-info mb-0" role="alert">
+                            @FinanceLocalizer["Create an active Income account or receivable Asset account for this company in {0}, then return here to post the receipt.", receipt.Currency]
+                        </div>
+}
+else
+{
+    <form asp-action="CreateLedgerTransaction" asp-route-id="@receipt.Id" method="post">
+                            <select name="sourceAccountId" class="form-select mb-2" required>
+                                @foreach (var account in Model.SourceAccounts)
+{
+    <option value="@account.Id">@account.AccountName (@account.AccountType)</option>
+}
+                            </select>
+                            <button class="btn btn-primary w-100">@FinanceLocalizer["Create and Link"]</button>
+                        </form>
+}
+                </div>
+            </div>
+}
+    </div>
+</div>

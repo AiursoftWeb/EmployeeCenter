@@ -1,0 +1,35 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.LegacyFinanceMigrationViewModels.IndexViewModel
+@using Aiursoft.EmployeeCenter.Entities
+
+<div class="container-xl">
+    <div class="page-header"><div class="col"><h2 class="page-title">@FinanceLocalizer["Legacy Finance Migration"]</h2></div></div>
+    <div class="alert @(Model.MigrationEnabled ? "alert-warning" : "alert-danger") mt-3">
+        @FinanceLocalizer["Migration enabled: {0}. Reimbursement writes: {1}. Collection writes: {2}. Apply is rejected until the selected source writes are disabled.", Model.MigrationEnabled, Model.ReimbursementWritesEnabled, Model.CollectionWritesEnabled]
+    </div>
+    <div class="row row-cards">
+        <div class="col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title">@FinanceLocalizer["Reimbursements"]</h3></div><div class="card-body">
+            <form asp-action="DryRunReimbursements" method="post">
+                <partial name="_ReimbursementForm" model="new Aiursoft.EmployeeCenter.Models.LegacyFinanceMigrationViewModels.ReimbursementRunViewModel()" />
+                <button class="btn btn-secondary" type="submit">@FinanceLocalizer["Dry run"]</button>
+                <button class="btn btn-danger" type="submit" formaction="@Url.Action("ApplyReimbursements")">@FinanceLocalizer["Apply frozen batch"]</button>
+            </form>
+        </div></div></div>
+        <div class="col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title">@FinanceLocalizer["Collection records"]</h3></div><div class="card-body">
+            <form asp-action="DryRunCollections" method="post">
+                <partial name="_CollectionForm" model="new Aiursoft.EmployeeCenter.Models.LegacyFinanceMigrationViewModels.CollectionRunViewModel()" />
+                <button class="btn btn-secondary" type="submit">@FinanceLocalizer["Dry run"]</button>
+                <button class="btn btn-danger" type="submit" formaction="@Url.Action("ApplyCollections")">@FinanceLocalizer["Apply frozen batch"]</button>
+            </form>
+        </div></div></div>
+    </div>
+    <div class="card mt-3"><div class="card-header"><h3 class="card-title">@FinanceLocalizer["Batches"]</h3></div><div class="table-responsive"><table class="table card-table">
+        <thead><tr><th>@FinanceLocalizer["Created"]</th><th>@FinanceLocalizer["Source"]</th><th>@FinanceLocalizer["Mode"]</th><th>@FinanceLocalizer["Status"]</th><th>@FinanceLocalizer["Processed"]</th><th>@FinanceLocalizer["Success / skip / fail / warn"]</th><th></th></tr></thead>
+        <tbody>@foreach (var batch in Model.Batches)
+{
+    <tr><td>@batch.CreationTime.ToString("u")</td><td>@batch.SourceKind</td><td>@batch.Mode</td><td>@batch.Status</td><td>@batch.ProcessedCount</td><td>@batch.SucceededCount / @batch.SkippedCount / @batch.FailedCount / @batch.WarningCount</td><td><a asp-action="Details" asp-route-id="@batch.Id">@FinanceLocalizer["Details"]</a></td></tr>
+}</tbody>
+    </table></div></div>
+</div>

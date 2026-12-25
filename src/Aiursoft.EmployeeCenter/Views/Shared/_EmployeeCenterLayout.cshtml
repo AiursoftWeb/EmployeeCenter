@@ -1,0 +1,31 @@
+@model Aiursoft.UiStack.Layout.UiStackLayoutViewModel
+@{
+    Layout = "~/Layout/UiStackLayout.cshtml";
+}
+
+@if (IsSectionDefined("content"))
+{
+    @await RenderSectionAsync("content")
+}
+@RenderBody()
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section styles {
+    @if (IsSectionDefined("styles"))
+    {
+        @await RenderSectionAsync("styles")
+    }
+}
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    <vc:currency-metadata />
+    <partial name="_FinanceUiMessages" />
+    <partial name="_ApprovalBadgeMessages" />
+    <script src="~/scripts/money-input.js" asp-append-version="true"></script>
+    <script src="~/scripts/approval-badges.js" asp-append-version="true"></script>
+    @if (IsSectionDefined("scripts"))
+    {
+        @await RenderSectionAsync("scripts")
+    }
+}

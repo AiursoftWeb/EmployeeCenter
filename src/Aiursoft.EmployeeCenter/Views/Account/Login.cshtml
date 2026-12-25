@@ -40,11 +40,11 @@
 
                 @* The conditional register link is preserved and restyled *@
                 @if (AppSettings.Value.Local.AllowRegister)
-                {
-                    <div class="text-center mt-3">
+{
+    <div class="text-center mt-3">
                         @Localizer["Don't have an account?"] <a asp-action="Register" asp-route-returnurl="@ViewData["ReturnUrl"]">@Localizer["Sign up"]</a>
                     </div>
-                }
+}
             </div>
         </div>
     </div>

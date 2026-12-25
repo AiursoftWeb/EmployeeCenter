@@ -162,7 +162,7 @@ public class ExportService(
             var sb = new StringBuilder();
             sb.AppendLine(ObjectToMarkdown(entity, $"Company Entity: {entity.CompanyName}"));
 
-            if (entity.CreateLedger)
+            if (entity.HasLedger)
             {
                 sb.AppendLine("\n## 发票开具与报销指引 (Invoice & Reimbursement Guide)");
                 sb.AppendLine("\n### 给员工的操作指引");

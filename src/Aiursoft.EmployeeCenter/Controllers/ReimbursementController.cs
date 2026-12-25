@@ -1,9 +1,10 @@
 using Aiursoft.EmployeeCenter.Authorization;
-using Aiursoft.EmployeeCenter.Configuration;
 using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.ReimbursementViewModels;
 using Aiursoft.EmployeeCenter.Services;
+using Aiursoft.EmployeeCenter.Services.Approvals;
 using Aiursoft.EmployeeCenter.Services.FileStorage;
+using Aiursoft.EmployeeCenter.Services.LegacyMigration;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -19,14 +20,17 @@ public class ReimbursementController(
     UserManager<User> userManager,
     EmployeeCenterDbContext context,
     StorageService storage,
-    IAuthorizationService authorizationService)
+    IAuthorizationService authorizationService,
+    LegacyCutoverPolicy cutoverPolicy,
+    ApprovalCountService approvalCountService,
+    Services.Currencies.CurrencyService currencyService)
     : Controller
 {
-    private Dictionary<string, string> GetCurrencyOptions()
-    {
-        return SettingsMap.Definitions
-            .First(d => d.Key == SettingsMap.DefaultPayrollCurrency).ChoiceOptions!;
-    }
+
+    private async Task<IActionResult?> RejectWhenReadOnlyAsync() =>
+        await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.Reimbursement)
+            ? null
+            : Conflict("Legacy reimbursements are read-only after finance cutover.");
 
     [RenderInNavBar(
         NavGroupName = "Career",
@@ -46,15 +50,19 @@ public class ReimbursementController(
             .OrderByDescending(r => r.SubmittedAt)
             .ToListAsync();
 
-        return this.StackView(new IndexViewModel { MyReimbursements = myReimbursements });
+        return this.StackView(new IndexViewModel
+        {
+            MyReimbursements = myReimbursements,
+            WritesEnabled = await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.Reimbursement)
+        });
     }
 
     [Authorize(AppPermissionNames.CanSubmitReimbursement)]
-    public IActionResult Create()
+    public async Task<IActionResult> Create()
     {
         return this.StackView(new CreateViewModel
         {
-            CurrencyOptions = GetCurrencyOptions()
+            CurrencyOptions = await currencyService.GetOptionsAsync()
         });
     }
 
@@ -63,6 +71,7 @@ public class ReimbursementController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreateViewModel model)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         var user = await userManager.GetUserAsync(User);
         if (user == null) return NotFound();
 
@@ -87,9 +96,15 @@ public class ReimbursementController(
             return BadRequest();
         }
 
+        if (ModelState.IsValid)
+        {
+            try { model.Currency = await currencyService.NormalizeAndValidateAmountAsync(
+                model.Currency, model.Amount, "Reimbursement amount"); }
+            catch (InvalidOperationException exception) { ModelState.AddModelError(nameof(model.Currency), exception.Message); }
+        }
         if (!ModelState.IsValid)
         {
-            model.CurrencyOptions = GetCurrencyOptions();
+            model.CurrencyOptions = await currencyService.GetOptionsAsync(model.Currency);
             return this.StackView(model);
         }
 
@@ -137,7 +152,7 @@ public class ReimbursementController(
             SupportingEmail = reimbursement.SupportingEmail,
             Amount = reimbursement.Amount,
             Currency = reimbursement.Currency,
-            CurrencyOptions = GetCurrencyOptions(),
+            CurrencyOptions = await currencyService.GetOptionsAsync(reimbursement.Currency),
             Category = reimbursement.Category,
             ExistingInvoicePath = reimbursement.InvoicePath,
             InvoicePath = reimbursement.InvoicePath,
@@ -152,6 +167,7 @@ public class ReimbursementController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(EditViewModel model)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         var user = await userManager.GetUserAsync(User);
         if (user == null) return NotFound();
 
@@ -186,9 +202,18 @@ public class ReimbursementController(
             return BadRequest();
         }
 
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                model.Currency = await currencyService.RequireActiveOrUnchangedAsync(model.Currency, reimbursement.Currency);
+                await currencyService.ValidateAmountScaleOrHistoricalAsync(model.Currency, model.Amount, "Reimbursement amount");
+            }
+            catch (InvalidOperationException exception) { ModelState.AddModelError(nameof(model.Currency), exception.Message); }
+        }
         if (!ModelState.IsValid)
         {
-            model.CurrencyOptions = GetCurrencyOptions();
+            model.CurrencyOptions = await currencyService.GetOptionsAsync(reimbursement.Currency);
             return this.StackView(model);
         }
 
@@ -216,6 +241,7 @@ public class ReimbursementController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         var user = await userManager.GetUserAsync(User);
         if (user == null) return NotFound();
 
@@ -240,6 +266,7 @@ public class ReimbursementController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Revoke(int id)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         var user = await userManager.GetUserAsync(User);
         if (user == null) return NotFound();
 
@@ -281,7 +308,8 @@ public class ReimbursementController(
         var model = new DetailsViewModel
         {
             Reimbursement = reimbursement,
-            CanApprove = canApprove && reimbursement.SubmitterId != user.Id,
+            CanApprove = canApprove && reimbursement.SubmitterId != user.Id &&
+                         await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.Reimbursement),
             InvoiceUrl = reimbursement.InvoicePath != null ? storage.RelativePathToInternetUrl(reimbursement.InvoicePath, isVault: true) : null
         };
 
@@ -299,16 +327,22 @@ public class ReimbursementController(
     [Authorize(AppPermissionNames.CanApproveReimbursement)]
     public async Task<IActionResult> Manage()
     {
-        var pendingRequests = await context.Reimbursements
-            .Include(r => r.Submitter)
-            .Where(r => r.Status == ReimbursementStatus.Applying)
-            .OrderBy(r => r.SubmittedAt)
+        var user = await userManager.GetUserAsync(User);
+        if (user == null) return NotFound();
+        var writesEnabled = await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.Reimbursement);
+        var actionable = approvalCountService.GetActionableLegacyReimbursements(
+            user.Id,
+            canApprove: true,
+            writesEnabled);
+        var pendingRequests = await actionable
+            .Include(reimbursement => reimbursement.Submitter)
+            .Where(reimbursement => reimbursement.Status == ReimbursementStatus.Applying)
+            .OrderBy(reimbursement => reimbursement.SubmittedAt)
             .ToListAsync();
-
-        var acknowledgedRequests = await context.Reimbursements
-            .Include(r => r.Submitter)
-            .Where(r => r.Status == ReimbursementStatus.Acknowledged)
-            .OrderBy(r => r.SubmittedAt)
+        var acknowledgedRequests = await actionable
+            .Include(reimbursement => reimbursement.Submitter)
+            .Where(reimbursement => reimbursement.Status == ReimbursementStatus.Acknowledged)
+            .OrderBy(reimbursement => reimbursement.SubmittedAt)
             .ToListAsync();
 
         var historyRequests = await context.Reimbursements
@@ -334,6 +368,7 @@ public class ReimbursementController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Acknowledge(int id)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         var user = await userManager.GetUserAsync(User);
         if (user == null) return NotFound();
 
@@ -363,6 +398,7 @@ public class ReimbursementController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Reimburse(ActionViewModel model)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         var user = await userManager.GetUserAsync(User);
         if (user == null) return NotFound();
 
@@ -398,6 +434,7 @@ public class ReimbursementController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Reject(ActionViewModel model)
     {
+        if (await RejectWhenReadOnlyAsync() is { } readOnly) return readOnly;
         var user = await userManager.GetUserAsync(User);
         if (user == null) return NotFound();
 

@@ -49,8 +49,8 @@
         <h6 class="card-subtitle text-muted">@Localizer["The following roles have been granted this permission."]</h6>
     </div>
     @if (Model.Roles.Any())
-    {
-        <div class="table-responsive">
+{
+    <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead>
                 <tr>
@@ -59,21 +59,21 @@
                 </thead>
                 <tbody>
                 @foreach (var role in Model.Roles)
-                {
-                    <tr class="clickable-row" data-href="@Url.Action("Details", "Roles", new { id = role.Id })">
+{
+    <tr class="clickable-row" data-href="@Url.Action("Details", "Roles", new { id = role.Id })">
                         <td>@role.Name</td>
                     </tr>
-                }
+}
                 </tbody>
             </table>
         </div>
-    }
-    else
-    {
-        <div class="card-body">
+}
+else
+{
+    <div class="card-body">
             <p class="text-muted">@Localizer["No roles have this permission."]</p>
         </div>
-    }
+}
 </div>
 
 @* Users with this Permission *@
@@ -83,8 +83,8 @@
         <h6 class="card-subtitle text-muted">@Localizer["The following users have this permission through their role memberships."]</h6>
     </div>
     @if (Model.Users.Any())
-    {
-        <div class="table-responsive">
+{
+    <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead>
                 <tr>
@@ -95,8 +95,8 @@
                 </thead>
                 <tbody>
                 @foreach (var user in Model.Users)
-                {
-                    <tr class="clickable-row" data-href="@Url.Action("Details", "Users", new { id = user.Id })">
+{
+    <tr class="clickable-row" data-href="@Url.Action("Details", "Users", new { id = user.Id })">
                         <td>@user.UserName</td>
                                                                     <td>
                                                                         <a asp-controller="Users" asp-action="Details" asp-route-id="@user.Id" class="text-body">
@@ -104,17 +104,17 @@
                                                                         </a>
                                                                     </td>                        <td>@user.Email</td>
                     </tr>
-                }
+}
                 </tbody>
             </table>
         </div>
-    }
-    else
-    {
-        <div class="card-body">
+}
+else
+{
+    <div class="card-body">
             <p class="text-muted">@Localizer["No users have this permission."]</p>
         </div>
-    }
+}
 </div>
 
 @* ReSharper disable once Razor.SectionNotResolved *@

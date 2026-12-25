@@ -1,4 +1,7 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq.Expressions;
+using System.Text.RegularExpressions;
 
 namespace Aiursoft.EmployeeCenter.Entities;
 
@@ -103,9 +106,41 @@ public class CompanyEntity
     [MaxLength(10)]
     public string BaseCurrency { get; set; } = "CNY";
 
+    [MaxLength(50)]
+    public string? CustomerCode { get; set; }
+
+    public bool CanOwnProjects { get; set; }
+
+    public bool CanBeCustomer { get; set; }
+
+    public bool IsActive { get; set; } = true;
+
     public bool CreateLedger { get; set; }
+
+    public static Expression<Func<CompanyEntity, bool>> LedgerEligibility { get; } =
+        company => company.CreateLedger || (company.IsActive && company.CanOwnProjects);
+
+    private static readonly Func<CompanyEntity, bool> EvaluateLedgerEligibility = LedgerEligibility.Compile();
+
+    [NotMapped]
+    public bool HasLedger => EvaluateLedgerEligibility(this);
+
+    public Customer? Customer { get; set; }
 
     public DateTime CreationTime { get; init; } = DateTime.UtcNow;
 
     public DateTime UpdateTime { get; set; } = DateTime.UtcNow;
+}
+
+public static partial class CompanyEntityTaxIdentifierPolicy
+{
+    public static bool IsVerifiableTaxIdentifier(string? value) =>
+        !string.IsNullOrWhiteSpace(value) &&
+        (MainlandUnifiedSocialCreditCode().IsMatch(value) || HongKongBusinessRegistrationNumber().IsMatch(value));
+
+    [GeneratedRegex("^[0-9A-HJ-NPQRTUWXY]{18}$", RegexOptions.CultureInvariant)]
+    private static partial Regex MainlandUnifiedSocialCreditCode();
+
+    [GeneratedRegex("^[0-9]{8}$", RegexOptions.CultureInvariant)]
+    private static partial Regex HongKongBusinessRegistrationNumber();
 }

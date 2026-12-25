@@ -8,18 +8,19 @@
     var canManage = (await AuthorizationService.AuthorizeAsync(User, null, AppPermissionNames.CanManageCustomerRelationships)).Succeeded;
 }
 
+<a href="@(Model.CompanyEntityId.HasValue ? Url.Action("Details", "CompanyEntity", new { id = Model.CompanyEntityId }) : Url.CompanyContactHub(tab: "contacts"))" class="btn btn-outline-secondary mb-3">@Localizer["Companies and Contacts"]</a>
 <div class="row mb-2 mb-xl-3">
     <div class="col-auto d-none d-sm-block">
         <h3>@Localizer["Customer Relationship Details"]</h3>
     </div>
     @if (canManage)
-    {
-        <div class="col-auto ms-auto text-end mt-n1">
+{
+    <div class="col-auto ms-auto text-end mt-n1">
             <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
                 <i class="align-middle" data-lucide="edit"></i> @Localizer["Edit"]
             </a>
         </div>
-    }
+}
 </div>
 
 <div class="card">
@@ -37,48 +38,48 @@
                 {
                     @Model.JobTitle
                 }
-                else
-                {
-                    <span class="text-muted">@Localizer["N/A"]</span>
-                }
+else
+{
+    <span class="text-muted">@Localizer["N/A"]</span>
+}
             </dd>
 
             <dt class="col-sm-3">@Localizer["Company Entity"]</dt>
             <dd class="col-sm-9">
                 @if (Model.CompanyEntityId.HasValue)
-                {
-                    <a asp-controller="CompanyEntity" asp-action="Details" asp-route-id="@Model.CompanyEntityId">
+{
+    <a asp-controller="CompanyEntity" asp-action="Details" asp-route-id="@Model.CompanyEntityId">
                         @Model.AvailableCompanyEntities.FirstOrDefault(c => c.Value == Model.CompanyEntityId.Value.ToString())?.Text
                     </a>
-                }
-                else
-                {
-                    <span class="text-muted">@Localizer["N/A"]</span>
-                }
+}
+else
+{
+    <span class="text-muted">@Localizer["N/A"]</span>
+}
             </dd>
 
             <dt class="col-sm-3">@Localizer["Email"]</dt>
             <dd class="col-sm-9">
                 @if (!string.IsNullOrEmpty(Model.Email))
-                {
-                    <a href="mailto:@Model.Email">@Model.Email</a>
-                }
-                else
-                {
-                    <span class="text-muted">@Localizer["N/A"]</span>
-                }
+{
+    <a href="mailto:@Model.Email">@Model.Email</a>
+}
+else
+{
+    <span class="text-muted">@Localizer["N/A"]</span>
+}
             </dd>
 
             <dt class="col-sm-3">@Localizer["Phone"]</dt>
             <dd class="col-sm-9">
                 @if (!string.IsNullOrEmpty(Model.Phone))
-                {
-                    <a href="tel:@Model.Phone">@Model.Phone</a>
-                }
-                else
-                {
-                    <span class="text-muted">@Localizer["N/A"]</span>
-                }
+{
+    <a href="tel:@Model.Phone">@Model.Phone</a>
+}
+else
+{
+    <span class="text-muted">@Localizer["N/A"]</span>
+}
             </dd>
 
             <dt class="col-sm-3">@Localizer["Address"]</dt>
@@ -87,10 +88,10 @@
                 {
                     @Model.Address
                 }
-                else
-                {
-                    <span class="text-muted">@Localizer["N/A"]</span>
-                }
+else
+{
+    <span class="text-muted">@Localizer["N/A"]</span>
+}
             </dd>
 
             <dt class="col-sm-3">@Localizer["WeChat ID"]</dt>
@@ -99,10 +100,10 @@
                 {
                     @Model.WeChatId
                 }
-                else
-                {
-                    <span class="text-muted">@Localizer["N/A"]</span>
-                }
+else
+{
+    <span class="text-muted">@Localizer["N/A"]</span>
+}
             </dd>
         </dl>
     </div>
@@ -117,15 +118,15 @@
         {
             @MarkdownDisplay.RenderMarkdown(Model.Remark)
         }
-        else
-        {
-            <span class="text-muted">@Localizer["No remark provided."]</span>
-        }
+else
+{
+    <span class="text-muted">@Localizer["No remark provided."]</span>
+}
     </div>
 </div>
 
 <div class="mb-3">
-    <a asp-action="Index" class="btn btn-secondary">@Localizer["Back to List"]</a>
+    <a href="@Url.CompanyContactHub(tab: "contacts", companyEntityId: Model.CompanyEntityId)" class="btn btn-secondary">@Localizer["Back to List"]</a>
 </div>
 
 @* ReSharper disable once Razor.SectionNotResolved *@

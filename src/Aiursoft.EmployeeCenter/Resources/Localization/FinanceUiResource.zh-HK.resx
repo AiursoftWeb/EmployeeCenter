@@ -1,0 +1,4608 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="-- Assign Later --" xml:space="preserve">
+    <value>-- 稍后分配 --</value>
+  </data>
+  <data name="-- Select Business Nature --" xml:space="preserve">
+    <value>-- 選擇業務性質 --</value>
+  </data>
+  <data name="-- Select Category --" xml:space="preserve">
+    <value>-- 选擇 Category --</value>
+  </data>
+  <data name="-- Select Company Entity --" xml:space="preserve">
+    <value>-- 选擇 公司 Entity --</value>
+  </data>
+  <data name="-- Select Customer --" xml:space="preserve">
+    <value>-- 选擇 客戶 --</value>
+  </data>
+  <data name="-- Select Next Status --" xml:space="preserve">
+    <value>-- 选擇 Next 状态 --</value>
+  </data>
+  <data name="-- Select Payment Source --" xml:space="preserve">
+    <value>-- 选擇 付款 Source --</value>
+  </data>
+  <data name="-- Select Project Node --" xml:space="preserve">
+    <value>-- 选擇 項目 Node --</value>
+  </data>
+  <data name="-- Select Transport Mode --" xml:space="preserve">
+    <value>-- 請選擇交通方式 --</value>
+  </data>
+  <data name="-- Select User --" xml:space="preserve">
+    <value>-- 选擇 User --</value>
+  </data>
+  <data name="A complete historical evidence correction must be submitted before finance verification." xml:space="preserve">
+    <value>財務覆核前必須提交完整的歷史付款憑證補正。</value>
+  </data>
+  <data name="A contract-backed order can only allocate to the contract project." xml:space="preserve">
+    <value>A 合同-backed 订單 can 僅 allocate to the 合同 項目。</value>
+  </data>
+  <data name="A duplicate invoice blocks automatic coverage. Only an authorized reviewer can resolve semantic duplicate candidates." xml:space="preserve">
+    <value>重複發票會阻止自動覆蓋。只有獲授權的審核人可以處理語義重複候選。</value>
+  </data>
+  <data name="A manager is required before activation." xml:space="preserve">
+    <value>A manager is 必填 before activation.</value>
+  </data>
+  <data name="A possible duplicate invoice exists. Details of other claims are hidden." xml:space="preserve">
+    <value>A possible duplicate 發票 exists. 詳情 of other claims are hidden.</value>
+  </data>
+  <data name="A reason is required when Owner or Planned Due Date actually changes (maximum 500 characters)." xml:space="preserve">
+    <value>實际更改負责人或計划到期日時必须填寫原因（最多 500 個字符）。</value>
+  </data>
+  <data name="A recorded reimbursement payer no longer exists. Return the claim and explicitly reassign its expense items." xml:space="preserve">
+    <value>A recorded reimbursement payer no longer exists。 Return the 报銷單 and explicitly reassign its 費用 items。</value>
+  </data>
+  <data name="A supplier with this code already exists. Use the existing supplier or enter a different code." xml:space="preserve">
+    <value>該供應商編碼已存在，請使用清單中的現有供應商；如為不同供應商，請填寫其他唯一編碼。</value>
+  </data>
+  <data name="AP and independent finance: offset after acceptance" xml:space="preserve">
+    <value>應付經辦及獨立財務：驗收後沖抵</value>
+  </data>
+  <data name="AP prepares the payment application after the responsible team resolves the issue; finance approval and cashier execution remain independent." xml:space="preserve">
+    <value>由對應責任人處理上述缺口後，AP 準備付款申請；財務審核與出納執行仍獨立進行。</value>
+  </data>
+  <data name="AP request" xml:space="preserve">
+    <value>應付經辦申請</value>
+  </data>
+  <data name="AP reviews the supplier invoice already attached to this purchase order. Open the original, check its supplier, number, date and gross amount, then confirm. A purchase contract or delivery receipt is not an invoice. This review does not claim automated authenticity or tax validation." xml:space="preserve">
+    <value>財務經辦核對已關聯此採購單的供應商發票。開啟原件，核對供應商、號碼、日期和含稅金額後確認。採購合同或收貨單不能當作發票；本次核對不代表自動驗證真偽或稅務有效性。</value>
+  </data>
+  <data name="Abandon unfinished batch" xml:space="preserve">
+    <value>放棄未完成批次</value>
+  </data>
+  <data name="Abandoned" xml:space="preserve">
+    <value>已放棄</value>
+  </data>
+  <data name="Accept Delivery" xml:space="preserve">
+    <value>验收交付</value>
+  </data>
+  <data name="Accept at least one positive purchase order line amount." xml:space="preserve">
+    <value>Accept at least one positive 采購订單 行 金額。</value>
+  </data>
+  <data name="Accept delivery amount" xml:space="preserve">
+    <value>確認交付验收金額</value>
+  </data>
+  <data name="Acceptance" xml:space="preserve">
+    <value>驗收</value>
+  </data>
+  <data name="Accepted" xml:space="preserve">
+    <value>已验收</value>
+  </data>
+  <data name="Accepted Amount" xml:space="preserve">
+    <value>验收金額</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>帳戶</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>戶名</value>
+  </data>
+  <data name="AccountsPayable" xml:space="preserve">
+    <value>應付賬款經辦</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Action time" xml:space="preserve">
+    <value>操作時間</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>啟用</value>
+  </data>
+  <data name="Activate Budget Version" xml:space="preserve">
+    <value>Activate 預算 Version</value>
+  </data>
+  <data name="Activate Contract" xml:space="preserve">
+    <value>Activate 合同</value>
+  </data>
+  <data name="Activate a project budget before saving a procurement prepayment draft." xml:space="preserve">
+    <value>儲存採購預付款安排草稿前，請先啟用專案預算。</value>
+  </data>
+  <data name="Activate project budget" xml:space="preserve">
+    <value>啟用項目預算</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>啟用</value>
+  </data>
+  <data name="Active Contract" xml:space="preserve">
+    <value>Active 合同</value>
+  </data>
+  <data name="Active Contract Gross" xml:space="preserve">
+    <value>已生效合約額（含稅）</value>
+  </data>
+  <data name="Active owned companies have a ledger automatically." xml:space="preserve">
+    <value>已啟用的自有主體自動開通帳本，無需單獨勾選。</value>
+  </data>
+  <data name="Actual" xml:space="preserve">
+    <value>實际</value>
+  </data>
+  <data name="Actual Cost" xml:space="preserve">
+    <value>實際成本</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="Add / Update" xml:space="preserve">
+    <value>添加/更新</value>
+  </data>
+  <data name="Add Currency" xml:space="preserve">
+    <value>添加 幣种</value>
+  </data>
+  <data name="Add Effective-Dated Rate" xml:space="preserve">
+    <value>添加 Effective-Dated 匯率</value>
+  </data>
+  <data name="Add Expense Item" xml:space="preserve">
+    <value>新增費用明細</value>
+  </data>
+  <data name="Add Item" xml:space="preserve">
+    <value>添加項目</value>
+  </data>
+  <data name="Add Plan" xml:space="preserve">
+    <value>添加計劃</value>
+  </data>
+  <data name="Add Project Reimbursement Expense Item" xml:space="preserve">
+    <value>新增專案報銷費用明細</value>
+  </data>
+  <data name="Add Project Reimbursement Expense Item Action" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="Add Rate" xml:space="preserve">
+    <value>添加匯率</value>
+  </data>
+  <data name="Add invoice plan" xml:space="preserve">
+    <value>添加開票計划</value>
+  </data>
+  <data name="Add or Update Member" xml:space="preserve">
+    <value>添加 or Update 成員</value>
+  </data>
+  <data name="Add purchase order line" xml:space="preserve">
+    <value>添加采購订單行</value>
+  </data>
+  <data name="Add valid purchase order lines before submitting." xml:space="preserve">
+    <value>Add 有效 采購订單 lines before submitting。</value>
+  </data>
+  <data name="Adding nodes is disabled while effective node weight exceeds 100.00%. Edit nodes to reduce the allocation." xml:space="preserve">
+    <value>有效节点權重超過 100.00% 時無法添加节点。請编辑节点以降低分配比例。</value>
+  </data>
+  <data name="Adding nodes is disabled while the combined planned share exceeds 100.00%. Edit nodes to reduce the allocation." xml:space="preserve">
+    <value>節點計劃佔比合計超過 100.00% 時無法新增節點，請先編輯現有節點以降低佔比。</value>
+  </data>
+  <data name="Advanced actions: project ownership and deletion" xml:space="preserve">
+    <value>進階操作：專案歸屬與刪除</value>
+  </data>
+  <data name="Advanced controls retain all entered stages. Switching the payment mode never discards them without an explicit reset." xml:space="preserve">
+    <value>進階設定保留全部已填節點。切換付款方式不會丟棄節點，除非明確重設。</value>
+  </data>
+  <data name="Advanced: multiple stages and fixed contractual amounts" xml:space="preserve">
+    <value>進階設定：多節點及固定合約金額</value>
+  </data>
+  <data name="After acceptance — balance" xml:space="preserve">
+    <value>驗收後 — 尾款</value>
+  </data>
+  <data name="Airplane" xml:space="preserve">
+    <value>飛機</value>
+  </data>
+  <data name="All allocations must match the payment company entity and currency." xml:space="preserve">
+    <value>All allocations 必须 match the 付款 公司實體 and 幣种。</value>
+  </data>
+  <data name="All effective project nodes are already used. Edit an existing invoice plan or add a new project node before adding another plan." xml:space="preserve">
+    <value>所有有效項目节点均已使用。請编辑现有開票計划或先添加新的項目节点。</value>
+  </data>
+  <data name="All employee-reimbursable items in one expense claim must use the same payee." xml:space="preserve">
+    <value>All employee-reimbursable items in one 費用 报銷單 必须 use the same payee。</value>
+  </data>
+  <data name="All owning projects must be active and belong to the claim company entity." xml:space="preserve">
+    <value>所有歸屬專案必須啟用且屬於報銷單公司主體。</value>
+  </data>
+  <data name="All purchase allocations must use active projects of the buyer company and order currency." xml:space="preserve">
+    <value>All purchase allocations 必须 use 有效 projects of the buyer 公司 and 订單 幣种。</value>
+  </data>
+  <data name="All queued files are linked. Refresh when other changes are saved." xml:space="preserve">
+    <value>佇列中的所有文件已關聯。請儲存其他更改後重新整理頁面。</value>
+  </data>
+  <data name="All stages and payment timings are preserved. Review them in Advanced to match the selected mode, or cancel. Reducing to one stage requires a confirmed reset or explicit manual removal." xml:space="preserve">
+    <value>全部節點和付款時序均已保留。請在進階設定中核對並調整至所選方式，或取消。減少為單節點須確認重設或明確手動刪除。</value>
+  </data>
+  <data name="Allocate" xml:space="preserve">
+    <value>分配</value>
+  </data>
+  <data name="Allocate Invoice Amount" xml:space="preserve">
+    <value>Allocate 發票 金額</value>
+  </data>
+  <data name="Allocate to Receivable" xml:space="preserve">
+    <value>分配至應收款</value>
+  </data>
+  <data name="Allocated" xml:space="preserve">
+    <value>已分配</value>
+  </data>
+  <data name="Allocated Weight" xml:space="preserve">
+    <value>已分配權重</value>
+  </data>
+  <data name="Allocated amount" xml:space="preserve">
+    <value>本次核銷金額</value>
+  </data>
+  <data name="Allocated planned share" xml:space="preserve">
+    <value>已分配計劃佔比</value>
+  </data>
+  <data name="Allocating 100% means the plan is fully distributed, not that the project is complete. Overall completion is not calculated automatically." xml:space="preserve">
+    <value>已分配 100% 僅表示計劃份額已分配完，不代表項目已完成。系統目前不會自動計算項目整體完成率。</value>
+  </data>
+  <data name="Allocation Amount" xml:space="preserve">
+    <value>分配金額</value>
+  </data>
+  <data name="Allocation amount must be greater than zero." xml:space="preserve">
+    <value>分配 金額 必须 be greater than zero。</value>
+  </data>
+  <data name="Allocation exceeds the receivable balance." xml:space="preserve">
+    <value>分配 exceeds the receivable 余額。</value>
+  </data>
+  <data name="Allocation exceeds the unallocated receipt amount." xml:space="preserve">
+    <value>分配 exceeds the unallocated 收款 金額。</value>
+  </data>
+  <data name="Allocations" xml:space="preserve">
+    <value>分配</value>
+  </data>
+  <data name="Allows approving, returning, or rejecting purchase orders as the procurement execution stage without editing the request." xml:space="preserve">
+    <value>允許在不修改申請單的前提下，於採購執行階段批准、退回或拒絕採購訂單。</value>
+  </data>
+  <data name="Already paid by the company; recorded as project cost and excluded from employee reimbursement." xml:space="preserve">
+    <value>已由公司付款，計入項目成本，不計入員工报銷。</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>金額</value>
+  </data>
+  <data name="Amount matched" xml:space="preserve">
+    <value>金額相符</value>
+  </data>
+  <data name="Amount mismatch; the recognized invoice total must exactly equal the expense amount" xml:space="preserve">
+    <value>金額不相符；已識別發票金額彙總必須與費用金額完全相等</value>
+  </data>
+  <data name="An independently approved purchase order is required before preparing payment." xml:space="preserve">
+    <value>準備付款前必須取得獨立審批通過的採購訂單。</value>
+  </data>
+  <data name="An invoice application references this plan, so it cannot be deleted." xml:space="preserve">
+    <value>An 發票 申請 references this plan, so it cannot be deleted.</value>
+  </data>
+  <data name="Applicant" xml:space="preserve">
+    <value>申請人</value>
+  </data>
+  <data name="Application" xml:space="preserve">
+    <value>申請單</value>
+  </data>
+  <data name="Application No." xml:space="preserve">
+    <value>申請编號</value>
+  </data>
+  <data name="Application Summary" xml:space="preserve">
+    <value>申請 摘要</value>
+  </data>
+  <data name="Application number" xml:space="preserve">
+    <value>申請 编號</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>执行</value>
+  </data>
+  <data name="Apply for delivery acceptance" xml:space="preserve">
+    <value>申請到貨驗收</value>
+  </data>
+  <data name="Apply for supplier payment" xml:space="preserve">
+    <value>申請供應商付款</value>
+  </data>
+  <data name="Apply frozen batch" xml:space="preserve">
+    <value>执行已冻結批次</value>
+  </data>
+  <data name="Approval" xml:space="preserve">
+    <value>審批</value>
+  </data>
+  <data name="Approval Action" xml:space="preserve">
+    <value>審批操作</value>
+  </data>
+  <data name="Approval History" xml:space="preserve">
+    <value>審批歷史</value>
+  </data>
+  <data name="Approval Tasks" xml:space="preserve">
+    <value>審批 Tasks</value>
+  </data>
+  <data name="Approval attempt {0}" xml:space="preserve">
+    <value>第 {0} 次審批</value>
+  </data>
+  <data name="Approval comment (optional)" xml:space="preserve">
+    <value>審批意见（可选）</value>
+  </data>
+  <data name="Approval stages and audit" xml:space="preserve">
+    <value>審核及稽核紀錄</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>批准</value>
+  </data>
+  <data name="Approve No-Invoice Exception" xml:space="preserve">
+    <value>批准無票例外</value>
+  </data>
+  <data name="Approve Whole Expense Claim" xml:space="preserve">
+    <value>批准整張報銷單</value>
+  </data>
+  <data name="Approve as assigned project manager" xml:space="preserve">
+    <value>專案負責人核准</value>
+  </data>
+  <data name="Approve as independent finance reviewer" xml:space="preserve">
+    <value>獨立財務核准</value>
+  </data>
+  <data name="Approve contract and activate (not payment authorization)" xml:space="preserve">
+    <value>審批通過並生效（不是付款授權）</value>
+  </data>
+  <data name="Approve procurement and send to finance" xml:space="preserve">
+    <value>採購審核通過，轉財務審核</value>
+  </data>
+  <data name="Approve this application when the current review is complete." xml:space="preserve">
+    <value>Approve this 申請 when the 当前 review is complete.</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>已批准</value>
+  </data>
+  <data name="Approved Total" xml:space="preserve">
+    <value>批准总額</value>
+  </data>
+  <data name="Approved attachment roots (one per line)" xml:space="preserve">
+    <value>已批准的附件根路径（每行一個）</value>
+  </data>
+  <data name="Approved purchase orders below are waiting for a project member to submit delivery sign-off evidence and a delivery acceptance application. This does not create financial postings until the project manager and finance approvals are complete." xml:space="preserve">
+    <value>以下已批准採購訂單等待專案成員提交簽收證據和到貨驗收申請；專案經理及財務審批完成前，不會產生財務入帳。</value>
+  </data>
+  <data name="Archive" xml:space="preserve">
+    <value>歸檔</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>已歸檔</value>
+  </data>
+  <data name="Are all ordered goods physically received after this batch?" xml:space="preserve">
+    <value>本批收貨後，所有訂購貨物是否均已實際到貨？</value>
+  </data>
+  <data name="Arrangement budget unavailable" xml:space="preserve">
+    <value>專案未啟用預算：可儲存草稿，啟用預算後方可提交。</value>
+  </data>
+  <data name="Arrangement legacy budget compatibility" xml:space="preserve">
+    <value>未建立安排預佔（草稿或歷史相容）。不追溯變更預算或審批；後續提交或確認時校驗並預佔，已有訂單須先明確核對。</value>
+  </data>
+  <data name="Arrangement remaining reservation: {0}. Order commitments are accounted for separately." xml:space="preserve">
+    <value>安排剩餘預佔：{0}。訂單承接部分單獨核算。</value>
+  </data>
+  <data name="As of" xml:space="preserve">
+    <value>截至</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>資產</value>
+  </data>
+  <data name="Asset Candidate" xml:space="preserve">
+    <value>資產候選</value>
+  </data>
+  <data name="Assets" xml:space="preserve">
+    <value>資產</value>
+  </data>
+  <data name="Assign Invoice Coverage" xml:space="preserve">
+    <value>指派發票覆蓋金額</value>
+  </data>
+  <data name="Assign coverage" xml:space="preserve">
+    <value>指派覆蓋金額</value>
+  </data>
+  <data name="Assigned duty is no longer eligible. Contact the duty administrator; approval is blocked." xml:space="preserve">
+    <value>目前責任人已不符合崗位條件，請聯絡崗位管理員處理；審批已阻止。</value>
+  </data>
+  <data name="Assigned to" xml:space="preserve">
+    <value>已分配給</value>
+  </data>
+  <data name="Attaching a file does not confirm an invoice or provide coverage. Confirm the invoice and assign coverage only to this item's actual costs; check the seller, type, date, and business purpose." xml:space="preserve">
+    <value>附加檔案不會確認發票或提供覆蓋。請確認發票，並僅為此費用項的實際成本指派覆蓋金額；檢查銷售方、類型、日期及業務目的。</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>附件</value>
+  </data>
+  <data name="Attachment preview" xml:space="preserve">
+    <value>附件預覽</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>附件</value>
+  </data>
+  <data name="Attendees" xml:space="preserve">
+    <value>参與人數</value>
+  </data>
+  <data name="Audit sequence" xml:space="preserve">
+    <value>稽核序號</value>
+  </data>
+  <data name="Automatic Coverage" xml:space="preserve">
+    <value>自動覆蓋</value>
+  </data>
+  <data name="Automatic invoice validation returned this claim" xml:space="preserve">
+    <value>自動票據核驗已退回此報銷單</value>
+  </data>
+  <data name="Automatically assigned to" xml:space="preserve">
+    <value>已自動分配給</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="Available after order" xml:space="preserve">
+    <value>訂單後可用預算</value>
+  </data>
+  <data name="Available project budget" xml:space="preserve">
+    <value>專案可用預算</value>
+  </data>
+  <data name="Available to Apply" xml:space="preserve">
+    <value>可用 to Apply</value>
+  </data>
+  <data name="Awaiting IT asset registration" xml:space="preserve">
+    <value>待登記 IT 資產</value>
+  </data>
+  <data name="Awaiting confirmation" xml:space="preserve">
+    <value>等待確認</value>
+  </data>
+  <data name="Awaiting supplier invoice" xml:space="preserve">
+    <value>待關聯供應商發票</value>
+  </data>
+  <data name="AwaitingConfirmation" xml:space="preserve">
+    <value>待確認</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Back to order" xml:space="preserve">
+    <value>返回采購订單</value>
+  </data>
+  <data name="Back to prepayments" xml:space="preserve">
+    <value>返回預付款清單</value>
+  </data>
+  <data name="Bank" xml:space="preserve">
+    <value>银行</value>
+  </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>銀行卡號</value>
+  </data>
+  <data name="Bank Reference" xml:space="preserve">
+    <value>银行流水號</value>
+  </data>
+  <data name="Bank name" xml:space="preserve">
+    <value>開戶行</value>
+  </data>
+  <data name="Bank transfer reference" xml:space="preserve">
+    <value>銀行流水號／轉帳參考號</value>
+  </data>
+  <data name="Bank transfer reference cannot exceed 100 characters." xml:space="preserve">
+    <value>銀行流水號／轉帳參考號不得超過 100 個字元。</value>
+  </data>
+  <data name="Bank transfer reference is required before executing an employee reimbursement." xml:space="preserve">
+    <value>執行員工報銷前必須填寫銀行流水號／轉帳參考號。</value>
+  </data>
+  <data name="Bank transfer reference is required." xml:space="preserve">
+    <value>必須填寫銀行流水號／轉帳參考號。</value>
+  </data>
+  <data name="Basic Information" xml:space="preserve">
+    <value>基本信息</value>
+  </data>
+  <data name="Basis" xml:space="preserve">
+    <value>基准</value>
+  </data>
+  <data name="Batch Size" xml:space="preserve">
+    <value>批次大小</value>
+  </data>
+  <data name="Batches" xml:space="preserve">
+    <value>批次</value>
+  </data>
+  <data name="Before delivery — advance" xml:space="preserve">
+    <value>發貨前 — 預付款</value>
+  </data>
+  <data name="Billable Total" xml:space="preserve">
+    <value>Billable 合計</value>
+  </data>
+  <data name="Billing Approval Inbox" xml:space="preserve">
+    <value>開票審批待辦</value>
+  </data>
+  <data name="Billion unit" xml:space="preserve">
+    <value>十億</value>
+  </data>
+  <data name="Blocking" xml:space="preserve">
+    <value>阻断</value>
+  </data>
+  <data name="Boolean" xml:space="preserve">
+    <value>布尔值</value>
+  </data>
+  <data name="Both files are required to submit this delivery acceptance application." xml:space="preserve">
+    <value>提交此交付驗收申請必須同時提供兩份檔案。</value>
+  </data>
+  <data name="Budget" xml:space="preserve">
+    <value>預算</value>
+  </data>
+  <data name="Budget Amount" xml:space="preserve">
+    <value>預算金額</value>
+  </data>
+  <data name="Budget Commitment" xml:space="preserve">
+    <value>預算 Commitment</value>
+  </data>
+  <data name="Budget Version" xml:space="preserve">
+    <value>預算 Version</value>
+  </data>
+  <data name="Budget Versions and Commitments" xml:space="preserve">
+    <value>預算 Versions and Commitments</value>
+  </data>
+  <data name="Budget and approval guidance" xml:space="preserve">
+    <value>預算與審批說明</value>
+  </data>
+  <data name="Budget utilization" xml:space="preserve">
+    <value>預算使用率</value>
+  </data>
+  <data name="Business Nature" xml:space="preserve">
+    <value>業務性質</value>
+  </data>
+  <data name="Business Projects" xml:space="preserve">
+    <value>經營項目</value>
+  </data>
+  <data name="Business Purpose" xml:space="preserve">
+    <value>業務用途</value>
+  </data>
+  <data name="Buyer" xml:space="preserve">
+    <value>采購方</value>
+  </data>
+  <data name="Buyer Company" xml:space="preserve">
+    <value>Buyer 公司</value>
+  </data>
+  <data name="Buyer Tax ID" xml:space="preserve">
+    <value>購買方納稅人識別號</value>
+  </data>
+  <data name="Buyer tax identifier mismatch" xml:space="preserve">
+    <value>購買方納稅人識別號不匹配</value>
+  </data>
+  <data name="Calculated amount" xml:space="preserve">
+    <value>計算金額</value>
+  </data>
+  <data name="Calculated invoice amounts" xml:space="preserve">
+    <value>Calculated 發票 amounts</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Cancel Allocation" xml:space="preserve">
+    <value>取消分配</value>
+  </data>
+  <data name="Cancel Approved Order" xml:space="preserve">
+    <value>取消已批准订單</value>
+  </data>
+  <data name="Cancel payment mode change" xml:space="preserve">
+    <value>取消切換，恢復原方案</value>
+  </data>
+  <data name="Cancel unfulfilled arrangement and release budget" xml:space="preserve">
+    <value>取消未履行安排並釋放預算</value>
+  </data>
+  <data name="Cancellation reason" xml:space="preserve">
+    <value>取消原因</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Cancelled and Skipped nodes are excluded. The combined planned share cannot exceed 100.00%." xml:space="preserve">
+    <value>已取消和已跳過的節點不計入合計，其餘節點的計劃佔比合計不得超過 100.00%。</value>
+  </data>
+  <data name="Cancelled and Skipped nodes are excluded. The combined planned share cannot exceed 100.00%. Legacy over-allocation may only be reduced." xml:space="preserve">
+    <value>已取消和已跳過的節點不計入合計，其餘節點的計劃佔比合計不得超過 100.00%。歷史超額分配只能逐步減少。</value>
+  </data>
+  <data name="Candidate" xml:space="preserve">
+    <value>候选項</value>
+  </data>
+  <data name="Candidates never change confirmed data" xml:space="preserve">
+    <value>候选數據绝不会更改已確認數據</value>
+  </data>
+  <data name="Cash Net Flow" xml:space="preserve">
+    <value>現金淨流量（含稅）</value>
+  </data>
+  <data name="Cash Paid" xml:space="preserve">
+    <value>现金支出</value>
+  </data>
+  <data name="Cash Received" xml:space="preserve">
+    <value>已核銷項目回款</value>
+  </data>
+  <data name="Cashier execution" xml:space="preserve">
+    <value>出納執行</value>
+  </data>
+  <data name="Cashier payment registration" xml:space="preserve">
+    <value>付款登記</value>
+  </data>
+  <data name="Cashier: execute actual bank transfer" xml:space="preserve">
+    <value>出納：登記實際銀行轉帳</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>類別</value>
+  </data>
+  <data name="Category mappings JSON" xml:space="preserve">
+    <value>類别映射 JSON</value>
+  </data>
+  <data name="Change Status" xml:space="preserve">
+    <value>Change 状态</value>
+  </data>
+  <data name="Change project" xml:space="preserve">
+    <value>修改歸屬專案</value>
+  </data>
+  <data name="Check In" xml:space="preserve">
+    <value>入住</value>
+  </data>
+  <data name="Check Out" xml:space="preserve">
+    <value>退房</value>
+  </data>
+  <data name="Check the actual file before submitting. Repeated uploads may have similar names." xml:space="preserve">
+    <value>提交前請核對原文件；重覆上傳的文件可能名稱相似。</value>
+  </data>
+  <data name="Check the original and explicitly enter the trigger and invoice requirement." xml:space="preserve">
+    <value>請核對原件，明確填寫觸發條件並選擇發票要求。</value>
+  </data>
+  <data name="Check the original invoice yourself. For historic attachments without structured invoice data, enter only the number, issue date and gross amount printed on the original." xml:space="preserve">
+    <value>請親自核對發票原件。歷史附件若無結構化發票資料，只需照原件填寫號碼、開票日期和含稅金額。</value>
+  </data>
+  <data name="Choose a category for this file." xml:space="preserve">
+    <value>請為此檔案選擇類別。</value>
+  </data>
+  <data name="Choose a non-empty file no larger than 20 MB." xml:space="preserve">
+    <value>請選擇非空且不超過20 MB的檔案。</value>
+  </data>
+  <data name="Choose files already on this claim" xml:space="preserve">
+    <value>選擇本報銷單已有文件</value>
+  </data>
+  <data name="Choose only the genuine supplier invoice belonging to {0}. Linking evidence does not approve or register it." xml:space="preserve">
+    <value>只選擇屬於 {0} 的真實供應商發票；關聯文件不等於審批或登記。</value>
+  </data>
+  <data name="Choose the contractual invoice requirement." xml:space="preserve">
+    <value>請選擇合同發票要求。</value>
+  </data>
+  <data name="Choose the payment mode, enter the percentages, then check the preview. Only an untouched balance is suggested; triggers, invoices and legal terms are never inferred." xml:space="preserve">
+    <value>選擇付款方式、填寫比例後即時核對。僅補齊從未手填的尾款；不推斷觸發條件、發票要求或合約條款。</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>城市</value>
+  </data>
+  <data name="City search failed." xml:space="preserve">
+    <value>城市搜索失敗。</value>
+  </data>
+  <data name="City search is unavailable; enter a custom city." xml:space="preserve">
+    <value>城市搜索暂不可用，請手动輸入城市。</value>
+  </data>
+  <data name="Claim" xml:space="preserve">
+    <value>报銷單</value>
+  </data>
+  <data name="Claim Information" xml:space="preserve">
+    <value>报銷單 信息</value>
+  </data>
+  <data name="Claim No." xml:space="preserve">
+    <value>报銷單 No.</value>
+  </data>
+  <data name="Claim Submitter" xml:space="preserve">
+    <value>報銷申請人</value>
+  </data>
+  <data name="Claim Summary" xml:space="preserve">
+    <value>報銷單摘要</value>
+  </data>
+  <data name="Claim duty" xml:space="preserve">
+    <value>領取任務</value>
+  </data>
+  <data name="Claim-level attachment changes are no longer available. Add or manage files from the relevant expense item." xml:space="preserve">
+    <value>整張報銷單層級的附件修改已停用。請從對應的費用明細中新增或管理檔案。</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="Client Business Meal" xml:space="preserve">
+    <value>客戶商務餐（業務招待）</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Close preview" xml:space="preserve">
+    <value>關閉預覽</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>代碼</value>
+  </data>
+  <data name="Collection records" xml:space="preserve">
+    <value>收款記錄</value>
+  </data>
+  <data name="CollectionRecord" xml:space="preserve">
+    <value>收款記錄</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Comments and reasons cannot exceed 500 characters." xml:space="preserve">
+    <value>意见和原因不得超過 500 個字符。</value>
+  </data>
+  <data name="Committed" xml:space="preserve">
+    <value>已承诺</value>
+  </data>
+  <data name="Committed Cost" xml:space="preserve">
+    <value>已承諾成本</value>
+  </data>
+  <data name="Committed and actual" xml:space="preserve">
+    <value>已承諾及實際成本</value>
+  </data>
+  <data name="Common / unassigned files" xml:space="preserve">
+    <value>公共／未關聯文件</value>
+  </data>
+  <data name="Common Details" xml:space="preserve">
+    <value>基本資料</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="Company Bank Transfer" xml:space="preserve">
+    <value>公司對公轉帳</value>
+  </data>
+  <data name="Company Entity" xml:space="preserve">
+    <value>公司實體</value>
+  </data>
+  <data name="Company Paid" xml:space="preserve">
+    <value>公司已支付</value>
+  </data>
+  <data name="Company Register" xml:space="preserve">
+    <value>公司實體</value>
+  </data>
+  <data name="CompanyBankTransfer" xml:space="preserve">
+    <value>公司银行轉帳</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>憑證完整</value>
+  </data>
+  <data name="Complete existing delivery acceptance draft" xml:space="preserve">
+    <value>完成現有交付驗收草稿</value>
+  </data>
+  <data name="Complete the asset model, tag, serial number, location and assignee using actual device information." xml:space="preserve">
+    <value>請根據設備實際情況補全型號、資產標籤、序列號、位置和領用人。</value>
+  </data>
+  <data name="Complete the invoice plan amount and project-node checks before activation." xml:space="preserve">
+    <value>Complete the 發票 plan 金額 and 項目-node checks before activation.</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Completed nodes are historical and read-only." xml:space="preserve">
+    <value>已完成節點屬於歷史記錄，唯讀。</value>
+  </data>
+  <data name="Compliant" xml:space="preserve">
+    <value>合規</value>
+  </data>
+  <data name="Computed Original Amount" xml:space="preserve">
+    <value>計算原幣金額</value>
+  </data>
+  <data name="Computed on save" xml:space="preserve">
+    <value>儲存時計算</value>
+  </data>
+  <data name="Confidence" xml:space="preserve">
+    <value>置信度</value>
+  </data>
+  <data name="Configure an active matching cash/bank asset account and a dedicated supplier prepayment asset account in Ledger before execution." xml:space="preserve">
+    <value>執行前，請在總帳設定相符的現金／銀行資產科目及供應商預付款專用資產科目。</value>
+  </data>
+  <data name="Configure an active matching cash/bank asset account and a dedicated supplier prepayment asset account in Ledger before registration." xml:space="preserve">
+    <value>請先在帳本中設定可用且相符的現金或銀行資產帳戶，以及供應商預付款專用資產帳戶。</value>
+  </data>
+  <data name="Confirm / assign invoice coverage" xml:space="preserve">
+    <value>確認／指派發票覆蓋金額</value>
+  </data>
+  <data name="Confirm Acceptance" xml:space="preserve">
+    <value>確認 Acceptance</value>
+  </data>
+  <data name="Confirm Duplicate" xml:space="preserve">
+    <value>確認 Duplicate</value>
+  </data>
+  <data name="Confirm Funds Received" xml:space="preserve">
+    <value>確認 Funds Received</value>
+  </data>
+  <data name="Confirm Invoice" xml:space="preserve">
+    <value>確認 發票</value>
+  </data>
+  <data name="Confirm amount" xml:space="preserve">
+    <value>確認金額</value>
+  </data>
+  <data name="Confirm approval" xml:space="preserve">
+    <value>確認批准</value>
+  </data>
+  <data name="Confirm categories and upload" xml:space="preserve">
+    <value>確認分類並上傳</value>
+  </data>
+  <data name="Confirm every file category, then select Confirm categories and upload. No files are uploaded during preview." xml:space="preserve">
+    <value>請確認每個檔案的類別，再點擊「確認分類並上傳」。預覽期間不會上傳檔案。</value>
+  </data>
+  <data name="Confirm financial submission" xml:space="preserve">
+    <value>確認財務提交</value>
+  </data>
+  <data name="Confirm invoice amounts" xml:space="preserve">
+    <value>確認发票金額</value>
+  </data>
+  <data name="Confirm offset" xml:space="preserve">
+    <value>確認沖抵</value>
+  </data>
+  <data name="Confirm permanent rejection" xml:space="preserve">
+    <value>確認永久拒绝</value>
+  </data>
+  <data name="Confirm receipt and review of issued invoice result" xml:space="preserve">
+    <value>確認收到並核對開票結果</value>
+  </data>
+  <data name="Confirm return for changes" xml:space="preserve">
+    <value>確認退回修改</value>
+  </data>
+  <data name="Confirm submit" xml:space="preserve">
+    <value>確認提交</value>
+  </data>
+  <data name="Confirm supplier invoice after review" xml:space="preserve">
+    <value>核對後確認供應商發票</value>
+  </data>
+  <data name="Confirm that you understand this rejection is permanent." xml:space="preserve">
+    <value>請確認您已了解此拒绝為永久操作。</value>
+  </data>
+  <data name="Confirm the full recipient account against the actual transfer." xml:space="preserve">
+    <value>請核對完整收款帳戶與實際轉帳一致。</value>
+  </data>
+  <data name="Confirm the masked recipient account, then record the actual bank transfer reference and payment voucher. Both are required before this employee reimbursement can be marked paid." xml:space="preserve">
+    <value>請核對遮罩收款帳戶，再記錄真實銀行流水號和付款回單。兩者均為員工報銷標記已支付的必填項。</value>
+  </data>
+  <data name="Confirm the receipt matches the actual payment and the selected account." xml:space="preserve">
+    <value>確認憑證與實際付款及所選扣款帳戶一致。</value>
+  </data>
+  <data name="Confirm transfer and post ledger entry" xml:space="preserve">
+    <value>確認轉帳並過帳</value>
+  </data>
+  <data name="Confirmation Differences" xml:space="preserve">
+    <value>確認差异</value>
+  </data>
+  <data name="Confirmed" xml:space="preserve">
+    <value>已確認</value>
+  </data>
+  <data name="Confirmed Invoice Data" xml:space="preserve">
+    <value>Confirmed 發票 Data</value>
+  </data>
+  <data name="Confirmed and Ledger-linked" xml:space="preserve">
+    <value>已確認并關聯总帳</value>
+  </data>
+  <data name="Confirmed prepayment arrangements still require orders, budget checks and payment approval." xml:space="preserve">
+    <value>預付安排經確認後，仍須按訂單、預算及付款審批執行。</value>
+  </data>
+  <data name="Confirmed without Ledger" xml:space="preserve">
+    <value>已確認但未關聯总帳</value>
+  </data>
+  <data name="Consulting" xml:space="preserve">
+    <value>咨询</value>
+  </data>
+  <data name="ConsumptionDetail" xml:space="preserve">
+    <value>消費明細</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>聯系人</value>
+  </data>
+  <data name="Contact Info" xml:space="preserve">
+    <value>聯系信息</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>合同</value>
+  </data>
+  <data name="Contract / order" xml:space="preserve">
+    <value>合約／訂單</value>
+  </data>
+  <data name="Contract Amount" xml:space="preserve">
+    <value>合同金額</value>
+  </data>
+  <data name="Contract Archive" xml:space="preserve">
+    <value>合同 Archive</value>
+  </data>
+  <data name="Contract No." xml:space="preserve">
+    <value>合同 No.</value>
+  </data>
+  <data name="Contract Number" xml:space="preserve">
+    <value>合同 编號</value>
+  </data>
+  <data name="Contract Summary" xml:space="preserve">
+    <value>合同 摘要</value>
+  </data>
+  <data name="Contract tax rate" xml:space="preserve">
+    <value>合同 稅額 匯率</value>
+  </data>
+  <data name="Contract, order and amount review" xml:space="preserve">
+    <value>核對合約、訂單及金額</value>
+  </data>
+  <data name="Contract-backed order allocation no longer matches the contract project." xml:space="preserve">
+    <value>合同-backed 订單 分配 no longer matches the 合同 項目。</value>
+  </data>
+  <data name="ContractDocument" xml:space="preserve">
+    <value>合同文件</value>
+  </data>
+  <data name="Contracts and Issued Invoices" xml:space="preserve">
+    <value>合同與已開票記錄</value>
+  </data>
+  <data name="Contracts and receipt evidence support the business transaction; they do not replace supplier invoices." xml:space="preserve">
+    <value>合約和收貨憑證僅作業務證明，不能替代供應商發票。</value>
+  </data>
+  <data name="Contributor" xml:space="preserve">
+    <value>参與者</value>
+  </data>
+  <data name="Conventional train" xml:space="preserve">
+    <value>普通火車</value>
+  </data>
+  <data name="Correct each item below, then submit the whole claim again." xml:space="preserve">
+    <value>請逐項更正以下問題後，再重新提交整張報銷單。</value>
+  </data>
+  <data name="Correct historical payment evidence" xml:space="preserve">
+    <value>補正歷史付款憑證</value>
+  </data>
+  <data name="Correct the invoice evidence and submit the claim again." xml:space="preserve">
+    <value>請更正發票憑證後重新提交報銷單。</value>
+  </data>
+  <data name="Correction" xml:space="preserve">
+    <value>更正方式</value>
+  </data>
+  <data name="Correction reason" xml:space="preserve">
+    <value>更正說明</value>
+  </data>
+  <data name="CorrectionSubmitted" xml:space="preserve">
+    <value>補正待覆核</value>
+  </data>
+  <data name="CorrectionVerified" xml:space="preserve">
+    <value>補正已覆核</value>
+  </data>
+  <data name="Cost Object" xml:space="preserve">
+    <value>成本對象</value>
+  </data>
+  <data name="Cost object is not linked to a project." xml:space="preserve">
+    <value>成本對象 is not linked to a 項目。</value>
+  </data>
+  <data name="Count" xml:space="preserve">
+    <value>數量</value>
+  </data>
+  <data name="Counts" xml:space="preserve">
+    <value>計數</value>
+  </data>
+  <data name="Counts processed {0}; succeeded {1}; skipped {2}; failed {3}; warnings {4}" xml:space="preserve">
+    <value>計數：已處理 {0}；成功 {1}；跳過 {2}；失敗 {3}；警告 {4}</value>
+  </data>
+  <data name="Coverage" xml:space="preserve">
+    <value>覆盖率</value>
+  </data>
+  <data name="Covered by arrangement reservation" xml:space="preserve">
+    <value>安排預留涵蓋</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>創建</value>
+  </data>
+  <data name="Create Business Project" xml:space="preserve">
+    <value>創建經營項目</value>
+  </data>
+  <data name="Create Company / Customer" xml:space="preserve">
+    <value>創建 公司 / 客戶</value>
+  </data>
+  <data name="Create Customer" xml:space="preserve">
+    <value>創建 客戶</value>
+  </data>
+  <data name="Create Delivery Acceptance Draft" xml:space="preserve">
+    <value>建立交付驗收草稿</value>
+  </data>
+  <data name="Create Draft" xml:space="preserve">
+    <value>創建 Draft</value>
+  </data>
+  <data name="Create Expense Claim" xml:space="preserve">
+    <value>創建費用报銷</value>
+  </data>
+  <data name="Create Expense Standard" xml:space="preserve">
+    <value>創建 費用 Standard</value>
+  </data>
+  <data name="Create Invoice Application" xml:space="preserve">
+    <value>創建開票申請</value>
+  </data>
+  <data name="Create Ledger Transaction" xml:space="preserve">
+    <value>創建 Ledger Transaction</value>
+  </data>
+  <data name="Create Payable Payment" xml:space="preserve">
+    <value>創建應付款付款</value>
+  </data>
+  <data name="Create Payment" xml:space="preserve">
+    <value>創建付款</value>
+  </data>
+  <data name="Create Payment Draft" xml:space="preserve">
+    <value>創建 付款 Draft</value>
+  </data>
+  <data name="Create Procurement Prepayment Arrangement" xml:space="preserve">
+    <value>新增採購預付安排</value>
+  </data>
+  <data name="Create Project" xml:space="preserve">
+    <value>創建 項目</value>
+  </data>
+  <data name="Create Project-Purchase Field" xml:space="preserve">
+    <value>創建 項目-採購 Field</value>
+  </data>
+  <data name="Create Purchase Contract" xml:space="preserve">
+    <value>創建採購合同</value>
+  </data>
+  <data name="Create Purchase Order" xml:space="preserve">
+    <value>創建採購订單</value>
+  </data>
+  <data name="Create Sales Contract" xml:space="preserve">
+    <value>創建銷售合同</value>
+  </data>
+  <data name="Create Supplier" xml:space="preserve">
+    <value>創建 供應商</value>
+  </data>
+  <data name="Create an active Income account or receivable Asset account for this company in {0}, then return here to post the receipt." xml:space="preserve">
+    <value>請先在 {0} 中為该公司创建有效的收入帳户或應收資產帳户，然后返回此處登記收款。</value>
+  </data>
+  <data name="Create and Link" xml:space="preserve">
+    <value>創建 and Link</value>
+  </data>
+  <data name="Create multi-item expense claims and allocate costs to projects." xml:space="preserve">
+    <value>創建 multi-item 費用 claims and allocate costs to projects.</value>
+  </data>
+  <data name="Create payable payment draft" xml:space="preserve">
+    <value>创建應付款付款草稿</value>
+  </data>
+  <data name="Create prepayment arrangement draft" xml:space="preserve">
+    <value>建立採購預付安排草稿</value>
+  </data>
+  <data name="Create purchase contract draft" xml:space="preserve">
+    <value>创建采購合同草稿</value>
+  </data>
+  <data name="Create sales contract draft" xml:space="preserve">
+    <value>创建銷售合同草稿</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>創建時間</value>
+  </data>
+  <data name="Creates Asset" xml:space="preserve">
+    <value>形成資產</value>
+  </data>
+  <data name="Currencies &amp; Exchange Rates" xml:space="preserve">
+    <value>幣別與匯率</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>幣別</value>
+  </data>
+  <data name="Currency &amp; Exchange Rate Management" xml:space="preserve">
+    <value>幣种與匯率管理</value>
+  </data>
+  <data name="Currency / Budget" xml:space="preserve">
+    <value>幣种 / 預算</value>
+  </data>
+  <data name="Currency / advance amount" xml:space="preserve">
+    <value>幣別／預付金額</value>
+  </data>
+  <data name="Currency Master" xml:space="preserve">
+    <value>幣种 Master</value>
+  </data>
+  <data name="Current Status" xml:space="preserve">
+    <value>当前 状态</value>
+  </data>
+  <data name="Current approval step" xml:space="preserve">
+    <value>当前 審批 step</value>
+  </data>
+  <data name="Current delivery acceptance approval (attempt {0})" xml:space="preserve">
+    <value>當前到貨驗收審批（第 {0} 次）</value>
+  </data>
+  <data name="Current owner or queue" xml:space="preserve">
+    <value>目前負責人或佇列</value>
+  </data>
+  <data name="Cursor" xml:space="preserve">
+    <value>游標</value>
+  </data>
+  <data name="Custom city will be saved pending normalization." xml:space="preserve">
+    <value>自定义城市將保存并等待規范化。</value>
+  </data>
+  <data name="Custom text until a catalog city is selected." xml:space="preserve">
+    <value>当前為自定义文本，請从城市目錄中选擇以完成匹配。</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>客戶</value>
+  </data>
+  <data name="Customer Master Data" xml:space="preserve">
+    <value>客戶 Master Data</value>
+  </data>
+  <data name="Customer Receipts" xml:space="preserve">
+    <value>客戶收款</value>
+  </data>
+  <data name="Customer, owning company, and currency are locked because this project has downstream business or financial records." xml:space="preserve">
+    <value>由於该項目已有下游業務或財務記錄，客户、所属公司和幣种已锁定。</value>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>客户</value>
+  </data>
+  <data name="Danger Zone" xml:space="preserve">
+    <value>危险操作</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="DateTime" xml:space="preserve">
+    <value>日期時間</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="Debited cash/bank account" xml:space="preserve">
+    <value>實際扣款帳戶</value>
+  </data>
+  <data name="Decimal" xml:space="preserve">
+    <value>小數</value>
+  </data>
+  <data name="Decimal Places" xml:space="preserve">
+    <value>小數位數</value>
+  </data>
+  <data name="Decimal Places (immutable)" xml:space="preserve">
+    <value>小數位數（不可更改）</value>
+  </data>
+  <data name="Decimals" xml:space="preserve">
+    <value>小數位</value>
+  </data>
+  <data name="Dedicated supplier advance asset account" xml:space="preserve">
+    <value>供應商預付款專用資產帳戶</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="Delete Item" xml:space="preserve">
+    <value>刪除 Item</value>
+  </data>
+  <data name="Delete node" xml:space="preserve">
+    <value>刪除節點</value>
+  </data>
+  <data name="Delete this expense item and its exclusive files?" xml:space="preserve">
+    <value>刪除此費用明細及其僅由該明細使用的附件？仍被其他費用明細使用的附件會保留。</value>
+  </data>
+  <data name="Delete this invoice plan?" xml:space="preserve">
+    <value>刪除 this 發票 plan?</value>
+  </data>
+  <data name="Delete this unsubmitted purchase order draft? This cannot be undone." xml:space="preserve">
+    <value>刪除這張未提交的採購訂單草稿？此操作無法撤銷。</value>
+  </data>
+  <data name="Delivery" xml:space="preserve">
+    <value>交付材料</value>
+  </data>
+  <data name="Delivery / receipt / sign-off note (PDF)" xml:space="preserve">
+    <value>送貨／收貨／簽收單據（PDF）</value>
+  </data>
+  <data name="Delivery Acceptance Application" xml:space="preserve">
+    <value>交付驗收申請</value>
+  </data>
+  <data name="Delivery Acceptance Approval History" xml:space="preserve">
+    <value>交付驗收審批記錄</value>
+  </data>
+  <data name="Delivery Acceptances" xml:space="preserve">
+    <value>交付验收</value>
+  </data>
+  <data name="Delivery acceptance application in progress ({0})" xml:space="preserve">
+    <value>交付驗收申請處理中（{0}）</value>
+  </data>
+  <data name="Delivery acceptance finance confirmation" xml:space="preserve">
+    <value>到貨驗收財務確認</value>
+  </data>
+  <data name="Delivery acceptance project confirmation" xml:space="preserve">
+    <value>到貨驗收項目確認</value>
+  </data>
+  <data name="Delivery acceptance returned for resubmission" xml:space="preserve">
+    <value>到貨驗收已退回重提</value>
+  </data>
+  <data name="Delivery acceptance to claim" xml:space="preserve">
+    <value>待領取到貨驗收</value>
+  </data>
+  <data name="Delivery receipt note" xml:space="preserve">
+    <value>送貨／收貨／簽收單據</value>
+  </data>
+  <data name="Deposit Account" xml:space="preserve">
+    <value>Deposit 帳戶</value>
+  </data>
+  <data name="Describe what you actually checked on the document" xml:space="preserve">
+    <value>說明你實际核對了文件的哪些內容</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="Destination" xml:space="preserve">
+    <value>目的地</value>
+  </data>
+  <data name="Detail" xml:space="preserve">
+    <value>詳情</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>詳情</value>
+  </data>
+  <data name="Differences" xml:space="preserve">
+    <value>差异</value>
+  </data>
+  <data name="Dining location" xml:space="preserve">
+    <value>用餐地點</value>
+  </data>
+  <data name="Direct configured direction; reciprocal is fallback only when no applicable direct row exists." xml:space="preserve">
+    <value>优先使用配置的直接匯率；僅在没有適用直接匯率時才使用反向匯率的倒數。</value>
+  </data>
+  <data name="Direct payment (not supplier payable)" xml:space="preserve">
+    <value>直接付款（非採購應付）</value>
+  </data>
+  <data name="DirectPayment" xml:space="preserve">
+    <value>直接付款</value>
+  </data>
+  <data name="Display Name" xml:space="preserve">
+    <value>顯示名稱</value>
+  </data>
+  <data name="Display Order" xml:space="preserve">
+    <value>顯示顺序</value>
+  </data>
+  <data name="Distance Km" xml:space="preserve">
+    <value>距离（公里）</value>
+  </data>
+  <data name="Distance Km (optional)" xml:space="preserve">
+    <value>Distance Km (可选)</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>下載</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="DraftApproval" xml:space="preserve">
+    <value>草稿審批</value>
+  </data>
+  <data name="Dropoff" xml:space="preserve">
+    <value>下車地点</value>
+  </data>
+  <data name="Dry run" xml:space="preserve">
+    <value>試運行</value>
+  </data>
+  <data name="Dry-run evidence batch (required by apply when attachments exist)" xml:space="preserve">
+    <value>試運行證據批次（存在附件時执行操作必填）</value>
+  </data>
+  <data name="DryRun" xml:space="preserve">
+    <value>試運行</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>Due 日期</value>
+  </data>
+  <data name="Duplicate Check" xml:space="preserve">
+    <value>重複检查</value>
+  </data>
+  <data name="Duplicate copy retained for audit; not selectable" xml:space="preserve">
+    <value>重覆副本僅保留審計記錄，不可選擇</value>
+  </data>
+  <data name="Duplicate invoice identity" xml:space="preserve">
+    <value>發票身份資訊重複</value>
+  </data>
+  <data name="Duplicate link" xml:space="preserve">
+    <value>重複關聯</value>
+  </data>
+  <data name="Duty queue" xml:space="preserve">
+    <value>職責隊列</value>
+  </data>
+  <data name="Each file must be non-empty and at most 20 MB. Invoices and supporting evidence: PDF, OFD, JPG/JPEG, PNG only. Renaming a file does not change its format." xml:space="preserve">
+    <value>單個檔案不能為空且不得超過 20 MB。發票和證明材料僅支援 PDF、OFD、JPG/JPEG、PNG。重新命名不會改變檔案格式。</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Edit Draft" xml:space="preserve">
+    <value>编辑 Draft</value>
+  </data>
+  <data name="Edit Expense Claim Draft" xml:space="preserve">
+    <value>编辑 費用 报銷單 Draft</value>
+  </data>
+  <data name="Edit Invoice Application" xml:space="preserve">
+    <value>编辑 發票 申請</value>
+  </data>
+  <data name="Edit Invoice Plan" xml:space="preserve">
+    <value>编辑開票計劃</value>
+  </data>
+  <data name="Edit Owner / Due Date" xml:space="preserve">
+    <value>编辑 負责人 / Due 日期</value>
+  </data>
+  <data name="Edit Project" xml:space="preserve">
+    <value>编辑 項目</value>
+  </data>
+  <data name="Edit Project Draft" xml:space="preserve">
+    <value>编辑 項目 Draft</value>
+  </data>
+  <data name="Edit Project Node" xml:space="preserve">
+    <value>编辑項目节点</value>
+  </data>
+  <data name="Effective From" xml:space="preserve">
+    <value>生效日期</value>
+  </data>
+  <data name="Effective To" xml:space="preserve">
+    <value>失效日期</value>
+  </data>
+  <data name="Effective Until" xml:space="preserve">
+    <value>有效期至</value>
+  </data>
+  <data name="Effective nodes are all nodes except Cancelled and Skipped. Their combined weight cannot exceed 100.00%." xml:space="preserve">
+    <value>有效节点是除已取消和已跳過之外的所有节点，其总權重不得超過 100.00%。</value>
+  </data>
+  <data name="Effective nodes are all nodes except Cancelled and Skipped. Their combined weight cannot exceed 100.00%. Legacy over-allocation may only be reduced." xml:space="preserve">
+    <value>有效节点是除已取消和已跳過之外的所有节点，其总權重不得超過 100.00%。旧數據中的超額分配只能减少。</value>
+  </data>
+  <data name="Effective-dated limits and safe project-purchase fields." xml:space="preserve">
+    <value>Effective-dated limits and safe 項目-採購 fields.</value>
+  </data>
+  <data name="Electronic" xml:space="preserve">
+    <value>電子發票</value>
+  </data>
+  <data name="Emergency" xml:space="preserve">
+    <value>緊急情況</value>
+  </data>
+  <data name="Employee Personal Advance" xml:space="preserve">
+    <value>員工個人墊付</value>
+  </data>
+  <data name="Employee Personal Advance: Paid personally by the claim submitter; included in employee reimbursement. Company Bank Transfer: Already paid by the company; recorded as project cost and excluded from employee reimbursement." xml:space="preserve">
+    <value>員工個人墊付：由报銷申請人個人付款，計入員工报銷。公司银行轉帳：已由公司付款，計入項目成本且不計入員工报銷。</value>
+  </data>
+  <data name="Employee Reimbursement" xml:space="preserve">
+    <value>員工报銷</value>
+  </data>
+  <data name="Employee Working Meal" xml:space="preserve">
+    <value>員工工作餐</value>
+  </data>
+  <data name="EmployeeAdvance" xml:space="preserve">
+    <value>員工墊付</value>
+  </data>
+  <data name="Enter 13 for 13%" xml:space="preserve">
+    <value>輸入 13 表示 13%</value>
+  </data>
+  <data name="Enter 6 for 6%." xml:space="preserve">
+    <value>輸入 6 表示 6%。</value>
+  </data>
+  <data name="Enter a complete amount." xml:space="preserve">
+    <value>請輸入完整金額。</value>
+  </data>
+  <data name="Enter a complete positive amount at the currency precision. Every rounded stage must remain positive." xml:space="preserve">
+    <value>請輸入符合幣種精度的完整正數金額。各節點捨入後金額須大於零。</value>
+  </data>
+  <data name="Enter a decimal amount without letters or scientific notation." xml:space="preserve">
+    <value>請輸入不含字母或科学計數法的十進制金額。</value>
+  </data>
+  <data name="Enter a positive quantity for each product received in this batch. Leave products not delivered in this batch at 0." xml:space="preserve">
+    <value>請為本批到貨產品填寫正數；本批未到的產品保持為 0。</value>
+  </data>
+  <data name="Enter a reason before confirming." xml:space="preserve">
+    <value>確認前請輸入原因。</value>
+  </data>
+  <data name="Enter a valid action." xml:space="preserve">
+    <value>請輸入 a 有效 操作。</value>
+  </data>
+  <data name="Enter a valid amount." xml:space="preserve">
+    <value>請輸入有效金額。</value>
+  </data>
+  <data name="Enter a valid delivery acceptance approval action." xml:space="preserve">
+    <value>請輸入有效的交付驗收審批操作。</value>
+  </data>
+  <data name="Enter a valid delivery acceptance." xml:space="preserve">
+    <value>請輸入 a 有效 delivery acceptance。</value>
+  </data>
+  <data name="Enter a valid exception review." xml:space="preserve">
+    <value>請選擇有效的無票例外，並填寫審核意見。</value>
+  </data>
+  <data name="Enter a valid payable payment." xml:space="preserve">
+    <value>請輸入 a 有效 應付款 付款。</value>
+  </data>
+  <data name="Enter a valid purchase approval action." xml:space="preserve">
+    <value>請輸入 a 有效 purchase approval 操作。</value>
+  </data>
+  <data name="Enter a valid purchase contract amount and date range." xml:space="preserve">
+    <value>請輸入 a 有效 采購合同 金額 and 日期 range。</value>
+  </data>
+  <data name="Enter a valid purchase order line." xml:space="preserve">
+    <value>請輸入 a 有效 采購订單 行。</value>
+  </data>
+  <data name="Enter an amount no greater than {0}." xml:space="preserve">
+    <value>請輸入不大於 {0} 的金額。</value>
+  </data>
+  <data name="Enter an amount of at least {0}." xml:space="preserve">
+    <value>請輸入不小於 {0} 的金額。</value>
+  </data>
+  <data name="Enter an external payee name or select a payee user." xml:space="preserve">
+    <value>請輸入 an external payee name or 請选擇 a payee 用户。</value>
+  </data>
+  <data name="Enter complete historical payment evidence." xml:space="preserve">
+    <value>請輸入完整的歷史付款憑證。</value>
+  </data>
+  <data name="Enter the actual ticket total as the original amount. Multiple invoices may cover one item; no distance-based calculation applies." xml:space="preserve">
+    <value>原幣金額請填寫實際票款總額；一項費用明細可關聯多張發票，不按里程計算。</value>
+  </data>
+  <data name="Enter the contractual trigger." xml:space="preserve">
+    <value>請填寫合同觸發條件。</value>
+  </data>
+  <data name="Enter the invoice seller, or the actual merchant/payee while the invoice is pending." xml:space="preserve">
+    <value>請填寫發票銷售方；發票待確認時，請填寫實際商戶或收款方。</value>
+  </data>
+  <data name="Enter valid acceptance and payable due dates." xml:space="preserve">
+    <value>請輸入 有效 acceptance and 應付款 due dates。</value>
+  </data>
+  <data name="Enter valid execution evidence." xml:space="preserve">
+    <value>請輸入有效的執行憑證。</value>
+  </data>
+  <data name="Enter valid supplier information." xml:space="preserve">
+    <value>請檢查並更正供應商資料後重新提交。</value>
+  </data>
+  <data name="Equation" xml:space="preserve">
+    <value>計算公式</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>權益</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>错誤</value>
+  </data>
+  <data name="Evidence" xml:space="preserve">
+    <value>憑證</value>
+  </data>
+  <data name="Evidence Attachments" xml:space="preserve">
+    <value>凭證附件</value>
+  </data>
+  <data name="Evidence Batch" xml:space="preserve">
+    <value>證據批次</value>
+  </data>
+  <data name="Evidence changed concurrently. Retry the failed file or refresh the claim." xml:space="preserve">
+    <value>證明材料已被同時修改。請重試失敗文件或重新整理報銷單。</value>
+  </data>
+  <data name="Evidence submitted by" xml:space="preserve">
+    <value>憑證提交人</value>
+  </data>
+  <data name="Exact duplicate invoice" xml:space="preserve">
+    <value>發票檔案完全重複</value>
+  </data>
+  <data name="ExactFileDuplicate" xml:space="preserve">
+    <value>文件完全重複</value>
+  </data>
+  <data name="Example: From USD, To CNY, Rate 7.20000000 means 1 USD = 7.20000000 CNY. Entries are append-only; deactivate an incorrect row and add a new effective date." xml:space="preserve">
+    <value>示例：源幣种 USD、目標幣种 CNY、匯率 7.20000000 表示 1 USD = 7.20000000 CNY。記錄僅可追加；错誤記錄應停用，并添加新的生效日期。</value>
+  </data>
+  <data name="Example: equipment procurement 20%, development 50%, release 30%." xml:space="preserve">
+    <value>例如：設備採購佔 20%，功能開發佔 50%，軟件上線佔 30%。</value>
+  </data>
+  <data name="Exception" xml:space="preserve">
+    <value>憑證異常</value>
+  </data>
+  <data name="ExceptionApproved" xml:space="preserve">
+    <value>無票例外已批准</value>
+  </data>
+  <data name="ExceptionRequested" xml:space="preserve">
+    <value>已申請無票例外</value>
+  </data>
+  <data name="Exchange-Rate History" xml:space="preserve">
+    <value>Exchange-匯率 历史</value>
+  </data>
+  <data name="Excluded currency mismatches" xml:space="preserve">
+    <value>Excluded 幣种 mismatches</value>
+  </data>
+  <data name="Execute Payment" xml:space="preserve">
+    <value>Execute 付款</value>
+  </data>
+  <data name="Execute Procurement" xml:space="preserve">
+    <value>執行採購</value>
+  </data>
+  <data name="Execute via Ledger" xml:space="preserve">
+    <value>通過总帳执行</value>
+  </data>
+  <data name="Executed" xml:space="preserve">
+    <value>已执行</value>
+  </data>
+  <data name="Execution" xml:space="preserve">
+    <value>执行</value>
+  </data>
+  <data name="Execution evidence" xml:space="preserve">
+    <value>執行憑證</value>
+  </data>
+  <data name="Existing Ledger Transaction" xml:space="preserve">
+    <value>已有总帳交易</value>
+  </data>
+  <data name="Existing unclaimed duty. Claim once before acting." xml:space="preserve">
+    <value>現有未領取任務，請先領取一次再處理。</value>
+  </data>
+  <data name="Expand evidence to add, confirm, and assign invoice coverage. Supporting files do not satisfy the invoice requirement." xml:space="preserve">
+    <value>展開憑證以新增、確認並指派發票覆蓋金額。輔助檔案不符合發票要求。</value>
+  </data>
+  <data name="Expected Receipt Date" xml:space="preserve">
+    <value>Expected 收款 日期</value>
+  </data>
+  <data name="Expense" xml:space="preserve">
+    <value>費用報銷</value>
+  </data>
+  <data name="Expense Approval Inbox" xml:space="preserve">
+    <value>費用審批待辦</value>
+  </data>
+  <data name="Expense Claim Details" xml:space="preserve">
+    <value>費用报銷詳情</value>
+  </data>
+  <data name="Expense Claims" xml:space="preserve">
+    <value>費用报銷</value>
+  </data>
+  <data name="Expense Date" xml:space="preserve">
+    <value>費用日期</value>
+  </data>
+  <data name="Expense Items" xml:space="preserve">
+    <value>費用明細</value>
+  </data>
+  <data name="Expense Rule Management" xml:space="preserve">
+    <value>費用規则管理</value>
+  </data>
+  <data name="Expense Rules" xml:space="preserve">
+    <value>費用規則</value>
+  </data>
+  <data name="Expense Standard Evaluations" xml:space="preserve">
+    <value>費用 Standard Evaluations</value>
+  </data>
+  <data name="Expense amount" xml:space="preserve">
+    <value>費用金額</value>
+  </data>
+  <data name="Expense claim submitted successfully and is awaiting automatic invoice recognition." xml:space="preserve">
+    <value>報銷單已提交，正在等待自動票據識別。</value>
+  </data>
+  <data name="Expense claim submitted successfully and is now pending project approval." xml:space="preserve">
+    <value>報銷單提交成功，已進入專案審批。</value>
+  </data>
+  <data name="Expense item" xml:space="preserve">
+    <value>費用明細</value>
+  </data>
+  <data name="Expense item no longer exists" xml:space="preserve">
+    <value>費用明細已不存在</value>
+  </data>
+  <data name="Expense item project" xml:space="preserve">
+    <value>費用項歸屬專案</value>
+  </data>
+  <data name="Expense items use one owning project. Project allocation changes are no longer available." xml:space="preserve">
+    <value>費用項使用一個歸屬專案，不能再修改專案分配。</value>
+  </data>
+  <data name="ExpenseReimbursement" xml:space="preserve">
+    <value>費用报銷</value>
+  </data>
+  <data name="Expenses can only use active projects." xml:space="preserve">
+    <value>費用只能歸屬至啟用的專案。</value>
+  </data>
+  <data name="Explanatory only; does not change invoice amount." xml:space="preserve">
+    <value>Explanatory only; does not change 發票 金額.</value>
+  </data>
+  <data name="Explicit fallback (optional)" xml:space="preserve">
+    <value>明確的回退類别（可选）</value>
+  </data>
+  <data name="Explicit retry" xml:space="preserve">
+    <value>明確重試</value>
+  </data>
+  <data name="External Payee" xml:space="preserve">
+    <value>外部收款方</value>
+  </data>
+  <data name="Extracted" xml:space="preserve">
+    <value>已提取</value>
+  </data>
+  <data name="Extracted from the selected PDF text layer (read-only; review the original):" xml:space="preserve">
+    <value>從所選 PDF 文本層提取（只读；請核對原件）：</value>
+  </data>
+  <data name="Extracting" xml:space="preserve">
+    <value>提取中</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Failures" xml:space="preserve">
+    <value>失敗記錄</value>
+  </data>
+  <data name="Failures for {0}" xml:space="preserve">
+    <value>{0} 的失敗記錄</value>
+  </data>
+  <data name="Ferry" xml:space="preserve">
+    <value>渡輪</value>
+  </data>
+  <data name="Field" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="File &quot;{0}&quot; (extension: {1}) cannot be uploaded as &quot;{2}&quot;. Allowed formats: {3}. Replace the file or correct its category; renaming the extension does not convert the file." xml:space="preserve">
+    <value>檔案「{0}」（副檔名：{1}）不能作為「{2}」上傳。允許格式：{3}。請更換檔案或修正類別；只改副檔名不能轉換檔案格式。</value>
+  </data>
+  <data name="File &quot;{0}&quot;: {1}" xml:space="preserve">
+    <value>檔案「{0}」：{1}</value>
+  </data>
+  <data name="File category (editable)" xml:space="preserve">
+    <value>檔案類別（可修改）</value>
+  </data>
+  <data name="File failed. Retry this file without repeating successful files." xml:space="preserve">
+    <value>此文件處理失敗。可單獨重試，不會重複處理已成功的文件。</value>
+  </data>
+  <data name="File linked; OCR recognition and coverage validation run automatically" xml:space="preserve">
+    <value>檔案已關聯；OCR 識別和覆蓋驗證將自動執行。</value>
+  </data>
+  <data name="File linked; invoice confirmation and coverage assignment are separate" xml:space="preserve">
+    <value>檔案已關聯；發票確認與覆蓋金額指派是獨立操作</value>
+  </data>
+  <data name="File uploads require JavaScript. Existing evidence remains readable and can be linked using the form below." xml:space="preserve">
+    <value>上傳文件需要啟用指令碼。已有證明材料仍可查看，也可透過下方表單關聯。</value>
+  </data>
+  <data name="File uploads require JavaScript. Existing evidence remains readable and can be linked using the forms below." xml:space="preserve">
+    <value>上傳檔案需要啟用JavaScript。已有附件仍可查看，並可使用下方表單關聯。</value>
+  </data>
+  <data name="Filename classification does not confirm invoice authenticity, resolve duplicates or allocate any amount. Receipts, itineraries and bank statements do not replace invoices." xml:space="preserve">
+    <value>檔案名稱分類不代表發票驗真、查重通過或金額分配。收據、行程單、銀行流水均不能替代發票。</value>
+  </data>
+  <data name="Filename suggestions use Chinese and English keywords only: 发票 / 發票 / invoice; 行程报销单 / 行程单 / itinerary / trip record; 流水 / 银行回单 / bank statement / payment record; 收据 / receipt. English matching ignores case." xml:space="preserve">
+    <value>只識別檔案名稱中的中英文關鍵字：發票 / invoice；行程報銷單、行程單 / itinerary、trip record；流水、銀行回單 / bank statement、payment record；收據 / receipt。支援簡繁體中文，英文不區分大小寫。</value>
+  </data>
+  <data name="Filter by month" xml:space="preserve">
+    <value>按月份篩選</value>
+  </data>
+  <data name="Filter by year" xml:space="preserve">
+    <value>按年份篩選</value>
+  </data>
+  <data name="Finalize read-only cutover" xml:space="preserve">
+    <value>最终確定只读切換</value>
+  </data>
+  <data name="Finance" xml:space="preserve">
+    <value>財務</value>
+  </data>
+  <data name="FinanceReview" xml:space="preserve">
+    <value>財務複核</value>
+  </data>
+  <data name="FinanceReviewer" xml:space="preserve">
+    <value>財務複核人</value>
+  </data>
+  <data name="Fingerprint" xml:space="preserve">
+    <value>指纹</value>
+  </data>
+  <data name="Fixed stages require the contract currency, distinct triggers, and the same explicit partial-order policy." xml:space="preserve">
+    <value>固定金額節點須使用合約幣種、不同觸發條件及統一明確的部分訂單政策。</value>
+  </data>
+  <data name="For client business meals, name the customer or cooperator and matter; for Other, explain the business need." xml:space="preserve">
+    <value>客戶商務餐請填寫客戶或合作方及事項；選擇「其他」時，請說明業務需要。</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>从</value>
+  </data>
+  <data name="Fuel" xml:space="preserve">
+    <value>燃油</value>
+  </data>
+  <data name="Fuel Invoice Details" xml:space="preserve">
+    <value>Fuel 發票 詳情</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>通用</value>
+  </data>
+  <data name="GeneralPayment" xml:space="preserve">
+    <value>一般付款</value>
+  </data>
+  <data name="Generated automatically when saved" xml:space="preserve">
+    <value>儲存時自動產生</value>
+  </data>
+  <data name="Gross" xml:space="preserve">
+    <value>含稅金額</value>
+  </data>
+  <data name="Gross Amount" xml:space="preserve">
+    <value>含稅金額</value>
+  </data>
+  <data name="Gross amount basis" xml:space="preserve">
+    <value>含稅口徑</value>
+  </data>
+  <data name="Gross cash received less cash paid" xml:space="preserve">
+    <value>含稅收款減現金支出</value>
+  </data>
+  <data name="Handoff time" xml:space="preserve">
+    <value>交接時間</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="High-speed rail / EMU" xml:space="preserve">
+    <value>高鐵／動車</value>
+  </data>
+  <data name="Historical Allocation Audit" xml:space="preserve">
+    <value>歷史分配稽核記錄</value>
+  </data>
+  <data name="Historical active contracts retain their original facts and orders; no retrospective approval or payment authorization." xml:space="preserve">
+    <value>歷史已生效合約保留原有事實和訂單，不追溯產生審批或付款授權。</value>
+  </data>
+  <data name="Historical files awaiting assignment" xml:space="preserve">
+    <value>歷史待歸屬附件</value>
+  </data>
+  <data name="Historical invoice tax rate" xml:space="preserve">
+    <value>歷史記錄的發票稅率</value>
+  </data>
+  <data name="Historical no-invoice record — read-only and not valid for reimbursement" xml:space="preserve">
+    <value>歷史無票紀錄——僅供查閱，不可作為報銷依據</value>
+  </data>
+  <data name="Historical project ownership record" xml:space="preserve">
+    <value>歷史專案歸屬記錄</value>
+  </data>
+  <data name="Historical route / toll station" xml:space="preserve">
+    <value>歷史路線／收費站</value>
+  </data>
+  <data name="Historical trip data" xml:space="preserve">
+    <value>歷史行程資料</value>
+  </data>
+  <data name="Hotel Name" xml:space="preserve">
+    <value>酒店名稱</value>
+  </data>
+  <data name="Hours waiting: {0}. No overdue threshold is configured." xml:space="preserve">
+    <value>已等待 {0} 小時。未設定逾期門檻。</value>
+  </data>
+  <data name="Hundred-million unit" xml:space="preserve">
+    <value>億</value>
+  </data>
+  <data name="I reviewed the original invoice and confirm its supplier, number, date and gross amount match this order." xml:space="preserve">
+    <value>我已核對發票原件，確認供應商、號碼、日期及含稅金額與本訂單一致。</value>
+  </data>
+  <data name="I reviewed the original invoice and confirm the extracted details match it and this order." xml:space="preserve">
+    <value>我已核對發票原件，確認識別結果與原件及本订單一致。</value>
+  </data>
+  <data name="I understand this permanently rejects the invoice application." xml:space="preserve">
+    <value>我已知晓此操作將永久拒绝该開票申請。</value>
+  </data>
+  <data name="I verified that the recipient bank, account name, account number, amount and currency match the completed transfer." xml:space="preserve">
+    <value>我已核對收款銀行、戶名、帳號、金額及幣別與實際付款一致。</value>
+  </data>
+  <data name="ISO Code" xml:space="preserve">
+    <value>ISO 代碼</value>
+  </data>
+  <data name="IdentityDuplicate" xml:space="preserve">
+    <value>發票識別資料重複</value>
+  </data>
+  <data name="If this item needs corrections, return the whole expense claim. The applicant can edit it and resubmit; approving the exception alone does not approve the claim." xml:space="preserve">
+    <value>該費用項有問題時，將整張報銷單退回申請人修改並重新提交；批准無票例外不代表批准整單。</value>
+  </data>
+  <data name="Imported" xml:space="preserve">
+    <value>已導入</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="Inactive node" xml:space="preserve">
+    <value>未啟用节点</value>
+  </data>
+  <data name="Income" xml:space="preserve">
+    <value>收入</value>
+  </data>
+  <data name="Independent AP verification and registration" xml:space="preserve">
+    <value>財務經辦獨立核對與登記</value>
+  </data>
+  <data name="Independent AP: verify prepared invoices" xml:space="preserve">
+    <value>獨立 AP：核對已準備發票</value>
+  </data>
+  <data name="Independent cashier queue" xml:space="preserve">
+    <value>獨立出納佇列</value>
+  </data>
+  <data name="Independent finance review queue" xml:space="preserve">
+    <value>獨立財務審核佇列</value>
+  </data>
+  <data name="Independently registered invoice coverage: {0} {1} of {2}" xml:space="preserve">
+    <value>獨立登記的發票覆蓋金額：{0} {1} / {2}</value>
+  </data>
+  <data name="Initial Project / Cost Object" xml:space="preserve">
+    <value>所屬項目／成本對象</value>
+  </data>
+  <data name="Initial budget is fixed after activation. Use Project Finance for budget changes." xml:space="preserve">
+    <value>Initial 預算 is fixed after activation. Use 項目 財務 for 預算 changes.</value>
+  </data>
+  <data name="Insufficient invoice coverage" xml:space="preserve">
+    <value>發票覆蓋金額不足</value>
+  </data>
+  <data name="Integer" xml:space="preserve">
+    <value>整數</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>内部項目</value>
+  </data>
+  <data name="Invalid" xml:space="preserve">
+    <value>無效</value>
+  </data>
+  <data name="Invalid action." xml:space="preserve">
+    <value>Invalid 操作。</value>
+  </data>
+  <data name="Invalid purchase order approval action." xml:space="preserve">
+    <value>Invalid 采購订單 approval 操作。</value>
+  </data>
+  <data name="Invariant failures" xml:space="preserve">
+    <value>一致性失敗</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>發票</value>
+  </data>
+  <data name="Invoice Application Details" xml:space="preserve">
+    <value>開票申請詳情</value>
+  </data>
+  <data name="Invoice Applications" xml:space="preserve">
+    <value>開票申請</value>
+  </data>
+  <data name="Invoice Code" xml:space="preserve">
+    <value>發票 Code</value>
+  </data>
+  <data name="Invoice Compliance" xml:space="preserve">
+    <value>發票合規狀態</value>
+  </data>
+  <data name="Invoice Date" xml:space="preserve">
+    <value>開票日期</value>
+  </data>
+  <data name="Invoice Document" xml:space="preserve">
+    <value>發票文件</value>
+  </data>
+  <data name="Invoice Documents" xml:space="preserve">
+    <value>發票文件</value>
+  </data>
+  <data name="Invoice Lines" xml:space="preserve">
+    <value>發票 Lines</value>
+  </data>
+  <data name="Invoice No." xml:space="preserve">
+    <value>發票號碼</value>
+  </data>
+  <data name="Invoice Number" xml:space="preserve">
+    <value>發票號碼</value>
+  </data>
+  <data name="Invoice Plan" xml:space="preserve">
+    <value>發票 Plan</value>
+  </data>
+  <data name="Invoice Plan Coverage" xml:space="preserve">
+    <value>發票 Plan Coverage</value>
+  </data>
+  <data name="Invoice Plans" xml:space="preserve">
+    <value>發票 Plans</value>
+  </data>
+  <data name="Invoice Title" xml:space="preserve">
+    <value>發票 Title</value>
+  </data>
+  <data name="Invoice Type" xml:space="preserve">
+    <value>發票類型</value>
+  </data>
+  <data name="Invoice application amount" xml:space="preserve">
+    <value>開票申請金額</value>
+  </data>
+  <data name="Invoice attachments requiring correction: {0}" xml:space="preserve">
+    <value>需要補正的發票附件：{0} 份</value>
+  </data>
+  <data name="Invoice before payment" xml:space="preserve">
+    <value>付款前發票要求</value>
+  </data>
+  <data name="Invoice coverage" xml:space="preserve">
+    <value>發票覆蓋金額</value>
+  </data>
+  <data name="Invoice coverage amount" xml:space="preserve">
+    <value>發票覆蓋金額</value>
+  </data>
+  <data name="Invoice coverage complete" xml:space="preserve">
+    <value>發票覆蓋完整</value>
+  </data>
+  <data name="Invoice coverage for item #{0} (ID {1}): {2} / {3} {4}" xml:space="preserve">
+    <value>明細 #{0}（ID {1}）發票覆蓋金額：{2} / {3} {4}</value>
+  </data>
+  <data name="Invoice coverage for this item" xml:space="preserve">
+    <value>本項發票覆蓋金額</value>
+  </data>
+  <data name="Invoice evidence awaiting AP registration" xml:space="preserve">
+    <value>待財務經辦登記的發票憑證</value>
+  </data>
+  <data name="Invoice file" xml:space="preserve">
+    <value>發票檔案</value>
+  </data>
+  <data name="Invoice file integrity failed" xml:space="preserve">
+    <value>發票檔案完整性校驗失敗</value>
+  </data>
+  <data name="Invoice file linked to this order. Select the correct file below and complete the review form; uploading alone does not register the invoice." xml:space="preserve">
+    <value>文件已關聯本订單。請在下方選擇正確文件並完成核對；僅上傳文件不會登記發票。</value>
+  </data>
+  <data name="Invoice party information" xml:space="preserve">
+    <value>開票主體資訊</value>
+  </data>
+  <data name="Invoice plans are short by {0} {1}. Complete 100% coverage before activating the contract." xml:space="preserve">
+    <value>發票 plans are short by {0} {1}. Complete 100% coverage before activating the 合同.</value>
+  </data>
+  <data name="Invoice plans cover 100% of the billable total and project-node links are valid." xml:space="preserve">
+    <value>發票 plans cover 100% of the billable 合計 and 項目-node links are valid.</value>
+  </data>
+  <data name="Invoice plans exceed the billable total by {0} {1}. Correct the plan amounts before activating the contract." xml:space="preserve">
+    <value>開票計划超過可開票总額 {0} {1}。啟用合同前請更正計划金額。</value>
+  </data>
+  <data name="Invoice plans must cover 100% and use valid unique project nodes before activation." xml:space="preserve">
+    <value>發票 plans must cover 100% and use valid unique 項目 nodes before activation.</value>
+  </data>
+  <data name="Invoice preview" xml:space="preserve">
+    <value>發票預覽</value>
+  </data>
+  <data name="Invoice recognition in progress" xml:space="preserve">
+    <value>票據識別中</value>
+  </data>
+  <data name="Invoice total does not match expense amount" xml:space="preserve">
+    <value>發票金額合計與費用金額不一致</value>
+  </data>
+  <data name="Invoice use accepts existing Invoice files and General files only. A General file is explicitly linked as an invoice; its original category and history are preserved." xml:space="preserve">
+    <value>發票用途僅接受已有發票和通用檔案。通用檔案會被明確關聯為發票；其原始類別和歷史會保留。</value>
+  </data>
+  <data name="Invoice validation failed" xml:space="preserve">
+    <value>發票核驗失敗</value>
+  </data>
+  <data name="Invoice-basis Gross Margin" xml:space="preserve">
+    <value>開票未稅毛利（暫估）</value>
+  </data>
+  <data name="InvoiceDocument" xml:space="preserve">
+    <value>發票文件</value>
+  </data>
+  <data name="InvoiceRecognition" xml:space="preserve">
+    <value>票據識別中</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>發票</value>
+  </data>
+  <data name="Invoices are mandatory for every expense item, including company-paid expenses. Upload Invoice attachments to each expense item. OCR confirms canonical data and exact coverage automatically; manual confirmation, allocation, and release are unavailable." xml:space="preserve">
+    <value>每個費用明細（包括公司已付款項）都必須上載發票附件。OCR 會自動確認標準化資料及精確覆蓋金額；不提供手動確認、分配或釋放。</value>
+  </data>
+  <data name="Invoices are mandatory for every expense item, including company-paid expenses. Upload Invoice attachments, manually confirm them, resolve duplicates, and allocate their amounts in full before submission, finance approval, or payment." xml:space="preserve">
+    <value>所有費用明細（包括公司支付的費用）都必須有發票。請以「發票」類別上載附件，完成人手確認、排除重複並足額分配至各明細，才能提交、通過財務審批或付款。</value>
+  </data>
+  <data name="Invoices with coverage" xml:space="preserve">
+    <value>已覆蓋發票</value>
+  </data>
+  <data name="Is the purchase order fully received after this batch?" xml:space="preserve">
+    <value>本批收貨後，採購訂單是否已全部收貨？</value>
+  </data>
+  <data name="Issue" xml:space="preserve">
+    <value>開票</value>
+  </data>
+  <data name="Issue Date" xml:space="preserve">
+    <value>Issue 日期</value>
+  </data>
+  <data name="Issued" xml:space="preserve">
+    <value>已開票</value>
+  </data>
+  <data name="Issued Invoice" xml:space="preserve">
+    <value>Issued 發票</value>
+  </data>
+  <data name="Issued Invoice Gross" xml:space="preserve">
+    <value>已開票金額（含稅）</value>
+  </data>
+  <data name="Issued Invoice Net" xml:space="preserve">
+    <value>已開票收入（未稅）</value>
+  </data>
+  <data name="Issued Invoices and Receivables" xml:space="preserve">
+    <value>已開票記錄與應收款</value>
+  </data>
+  <data name="Issued invoice file" xml:space="preserve">
+    <value>已開具銷項發票檔案</value>
+  </data>
+  <data name="Issued invoice files" xml:space="preserve">
+    <value>銷項發票檔案</value>
+  </data>
+  <data name="Issued invoice recognition" xml:space="preserve">
+    <value>銷項發票識別</value>
+  </data>
+  <data name="Item invoices" xml:space="preserve">
+    <value>明細發票</value>
+  </data>
+  <data name="Item supporting evidence" xml:space="preserve">
+    <value>本費用項證明材料</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>項目</value>
+  </data>
+  <data name="JavaScript is required to safely confirm billing approval actions. No action has been submitted." xml:space="preserve">
+    <value>安全確認開票審批操作需要 JavaScript；当前未提交任何操作。</value>
+  </data>
+  <data name="Keep and adjust entered stages" xml:space="preserve">
+    <value>保留已填內容並調整</value>
+  </data>
+  <data name="Keep one valid invoice file only and remove the duplicate." xml:space="preserve">
+    <value>請僅保留一份有效發票檔案並刪除重複檔案。</value>
+  </data>
+  <data name="Key each mapping by legacy record ID; include legacyRecordId, salesInvoiceId, customerId, projectId, companyEntityId, financeAccountId, currencyExponent." xml:space="preserve">
+    <value>以旧記錄 ID 作為每項映射的键；需包含 legacyRecordId、salesInvoiceId、customerId、projectId、companyEntityId、financeAccountId、currencyExponent。</value>
+  </data>
+  <data name="Keywords match multiple categories. Choose a category manually:" xml:space="preserve">
+    <value>關鍵字匹配多種類別，請手動選擇：</value>
+  </data>
+  <data name="Leave Management" xml:space="preserve">
+    <value>請假管理</value>
+  </data>
+  <data name="Ledger Status" xml:space="preserve">
+    <value>Ledger 状态</value>
+  </data>
+  <data name="Ledger Transaction" xml:space="preserve">
+    <value>总帳交易</value>
+  </data>
+  <data name="Ledger transactions can only be added to draft, pending confirmation, or confirmed receipts." xml:space="preserve">
+    <value>总帳 transactions can 僅 be added to 草稿, 待處理 confirmation, or confirmed receipts。</value>
+  </data>
+  <data name="Ledger-linked" xml:space="preserve">
+    <value>已關聯總帳</value>
+  </data>
+  <data name="Legacy" xml:space="preserve">
+    <value>旧記錄</value>
+  </data>
+  <data name="Legacy Finance Migration" xml:space="preserve">
+    <value>旧財務數據迁移</value>
+  </data>
+  <data name="Legacy IDs (optional)" xml:space="preserve">
+    <value>旧記錄 ID（可选）</value>
+  </data>
+  <data name="Legal" xml:space="preserve">
+    <value>法務</value>
+  </data>
+  <data name="Legal Name" xml:space="preserve">
+    <value>法定名稱</value>
+  </data>
+  <data name="Liability" xml:space="preserve">
+    <value>負債</value>
+  </data>
+  <data name="Lifecycle" xml:space="preserve">
+    <value>生命周期</value>
+  </data>
+  <data name="Lifecycle remains on the prepayment arrangement record." xml:space="preserve">
+    <value>狀態仍以採購預付安排記錄為準。</value>
+  </data>
+  <data name="Lifecycle remains on the purchase contract record." xml:space="preserve">
+    <value>合約狀態以正式合約紀錄為準。</value>
+  </data>
+  <data name="Limit" xml:space="preserve">
+    <value>限額</value>
+  </data>
+  <data name="Line project allocations must equal the line gross amount." xml:space="preserve">
+    <value>行 項目 allocations 必须 equal the 行 gross 金額。</value>
+  </data>
+  <data name="Link existing claim files" xml:space="preserve">
+    <value>關聯本報銷單已有檔案</value>
+  </data>
+  <data name="Link later" xml:space="preserve">
+    <value>稍后關聯</value>
+  </data>
+  <data name="Link selected claim files" xml:space="preserve">
+    <value>關聯所選報銷單檔案</value>
+  </data>
+  <data name="Link selected file to this order" xml:space="preserve">
+    <value>將所選文件關聯至此订單</value>
+  </data>
+  <data name="Linked" xml:space="preserve">
+    <value>已關聯</value>
+  </data>
+  <data name="Linked from purchase order" xml:space="preserve">
+    <value>已關聯採購單發票</value>
+  </data>
+  <data name="Linked prepayment arrangement" xml:space="preserve">
+    <value>關聯採購預付安排</value>
+  </data>
+  <data name="Linked purchase contract" xml:space="preserve">
+    <value>已關聯採購合約</value>
+  </data>
+  <data name="Loading cities…" xml:space="preserve">
+    <value>正在加载城市…</value>
+  </data>
+  <data name="Locked rate at expense date; amount = original amount × Original → Claim rate." xml:space="preserve">
+    <value>按費用發生日期鎖定匯率；折算金額＝原幣金額×原幣至報銷幣種匯率。</value>
+  </data>
+  <data name="Lodging" xml:space="preserve">
+    <value>住宿</value>
+  </data>
+  <data name="Lodging Details" xml:space="preserve">
+    <value>Lodging 詳情</value>
+  </data>
+  <data name="Long-distance coach" xml:space="preserve">
+    <value>長途汽車</value>
+  </data>
+  <data name="LostOrDamaged" xml:space="preserve">
+    <value>發票遺失或損壞</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="MachineConfirmed" xml:space="preserve">
+    <value>已自動識別</value>
+  </data>
+  <data name="Manager" xml:space="preserve">
+    <value>經理</value>
+  </data>
+  <data name="Mandatory" xml:space="preserve">
+    <value>必填</value>
+  </data>
+  <data name="Manual Confirmation" xml:space="preserve">
+    <value>人工確認</value>
+  </data>
+  <data name="ManuallyConfirmed" xml:space="preserve">
+    <value>已人工確認</value>
+  </data>
+  <data name="Mapping Version" xml:space="preserve">
+    <value>映射版本</value>
+  </data>
+  <data name="Mapping/config" xml:space="preserve">
+    <value>映射/配置</value>
+  </data>
+  <data name="Mark as asset candidate" xml:space="preserve">
+    <value>標記為資產候選</value>
+  </data>
+  <data name="Matching" xml:space="preserve">
+    <value>匹配中</value>
+  </data>
+  <data name="Max Length" xml:space="preserve">
+    <value>最大長度</value>
+  </data>
+  <data name="Maximum 500 characters." xml:space="preserve">
+    <value>最多 500 個字符。</value>
+  </data>
+  <data name="Meal" xml:space="preserve">
+    <value>餐饮</value>
+  </data>
+  <data name="Meal Details" xml:space="preserve">
+    <value>Meal 詳情</value>
+  </data>
+  <data name="Meal Type" xml:space="preserve">
+    <value>用餐類型</value>
+  </data>
+  <data name="Meals" xml:space="preserve">
+    <value>餐飲（歷史分類）</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>成員</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>成員</value>
+  </data>
+  <data name="Merchant" xml:space="preserve">
+    <value>商户</value>
+  </data>
+  <data name="MerchantDidNotProvide" xml:space="preserve">
+    <value>商家無法提供發票</value>
+  </data>
+  <data name="Metro" xml:space="preserve">
+    <value>地鐵</value>
+  </data>
+  <data name="Migration Batch" xml:space="preserve">
+    <value>迁移批次</value>
+  </data>
+  <data name="Migration Failures" xml:space="preserve">
+    <value>迁移失敗記錄</value>
+  </data>
+  <data name="Migration Reconciliation" xml:space="preserve">
+    <value>迁移對帳</value>
+  </data>
+  <data name="Migration batch {0}" xml:space="preserve">
+    <value>迁移批次 {0}</value>
+  </data>
+  <data name="Migration enabled: {0}. Reimbursement writes: {1}. Collection writes: {2}. Apply is rejected until the selected source writes are disabled." xml:space="preserve">
+    <value>迁移已啟用：{0}。报銷寫入：{1}。收款寫入：{2}。在所选来源停止寫入前，不允许执行迁移。</value>
+  </data>
+  <data name="Million unit" xml:space="preserve">
+    <value>百萬</value>
+  </data>
+  <data name="Missing" xml:space="preserve">
+    <value>缺失</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="Multiple eligible duty actors; claim required." xml:space="preserve">
+    <value>多位合資格處理人，待領取。</value>
+  </data>
+  <data name="My Expense Claims" xml:space="preserve">
+    <value>我的費用報銷</value>
+  </data>
+  <data name="My Invoice Applications" xml:space="preserve">
+    <value>我的開票申請</value>
+  </data>
+  <data name="My contract approvals and returns" xml:space="preserve">
+    <value>我的合約審批及退回任務</value>
+  </data>
+  <data name="My delivery acceptance application" xml:space="preserve">
+    <value>我的交付驗收申請</value>
+  </data>
+  <data name="My delivery acceptance applications" xml:space="preserve">
+    <value>我的交付驗收申請</value>
+  </data>
+  <data name="My prepayment approval and cashier tasks" xml:space="preserve">
+    <value>我的預付款審核及出納任務</value>
+  </data>
+  <data name="My prepayment arrangement approvals and returns" xml:space="preserve">
+    <value>我的採購預付安排審批與退回</value>
+  </data>
+  <data name="My purchase orders" xml:space="preserve">
+    <value>我的採購訂單</value>
+  </data>
+  <data name="My todos" xml:space="preserve">
+    <value>待辦事項</value>
+  </data>
+  <data name="N/A" xml:space="preserve">
+    <value>不適用</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="Needs review" xml:space="preserve">
+    <value>需要覆核</value>
+  </data>
+  <data name="NeedsConfirmation" xml:space="preserve">
+    <value>待確認</value>
+  </data>
+  <data name="NeedsReview" xml:space="preserve">
+    <value>待複核</value>
+  </data>
+  <data name="Negative amounts are not allowed." xml:space="preserve">
+    <value>不允许輸入負數金額。</value>
+  </data>
+  <data name="Net" xml:space="preserve">
+    <value>未稅金額</value>
+  </data>
+  <data name="Net = Gross / (1 + tax rate); Tax = Gross - Net" xml:space="preserve">
+    <value>未稅 = 含稅 / (1 + 稅額 匯率); 稅額 = 含稅 - 未稅</value>
+  </data>
+  <data name="Net Amount" xml:space="preserve">
+    <value>未稅金額</value>
+  </data>
+  <data name="Net revenue less actual cost" xml:space="preserve">
+    <value>未稅收入減實際成本</value>
+  </data>
+  <data name="New procurement prepayment arrangements require full advance payment or stages including an advance. Use purchase orders for acceptance-first purchases." xml:space="preserve">
+    <value>新增採購預付安排僅限全額預付或含預付款的分期。純驗收後付款請使用採購訂單。</value>
+  </data>
+  <data name="Next: AP and finance review the stated payable, acceptance, advance-offset or existing-payment issue." xml:space="preserve">
+    <value>下一責任人：AP 與財務核對上述應付、驗收、預付沖抵或已有付款事項。</value>
+  </data>
+  <data name="Next: authorised procurement supplier administrators verify supplier and bank details." xml:space="preserve">
+    <value>下一責任人：獲授權的採購供應商管理員核實供應商及銀行資料。</value>
+  </data>
+  <data name="Next: procurement prepares missing invoice evidence; independent AP verifies and registers it." xml:space="preserve">
+    <value>下一責任人：採購準備缺失發票原件，獨立 AP 核對並登記。</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="No OCR extraction is available yet." xml:space="preserve">
+    <value>No OCR extraction is 可用 yet.</value>
+  </data>
+  <data name="No accessible order contract originals." xml:space="preserve">
+    <value>暫無可存取的訂單合約原件。</value>
+  </data>
+  <data name="No approval history." xml:space="preserve">
+    <value>暫無審批歷史。</value>
+  </data>
+  <data name="No archive" xml:space="preserve">
+    <value>無歸檔合同</value>
+  </data>
+  <data name="No budget records." xml:space="preserve">
+    <value>No 預算 records.</value>
+  </data>
+  <data name="No business projects found." xml:space="preserve">
+    <value>No 經營 projects found.</value>
+  </data>
+  <data name="No business projects." xml:space="preserve">
+    <value>No 經營 projects.</value>
+  </data>
+  <data name="No contract" xml:space="preserve">
+    <value>No 合同</value>
+  </data>
+  <data name="No contract or invoice records." xml:space="preserve">
+    <value>No 合同 or 發票 records.</value>
+  </data>
+  <data name="No duplicate issues" xml:space="preserve">
+    <value>無重複問題</value>
+  </data>
+  <data name="No duplicate upload is needed. A supplier invoice linked to the purchase order will appear on the asset details page." xml:space="preserve">
+    <value>無需重複上傳。供應商發票關聯採購單後，將自動顯示在資產詳情頁。</value>
+  </data>
+  <data name="No eligible duty actor. Configure an independent business duty; administrators are not a fallback." xml:space="preserve">
+    <value>暫無合資格處理人，請配置獨立業務崗位；不會回退給管理員。</value>
+  </data>
+  <data name="No expense claims found." xml:space="preserve">
+    <value>No 費用 claims found.</value>
+  </data>
+  <data name="No extension" xml:space="preserve">
+    <value>無副檔名</value>
+  </data>
+  <data name="No further status transitions are available." xml:space="preserve">
+    <value>No further 状态 transitions are 可用.</value>
+  </data>
+  <data name="No invoice coverage assigned" xml:space="preserve">
+    <value>尚未指派發票覆蓋金額</value>
+  </data>
+  <data name="No invoice documents." xml:space="preserve">
+    <value>No 發票 documents.</value>
+  </data>
+  <data name="No invoice plan references this node." xml:space="preserve">
+    <value>沒有開票計劃引用此節點。</value>
+  </data>
+  <data name="No invoices attached to this item." xml:space="preserve">
+    <value>本明細尚未關聯發票。</value>
+  </data>
+  <data name="No payment or cost records." xml:space="preserve">
+    <value>No 付款 or 成本 records.</value>
+  </data>
+  <data name="No pending approval step" xml:space="preserve">
+    <value>目前無待處理審批</value>
+  </data>
+  <data name="No pending approval tasks." xml:space="preserve">
+    <value>No pending 審批 tasks.</value>
+  </data>
+  <data name="No pending todos." xml:space="preserve">
+    <value>暫無待辦事項。</value>
+  </data>
+  <data name="No prepayment arrangement (ordinary purchase)" xml:space="preserve">
+    <value>不關聯預付安排（普通採購）</value>
+  </data>
+  <data name="No project nodes available" xml:space="preserve">
+    <value>No 項目 nodes 可用</value>
+  </data>
+  <data name="No purchase orders." xml:space="preserve">
+    <value>暫無採購訂單。</value>
+  </data>
+  <data name="No purchase-order invoice evidence is available. Ask procurement to attach the genuine invoice to this order; AP should not upload a duplicate." xml:space="preserve">
+    <value>此採購單尚無發票憑證。請採購人員將真實發票關聯到此訂單；財務經辦無需重複上傳。</value>
+  </data>
+  <data name="No receivable or receipt records." xml:space="preserve">
+    <value>No receivable or 收款 records.</value>
+  </data>
+  <data name="No specific plan" xml:space="preserve">
+    <value>不指定計劃</value>
+  </data>
+  <data name="No supported keyword found. Choose a category manually." xml:space="preserve">
+    <value>未匹配中英文關鍵字，請手動選擇類別。</value>
+  </data>
+  <data name="No supporting evidence attached to this item." xml:space="preserve">
+    <value>本費用項未關聯證明材料。</value>
+  </data>
+  <data name="No unassigned files." xml:space="preserve">
+    <value>沒有未關聯文件。</value>
+  </data>
+  <data name="No — this is a partial receipt" xml:space="preserve">
+    <value>否——本次為部分收貨</value>
+  </data>
+  <data name="No-invoice exception" xml:space="preserve">
+    <value>無票例外</value>
+  </data>
+  <data name="No-invoice exceptions are no longer accepted. Invoices are mandatory with no exceptions. Use the normal whole-claim return action to request corrections." xml:space="preserve">
+    <value>無票例外申請及審核已停用。沒有發票不得報銷，任何情況均不例外。需要補正時，請使用正常審批中的整單退回操作。</value>
+  </data>
+  <data name="Node" xml:space="preserve">
+    <value>节点</value>
+  </data>
+  <data name="Node Information" xml:space="preserve">
+    <value>Node 信息</value>
+  </data>
+  <data name="Node Name" xml:space="preserve">
+    <value>节点名稱</value>
+  </data>
+  <data name="Node Name and Planned Share cannot be changed. Only Owner and Planned Due Date remain editable." xml:space="preserve">
+    <value>節點名稱和計劃佔比不可更改；僅負責人和計劃截止日期可編輯。</value>
+  </data>
+  <data name="Node Name and Progress Weight cannot be changed. Only Owner and Planned Due Date remain editable." xml:space="preserve">
+    <value>节点名稱和進度權重不可更改；僅負责人和計划到期日可编辑。</value>
+  </data>
+  <data name="Node planned share (%)" xml:space="preserve">
+    <value>節點計劃佔比（%）</value>
+  </data>
+  <data name="Nodes on closed or cancelled projects are read-only." xml:space="preserve">
+    <value>已關閉或已取消項目中的節點唯讀。</value>
+  </data>
+  <data name="NonCompliant" xml:space="preserve">
+    <value>不合規</value>
+  </data>
+  <data name="NonInvoiceableFee" xml:space="preserve">
+    <value>依法或客觀上無法開立發票的費用</value>
+  </data>
+  <data name="Not applicable" xml:space="preserve">
+    <value>不適用</value>
+  </data>
+  <data name="Not assigned" xml:space="preserve">
+    <value>未分配</value>
+  </data>
+  <data name="Not linked" xml:space="preserve">
+    <value>未關聯</value>
+  </data>
+  <data name="Not recognized" xml:space="preserve">
+    <value>未識別</value>
+  </data>
+  <data name="Not recorded" xml:space="preserve">
+    <value>未登記</value>
+  </data>
+  <data name="Not taxable" xml:space="preserve">
+    <value>不徵稅</value>
+  </data>
+  <data name="NotDuplicate" xml:space="preserve">
+    <value>非重複</value>
+  </data>
+  <data name="NotRequired" xml:space="preserve">
+    <value>無需憑證</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>數字</value>
+  </data>
+  <data name="OCR Attempts" xml:space="preserve">
+    <value>OCR 尝試記錄</value>
+  </data>
+  <data name="OCR Canonical Invoice Data" xml:space="preserve">
+    <value>OCR 標準發票資料</value>
+  </data>
+  <data name="OCR Extraction Candidates" xml:space="preserve">
+    <value>OCR 提取候选項</value>
+  </data>
+  <data name="OCR Processing and Matching" xml:space="preserve">
+    <value>OCR 處理與比對</value>
+  </data>
+  <data name="OCR did not produce a complete, high-confidence canonical invoice. Replace the file or ask finance to resolve the exception; invoice fields cannot be entered manually." xml:space="preserve">
+    <value>OCR 未產生完整且高信賴度的標準發票。請更換檔案或請財務處理例外；不能手動填寫發票欄位。</value>
+  </data>
+  <data name="OCR-confirmed invoices" xml:space="preserve">
+    <value>OCR 已確認發票</value>
+  </data>
+  <data name="Office" xml:space="preserve">
+    <value>辦公地址</value>
+  </data>
+  <data name="Offset against accepted order payables" xml:space="preserve">
+    <value>沖抵已驗收訂單的應付款</value>
+  </data>
+  <data name="Old claim files are not assigned automatically. Choose existing files under the relevant item. A file may support several items; only invoice allocations count towards coverage." xml:space="preserve">
+    <value>歷史文件不會自動關聯明細。請在相關明細下選擇已有文件。同一文件可關聯多個明細，只有發票分配金額才計入涵蓋金額。</value>
+  </data>
+  <data name="On-site receipt photo" xml:space="preserve">
+    <value>現場收貨照片</value>
+  </data>
+  <data name="On-site receipt photo (JPG, JPEG, or PNG)" xml:space="preserve">
+    <value>現場收貨照片（JPG、JPEG 或 PNG）</value>
+  </data>
+  <data name="One or more payables do not exist." xml:space="preserve">
+    <value>One or more payables do not exist。</value>
+  </data>
+  <data name="Only PDF, JPG, JPEG, and PNG files are accepted for procurement evidence." xml:space="preserve">
+    <value>採購憑證僅接受 PDF、JPG、JPEG 和 PNG 檔案。</value>
+  </data>
+  <data name="Only PDF, OFD, JPG/JPEG, and PNG files are permitted for invoices and supporting evidence." xml:space="preserve">
+    <value>發票和證明材料僅允許 PDF、OFD、JPG/JPEG、PNG 檔案。</value>
+  </data>
+  <data name="Only active allocations can be cancelled." xml:space="preserve">
+    <value>僅 有效 allocations can be cancelled。</value>
+  </data>
+  <data name="Only an approved order with no delivery acceptance can be cancelled." xml:space="preserve">
+    <value>僅 an 已批准 订單 with no delivery acceptance can be cancelled。</value>
+  </data>
+  <data name="Only an authorized cashier can register an external payment, and the original payment voucher is required." xml:space="preserve">
+    <value>只有獲授權人員可以登記外部付款，且必須上傳原始付款憑證。</value>
+  </data>
+  <data name="Only approved expense claims can create payments." xml:space="preserve">
+    <value>僅 已批准 費用 claims can create payments。</value>
+  </data>
+  <data name="Only approved pending payments can be executed." xml:space="preserve">
+    <value>僅 已批准 待處理 payments can be executed。</value>
+  </data>
+  <data name="Only approved purchase orders can be accepted." xml:space="preserve">
+    <value>僅 已批准 purchase orders can be accepted。</value>
+  </data>
+  <data name="Only claims awaiting finance review can have their no-invoice exceptions reviewed." xml:space="preserve">
+    <value>僅在報銷單等待財務審批時可以審核無票例外。</value>
+  </data>
+  <data name="Only confirmed receipts can be allocated." xml:space="preserve">
+    <value>僅 confirmed receipts can be allocated。</value>
+  </data>
+  <data name="Only current safe-format claim files can be linked to an expense item." xml:space="preserve">
+    <value>僅目前安全格式的報銷單檔案可關聯至費用項。</value>
+  </data>
+  <data name="Only draft or pending receipts can be confirmed." xml:space="preserve">
+    <value>僅 草稿 or 待處理 receipts can be confirmed。</value>
+  </data>
+  <data name="Only draft or returned orders can be submitted." xml:space="preserve">
+    <value>僅 草稿 or 已退回 orders can be submitted。</value>
+  </data>
+  <data name="Only draft or returned payable payments can be submitted." xml:space="preserve">
+    <value>僅 草稿 or 已退回 應付款 payments can be submitted。</value>
+  </data>
+  <data name="Only draft or returned payments can be submitted." xml:space="preserve">
+    <value>僅 草稿 or 已退回 payments can be submitted。</value>
+  </data>
+  <data name="Only draft purchase contracts can be activated." xml:space="preserve">
+    <value>僅 草稿 purchase contracts can be activated。</value>
+  </data>
+  <data name="Only independent AP review of an actual supplier invoice is recorded here. The system re-extracts the PDF text layer and checks the order, supplier, amount, currency, duplicate number, Vault file hash and rejection flag; no malware scanner is configured, so the file is not claimed to be clean-scanned; it does not verify authenticity, tax validity or government registry records. Review the actual invoice yourself before registration. Contracts and delivery receipts are not invoices." xml:space="preserve">
+    <value>這里只記錄財務經辦對真實供應商發票的獨立核對。系統重新提取 PDF 文本，並檢查订單、供應商、金額、幣種、重覆號碼、私有文件哈希及拒绝標記；目前未配置惡意軟件扫描，也不驗證發票真伪、稅務有效性或官方登記信息。登記前請亲自核對發票原件；合同和收貨單不是發票。</value>
+  </data>
+  <data name="Only paid employee reimbursements with an open payment-information exception can be corrected." xml:space="preserve">
+    <value>只有已支付且存在開放付款資訊異常的員工報銷可以補正。</value>
+  </data>
+  <data name="Only pending exceptions can be reviewed." xml:space="preserve">
+    <value>只能審核待處理的無票例外。</value>
+  </data>
+  <data name="Only pending tasks can be processed." xml:space="preserve">
+    <value>僅 待處理 tasks can be processed。</value>
+  </data>
+  <data name="Only the applicant can edit evidence on draft or returned claims." xml:space="preserve">
+    <value>只有申請人可以編輯草稿或已退回報銷單的證明材料。</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>未結</value>
+  </data>
+  <data name="Open Dashboard" xml:space="preserve">
+    <value>打開看板</value>
+  </data>
+  <data name="Open Payment" xml:space="preserve">
+    <value>Open 付款</value>
+  </data>
+  <data name="Open payment voucher" xml:space="preserve">
+    <value>開啟付款回單</value>
+  </data>
+  <data name="Open selected original invoice" xml:space="preserve">
+    <value>打開所選發票原件</value>
+  </data>
+  <data name="Operations" xml:space="preserve">
+    <value>運營</value>
+  </data>
+  <data name="Operator" xml:space="preserve">
+    <value>操作人</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>可选</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>訂單</value>
+  </data>
+  <data name="Order Lines" xml:space="preserve">
+    <value>订單行</value>
+  </data>
+  <data name="Order allocation" xml:space="preserve">
+    <value>本訂單分配額</value>
+  </data>
+  <data name="Order amount" xml:space="preserve">
+    <value>订單金額</value>
+  </data>
+  <data name="Order contract originals / registration status" xml:space="preserve">
+    <value>訂單合約原件／登記狀態</value>
+  </data>
+  <data name="Order evidence only / no prepayment arrangement" xml:space="preserve">
+    <value>僅訂單原件 / 未關聯採購預付安排</value>
+  </data>
+  <data name="Order evidence only / not registered as a purchase contract" xml:space="preserve">
+    <value>僅訂單憑證／未登記為採購合約</value>
+  </data>
+  <data name="Ordered" xml:space="preserve">
+    <value>已訂購</value>
+  </data>
+  <data name="Origin" xml:space="preserve">
+    <value>出发地</value>
+  </data>
+  <data name="Original" xml:space="preserve">
+    <value>原始值</value>
+  </data>
+  <data name="Original Amount" xml:space="preserve">
+    <value>原幣金額</value>
+  </data>
+  <data name="Original Currency" xml:space="preserve">
+    <value>原幣幣種</value>
+  </data>
+  <data name="Original receipt photo unavailable" xml:space="preserve">
+    <value>收貨照片原始檔案不可用</value>
+  </data>
+  <data name="Original receivable" xml:space="preserve">
+    <value>原應收金額</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Other transport" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Outcome" xml:space="preserve">
+    <value>結果</value>
+  </data>
+  <data name="Outstanding" xml:space="preserve">
+    <value>未結金額</value>
+  </data>
+  <data name="Outstanding Payable" xml:space="preserve">
+    <value>未結應付款</value>
+  </data>
+  <data name="Outstanding Receivable" xml:space="preserve">
+    <value>未結應收款</value>
+  </data>
+  <data name="Outstanding balance" xml:space="preserve">
+    <value>未結餘額</value>
+  </data>
+  <data name="Over allocated" xml:space="preserve">
+    <value>超額分配</value>
+  </data>
+  <data name="Over budget" xml:space="preserve">
+    <value>超預算</value>
+  </data>
+  <data name="Over-planned Amount" xml:space="preserve">
+    <value>Over-planned 金額</value>
+  </data>
+  <data name="Overallocated planned share" xml:space="preserve">
+    <value>超額計劃佔比</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>逾期</value>
+  </data>
+  <data name="Overtime Meal" xml:space="preserve">
+    <value>加班餐</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>負责人</value>
+  </data>
+  <data name="Owning Company" xml:space="preserve">
+    <value>Owning 公司</value>
+  </data>
+  <data name="Owning Company Entity" xml:space="preserve">
+    <value>Owning 公司 Entity</value>
+  </data>
+  <data name="Owning Project / Cost Object" xml:space="preserve">
+    <value>歸屬專案／成本物件</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>已支付</value>
+  </data>
+  <data name="Paid / offset / available" xml:space="preserve">
+    <value>已付／已沖抵／可用</value>
+  </data>
+  <data name="Paid at / ledger transaction / advance account" xml:space="preserve">
+    <value>付款時間／總帳流水／預付款科目</value>
+  </data>
+  <data name="Paid personally by the claim submitter; included in employee reimbursement." xml:space="preserve">
+    <value>由报銷申請人個人墊付，計入員工报銷。</value>
+  </data>
+  <data name="Parking" xml:space="preserve">
+    <value>停車費</value>
+  </data>
+  <data name="Parking Details" xml:space="preserve">
+    <value>Parking 詳情</value>
+  </data>
+  <data name="Parking Ended" xml:space="preserve">
+    <value>停車結束時間</value>
+  </data>
+  <data name="Parking Location" xml:space="preserve">
+    <value>停車地点</value>
+  </data>
+  <data name="Parking Started" xml:space="preserve">
+    <value>停車開始時間</value>
+  </data>
+  <data name="Partial" xml:space="preserve">
+    <value>部分</value>
+  </data>
+  <data name="PartiallyIssued" xml:space="preserve">
+    <value>部分開票</value>
+  </data>
+  <data name="PartiallyPaid" xml:space="preserve">
+    <value>部分支付</value>
+  </data>
+  <data name="PartiallySettled" xml:space="preserve">
+    <value>部分結清</value>
+  </data>
+  <data name="Payable" xml:space="preserve">
+    <value>應付款</value>
+  </data>
+  <data name="Payable Settlements" xml:space="preserve">
+    <value>應付款結算</value>
+  </data>
+  <data name="Payable acceptance no longer exists." xml:space="preserve">
+    <value>應付款 acceptance no longer exists。</value>
+  </data>
+  <data name="Payable account" xml:space="preserve">
+    <value>應付帳款科目</value>
+  </data>
+  <data name="Payable no longer exists." xml:space="preserve">
+    <value>應付款 no longer exists。</value>
+  </data>
+  <data name="Payable no longer matches the payment." xml:space="preserve">
+    <value>應付款 no longer matches the 付款。</value>
+  </data>
+  <data name="Payable payment project allocations are incomplete." xml:space="preserve">
+    <value>應付款 付款 項目 allocations are incomplete。</value>
+  </data>
+  <data name="Payable project cost attribution is incomplete." xml:space="preserve">
+    <value>應付款 項目 cost attribution is incomplete。</value>
+  </data>
+  <data name="Payable settlement is not reserved." xml:space="preserve">
+    <value>應付款 settlement is not reserved。</value>
+  </data>
+  <data name="Payable settlements must equal the payment amount." xml:space="preserve">
+    <value>應付款 settlements 必须 equal the 付款 金額。</value>
+  </data>
+  <data name="PayableSettlement" xml:space="preserve">
+    <value>應付款結算</value>
+  </data>
+  <data name="Payables" xml:space="preserve">
+    <value>應付帳款</value>
+  </data>
+  <data name="Payables must be open and use one supplier, buyer company, and currency." xml:space="preserve">
+    <value>Payables 必须 be open and use one 供應商, buyer 公司, and 幣种。</value>
+  </data>
+  <data name="Payee" xml:space="preserve">
+    <value>收款方</value>
+  </data>
+  <data name="Payee Name" xml:space="preserve">
+    <value>收款方名稱</value>
+  </data>
+  <data name="Payee User" xml:space="preserve">
+    <value>收款用户</value>
+  </data>
+  <data name="Payer" xml:space="preserve">
+    <value>付款方</value>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>付款</value>
+  </data>
+  <data name="Payment Allocation" xml:space="preserve">
+    <value>付款 Allocation</value>
+  </data>
+  <data name="Payment Details" xml:space="preserve">
+    <value>付款詳情</value>
+  </data>
+  <data name="Payment No." xml:space="preserve">
+    <value>付款 No.</value>
+  </data>
+  <data name="Payment Source" xml:space="preserve">
+    <value>付款來源</value>
+  </data>
+  <data name="Payment Summary" xml:space="preserve">
+    <value>付款 摘要</value>
+  </data>
+  <data name="Payment Terms" xml:space="preserve">
+    <value>付款 Terms</value>
+  </data>
+  <data name="Payment allocations must equal the payment amount." xml:space="preserve">
+    <value>付款 allocations 必须 equal the 付款 金額。</value>
+  </data>
+  <data name="Payment evidence exceeds the permitted length." xml:space="preserve">
+    <value>付款憑證資訊超過允許長度。</value>
+  </data>
+  <data name="Payment information exception" xml:space="preserve">
+    <value>付款資訊異常</value>
+  </data>
+  <data name="Payment mode change" xml:space="preserve">
+    <value>付款方式切換</value>
+  </data>
+  <data name="Payment mode changed. Keep and adjust the entered stages, or reset after confirmation. Cancel restores the previous plan." xml:space="preserve">
+    <value>付款方式已切換。請選擇保留並調整已填節點，或確認後重設。取消可恢復原方案。</value>
+  </data>
+  <data name="Payment plan guidance" xml:space="preserve">
+    <value>付款計劃填寫說明</value>
+  </data>
+  <data name="Payment project no longer exists." xml:space="preserve">
+    <value>付款 項目 no longer exists。</value>
+  </data>
+  <data name="Payment records, general attachments, and itineraries do not replace invoices. OCR seller information identifies the invoice issuer and is never matched to company records." xml:space="preserve">
+    <value>付款記錄、一般附件和行程單不能取代發票。OCR 賣方資料只代表發票開立方，不會與公司資料比對。</value>
+  </data>
+  <data name="Payment records, general attachments, and itineraries do not replace invoices. Processing assists data entry; manual confirmation and duplicate checks do not certify tax or legal authenticity." xml:space="preserve">
+    <value>付款紀錄、一般附件和行程單均不能代替發票。發票處理僅輔助輸入；人手確認和重複檢查並不證明發票在稅務或法律上的真實性。</value>
+  </data>
+  <data name="Payment unavailable" xml:space="preserve">
+    <value>暫不能申請付款</value>
+  </data>
+  <data name="Payment voucher" xml:space="preserve">
+    <value>付款回單</value>
+  </data>
+  <data name="Payment voucher path cannot exceed 500 characters." xml:space="preserve">
+    <value>付款回單路徑不得超過 500 個字元。</value>
+  </data>
+  <data name="Payment voucher preview" xml:space="preserve">
+    <value>付款回單預覽</value>
+  </data>
+  <data name="Payment would exceed the purchase order cash limit." xml:space="preserve">
+    <value>本次付款將超過採購訂單的現金支付上限。</value>
+  </data>
+  <data name="Payment would over-settle the payable." xml:space="preserve">
+    <value>付款 would over-settle the 應付款。</value>
+  </data>
+  <data name="PaymentEvidence" xml:space="preserve">
+    <value>付款凭證</value>
+  </data>
+  <data name="PaymentRecord" xml:space="preserve">
+    <value>付款憑證</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>付款</value>
+  </data>
+  <data name="Payments and Project Costs" xml:space="preserve">
+    <value>Payments and 項目 Costs</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>待處理</value>
+  </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>Pending 審批</value>
+  </data>
+  <data name="Pending Approval Tasks" xml:space="preserve">
+    <value>待處理審批任務</value>
+  </data>
+  <data name="Pending Payment" xml:space="preserve">
+    <value>Pending 付款</value>
+  </data>
+  <data name="Pending independent AP review" xml:space="preserve">
+    <value>等待財務經辦獨立核對</value>
+  </data>
+  <data name="Pending my action" xml:space="preserve">
+    <value>待我處理</value>
+  </data>
+  <data name="Pending normalization" xml:space="preserve">
+    <value>待規范化</value>
+  </data>
+  <data name="Pending review" xml:space="preserve">
+    <value>待分類覆核</value>
+  </data>
+  <data name="PendingAllocation" xml:space="preserve">
+    <value>待分配</value>
+  </data>
+  <data name="PendingApproval" xml:space="preserve">
+    <value>待審批</value>
+  </data>
+  <data name="PendingExecution" xml:space="preserve">
+    <value>待执行</value>
+  </data>
+  <data name="PendingFinanceApproval" xml:space="preserve">
+    <value>待財務審核</value>
+  </data>
+  <data name="PendingInvoice" xml:space="preserve">
+    <value>待發票</value>
+  </data>
+  <data name="PendingPayment" xml:space="preserve">
+    <value>待付款</value>
+  </data>
+  <data name="PendingProjectApproval" xml:space="preserve">
+    <value>待專案負責人審核</value>
+  </data>
+  <data name="PendingReceipt" xml:space="preserve">
+    <value>待收款</value>
+  </data>
+  <data name="PendingReview" xml:space="preserve">
+    <value>待複核</value>
+  </data>
+  <data name="Per-record mappings" xml:space="preserve">
+    <value>逐記錄映射</value>
+  </data>
+  <data name="Per-record mappings JSON" xml:space="preserve">
+    <value>逐記錄映射 JSON</value>
+  </data>
+  <data name="PerDay" xml:space="preserve">
+    <value>按天</value>
+  </data>
+  <data name="PerItem" xml:space="preserve">
+    <value>按項目</value>
+  </data>
+  <data name="PerKilometre" xml:space="preserve">
+    <value>按公裡</value>
+  </data>
+  <data name="PerNight" xml:space="preserve">
+    <value>按晚</value>
+  </data>
+  <data name="Permanent rejection confirmation is only valid for a rejected action." xml:space="preserve">
+    <value>永久拒絕確認僅適用於拒絕操作。</value>
+  </data>
+  <data name="Permanent rejection confirmation is only valid when rejecting." xml:space="preserve">
+    <value>永久拒绝確認僅適用於拒绝操作。</value>
+  </data>
+  <data name="Permanent rejection ends this application attempt and cannot be undone." xml:space="preserve">
+    <value>Permanent rejection ends this 申請 attempt and cannot be undone.</value>
+  </data>
+  <data name="Permanent rejection must be explicitly confirmed." xml:space="preserve">
+    <value>必須明確確認永久拒絕。</value>
+  </data>
+  <data name="Pickup" xml:space="preserve">
+    <value>上車地点</value>
+  </data>
+  <data name="Plan amounts cover 100%, but project-node links must be complete, effective, and unique before activation." xml:space="preserve">
+    <value>計划金額已覆盖 100%，但啟用前項目节点關聯必须完整、有效且唯一。</value>
+  </data>
+  <data name="Planned" xml:space="preserve">
+    <value>已計劃</value>
+  </data>
+  <data name="Planned Amount" xml:space="preserve">
+    <value>計劃金額</value>
+  </data>
+  <data name="Planned Date" xml:space="preserve">
+    <value>Planned 日期</value>
+  </data>
+  <data name="Planned Dates" xml:space="preserve">
+    <value>計划日期</value>
+  </data>
+  <data name="Planned Invoice Date" xml:space="preserve">
+    <value>Planned 發票 日期</value>
+  </data>
+  <data name="Planned Total" xml:space="preserve">
+    <value>Planned 合計</value>
+  </data>
+  <data name="Planned share is this node's share of the overall project work. It is not the node's completion percentage and does not allocate budget or payments." xml:space="preserve">
+    <value>計劃佔比表示該節點在整個項目工作中的計劃份額，不是節點目前完成率，也不用於分配預算或付款。</value>
+  </data>
+  <data name="PossibleDuplicate" xml:space="preserve">
+    <value>疑似重複</value>
+  </data>
+  <data name="Prepared originals awaiting independent AP verification: {0} {1}. Preparation is not registered coverage." xml:space="preserve">
+    <value>待獨立 AP 核對的已準備原件：{0} {1}；準備金額不等於已登記覆蓋。</value>
+  </data>
+  <data name="Prepayment draft budget check policy" xml:space="preserve">
+    <value>儲存新的預付款安排草稿時按含尾款的採購總額校驗可用預算，超額不能儲存。草稿不佔用預算；提交和審批時仍重新校驗，提交時預佔全額。同一預算下的其他草稿可能先提交並佔用預算。</value>
+  </data>
+  <data name="Prepayment draft exceeds budget: available {0} {3}; entered {1} {3}; shortfall {2} {3}. Drafts do not reserve budget. Adjust the amount before saving." xml:space="preserve">
+    <value>預付款安排草稿超出預算：可用 {0} {3}；填寫 {1} {3}；超出 {2} {3}。草稿不佔用預算，請調整金額後儲存。</value>
+  </data>
+  <data name="Prepayment workflow guidance" xml:space="preserve">
+    <value>採購預付流程說明</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>預覽</value>
+  </data>
+  <data name="Preview payment voucher" xml:space="preserve">
+    <value>預覽付款回單</value>
+  </data>
+  <data name="Preview: total {0}; advance {1}; balance {2}." xml:space="preserve">
+    <value>預覽：合同總額 {0}；預付款 {1}；尾款 {2}。</value>
+  </data>
+  <data name="Preview: total {0}; advance {1}; balance {2}. The full contract amount must fit the available budget; drafts do not reserve budget." xml:space="preserve">
+    <value>金額預覽：總額 {0}；預付款 {1}；尾款 {2}。全部合約金額須在可用預算內；草稿不佔用預算。</value>
+  </data>
+  <data name="Previously uploaded files not yet linked to an order" xml:space="preserve">
+    <value>此前上傳但未關聯订單的文件</value>
+  </data>
+  <data name="PriorApproval" xml:space="preserve">
+    <value>事前批准</value>
+  </data>
+  <data name="Private Car Mileage Allowance" xml:space="preserve">
+    <value>私車公用里程补贴</value>
+  </data>
+  <data name="PrivateCar" xml:space="preserve">
+    <value>私車公用</value>
+  </data>
+  <data name="Process Invoice" xml:space="preserve">
+    <value>Process 發票</value>
+  </data>
+  <data name="Processed" xml:space="preserve">
+    <value>已處理</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>處理中</value>
+  </data>
+  <data name="Processing and Compliance" xml:space="preserve">
+    <value>處理與合規</value>
+  </data>
+  <data name="Processing..." xml:space="preserve">
+    <value>處理中…</value>
+  </data>
+  <data name="Procurement" xml:space="preserve">
+    <value>採購</value>
+  </data>
+  <data name="Procurement Management" xml:space="preserve">
+    <value>採購管理</value>
+  </data>
+  <data name="Procurement Prepayment Arrangement" xml:space="preserve">
+    <value>採購預付安排</value>
+  </data>
+  <data name="Procurement Prepayments" xml:space="preserve">
+    <value>採購預付</value>
+  </data>
+  <data name="Procurement approver" xml:space="preserve">
+    <value>採購審批人</value>
+  </data>
+  <data name="Procurement commitment budget policy" xml:space="preserve">
+    <value>提交時按採購承諾總額（預付款＋尾款）預佔，儲存草稿不預佔。退回、拒絕或取消釋放，關聯訂單承接額度、不重複佔用。供應商預付現金不等於成本。提交須有已啟用且充足的預算。</value>
+  </data>
+  <data name="Procurement has not prepared the selected invoice. Ask procurement to complete its invoice number, date and amount first." xml:space="preserve">
+    <value>採購尚未補齊所選發票的號碼、日期和金額，請先聯絡採購人員。</value>
+  </data>
+  <data name="Procurement prepares supplier invoices according to the contract and actual invoicing progress." xml:space="preserve">
+    <value>採購按合約約定及實際開票進度準備供應商發票。</value>
+  </data>
+  <data name="Procurement prepares the invoice details first. Open the original, check the prepared facts and confirm; AP does not upload or re-run OCR." xml:space="preserve">
+    <value>採購先填寫發票資料。請開啟原件核對後確認；財務經辦無需重複上傳或重新辨識。</value>
+  </data>
+  <data name="Procurement reviews signed original and payment plan" xml:space="preserve">
+    <value>採購核對簽署原件及付款計畫：審批 / 退回</value>
+  </data>
+  <data name="Procurement suppliers are independent from legacy asset vendors." xml:space="preserve">
+    <value>采購供應商與旧資產供應商相互独立。</value>
+  </data>
+  <data name="Procurement: prepare remaining invoice evidence" xml:space="preserve">
+    <value>採購：準備剩餘供應商發票原件</value>
+  </data>
+  <data name="ProcurementReview" xml:space="preserve">
+    <value>採購執行中</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>產品</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>項目</value>
+  </data>
+  <data name="Project Allocation" xml:space="preserve">
+    <value>項目分攤</value>
+  </data>
+  <data name="Project Allocations" xml:space="preserve">
+    <value>項目 Allocations</value>
+  </data>
+  <data name="Project Billing" xml:space="preserve">
+    <value>項目開票</value>
+  </data>
+  <data name="Project Cost" xml:space="preserve">
+    <value>項目 成本</value>
+  </data>
+  <data name="Project Costs" xml:space="preserve">
+    <value>項目 Costs</value>
+  </data>
+  <data name="Project Customers" xml:space="preserve">
+    <value>項目客戶</value>
+  </data>
+  <data name="Project Details" xml:space="preserve">
+    <value>項目詳情</value>
+  </data>
+  <data name="Project Finance" xml:space="preserve">
+    <value>項目財務</value>
+  </data>
+  <data name="Project Finance Dashboards" xml:space="preserve">
+    <value>項目財務看板</value>
+  </data>
+  <data name="Project Manager" xml:space="preserve">
+    <value>項目 Manager</value>
+  </data>
+  <data name="Project Node" xml:space="preserve">
+    <value>項目 Node</value>
+  </data>
+  <data name="Project Nodes" xml:space="preserve">
+    <value>項目 Nodes</value>
+  </data>
+  <data name="Project Overview" xml:space="preserve">
+    <value>項目 Overview</value>
+  </data>
+  <data name="Project Purchase" xml:space="preserve">
+    <value>項目 採購</value>
+  </data>
+  <data name="Project Purchase Details" xml:space="preserve">
+    <value>項目 採購 詳情</value>
+  </data>
+  <data name="Project Requirements" xml:space="preserve">
+    <value>項目需求</value>
+  </data>
+  <data name="Project budget validation" xml:space="preserve">
+    <value>專案預算檢核</value>
+  </data>
+  <data name="Project budget: {0} {1}; committed: {2}; actual costs: {3}; available: {4}." xml:space="preserve">
+    <value>專案預算：{0} {1}；已承諾：{2}；實際成本：{3}；可用：{4}。</value>
+  </data>
+  <data name="Project manager creates and uploads the signed original; procurement independently approves. Orders, finance and payments are unchanged." xml:space="preserve">
+    <value>專案經理建立並上傳已簽署原件，採購獨立審批生效；訂單、財務及付款流程不變。</value>
+  </data>
+  <data name="Project manager review" xml:space="preserve">
+    <value>專案經理審核</value>
+  </data>
+  <data name="Project manager supplements and resubmits" xml:space="preserve">
+    <value>專案經理補充後重新提交</value>
+  </data>
+  <data name="Project type is fixed after activation." xml:space="preserve">
+    <value>項目 type is fixed after activation.</value>
+  </data>
+  <data name="Project {0} budget is insufficient." xml:space="preserve">
+    <value>專案 {0} 的預算不足。</value>
+  </data>
+  <data name="ProjectApproval" xml:space="preserve">
+    <value>項目審批</value>
+  </data>
+  <data name="ProjectCost" xml:space="preserve">
+    <value>項目成本</value>
+  </data>
+  <data name="ProjectManager" xml:space="preserve">
+    <value>項目經理</value>
+  </data>
+  <data name="ProjectManagerApproved" xml:space="preserve">
+    <value>專案經理已確認</value>
+  </data>
+  <data name="ProjectPurchase" xml:space="preserve">
+    <value>項目採購</value>
+  </data>
+  <data name="Projects Available to Me" xml:space="preserve">
+    <value>Projects 可用 to Me</value>
+  </data>
+  <data name="Propose offset" xml:space="preserve">
+    <value>申請沖抵</value>
+  </data>
+  <data name="Proposed line amount" xml:space="preserve">
+    <value>擬新增行金額</value>
+  </data>
+  <data name="Public bus" xml:space="preserve">
+    <value>巴士</value>
+  </data>
+  <data name="Purchase Contract" xml:space="preserve">
+    <value>採購合同</value>
+  </data>
+  <data name="Purchase Contracts" xml:space="preserve">
+    <value>採購合同</value>
+  </data>
+  <data name="Purchase Order" xml:space="preserve">
+    <value>采購订單</value>
+  </data>
+  <data name="Purchase Order Attachments" xml:space="preserve">
+    <value>採購 Order Attachments</value>
+  </data>
+  <data name="Purchase Order Summary" xml:space="preserve">
+    <value>採購 Order 摘要</value>
+  </data>
+  <data name="Purchase Orders" xml:space="preserve">
+    <value>採購订單</value>
+  </data>
+  <data name="Purchase allocation project no longer exists." xml:space="preserve">
+    <value>Purchase 分配 項目 no longer exists。</value>
+  </data>
+  <data name="Purchase allocation project, company, or currency changed after draft creation." xml:space="preserve">
+    <value>Purchase 分配 項目, 公司, or 幣种 changed after 草稿 creation。</value>
+  </data>
+  <data name="Purchase contract currency must match the project currency." xml:space="preserve">
+    <value>采購合同 幣种 必须 match the 項目 幣种。</value>
+  </data>
+  <data name="Purchase contracts require an active project and its owning company entity." xml:space="preserve">
+    <value>Purchase contracts require an 有效 項目 and its owning 公司實體。</value>
+  </data>
+  <data name="Purchase order approval completed" xml:space="preserve">
+    <value>採購訂單審批已完成</value>
+  </data>
+  <data name="Purchase order exceeds the remaining contract amount." xml:space="preserve">
+    <value>采購订單 exceeds the remaining 合同 金額。</value>
+  </data>
+  <data name="Purchase order returned for changes." xml:space="preserve">
+    <value>採購訂單已退回修改。</value>
+  </data>
+  <data name="Purchase order supplier, company, and currency must match the active contract." xml:space="preserve">
+    <value>采購订單 供應商, 公司, and 幣种 必须 match the 有效 合同。</value>
+  </data>
+  <data name="Purchase source (prefilled)" xml:space="preserve">
+    <value>採購來源（已帶入）</value>
+  </data>
+  <data name="Purpose" xml:space="preserve">
+    <value>用途</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>數量</value>
+  </data>
+  <data name="Quantity and unit price must be greater than zero." xml:space="preserve">
+    <value>Quantity and unit price 必须 be greater than zero。</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>排隊中</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>匯率</value>
+  </data>
+  <data name="Rate Per Km" xml:space="preserve">
+    <value>每公里費率</value>
+  </data>
+  <data name="Rates are global and directed: 1 From Currency = Rate To Currency. The latest active rate effective on or before the business date is used. A direct rate wins; otherwise the exact reciprocal of the latest reverse rate is used. Same-currency rates are always 1. Multi-hop triangulation is never used." xml:space="preserve">
+    <value>匯率為全局有向匯率：1 源幣种 = 匯率 × 目標幣种。使用業務日期当日或之前生效的最新有效匯率；直接匯率优先，否则使用最新反向匯率的精確倒數。同幣种匯率始终為 1，不使用多跳交叉換算。</value>
+  </data>
+  <data name="Reactivate" xml:space="preserve">
+    <value>重新啟用</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>只读</value>
+  </data>
+  <data name="Ready to Issue" xml:space="preserve">
+    <value>待開票</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>原因</value>
+  </data>
+  <data name="Reason for permanent rejection" xml:space="preserve">
+    <value>永久拒绝原因</value>
+  </data>
+  <data name="Reason for return" xml:space="preserve">
+    <value>退回原因</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>收款</value>
+  </data>
+  <data name="Receipt Allocation" xml:space="preserve">
+    <value>收款核銷</value>
+  </data>
+  <data name="Receipt Details" xml:space="preserve">
+    <value>收款詳情</value>
+  </data>
+  <data name="Receipt No." xml:space="preserve">
+    <value>收款 No.</value>
+  </data>
+  <data name="Receipt Summary" xml:space="preserve">
+    <value>收款 摘要</value>
+  </data>
+  <data name="Receipt amount must be greater than zero." xml:space="preserve">
+    <value>收款 金額 必须 be greater than zero。</value>
+  </data>
+  <data name="Receipt and receivable currencies must match." xml:space="preserve">
+    <value>收款 and receivable currencies 必须 match。</value>
+  </data>
+  <data name="Receipt and receivable must belong to the same company entity." xml:space="preserve">
+    <value>收款 and receivable 必须 belong to the same 公司實體。</value>
+  </data>
+  <data name="Receipt currency must match the finance account currency." xml:space="preserve">
+    <value>收款 幣种 必须 match the finance 帳户 幣种。</value>
+  </data>
+  <data name="Receipt customer must match the receivable customer." xml:space="preserve">
+    <value>收款 客户 必须 match the receivable 客户。</value>
+  </data>
+  <data name="Receipt or receivable balances changed concurrently." xml:space="preserve">
+    <value>收款 or receivable balances 已被并发更改。</value>
+  </data>
+  <data name="ReceiptDocument" xml:space="preserve">
+    <value>收款文件</value>
+  </data>
+  <data name="Receivable" xml:space="preserve">
+    <value>應收款</value>
+  </data>
+  <data name="Receivables" xml:space="preserve">
+    <value>應收帳款</value>
+  </data>
+  <data name="Receivables and Cash Receipts" xml:space="preserve">
+    <value>應收款與已核銷回款</value>
+  </data>
+  <data name="Received" xml:space="preserve">
+    <value>已收貨</value>
+  </data>
+  <data name="Received At" xml:space="preserve">
+    <value>收款日期</value>
+  </data>
+  <data name="Received Quantity" xml:space="preserve">
+    <value>收貨數量</value>
+  </data>
+  <data name="Received this batch" xml:space="preserve">
+    <value>本批實收</value>
+  </data>
+  <data name="Receiving photos" xml:space="preserve">
+    <value>收貨現場照片</value>
+  </data>
+  <data name="Recipient account" xml:space="preserve">
+    <value>收款帳戶</value>
+  </data>
+  <data name="Recipient account details and bank transfer reference are required." xml:space="preserve">
+    <value>必須填寫收款帳戶資訊和銀行流水號／轉帳參考號。</value>
+  </data>
+  <data name="Recognized amount" xml:space="preserve">
+    <value>已識別金額</value>
+  </data>
+  <data name="Recognized invoice total" xml:space="preserve">
+    <value>已識別發票金額彙總</value>
+  </data>
+  <data name="Reconciliation" xml:space="preserve">
+    <value>對帳</value>
+  </data>
+  <data name="Reconciliation {0}" xml:space="preserve">
+    <value>對帳 {0}</value>
+  </data>
+  <data name="Record Invoice" xml:space="preserve">
+    <value>Record 發票</value>
+  </data>
+  <data name="Record Sales Invoice" xml:space="preserve">
+    <value>Record 銷售 發票</value>
+  </data>
+  <data name="Record issued sales invoice" xml:space="preserve">
+    <value>登記已開具的銷售发票</value>
+  </data>
+  <data name="Recorded in private storage" xml:space="preserve">
+    <value>已儲存至私密空間</value>
+  </data>
+  <data name="Red-adjusted Invoice (excluded)" xml:space="preserve">
+    <value>Red-adjusted 發票 (excluded)</value>
+  </data>
+  <data name="Reduce effective node weights before adding more." xml:space="preserve">
+    <value>添加前請先降低有效节点的權重。</value>
+  </data>
+  <data name="Reduce the planned shares of existing nodes before adding more." xml:space="preserve">
+    <value>新增前請先降低現有節點的計劃佔比。</value>
+  </data>
+  <data name="Reference" xml:space="preserve">
+    <value>關聯記錄</value>
+  </data>
+  <data name="Referenced by draft invoice plan" xml:space="preserve">
+    <value>已被開票計劃草稿引用</value>
+  </data>
+  <data name="Referenced invoice plans cannot be edited." xml:space="preserve">
+    <value>Referenced 發票 plans cannot be edited.</value>
+  </data>
+  <data name="Refresh evidence after saving other changes" xml:space="preserve">
+    <value>儲存其他更改後重新整理證明材料</value>
+  </data>
+  <data name="Refresh now? Unsaved changes in other forms will be lost." xml:space="preserve">
+    <value>現在重新整理嗎？其他表單中未儲存的更改將遺失。</value>
+  </data>
+  <data name="Reg." xml:space="preserve">
+    <value>注册地址</value>
+  </data>
+  <data name="Register Customer Receipt" xml:space="preserve">
+    <value>登記客戶收款</value>
+  </data>
+  <data name="Register IT asset" xml:space="preserve">
+    <value>登記為 IT 資產</value>
+  </data>
+  <data name="Register Receipt" xml:space="preserve">
+    <value>Register 收款</value>
+  </data>
+  <data name="Register external payment" xml:space="preserve">
+    <value>登記外部付款</value>
+  </data>
+  <data name="Register only after the transfer is complete. EmployeeCenter does not initiate bank transfers." xml:space="preserve">
+    <value>請於外部轉帳完成後登記。EmployeeCenter 不發起銀行轉帳。</value>
+  </data>
+  <data name="Register supplier invoice" xml:space="preserve">
+    <value>登記供應商發票</value>
+  </data>
+  <data name="Registered invoice amount" xml:space="preserve">
+    <value>已核對發票金額</value>
+  </data>
+  <data name="Registered invoice coverage is complete. Payment remains subject to its separate checks." xml:space="preserve">
+    <value>已登記發票覆蓋完整；付款仍須通過獨立校驗。</value>
+  </data>
+  <data name="Registering from" xml:space="preserve">
+    <value>來源驗收單</value>
+  </data>
+  <data name="Reimbursable Amount" xml:space="preserve">
+    <value>折算金額</value>
+  </data>
+  <data name="Reimbursement" xml:space="preserve">
+    <value>报銷</value>
+  </data>
+  <data name="Reimbursements" xml:space="preserve">
+    <value>报銷記錄</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>拒绝</value>
+  </data>
+  <data name="Reject No-Invoice Exception" xml:space="preserve">
+    <value>拒絕無票例外</value>
+  </data>
+  <data name="Reject Permanently" xml:space="preserve">
+    <value>永久拒绝</value>
+  </data>
+  <data name="Reject Whole Expense Claim" xml:space="preserve">
+    <value>拒絕整張報銷單</value>
+  </data>
+  <data name="Reject this purchase order permanently? This cannot be undone." xml:space="preserve">
+    <value>永久拒絕此採購訂單嗎？此操作不可撤銷。</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>已拒绝</value>
+  </data>
+  <data name="Release" xml:space="preserve">
+    <value>释放</value>
+  </data>
+  <data name="Release this item's invoice allocation before unlinking its evidence." xml:space="preserve">
+    <value>請先釋放本明細的發票分配金額，再解除證明材料關聯。</value>
+  </data>
+  <data name="Release this item's invoice coverage" xml:space="preserve">
+    <value>釋放本項發票覆蓋金額</value>
+  </data>
+  <data name="Remaining" xml:space="preserve">
+    <value>剩餘</value>
+  </data>
+  <data name="Remaining Weight" xml:space="preserve">
+    <value>剩余權重</value>
+  </data>
+  <data name="Remaining budget for additional order lines" xml:space="preserve">
+    <value>可新增明細的預算額度</value>
+  </data>
+  <data name="Remaining invoice amount" xml:space="preserve">
+    <value>待核對發票金額</value>
+  </data>
+  <data name="Remaining invoice coverage: {0} {1}" xml:space="preserve">
+    <value>尚欠發票涵蓋金額：{0} {1}</value>
+  </data>
+  <data name="Remaining planned share" xml:space="preserve">
+    <value>剩餘計劃佔比</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Remove from operational display" xml:space="preserve">
+    <value>從業務頁面移除</value>
+  </data>
+  <data name="Remove from upload preview" xml:space="preserve">
+    <value>移出上傳預覽</value>
+  </data>
+  <data name="Remove unused claim link" xml:space="preserve">
+    <value>移除未使用的報銷單關聯</value>
+  </data>
+  <data name="Replace the duplicate invoice file." xml:space="preserve">
+    <value>請替換重複的發票檔案。</value>
+  </data>
+  <data name="Request" xml:space="preserve">
+    <value>申請</value>
+  </data>
+  <data name="Request advance" xml:space="preserve">
+    <value>申請預付款</value>
+  </data>
+  <data name="Requested" xml:space="preserve">
+    <value>申請金額</value>
+  </data>
+  <data name="Requested Amount" xml:space="preserve">
+    <value>申請金額</value>
+  </data>
+  <data name="Requested Date" xml:space="preserve">
+    <value>Requested 日期</value>
+  </data>
+  <data name="Requestor / PM / finance / cashier" xml:space="preserve">
+    <value>申請人／專案負責人／財務／出納</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>必填</value>
+  </data>
+  <data name="Required amount" xml:space="preserve">
+    <value>應匹配金額</value>
+  </data>
+  <data name="Reserved by proposed offsets" xml:space="preserve">
+    <value>已被待審沖抵占用</value>
+  </data>
+  <data name="Reset stages to selected payment mode" xml:space="preserve">
+    <value>按所選付款方式重設節點</value>
+  </data>
+  <data name="Resetting the template removes the current stages. Continue?" xml:space="preserve">
+    <value>重設範本將刪除目前節點。是否繼續？</value>
+  </data>
+  <data name="Resubmit delivery acceptance" xml:space="preserve">
+    <value>重新提交到貨驗收</value>
+  </data>
+  <data name="Resubmit for both payment approvals" xml:space="preserve">
+    <value>重新提交項目經理及財務付款審批</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>重試</value>
+  </data>
+  <data name="Retry OCR" xml:space="preserve">
+    <value>重試 OCR</value>
+  </data>
+  <data name="Retry failed files" xml:space="preserve">
+    <value>重試失敗文件</value>
+  </data>
+  <data name="Retryable" xml:space="preserve">
+    <value>可重試</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>退回</value>
+  </data>
+  <data name="Return No-Invoice Exception" xml:space="preserve">
+    <value>退回無票例外</value>
+  </data>
+  <data name="Return Whole Claim for Corrections" xml:space="preserve">
+    <value>退回整單補充資料</value>
+  </data>
+  <data name="Return Whole Expense Claim" xml:space="preserve">
+    <value>退回整張報銷單</value>
+  </data>
+  <data name="Return for Changes" xml:space="preserve">
+    <value>退回修改</value>
+  </data>
+  <data name="Return reason" xml:space="preserve">
+    <value>退回原因</value>
+  </data>
+  <data name="Return to AP" xml:space="preserve">
+    <value>退回應付經辦</value>
+  </data>
+  <data name="Return to creating project manager" xml:space="preserve">
+    <value>退回建立合約的專案經理補充</value>
+  </data>
+  <data name="Returned" xml:space="preserve">
+    <value>已退回</value>
+  </data>
+  <data name="Returned for resubmission" xml:space="preserve">
+    <value>退回重新提交</value>
+  </data>
+  <data name="Returned for revision" xml:space="preserve">
+    <value>退回待修改</value>
+  </data>
+  <data name="Returned to project manager" xml:space="preserve">
+    <value>已退回專案經理</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>已冲銷</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>複核</value>
+  </data>
+  <data name="Review category before upload" xml:space="preserve">
+    <value>待確認分類，尚未上傳</value>
+  </data>
+  <data name="Review comment" xml:space="preserve">
+    <value>審核意見</value>
+  </data>
+  <data name="Review delivery acceptance" xml:space="preserve">
+    <value>審閱到貨驗收</value>
+  </data>
+  <data name="Review each suggested category before uploading. No match or conflicting keywords requires a manual choice. You can correct any suggestion; files are placed in the invoice or supporting section according to your final choice." xml:space="preserve">
+    <value>上傳前請確認每個檔案的建議類別。未匹配或關鍵字衝突時必須手動選擇，任何建議均可修改；檔案按最終選擇分別進入發票或輔助附件區。</value>
+  </data>
+  <data name="Review each supplier invoice separately; the task closes only after the order is fully covered." xml:space="preserve">
+    <value>多張發票請逐張核對；累計覆蓋本訂單金額後，待辦才會關閉。</value>
+  </data>
+  <data name="Review note" xml:space="preserve">
+    <value>核對說明</value>
+  </data>
+  <data name="Review payment eligibility and continue existing applications" xml:space="preserve">
+    <value>查看付款條件並繼續已有申請</value>
+  </data>
+  <data name="Review supplier invoice" xml:space="preserve">
+    <value>核對供應商發票</value>
+  </data>
+  <data name="Review the original invoice first" xml:space="preserve">
+    <value>請先預覽發票原件</value>
+  </data>
+  <data name="Reviewed by" xml:space="preserve">
+    <value>核對人</value>
+  </data>
+  <data name="Revision" xml:space="preserve">
+    <value>修订</value>
+  </data>
+  <data name="Ride Hailing" xml:space="preserve">
+    <value>网约車</value>
+  </data>
+  <data name="Ride Hailing Details" xml:space="preserve">
+    <value>Ride Hailing 詳情</value>
+  </data>
+  <data name="RideHailing" xml:space="preserve">
+    <value>网约車</value>
+  </data>
+  <data name="Route / Toll Station" xml:space="preserve">
+    <value>路线/收費站</value>
+  </data>
+  <data name="Rule" xml:space="preserve">
+    <value>規則</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>運行中</value>
+  </data>
+  <data name="Sales Contract" xml:space="preserve">
+    <value>銷售 合同</value>
+  </data>
+  <data name="Sales Contract Details" xml:space="preserve">
+    <value>銷售合同詳情</value>
+  </data>
+  <data name="Sales Contracts" xml:space="preserve">
+    <value>銷售合同</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>保存更改</value>
+  </data>
+  <data name="Save Draft" xml:space="preserve">
+    <value>保存草稿</value>
+  </data>
+  <data name="Save Node" xml:space="preserve">
+    <value>保存节点</value>
+  </data>
+  <data name="Save Project" xml:space="preserve">
+    <value>Save 項目</value>
+  </data>
+  <data name="Save invoice plan changes" xml:space="preserve">
+    <value>保存開票計划更改</value>
+  </data>
+  <data name="Save plan and submit for procurement approval (not payment authorization)" xml:space="preserve">
+    <value>儲存計畫並提交採購審批（不是付款授權）</value>
+  </data>
+  <data name="Saving evidence link" xml:space="preserve">
+    <value>正在儲存證明材料關聯</value>
+  </data>
+  <data name="Search by Chinese city, full pinyin, initials, or province. Unlisted/overseas text is saved pending normalization; this also works without JavaScript." xml:space="preserve">
+    <value>可按中文城市名、全拼、首字母或省份搜索。未收錄或境外城市文本將保存并等待規范化；禁用 JavaScript 時同样可用。</value>
+  </data>
+  <data name="Select a PDF with a complete text layer. Scanned or image-only invoices remain pending." xml:space="preserve">
+    <value>請選擇具有完整文本層的 PDF；扫描件或纯圖片發票仍待處理。</value>
+  </data>
+  <data name="Select a business project to view traceable financial metrics." xml:space="preserve">
+    <value>选擇 a 經營 項目 to view traceable financial metrics.</value>
+  </data>
+  <data name="Select a contract archive file you are allowed to view." xml:space="preserve">
+    <value>請选擇 a 合同 archive file you are allowed to view。</value>
+  </data>
+  <data name="Select a supported file with a valid original name." xml:space="preserve">
+    <value>請選擇支援的文件格式，並提供有效的原始文件名。</value>
+  </data>
+  <data name="Select a valid approval action." xml:space="preserve">
+    <value>請选擇有效的審批操作。</value>
+  </data>
+  <data name="Select a valid file already attached to this claim." xml:space="preserve">
+    <value>請選擇已關聯至本報銷單的有效文件。</value>
+  </data>
+  <data name="Select a valid transport mode." xml:space="preserve">
+    <value>請選擇有效的交通方式。</value>
+  </data>
+  <data name="Select active project cost objects." xml:space="preserve">
+    <value>請选擇 有效 項目 cost objects。</value>
+  </data>
+  <data name="Select an active asset account belonging to the company entity." xml:space="preserve">
+    <value>請选擇 an 有效 asset 帳户 belonging to the 公司實體。</value>
+  </data>
+  <data name="Select an active buyer with the owning company role." xml:space="preserve">
+    <value>請选擇 an 有效 buyer with the owning 公司 role。</value>
+  </data>
+  <data name="Select an active company with the customer role." xml:space="preserve">
+    <value>請选擇 an 有效 公司 with the 客户 role。</value>
+  </data>
+  <data name="Select an active company with the owning company role." xml:space="preserve">
+    <value>請选擇 an 有效 公司 with the owning 公司 role。</value>
+  </data>
+  <data name="Select an active project cost object." xml:space="preserve">
+    <value>請選擇一個啟用的專案成本物件。</value>
+  </data>
+  <data name="Select an active supplier." xml:space="preserve">
+    <value>請选擇 an 有效 供應商。</value>
+  </data>
+  <data name="Select an existing finance account." xml:space="preserve">
+    <value>請选擇 an 现有 finance 帳户。</value>
+  </data>
+  <data name="Select an existing ledger transaction." xml:space="preserve">
+    <value>請选擇 an 现有 总帳 交易。</value>
+  </data>
+  <data name="Select an existing payee user." xml:space="preserve">
+    <value>請选擇 an 现有 payee 用户。</value>
+  </data>
+  <data name="Select an existing project." xml:space="preserve">
+    <value>請选擇 an 现有 項目。</value>
+  </data>
+  <data name="Select an existing purchase contract." xml:space="preserve">
+    <value>請选擇 an 现有 采購合同。</value>
+  </data>
+  <data name="Select an existing source account." xml:space="preserve">
+    <value>請选擇 an 现有 来源 帳户。</value>
+  </data>
+  <data name="Select an invoice file explicitly linked to this order before registering; no file is currently selected." xml:space="preserve">
+    <value>登記前請選擇明確關聯此订單的發票文件；目前尚未選擇。</value>
+  </data>
+  <data name="Select associated project" xml:space="preserve">
+    <value>請選擇關聯專案</value>
+  </data>
+  <data name="Select distinct active Ledger accounts." xml:space="preserve">
+    <value>請选擇 distinct 有效 总帳 accounts。</value>
+  </data>
+  <data name="Select existing files (multiple allowed)" xml:space="preserve">
+    <value>選擇已有文件（可多選）</value>
+  </data>
+  <data name="Select files to preview their categories" xml:space="preserve">
+    <value>選擇檔案並預覽分類</value>
+  </data>
+  <data name="Select independent procurement approver" xml:space="preserve">
+    <value>請選擇獨立採購審批人</value>
+  </data>
+  <data name="Select invoice evidence linked to this order" xml:space="preserve">
+    <value>請選擇已關聯此订單的發票憑證</value>
+  </data>
+  <data name="Select multiple invoices" xml:space="preserve">
+    <value>選擇多張發票</value>
+  </data>
+  <data name="Select multiple supporting files" xml:space="preserve">
+    <value>選擇多個證明文件</value>
+  </data>
+  <data name="Select one owning project" xml:space="preserve">
+    <value>請選擇一個歸屬專案</value>
+  </data>
+  <data name="Select one owning project for expense item #{0} before submitting." xml:space="preserve">
+    <value>提交前請為費用項 #{0} 選擇一個歸屬專案。</value>
+  </data>
+  <data name="Select one owning project for this expense item." xml:space="preserve">
+    <value>請為此費用項選擇一個歸屬專案。</value>
+  </data>
+  <data name="Select only when this purchase should be reviewed by an asset administrator after delivery acceptance. It does not automatically create an asset." xml:space="preserve">
+    <value>僅在此採購需於到貨驗收後由資產管理員複核時勾選；不會自動建立資產。</value>
+  </data>
+  <data name="Select payables belonging to an active company with the owning company role." xml:space="preserve">
+    <value>請选擇 payables belonging to an 有效 公司 with the owning 公司 role。</value>
+  </data>
+  <data name="Select positive payable settlement amounts." xml:space="preserve">
+    <value>請选擇 positive 應付款 settlement amounts。</value>
+  </data>
+  <data name="Select project cost objects that you participate in." xml:space="preserve">
+    <value>請选擇 項目 cost objects that you participate in。</value>
+  </data>
+  <data name="Select project cost objects." xml:space="preserve">
+    <value>請选擇 項目 cost objects。</value>
+  </data>
+  <data name="Select the actual debited account and the dedicated supplier advance account." xml:space="preserve">
+    <value>請選擇實際扣款帳戶及供應商預付款專用帳戶。</value>
+  </data>
+  <data name="Select the debited account" xml:space="preserve">
+    <value>請選擇實際扣款帳戶</value>
+  </data>
+  <data name="Select who funded this expense." xml:space="preserve">
+    <value>請选擇该費用的付款方。</value>
+  </data>
+  <data name="Selected action" xml:space="preserve">
+    <value>所选操作</value>
+  </data>
+  <data name="Seller" xml:space="preserve">
+    <value>銷售方</value>
+  </data>
+  <data name="Seller / Payee" xml:space="preserve">
+    <value>銷售方／收款方</value>
+  </data>
+  <data name="Seller Name" xml:space="preserve">
+    <value>銷售方名稱</value>
+  </data>
+  <data name="Seller Tax ID" xml:space="preserve">
+    <value>銷售方納稅人識別號</value>
+  </data>
+  <data name="Semantic Duplicate Review" xml:space="preserve">
+    <value>语义重複複核</value>
+  </data>
+  <data name="Send the application back when the applicant must make changes." xml:space="preserve">
+    <value>Send the 申請 back when the applicant must make changes.</value>
+  </data>
+  <data name="Settled" xml:space="preserve">
+    <value>已結清</value>
+  </data>
+  <data name="Settled amount" xml:space="preserve">
+    <value>已核銷金額</value>
+  </data>
+  <data name="Settlement amount exceeds a payable balance." xml:space="preserve">
+    <value>Settlement 金額 exceeds a 應付款 余額。</value>
+  </data>
+  <data name="Settlement exceeds the payable balance." xml:space="preserve">
+    <value>Settlement exceeds the 應付款 余額。</value>
+  </data>
+  <data name="Severity" xml:space="preserve">
+    <value>严重程度</value>
+  </data>
+  <data name="Short Name" xml:space="preserve">
+    <value>简稱</value>
+  </data>
+  <data name="Signed At" xml:space="preserve">
+    <value>签署日期</value>
+  </data>
+  <data name="Signed Date" xml:space="preserve">
+    <value>Signed 日期</value>
+  </data>
+  <data name="Simplified taxation" xml:space="preserve">
+    <value>簡易計稅</value>
+  </data>
+  <data name="Skipped" xml:space="preserve">
+    <value>已跳過</value>
+  </data>
+  <data name="SoftwareDevelopment" xml:space="preserve">
+    <value>軟件開發</value>
+  </data>
+  <data name="Some files failed. Successful files are saved; retry only the failed files." xml:space="preserve">
+    <value>部分文件失敗。成功文件已儲存，只需重試失敗文件。</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="Source / mode / status" xml:space="preserve">
+    <value>来源/模式/状态</value>
+  </data>
+  <data name="Source Requirements" xml:space="preserve">
+    <value>来源需求</value>
+  </data>
+  <data name="Source acceptance" xml:space="preserve">
+    <value>來源驗收</value>
+  </data>
+  <data name="Source and destination accounts must differ." xml:space="preserve">
+    <value>来源 and 目標 accounts 必须 differ。</value>
+  </data>
+  <data name="Source order" xml:space="preserve">
+    <value>來源訂單</value>
+  </data>
+  <data name="Specification" xml:space="preserve">
+    <value>規格</value>
+  </data>
+  <data name="Stable Key" xml:space="preserve">
+    <value>稳定键</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>階段</value>
+  </data>
+  <data name="Staged payment requires an advance before delivery and a balance after acceptance. Multiple all-before-delivery stages are not supported; do not change the legal terms to fit." xml:space="preserve">
+    <value>分期必須包含發貨前預付款和驗收後尾款。不支援多個全部發貨前付款節點，請勿為配合而修改合約條件。</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>步骤</value>
+  </data>
+  <data name="String" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="Structure locked by active contract or invoice activity" xml:space="preserve">
+    <value>結構已被有效合約或開票活動鎖定</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="Submit Delivery Acceptance" xml:space="preserve">
+    <value>提交交付驗收</value>
+  </data>
+  <data name="Submit Expense Claim" xml:space="preserve">
+    <value>Submit 費用 报銷單</value>
+  </data>
+  <data name="Submit Purchase Order" xml:space="preserve">
+    <value>Submit 採購 Order</value>
+  </data>
+  <data name="Submit delivery acceptance application" xml:space="preserve">
+    <value>提交交付驗收申請</value>
+  </data>
+  <data name="Submit evidence correction" xml:space="preserve">
+    <value>提交憑證補正</value>
+  </data>
+  <data name="Submit for invoice recognition" xml:space="preserve">
+    <value>提交發票識別</value>
+  </data>
+  <data name="Submit for procurement approval (not payment authorization)" xml:space="preserve">
+    <value>提交採購審批（不是付款授權）</value>
+  </data>
+  <data name="Submit invoice batch for recognition" xml:space="preserve">
+    <value>提交發票批次進行識別</value>
+  </data>
+  <data name="Submit invoice evidence" xml:space="preserve">
+    <value>提交發票憑證</value>
+  </data>
+  <data name="Submit one immutable batch. OCR must validate every PDF or OFD file and the total gross amount must exactly equal this application before sales invoices and receivables are created." xml:space="preserve">
+    <value>一次提交即形成不可追加的批次。OCR 必須核驗每個 PDF 或 OFD 檔案，且價稅合計必須精確等於本申請金額，才會建立銷項發票和應收款。</value>
+  </data>
+  <data name="Submit this financial transaction?" xml:space="preserve">
+    <value>提交此財務交易吗？</value>
+  </data>
+  <data name="Submitted" xml:space="preserve">
+    <value>已提交</value>
+  </data>
+  <data name="Submitter" xml:space="preserve">
+    <value>提交人</value>
+  </data>
+  <data name="Submitting this order generates payment milestones from the confirmed arrangement." xml:space="preserve">
+    <value>提交訂單後，會按已核准的預付安排產生付款節點。</value>
+  </data>
+  <data name="Succeeded {0}; skipped {1}; failed {2}; warnings {3}; missing attachments {4}; unresolved references {5}." xml:space="preserve">
+    <value>成功 {0}；跳過 {1}；失敗 {2}；警告 {3}；缺失附件 {4}；未解析引用 {5}。</value>
+  </data>
+  <data name="Success / skip / fail / warn" xml:space="preserve">
+    <value>成功/跳過/失敗/警告</value>
+  </data>
+  <data name="Suggested from keywords:" xml:space="preserve">
+    <value>建議分類，命中關鍵字：</value>
+  </data>
+  <data name="Supplier" xml:space="preserve">
+    <value>供應商</value>
+  </data>
+  <data name="Supplier Invoices" xml:space="preserve">
+    <value>供應商發票</value>
+  </data>
+  <data name="Supplier Prepayments" xml:space="preserve">
+    <value>供應商預付款</value>
+  </data>
+  <data name="Supplier cash payment must match the order company, supplier and currency." xml:space="preserve">
+    <value>供應商現金付款的公司、供應商及貨幣必須與採購訂單一致。</value>
+  </data>
+  <data name="Supplier code and legal name are required." xml:space="preserve">
+    <value>供應商 code and legal name are required。</value>
+  </data>
+  <data name="Supplier codes must be unique. If this supplier is already listed, use the existing record instead of creating it again." xml:space="preserve">
+    <value>供應商編碼必須唯一；如該供應商已在清單中，請直接使用現有記錄，不要重複建立。</value>
+  </data>
+  <data name="Supplier created successfully." xml:space="preserve">
+    <value>供應商已建立成功，無需重複提交。</value>
+  </data>
+  <data name="Supplier invoice" xml:space="preserve">
+    <value>供應商發票</value>
+  </data>
+  <data name="Supplier invoice procurement follow-up" xml:space="preserve">
+    <value>供應商發票跟進</value>
+  </data>
+  <data name="Supplier invoices to register" xml:space="preserve">
+    <value>待登記供應商發票</value>
+  </data>
+  <data name="Supplier payable payment" xml:space="preserve">
+    <value>供應商應付付款</value>
+  </data>
+  <data name="Supplier prepayment" xml:space="preserve">
+    <value>供應商預付款</value>
+  </data>
+  <data name="Supplier prepayment requests" xml:space="preserve">
+    <value>供應商預付款申請</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>供應商</value>
+  </data>
+  <data name="Supporting evidence" xml:space="preserve">
+    <value>證明材料</value>
+  </data>
+  <data name="Supporting evidence explains the expense but never provides invoice coverage." xml:space="preserve">
+    <value>證明材料用於說明費用，但不能提供發票覆蓋。</value>
+  </data>
+  <data name="Supporting evidence — ConsumptionDetail" xml:space="preserve">
+    <value>證明材料 — 消費明細</value>
+  </data>
+  <data name="Supporting evidence — Other" xml:space="preserve">
+    <value>證明材料 — 其他</value>
+  </data>
+  <data name="Supporting evidence — PaymentRecord" xml:space="preserve">
+    <value>證明材料 — 付款記錄</value>
+  </data>
+  <data name="Supporting evidence — PriorApproval" xml:space="preserve">
+    <value>證明材料 — 事前審批</value>
+  </data>
+  <data name="Supporting evidence — Receipt" xml:space="preserve">
+    <value>證明材料 — 收據</value>
+  </data>
+  <data name="Supporting evidence — SwiftEvidence" xml:space="preserve">
+    <value>證明材料 — 轉帳憑證</value>
+  </data>
+  <data name="Supporting evidence — TripRecord" xml:space="preserve">
+    <value>證明材料 — 行程記錄</value>
+  </data>
+  <data name="Supporting file category" xml:space="preserve">
+    <value>證明材料類別</value>
+  </data>
+  <data name="Supporting files" xml:space="preserve">
+    <value>輔助文件</value>
+  </data>
+  <data name="Supporting use preserves each supporting subtype. Existing invoice files are not eligible as supporting evidence." xml:space="preserve">
+    <value>證明材料用途保留各證明材料子類型。已有發票不能作為證明材料選擇。</value>
+  </data>
+  <data name="SupportingDocument" xml:space="preserve">
+    <value>支持文件</value>
+  </data>
+  <data name="SwiftEvidence" xml:space="preserve">
+    <value>銀行匯款證明</value>
+  </data>
+  <data name="Symbol" xml:space="preserve">
+    <value>符號</value>
+  </data>
+  <data name="Target" xml:space="preserve">
+    <value>目標</value>
+  </data>
+  <data name="Tax" xml:space="preserve">
+    <value>稅額</value>
+  </data>
+  <data name="Tax Amount" xml:space="preserve">
+    <value>稅額</value>
+  </data>
+  <data name="Tax ID" xml:space="preserve">
+    <value>稅額 ID</value>
+  </data>
+  <data name="Tax Identifier" xml:space="preserve">
+    <value>稅額 Identifier</value>
+  </data>
+  <data name="Tax Included" xml:space="preserve">
+    <value>稅額 Included</value>
+  </data>
+  <data name="Tax Rate" xml:space="preserve">
+    <value>稅額 匯率</value>
+  </data>
+  <data name="Tax exempt" xml:space="preserve">
+    <value>免稅</value>
+  </data>
+  <data name="Tax treatment" xml:space="preserve">
+    <value>稅務處理</value>
+  </data>
+  <data name="Taxable" xml:space="preserve">
+    <value>應稅</value>
+  </data>
+  <data name="TechnicalDocument" xml:space="preserve">
+    <value>技術文件</value>
+  </data>
+  <data name="Ten-thousand unit" xml:space="preserve">
+    <value>萬</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="The asset tag is generated automatically when saved." xml:space="preserve">
+    <value>資產標籤將於儲存時自動產生。</value>
+  </data>
+  <data name="The claim has no company entity." xml:space="preserve">
+    <value>The 报銷單 has no 公司實體。</value>
+  </data>
+  <data name="The current project-node link ({0}) is duplicated, inactive, or outside the project. Select an available effective node to repair this plan." xml:space="preserve">
+    <value>当前項目节点關聯（{0}）重複、未啟用或不属於该項目。請选擇可用的有效节点来修複此計划。</value>
+  </data>
+  <data name="The expense claim company must be active and have the owning company role." xml:space="preserve">
+    <value>The 費用 报銷單 公司 必须 be 有效 and have the owning 公司 role。</value>
+  </data>
+  <data name="The finance approver must verify the buyer and seller invoicing details, invoice title, tax rate, and requested gross amount before approving." xml:space="preserve">
+    <value>財務審批人必須在批准前核對購銷雙方開票資訊、開票抬頭、稅率和申請含稅金額。</value>
+  </data>
+  <data name="The issued invoices and receivables are already financial facts. Confirm that you received and reviewed the issued invoice result; any later error must use the correction or red-invoice process." xml:space="preserve">
+    <value>已開立的銷項發票和應收款已是財務事實。請確認已收到並核對開票結果；後續發現錯誤必須透過更正或紅沖流程處理。</value>
+  </data>
+  <data name="The issues below identify the expense item, invoice file, rule, and correction needed." xml:space="preserve">
+    <value>以下問題列明瞭費用項、發票檔案、違反規則及所需更正。</value>
+  </data>
+  <data name="The ledger transaction amount and currency must match the receipt." xml:space="preserve">
+    <value>The 总帳 交易 金額 and 幣种 必须 match the 收款。</value>
+  </data>
+  <data name="The ledger transaction destination must match the receipt account and company entity." xml:space="preserve">
+    <value>The 总帳 交易 目標 必须 match the 收款 帳户 and 公司實體。</value>
+  </data>
+  <data name="The ledger transaction is already linked to a receipt." xml:space="preserve">
+    <value>The 总帳 交易 is already linked to a 收款。</value>
+  </data>
+  <data name="The linked purchase contract is not active." xml:space="preserve">
+    <value>The linked 采購合同 is not 有效。</value>
+  </data>
+  <data name="The no-invoice exception changed concurrently. Reload and try again." xml:space="preserve">
+    <value>無票例外已被其他操作更新，請查看最新狀態後重試。</value>
+  </data>
+  <data name="The no-invoice exception review was saved. This does not approve or reject the whole expense claim." xml:space="preserve">
+    <value>無票例外審核結果已儲存，此操作不代表批准或拒絕整張報銷單。</value>
+  </data>
+  <data name="The no-invoice exception was approved. The whole expense claim still requires finance approval." xml:space="preserve">
+    <value>無票例外已批准，整張報銷單仍需財務審批。</value>
+  </data>
+  <data name="The no-invoice exception was returned. The claim is still awaiting finance review. To let the applicant make changes, return the whole expense claim using the claim approval action." xml:space="preserve">
+    <value>無票例外已退回，整張報銷單仍在財務審核中。如需讓申請人修改，請在整單審批操作中點擊「退回整張報銷單」。</value>
+  </data>
+  <data name="The original advance is unchanged. Enter the advance percentage to split it; a blank after-acceptance balance has been added. Confirm its trigger and invoice requirement from the contract." xml:space="preserve">
+    <value>原預付款保持不變。請填寫預付比例以拆分；已新增空白驗收後尾款。請對照合約確認尾款的觸發條件與發票要求。</value>
+  </data>
+  <data name="The owning project must belong to the claim company entity." xml:space="preserve">
+    <value>歸屬專案必須屬於報銷單公司主體。</value>
+  </data>
+  <data name="The payment already has a Ledger transaction." xml:space="preserve">
+    <value>The 付款 already has a 总帳 交易。</value>
+  </data>
+  <data name="The payment changed concurrently." xml:space="preserve">
+    <value>The 付款 已被并发更改。</value>
+  </data>
+  <data name="The payment or budget changed concurrently." xml:space="preserve">
+    <value>The 付款 or budget 已被并发更改。</value>
+  </data>
+  <data name="The payment, budget, or Ledger changed concurrently." xml:space="preserve">
+    <value>The 付款, budget, or 总帳 已被并发更改。</value>
+  </data>
+  <data name="The person recording payment must not be one of its approvers." xml:space="preserve">
+    <value>付款登記人不得為該筆付款的審批人。</value>
+  </data>
+  <data name="The project manager can only be changed from the project edit page." xml:space="preserve">
+    <value>The 項目 manager can only be changed from the 項目 编辑 page.</value>
+  </data>
+  <data name="The purchase contract changed concurrently." xml:space="preserve">
+    <value>The 采購合同 已被并发更改。</value>
+  </data>
+  <data name="The purchase order acceptance balance changed concurrently." xml:space="preserve">
+    <value>The 采購订單 acceptance 余額 已被并发更改。</value>
+  </data>
+  <data name="The purchase order changed concurrently." xml:space="preserve">
+    <value>The 采購订單 已被并发更改。</value>
+  </data>
+  <data name="The purchase order line changed concurrently." xml:space="preserve">
+    <value>The 采購订單 行 已被并发更改。</value>
+  </data>
+  <data name="The purchase order or budget changed concurrently." xml:space="preserve">
+    <value>The 采購订單 or budget 已被并发更改。</value>
+  </data>
+  <data name="The purchase order, contract, or budget changed concurrently." xml:space="preserve">
+    <value>The 采購订單, 合同, or budget 已被并发更改。</value>
+  </data>
+  <data name="The receipt Ledger posting changed concurrently. Refresh the receipt and try again." xml:space="preserve">
+    <value>The 收款 总帳 posting 已被并发更改。 Refresh the 收款 and try again。</value>
+  </data>
+  <data name="The receipt already has a ledger transaction." xml:space="preserve">
+    <value>The 收款 already has a 总帳 交易。</value>
+  </data>
+  <data name="The receipt changed concurrently." xml:space="preserve">
+    <value>The 收款 已被并发更改。</value>
+  </data>
+  <data name="The receipt deposit account no longer exists." xml:space="preserve">
+    <value>The 收款 deposit 帳户 no longer exists。</value>
+  </data>
+  <data name="The receipt destination must be an active asset account using the receipt currency and company entity." xml:space="preserve">
+    <value>The 收款 目標 必须 be an 有效 asset 帳户 using the 收款 幣种 and 公司實體。</value>
+  </data>
+  <data name="The receivable is not open for allocation." xml:space="preserve">
+    <value>The receivable is not open for 分配。</value>
+  </data>
+  <data name="The recorded reimbursement payer no longer exists. Return the claim for correction or reject it; approval is unavailable." xml:space="preserve">
+    <value>記錄的報銷付款人已不存在。請退回報銷單以更正或將其拒絕；目前無法批准。</value>
+  </data>
+  <data name="The reimbursement payee must complete bank name, account name, and bank account details before finance approval." xml:space="preserve">
+    <value>報銷收款人必須先完整填寫開戶行、戶名和銀行卡號，財務才能批准。</value>
+  </data>
+  <data name="The reimbursement payee no longer exists. Return the claim and explicitly reassign its expense items." xml:space="preserve">
+    <value>The reimbursement payee no longer exists。 Return the 报銷單 and explicitly reassign its 費用 items。</value>
+  </data>
+  <data name="The source must be an active income or receivable asset account using the receipt currency and company entity." xml:space="preserve">
+    <value>The 来源 必须 be an 有效 income or receivable asset 帳户 using the 收款 幣种 and 公司實體。</value>
+  </data>
+  <data name="The stages do not match this payment mode. Keep and edit them, or explicitly reset the template." xml:space="preserve">
+    <value>節點與付款方式不符。請保留並編輯，或明確重設範本。</value>
+  </data>
+  <data name="The supplier could not be saved. Try again. If the problem persists, contact an administrator." xml:space="preserve">
+    <value>供應商儲存失敗，請稍後重試；如仍失敗，請聯絡管理員。</value>
+  </data>
+  <data name="The supplier invoice is linked from the purchase order when available; no duplicate upload is needed." xml:space="preserve">
+    <value>供應商發票錄入採購單後自動關聯，無需重複上傳。</value>
+  </data>
+  <data name="The system verifies this declaration against the confirmed quantities and this batch before submission." xml:space="preserve">
+    <value>系統將在提交前根據已確認數量和本批數量核驗此聲明。</value>
+  </data>
+  <data name="The uploaded payment voucher is invalid or unavailable." xml:space="preserve">
+    <value>上傳的付款憑證無效或無法使用。</value>
+  </data>
+  <data name="The whole expense claim has been returned for corrections. The applicant can edit it and resubmit for project manager and finance approval." xml:space="preserve">
+    <value>整張報銷單已退回，申請人可以修改並重新提交，重新經過項目經理和財務審批。</value>
+  </data>
+  <data name="These are existing order attachments, not automatically approved purchase contracts. No duplicate upload is required." xml:space="preserve">
+    <value>以下為已有訂單附件，不會自動成為已審批採購合約，無需重複上傳。</value>
+  </data>
+  <data name="These are existing order originals, not approved prepayment arrangements. Ordinary acceptance-first purchases do not require a prepayment arrangement or duplicate upload." xml:space="preserve">
+    <value>這些是已有訂單原件，不是已確認的採購預付安排。普通驗收後付款採購無需另建預付安排或重複上傳。</value>
+  </data>
+  <data name="These are historical files only. New uploads must start from an expense item and never appear here. Removing an item or unlinking an exclusive file also removes it from this claim; files still used by another item remain. These records are read-only for audit. Use Link existing claim files under the relevant expense item to associate an eligible file. This section disappears after all files are assigned." xml:space="preserve">
+    <value>這些僅為歷史檔案。新上傳必須從費用項開始，且不會出現在這裡。移除費用項或取消關聯專用檔案也會將其從本報銷單移除；仍被其他費用項使用的檔案會保留。這些記錄僅供稽核，唯讀。請在相關費用項下使用「關聯本報銷單已有檔案」關聯符合條件的檔案。所有檔案關聯後，本區會消失。</value>
+  </data>
+  <data name="These purchase orders have outstanding payables and no independently registered supplier invoice. Procurement should obtain the invoice; an AP clerk must review and register genuine evidence before payment." xml:space="preserve">
+    <value>以下采購订單存在未結應付款，且尚無經獨立核對登記的供應商發票。采購人員應取得發票，財務經辦應在付款前核對並登記真實憑證。</value>
+  </data>
+  <data name="These values are OCR canonical data. Employees cannot edit or confirm them manually." xml:space="preserve">
+    <value>這些值是 OCR 標準資料。員工不能手動編輯或確認。</value>
+  </data>
+  <data name="This action reviews only this item's no-invoice exception. To allow changes to the claim, use Return Whole Expense Claim." xml:space="preserve">
+    <value>此操作只審核該費用項的無票例外。如需讓申請人補充資料，請使用「退回整張報銷單」。</value>
+  </data>
+  <data name="This advances the application to finance review." xml:space="preserve">
+    <value>此操作將申請推進至財務複核。</value>
+  </data>
+  <data name="This amount is required." xml:space="preserve">
+    <value>金額為必填項。</value>
+  </data>
+  <data name="This authorizes issuing an invoice for this application." xml:space="preserve">
+    <value>此操作將授權為该申請開具发票。</value>
+  </data>
+  <data name="This claim file is still used by an expense item. Unlink its evidence and release its allocations first." xml:space="preserve">
+    <value>此文件仍被費用明細使用。請先解除證明材料關聯並釋放發票分配金額。</value>
+  </data>
+  <data name="This concerns only physical arrival, not project-manager or finance approval. The system verifies it against the confirmed quantities and this batch before submission." xml:space="preserve">
+    <value>此處僅指實物是否到齊，不代表專案經理或財務已審批。系統將在提交前根據已確認數量和本批數量核驗。</value>
+  </data>
+  <data name="This currency allows one decimal place." xml:space="preserve">
+    <value>此幣种允许一位小數。</value>
+  </data>
+  <data name="This currency allows {0} decimal places." xml:space="preserve">
+    <value>此幣种允许 {0} 位小數。</value>
+  </data>
+  <data name="This employee reimbursement has no immutable recipient account snapshot. Record it as a payment-information exception; do not execute or reconstruct it." xml:space="preserve">
+    <value>該員工報銷沒有不可變的收款帳戶快照。請登記為付款資訊異常；不得執行或補造。</value>
+  </data>
+  <data name="This invoice does not need to print a purchase-order number. The selected file is linked to this order during registration; confirm the original belongs to this order." xml:space="preserve">
+    <value>發票上不要求印有采購订單號。登記時所選文件會關聯本订單；請確認原件確實屬於該订單。</value>
+  </data>
+  <data name="This invoice is still assigned to another active expense item. Unlink it there before retrying." xml:space="preserve">
+    <value>該發票仍歸屬於另一筆有效費用明細。請先在原費用明細解除關聯，再重試。</value>
+  </data>
+  <data name="This is a customer-role projection of company master data. Edit names, codes, status, and roles from the company entity record." xml:space="preserve">
+    <value>這是公司主數據的客户角色投影。請在公司實體記錄中编辑名稱、代碼、状态和角色。</value>
+  </data>
+  <data name="This node is referenced by a draft invoice plan. It can be edited but cannot be deleted." xml:space="preserve">
+    <value>This node is referenced by a draft 發票 plan. It can be edited but cannot be deleted.</value>
+  </data>
+  <data name="This order exceeds the available project budget and cannot be submitted until its amount is reduced or a higher budget is activated." xml:space="preserve">
+    <value>本訂單超出專案可用預算，須降低訂單金額或啟用更高預算後才能提交。</value>
+  </data>
+  <data name="This permanently rejects the current application attempt and cancels all remaining approval tasks." xml:space="preserve">
+    <value>此操作將永久拒绝本次申請，并取消所有剩余審批任務。</value>
+  </data>
+  <data name="This purchase order cannot be submitted because the project budget is insufficient. Adjust the order amount or activate a higher budget before resubmitting." xml:space="preserve">
+    <value>專案預算不足，無法申請採購。請調整訂單金額或啟用更高預算後重新提交。</value>
+  </data>
+  <data name="This receipt is already actively allocated to the receivable." xml:space="preserve">
+    <value>This 收款 is already actively allocated to the receivable。</value>
+  </data>
+  <data name="This receipt is confirmed and may already be allocated, but its Ledger posting is missing. Creating it only completes the accounting evidence and will not change receipt allocations or receivables." xml:space="preserve">
+    <value>此收款已確認且可能已分配，但缺少总帳記帳。创建記帳僅补全会計凭證，不会更改收款分配或應收款。</value>
+  </data>
+  <data name="This sends the application back for changes and cancels all remaining approval tasks." xml:space="preserve">
+    <value>此操作將申請退回修改，并取消所有剩余審批任務。</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>時间</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>標題</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>至</value>
+  </data>
+  <data name="Todo type" xml:space="preserve">
+    <value>待辦類型</value>
+  </data>
+  <data name="Toll" xml:space="preserve">
+    <value>通行費</value>
+  </data>
+  <data name="Toll Details" xml:space="preserve">
+    <value>Toll 詳情</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>合計</value>
+  </data>
+  <data name="Total Expenses" xml:space="preserve">
+    <value>費用總額</value>
+  </data>
+  <data name="Transport" xml:space="preserve">
+    <value>交通</value>
+  </data>
+  <data name="Transport Destination" xml:space="preserve">
+    <value>目的地</value>
+  </data>
+  <data name="Transport Details" xml:space="preserve">
+    <value>交通明細</value>
+  </data>
+  <data name="Transport Mode" xml:space="preserve">
+    <value>交通方式</value>
+  </data>
+  <data name="Transport Origin" xml:space="preserve">
+    <value>出發地</value>
+  </data>
+  <data name="Transport destination is required and limited to 200 characters." xml:space="preserve">
+    <value>請填寫交通目的地，且不超過200個字元。</value>
+  </data>
+  <data name="Transport details require the Transport category." xml:space="preserve">
+    <value>交通明細僅適用於交通費用類別。</value>
+  </data>
+  <data name="Transport origin is required and limited to 200 characters." xml:space="preserve">
+    <value>請填寫交通出發地，且不超過200個字元。</value>
+  </data>
+  <data name="Transport requires origin, destination and a valid transport mode." xml:space="preserve">
+    <value>交通費用必須填寫出發地、目的地並選擇有效的交通方式。</value>
+  </data>
+  <data name="Transportation" xml:space="preserve">
+    <value>交通</value>
+  </data>
+  <data name="Travel Meal" xml:space="preserve">
+    <value>差旅餐</value>
+  </data>
+  <data name="Trigger Description" xml:space="preserve">
+    <value>Trigger 說明</value>
+  </data>
+  <data name="Trip Ended" xml:space="preserve">
+    <value>行程結束時間</value>
+  </data>
+  <data name="Trip Started" xml:space="preserve">
+    <value>行程開始時間</value>
+  </data>
+  <data name="TripRecord" xml:space="preserve">
+    <value>行程記錄</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="Type FINALIZE-READ-ONLY after reviewing backups and reconciliation" xml:space="preserve">
+    <value>检查备份和對帳結果后輸入 FINALIZE-READ-ONLY</value>
+  </data>
+  <data name="Unallocated" xml:space="preserve">
+    <value>未分配金額</value>
+  </data>
+  <data name="Uncontrolled" xml:space="preserve">
+    <value>不受控</value>
+  </data>
+  <data name="UnderReview" xml:space="preserve">
+    <value>複核中</value>
+  </data>
+  <data name="Unidentified" xml:space="preserve">
+    <value>未识别</value>
+  </data>
+  <data name="Unit" xml:space="preserve">
+    <value>單位</value>
+  </data>
+  <data name="Unit Price" xml:space="preserve">
+    <value>單价</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Unlink from item" xml:space="preserve">
+    <value>解除與本明細的關聯</value>
+  </data>
+  <data name="Unplanned Amount" xml:space="preserve">
+    <value>Unplanned 金額</value>
+  </data>
+  <data name="Unselected category" xml:space="preserve">
+    <value>未選擇的類別</value>
+  </data>
+  <data name="Unsupported" xml:space="preserve">
+    <value>需手動輸入</value>
+  </data>
+  <data name="Unverified" xml:space="preserve">
+    <value>未驗證</value>
+  </data>
+  <data name="Updated" xml:space="preserve">
+    <value>更新時間</value>
+  </data>
+  <data name="Upload Acceptance Evidence" xml:space="preserve">
+    <value>上传验收凭證</value>
+  </data>
+  <data name="Upload a trip record as supporting evidence when available; it does not replace the required invoice." xml:space="preserve">
+    <value>有條件時請上傳行程單作為輔助憑證；其不能代替必需發票。</value>
+  </data>
+  <data name="Upload an actual supplier invoice (PDF/JPG/PNG) to the private Vault. Procurement upload alone does not verify or register an invoice. Files flagged as rejected are refused; no automated malware scan is implied." xml:space="preserve">
+    <value>請將真實供應商發票（PDF/JPG/PNG）上傳至私有存儲。采購上傳文件本身不代表發票已經核對或登記；被標記為拒绝的文件不可使用，目前不表示已执行自動惡意軟件扫描。</value>
+  </data>
+  <data name="Upload an invoice issued to the correct buyer." xml:space="preserve">
+    <value>請上傳開立給正確購買方的發票。</value>
+  </data>
+  <data name="Upload and Attach" xml:space="preserve">
+    <value>上传并附加</value>
+  </data>
+  <data name="Upload and link evidence" xml:space="preserve">
+    <value>上傳並關聯憑證</value>
+  </data>
+  <data name="Upload at least one JPG, JPEG, or PNG photo as delivery evidence." xml:space="preserve">
+    <value>請至少上傳一張 JPG、JPEG 或 PNG 格式的交付憑證照片。</value>
+  </data>
+  <data name="Upload blocked: {0} file(s) need correction. Check the highlighted files below. Your files and other form entries have been kept." xml:space="preserve">
+    <value>暫未上傳：有{0}個檔案需要處理，請檢查下方標紅檔案。已選擇的檔案和已填寫內容均已保留。</value>
+  </data>
+  <data name="Upload each invoice to its one expense item. OCR automatically creates canonical invoice data and covers the item with the recognized gross amount. No manual confirmation, allocation, or release is available." xml:space="preserve">
+    <value>請將每張發票上傳到唯一對應的費用項。OCR 會自動產生標準發票資料，並以識別的含稅金額覆蓋該費用項。不提供手動確認、分配或釋放。</value>
+  </data>
+  <data name="Upload each invoice to its one expense item. OCR automatically creates canonical invoice data and validates the item's exact recognized gross total. No manual confirmation, allocation, or release is available." xml:space="preserve">
+    <value>請將每張發票上載至其唯一費用明細。OCR 會自動建立標準化發票資料，並驗證該明細的識別含稅總額是否精確一致；不提供手動確認、分配或釋放。</value>
+  </data>
+  <data name="Upload invoice evidence" xml:space="preserve">
+    <value>上傳發票憑證</value>
+  </data>
+  <data name="Upload invoices for this item whose combined recognized total exactly matches the expense amount." xml:space="preserve">
+    <value>請為該費用明細上傳已識別金額合計與費用金額完全一致的發票。</value>
+  </data>
+  <data name="Upload issued sales invoice batch for OCR" xml:space="preserve">
+    <value>上傳銷項發票批次以供識別</value>
+  </data>
+  <data name="Upload issued sales invoice for OCR" xml:space="preserve">
+    <value>上傳銷項發票以供識別</value>
+  </data>
+  <data name="Upload selected files" xml:space="preserve">
+    <value>上傳所選文件</value>
+  </data>
+  <data name="Upload the officially issued sales invoice in PDF or OFD format. OCR must confirm it before the sales invoice and receivable are created." xml:space="preserve">
+    <value>請上傳正式開具的 PDF 或 OFD 銷項發票。OCR 確認前不會建立銷項發票和應收款。</value>
+  </data>
+  <data name="Upload the officially issued sales invoice in PDF or OFD format. Recording without it is not allowed." xml:space="preserve">
+    <value>請上傳正式開具的 PDF 或 OFD 銷項發票；未上傳不得登記開票。</value>
+  </data>
+  <data name="Upload the original invoice file again." xml:space="preserve">
+    <value>請重新上傳原始發票檔案。</value>
+  </data>
+  <data name="Upload the original online-banking receipt or payment voucher." xml:space="preserve">
+    <value>請上傳原始網銀回單或付款憑證。</value>
+  </data>
+  <data name="Upload the original payment voucher before posting." xml:space="preserve">
+    <value>入帳前請上傳原始付款憑證。</value>
+  </data>
+  <data name="Upload the original payment voucher." xml:space="preserve">
+    <value>請上傳原始付款回單。</value>
+  </data>
+  <data name="Upload the payment voucher before executing an employee reimbursement." xml:space="preserve">
+    <value>執行員工報銷前必須上傳付款回單。</value>
+  </data>
+  <data name="Uploaded" xml:space="preserve">
+    <value>已上传</value>
+  </data>
+  <data name="Uploaded invoice file for this order" xml:space="preserve">
+    <value>本订單已上傳的發票文件</value>
+  </data>
+  <data name="Uploading file" xml:space="preserve">
+    <value>正在上傳文件</value>
+  </data>
+  <data name="Use commas only as groups of three digits (for example, 10,000)." xml:space="preserve">
+    <value>逗號只能用於三位數字分组（例如 10,000）。</value>
+  </data>
+  <data name="Use matching active bank asset and expense/payable accounts from the payment company entity." xml:space="preserve">
+    <value>Use matching 有效 bank asset and 費用/應付款 accounts from the 付款 公司實體。</value>
+  </data>
+  <data name="Use one amount basis: positive percentages totaling 100%, or fixed amounts totaling the contract amount." xml:space="preserve">
+    <value>請統一使用金額類型：正數比例合計100%，或固定金額合計等於合約總額。</value>
+  </data>
+  <data name="Use only one decimal separator." xml:space="preserve">
+    <value>只能使用一個小數点。</value>
+  </data>
+  <data name="Use only the original bank receipt and verified account details. This correction records historical evidence; it does not make a new payment." xml:space="preserve">
+    <value>只能使用原始銀行回單和已核實的收款帳戶資訊。本操作僅補正歷史憑證，不會建立新的付款。</value>
+  </data>
+  <data name="Use procurement prepayments for full advance payment or stages including an advance; use purchase orders for acceptance-first purchases. Supplier Prepayments handles actual requests, approval and execution. Historical records remain unchanged." xml:space="preserve">
+    <value>採購預付用於先款後貨或含預付款的分期；純驗收後付款走普通採購訂單。「供應商預付款」辦理實際預付申請、審批和執行。歷史記錄保持不變。</value>
+  </data>
+  <data name="Use selected files as" xml:space="preserve">
+    <value>將所選檔案用作</value>
+  </data>
+  <data name="Use selected files as invoices" xml:space="preserve">
+    <value>將所選文件用作發票</value>
+  </data>
+  <data name="Use this only to reuse a file already on this claim. A file may be linked to several expense items; invoice coverage is assigned separately." xml:space="preserve">
+    <value>僅用於重複使用本報銷單已有檔案。一個檔案可關聯多個費用項；發票覆蓋金額須另行分配。</value>
+  </data>
+  <data name="Use “{0}” as an unlisted/overseas city (pending normalization)" xml:space="preserve">
+    <value>將“{0}”作為未收錄或境外城市（待規范化）</value>
+  </data>
+  <data name="VatGeneral" xml:space="preserve">
+    <value>增值稅普通發票</value>
+  </data>
+  <data name="VatSpecial" xml:space="preserve">
+    <value>增值稅專用發票</value>
+  </data>
+  <data name="Vehicle Plate" xml:space="preserve">
+    <value>車牌號</value>
+  </data>
+  <data name="Verification" xml:space="preserve">
+    <value>核验</value>
+  </data>
+  <data name="Verified" xml:space="preserve">
+    <value>已驗證</value>
+  </data>
+  <data name="Verify evidence correction" xml:space="preserve">
+    <value>覆核憑證補正</value>
+  </data>
+  <data name="Verify the amount before continuing." xml:space="preserve">
+    <value>繼續前請核對金額。</value>
+  </data>
+  <data name="Verify the original bank evidence before closing this exception." xml:space="preserve">
+    <value>關閉異常前，請覆核原始銀行憑證。</value>
+  </data>
+  <data name="Verify these amounts before posting." xml:space="preserve">
+    <value>入帳前請核對這些金額。</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>查看</value>
+  </data>
+  <data name="View OCR result" xml:space="preserve">
+    <value>查看 OCR 結果</value>
+  </data>
+  <data name="View order contract originals in procurement management" xml:space="preserve">
+    <value>在採購管理查看訂單合約原件</value>
+  </data>
+  <data name="View photo" xml:space="preserve">
+    <value>查看照片</value>
+  </data>
+  <data name="View registered asset" xml:space="preserve">
+    <value>查看已登記資產</value>
+  </data>
+  <data name="Viewer" xml:space="preserve">
+    <value>查看者</value>
+  </data>
+  <data name="Voucher" xml:space="preserve">
+    <value>回單</value>
+  </data>
+  <data name="Voucher upload failed. Choose the file and try again." xml:space="preserve">
+    <value>憑證上傳失敗，請重新選擇檔案。</value>
+  </data>
+  <data name="Waiting for OCR" xml:space="preserve">
+    <value>等待 OCR</value>
+  </data>
+  <data name="Waiting for OCR service configuration. The invoice cannot cover this expense or be submitted until OCR has completed." xml:space="preserve">
+    <value>等待 OCR 服務設定。OCR 完成前，此發票不能覆蓋費用或提交報銷。</value>
+  </data>
+  <data name="Waiting for finance approval" xml:space="preserve">
+    <value>等待財務確認</value>
+  </data>
+  <data name="Waiting for procurement execution" xml:space="preserve">
+    <value>等待採購執行人處理</value>
+  </data>
+  <data name="Waiting to upload" xml:space="preserve">
+    <value>等待上傳</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Warning/error" xml:space="preserve">
+    <value>警告/错誤</value>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>權重</value>
+  </data>
+  <data name="Why no invoice is available" xml:space="preserve">
+    <value>說明無法取得发票的原因</value>
+  </data>
+  <data name="Withdraw" xml:space="preserve">
+    <value>撤回</value>
+  </data>
+  <data name="Withdrawn" xml:space="preserve">
+    <value>已撤回</value>
+  </data>
+  <data name="Within budget" xml:space="preserve">
+    <value>預算內</value>
+  </data>
+  <data name="WrittenOff" xml:space="preserve">
+    <value>已核銷</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="Yes — all ordered goods have been received" xml:space="preserve">
+    <value>是——所有訂購貨物均已收齊</value>
+  </data>
+  <data name="You can only use projects you participate in." xml:space="preserve">
+    <value>您只能使用自己參與的專案。</value>
+  </data>
+  <data name="You cannot approve a payment that you requested or that is payable to you." xml:space="preserve">
+    <value>You 不能 approve a 付款 that you requested or that is 應付款 to you。</value>
+  </data>
+  <data name="You cannot approve your own purchase order." xml:space="preserve">
+    <value>You 不能 approve your own 采購订單。</value>
+  </data>
+  <data name="You cannot correct payment evidence for a payment that you requested or that is payable to you." xml:space="preserve">
+    <value>您不能補正自己申請或支付給自己的付款憑證。</value>
+  </data>
+  <data name="You cannot execute a payment that you requested or that is payable to you." xml:space="preserve">
+    <value>You 不能 execute a 付款 that you requested or that is 應付款 to you。</value>
+  </data>
+  <data name="You cannot review a no-invoice exception that you requested, submitted, or are being reimbursed for." xml:space="preserve">
+    <value>不能審核自己申請、提交或收款的無票例外。</value>
+  </data>
+  <data name="You cannot verify payment evidence for a payment that you requested or that is payable to you." xml:space="preserve">
+    <value>您不能覆核自己申請或支付給自己的付款憑證。</value>
+  </data>
+  <data name="You no longer have access to project {0}." xml:space="preserve">
+    <value>您已無權存取專案 {0}。</value>
+  </data>
+  <data name="Your invoices are being checked automatically. Project and finance approvals will start only after every item has complete, duplicate-free OCR-confirmed invoice coverage. Low-confidence, incomplete, unavailable, or timed-out OCR remains pending and will be retried automatically. You may withdraw to correct the claim." xml:space="preserve">
+    <value>系統正在自動核驗票據。每個費用明細均取得完整、無重複且經 OCR 確認的發票覆蓋後，才會啟動項目及財務審批。低置信度、資料不完整、服務不可用或超時的 OCR 會維持待識別並自動重試；您可撤回後修正報銷單。</value>
+  </data>
+  <data name="Zero-rated" xml:space="preserve">
+    <value>零稅率</value>
+  </data>
+  <data name="Zip" xml:space="preserve">
+    <value>邮编</value>
+  </data>
+  <data name="asset item awaiting review or registration" xml:space="preserve">
+    <value>待覆核或登記的資產項</value>
+  </data>
+  <data name="billing" xml:space="preserve">
+    <value>開票</value>
+  </data>
+  <data name="issued invoice confirmation" xml:space="preserve">
+    <value>銷項發票確認</value>
+  </data>
+  <data name="leave" xml:space="preserve">
+    <value>請假</value>
+  </data>
+  <data name="legacy reimbursement" xml:space="preserve">
+    <value>舊版報銷</value>
+  </data>
+  <data name="nights" xml:space="preserve">
+    <value>晚</value>
+  </data>
+  <data name="red-adjusted invoice records are excluded because their signed adjustment amounts are not modeled yet." xml:space="preserve">
+    <value>红字调整发票記錄已排除，因為系統尚未建模其带符號调整金額。</value>
+  </data>
+  <data name="requirement" xml:space="preserve">
+    <value>需求</value>
+  </data>
+  <data name="{0} item needs attention in {1}" xml:space="preserve">
+    <value>{1}中有 {0} 項待處理事項</value>
+  </data>
+  <data name="{0} items need attention in {1}" xml:space="preserve">
+    <value>{1}中有 {0} 項待處理事項</value>
+  </data>
+  <data name="{0} pending approval in {1}" xml:space="preserve">
+    <value>{1}中有 {0} 項待審批</value>
+  </data>
+  <data name="{0} pending approvals in {1}" xml:space="preserve">
+    <value>{1}中有 {0} 項待審批</value>
+  </data>
+  <data name="{0} pending {1} approval" xml:space="preserve">
+    <value>{0} 項待審批{1}</value>
+  </data>
+  <data name="{0} pending {1} approvals" xml:space="preserve">
+    <value>{0} 項待審批{1}</value>
+  </data>
+  <data name="{0} selected." xml:space="preserve">
+    <value>已选擇 {0}。</value>
+  </data>
+  <data name="{0} {1} items returned for changes" xml:space="preserve">
+    <value>{0} 項{1}被退回修改</value>
+  </data>
+  <data name="{0} {1} returned for changes" xml:space="preserve">
+    <value>{0} 項{1}被退回修改</value>
+  </data>
+</root>

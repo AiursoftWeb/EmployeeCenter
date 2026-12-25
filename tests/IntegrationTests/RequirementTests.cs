@@ -130,6 +130,121 @@ public class RequirementTests : TestBase
     }
 
     [TestMethod]
+    public async Task ApprovedRequirementCanCreateProjectDraft()
+    {
+        await LoginAsAdmin();
+        await PostForm("/Requirements/Create", new Dictionary<string, string>
+        {
+            { "Title", "Requirement Converted to Project" },
+            { "InputMarkdown", "# Converted project scope" }
+        });
+
+        int requirementId;
+        int customerId;
+        string adminId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            requirementId = (await db.Requirements.SingleAsync(requirement => requirement.Title == "Requirement Converted to Project")).Id;
+            customerId = (await db.Customers.SingleAsync(customer => customer.Code == Customer.InternalCustomerCode)).Id;
+            adminId = (await db.Users.SingleAsync(user => user.UserName == "admin")).Id;
+        }
+        await PostForm($"/Requirements/Approve/{requirementId}", [], tokenUrl: $"/Requirements/View/{requirementId}");
+
+        var createPage = await Http.GetAsync($"/ProjectManagement/Create?sourceRequirementId={requirementId}");
+        Assert.AreEqual(HttpStatusCode.OK, createPage.StatusCode);
+        Assert.Contains("Requirement Converted to Project", await createPage.Content.ReadAsStringAsync());
+
+        var createResponse = await PostForm("/ProjectManagement/Create", new Dictionary<string, string>
+        {
+            ["SourceRequirementId"] = requirementId.ToString(),
+            ["Name"] = "Requirement Converted to Project",
+            ["Type"] = ProjectType.Internal.ToString(),
+            ["CustomerId"] = customerId.ToString(),
+            ["ManagerId"] = adminId,
+            ["Currency"] = "CNY",
+            ["BudgetAmount"] = "0"
+        });
+        Assert.AreEqual(HttpStatusCode.Found, createResponse.StatusCode);
+
+        using var verifyScope = Server.Services.CreateScope();
+        var verifyDb = verifyScope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+        var requirement = await verifyDb.Requirements
+            .Include(item => item.Project)
+            .SingleAsync(item => item.Id == requirementId);
+        Assert.IsNotNull(requirement.Project);
+        Assert.IsNotNull(requirement.ConvertedAt);
+        Assert.AreEqual(adminId, requirement.ConvertedById);
+        Assert.AreEqual("Requirement Converted to Project", requirement.Project.Name);
+    }
+
+    [TestMethod]
+    public async Task ApprovedRequirementLinkIsIdempotent()
+    {
+        await LoginAsAdmin();
+        int requirementId;
+        int firstProjectId;
+        int secondProjectId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var customer = await db.Customers.SingleAsync(item => item.Code == Customer.InternalCustomerCode);
+            var admin = await db.Users.SingleAsync(item => item.UserName == "admin");
+            var requirement = new Requirement
+            {
+                Title = "Link idempotency",
+                Content = "Content",
+                SubmitterId = admin.Id,
+                Status = RequirementStatus.Approved
+            };
+            var firstProject = new Project { Code = "PRJ-2026-9101", Name = "First Link Target", Type = ProjectType.Internal, CustomerId = customer.Id, CreatedById = admin.Id };
+            var secondProject = new Project { Code = "PRJ-2026-9102", Name = "Second Link Target", Type = ProjectType.Internal, CustomerId = customer.Id, CreatedById = admin.Id };
+            db.AddRange(requirement, firstProject, secondProject);
+            await db.SaveChangesAsync();
+            requirementId = requirement.Id;
+            firstProjectId = firstProject.Id;
+            secondProjectId = secondProject.Id;
+        }
+
+        var firstResponse = await PostForm($"/Requirements/LinkProject/{requirementId}", new Dictionary<string, string> { ["projectId"] = firstProjectId.ToString() }, tokenUrl: $"/Requirements/View/{requirementId}");
+        Assert.AreEqual(HttpStatusCode.Found, firstResponse.StatusCode);
+        var duplicateResponse = await PostForm($"/Requirements/LinkProject/{requirementId}", new Dictionary<string, string> { ["projectId"] = secondProjectId.ToString() }, tokenUrl: $"/Requirements/View/{requirementId}");
+        Assert.AreEqual(HttpStatusCode.Found, duplicateResponse.StatusCode);
+
+        var rejectResponse = await PostForm(
+            $"/Requirements/Reject/{requirementId}",
+            [],
+            tokenUrl: $"/Requirements/View/{requirementId}");
+        Assert.AreEqual(HttpStatusCode.Conflict, rejectResponse.StatusCode);
+
+        using var verifyScope = Server.Services.CreateScope();
+        var verifyDb = verifyScope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+        var linkedRequirement = await verifyDb.Requirements.FindAsync(requirementId);
+        Assert.AreEqual(firstProjectId, linkedRequirement?.ProjectId);
+        Assert.AreEqual(RequirementStatus.Approved, linkedRequirement?.Status);
+    }
+
+    [TestMethod]
+    public async Task PendingRequirementCannotCreateProject()
+    {
+        await LoginAsAdmin();
+        await PostForm("/Requirements/Create", new Dictionary<string, string>
+        {
+            { "Title", "Pending project source" },
+            { "InputMarkdown", "Content" }
+        });
+        int requirementId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            requirementId = (await db.Requirements.SingleAsync(requirement => requirement.Title == "Pending project source")).Id;
+        }
+
+        var response = await Http.GetAsync($"/ProjectManagement/Create?sourceRequirementId={requirementId}");
+        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [TestMethod]
     public async Task EditRequirementAsCreatorTest()
     {
         await RegisterAndLoginAsync();

@@ -4,42 +4,42 @@ using Microsoft.EntityFrameworkCore;
 namespace Aiursoft.EmployeeCenter.Services;
 
 /// <summary>
-/// Service for looking up the latest exchange rates between currencies
-/// based on historical transaction data.
+/// Ledger adapter for the controlled global exchange-rate master.
 /// </summary>
-public class LedgerExchangeRateService(EmployeeCenterDbContext dbContext)
+public class LedgerExchangeRateService(
+    EmployeeCenterDbContext dbContext,
+    Currencies.ExchangeRateService exchangeRateService)
 {
     /// <summary>
-    /// Gets the latest exchange rates for all currencies used by active accounts of an entity,
-    /// relative to the specified base currency.
-    /// Rates are derived from the most recent transaction between each currency pair.
+    /// Returns how many base-currency units equal one account-currency unit.
+    /// A missing conversion blocks the dashboard rather than silently inventing a rate.
     /// </summary>
-    /// <param name="entityId">The company entity ID.</param>
-    /// <param name="baseCurrency">The base currency to convert to (e.g. "CNY").</param>
-    /// <returns>
-    /// A dictionary where key = currency code, value = how many units of base currency per 1 unit of that currency.
-    /// The base currency itself always has rate = 1.
-    /// </returns>
-    public async Task<Dictionary<string, decimal>> GetLatestExchangeRatesAsync(int entityId, string baseCurrency)
+    public async Task<Dictionary<string, decimal>> GetLatestExchangeRatesAsync(
+        int entityId,
+        string baseCurrency,
+        DateTime? businessDate = null)
     {
-        var rates = new Dictionary<string, decimal> { [baseCurrency] = 1 };
-        var accounts = await dbContext.FinanceAccounts
-            .Where(a => a.CompanyEntityId == entityId && !a.IsArchived)
+        var normalizedBase = Currencies.CurrencyService.NormalizeCode(baseCurrency);
+        var rates = new Dictionary<string, decimal> { [normalizedBase] = 1m };
+        var currencies = await dbContext.FinanceAccounts.AsNoTracking()
+            .Where(account => account.CompanyEntityId == entityId && !account.IsArchived)
+            .Select(account => account.Currency)
+            .Distinct()
             .ToListAsync();
 
-        var currencies = accounts.Select(a => a.Currency).Distinct().Where(c => c != baseCurrency).ToList();
-
-        foreach (var currency in currencies)
+        foreach (var currency in currencies.Where(currency => currency != normalizedBase))
         {
-            var rate = await dbContext.Transactions
-                .Where(t => (t.SourceAccount!.Currency == currency && t.DestinationAccount!.Currency == baseCurrency) ||
-                            (t.SourceAccount!.Currency == baseCurrency && t.DestinationAccount!.Currency == currency))
-                .OrderByDescending(t => t.TransactionTime)
-                .Select(t => t.SourceAccount!.Currency == currency ? t.ExchangeRate : 1 / t.ExchangeRate)
-                .FirstOrDefaultAsync();
-            rates[currency] = rate == 0 ? 1 : rate;
+            rates[currency] = (await exchangeRateService.GetRateAsync(
+                currency, normalizedBase, businessDate ?? DateTime.UtcNow)).Rate;
         }
 
         return rates;
     }
+
+    public Task<Currencies.ExchangeRateQuote> GetRateAsync(
+        string sourceCurrency,
+        string destinationCurrency,
+        DateTime transactionTime,
+        CancellationToken cancellationToken = default) =>
+        exchangeRateService.GetRateAsync(sourceCurrency, destinationCurrency, transactionTime, cancellationToken);
 }

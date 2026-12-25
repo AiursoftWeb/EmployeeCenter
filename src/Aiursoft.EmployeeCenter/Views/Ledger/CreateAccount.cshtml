@@ -23,8 +23,16 @@
                 </div>
                 <div class="form-group">
                     <label asp-for="Currency">@Localizer["Currency"]</label>
-                    <input asp-for="Currency" class="form-control" placeholder="@Localizer["e.g. HKD, CNY"]" />
+                    <select asp-for="Currency" class="form-select" data-currency-select>@foreach(var option in (IReadOnlyList<Aiursoft.EmployeeCenter.Models.CurrencyViewModels.CurrencyOption>)ViewBag.CurrencyOptions)
+{
+    <option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol" disabled="@(!option.IsActive && option.Code != Model.Currency)">@option.Label</option>
+}</select>
                     <span asp-validation-for="Currency" class="text-danger"></span>
+                </div>
+                <div class="form-group form-check">
+                    <input asp-for="IsSupplierAdvanceAccount" class="form-check-input" />
+                    <label asp-for="IsSupplierAdvanceAccount" class="form-check-label">@Localizer["Dedicated supplier prepayment asset account"]</label>
+                    <small class="form-text text-muted">@Localizer["Requires an asset account; use only for supplier advances of this entity and currency."]</small>
                 </div>
                 <div class="form-group form-check">
                     <input asp-for="ShowInDashboard" class="form-check-input" />

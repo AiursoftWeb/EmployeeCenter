@@ -1,0 +1,28 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ExpenseClaimViewModels.ExpenseClaimEditorViewModel
+
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@(Model.IsNew ? FinanceLocalizer["Create Expense Claim"] : FinanceLocalizer["Edit Expense Claim Draft"])</h3></div></div>
+<form asp-action="@(Model.IsNew ? "Create" : "Edit")" method="post">
+    <input type="hidden" asp-for="Id" /><input type="hidden" asp-for="Version" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="card shadow-sm">
+        <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Claim Information"]</h5></div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8 mb-3"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+                <div class="col-md-4 mb-3"><label asp-for="Currency" class="form-label"></label><select asp-for="Currency" class="form-select" data-currency-select>@foreach(var option in Model.CurrencyOptions)
+{
+    <option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol" disabled="@(!option.IsActive && option.Code != Model.Currency)">@option.Label</option>
+}</select><span asp-validation-for="Currency" class="text-danger"></span></div>
+            </div>
+            <div class="mb-3"><label asp-for="CompanyEntityId" class="form-label"></label><select asp-for="CompanyEntityId" class="form-select"><option value="">@FinanceLocalizer["-- Select Company Entity --"]</option>@foreach (var entity in Model.CompanyEntities)
+{
+    <option value="@entity.Id">@entity.CompanyName</option>
+}</select></div>
+            <div class="mb-3"><label asp-for="Purpose" class="form-label"></label><textarea asp-for="Purpose" class="form-control" rows="4"></textarea><span asp-validation-for="Purpose" class="text-danger"></span></div>
+        </div>
+    </div>
+    <div class="mb-3"><a asp-action="Index" class="btn btn-secondary">@FinanceLocalizer["Cancel"]</a><button type="submit" class="btn btn-primary">@(Model.IsNew ? FinanceLocalizer["Create Draft"] : FinanceLocalizer["Save Draft"])</button></div>
+</form>

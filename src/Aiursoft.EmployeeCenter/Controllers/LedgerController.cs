@@ -3,9 +3,14 @@ using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.LedgerViewModels;
 using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.FileStorage;
+using Aiursoft.EmployeeCenter.Services.LegacyMigration;
+using Aiursoft.EmployeeCenter.Services.Currencies;
+using Aiursoft.EmployeeCenter.Services.Auditing;
+using Aiursoft.EmployeeCenter.Services.Messaging;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,7 +26,12 @@ public class LedgerController(
     LedgerBalanceService balanceService,
     LedgerStatisticsService statisticsService,
     StorageService storageService,
-    IStringLocalizer<LedgerController> localizer) : Controller
+    IStringLocalizer<LedgerController> localizer,
+    LegacyCutoverPolicy cutoverPolicy,
+    CurrencyService currencyService,
+    UserManager<User> userManager,
+    AuditService auditService,
+    OutboxService outboxService) : Controller
 {
     // ═══════════════════════════════════════════════
     //  Page actions (return HTML views)
@@ -39,7 +49,7 @@ public class LedgerController(
     public async Task<IActionResult> Index()
     {
         var entities = await dbContext.CompanyEntities
-            .Where(t => t.CreateLedger)
+            .Where(CompanyEntity.LedgerEligibility)
             .OrderByDescending(t => t.CreationTime)
             .ToListAsync();
         var model = new IndexViewModel
@@ -59,7 +69,7 @@ public class LedgerController(
     public async Task<IActionResult> Dashboard(int id, int? accountId, int? year, int? month)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
-        if (entity == null || !entity.CreateLedger)
+        if (entity == null || !entity.HasLedger)
         {
             return NotFound();
         }
@@ -92,7 +102,7 @@ public class LedgerController(
     public async Task<IActionResult> Accounts(int id)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
-        if (entity == null || !entity.CreateLedger)
+        if (entity == null || !entity.HasLedger)
         {
             return NotFound();
         }
@@ -120,7 +130,7 @@ public class LedgerController(
     public async Task<IActionResult> DashboardSummaryApi(int id, int? accountId, int? year, int? month)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
-        if (entity == null || !entity.CreateLedger) return NotFound();
+        if (entity == null || !entity.HasLedger) return NotFound();
 
         year ??= DateTime.UtcNow.Year;
         var (startTime, endTime) = GetPeriodRange(year.Value, month);
@@ -182,7 +192,7 @@ public class LedgerController(
     public async Task<IActionResult> DashboardChartApi(int id, int? accountId, int? year)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
-        if (entity == null || !entity.CreateLedger) return NotFound();
+        if (entity == null || !entity.HasLedger) return NotFound();
 
         year ??= DateTime.UtcNow.Year;
         var rates = await exchangeRateService.GetLatestExchangeRatesAsync(id, entity.BaseCurrency);
@@ -204,7 +214,7 @@ public class LedgerController(
     public async Task<IActionResult> DashboardAssetTrendApi(int id, int? year)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
-        if (entity == null || !entity.CreateLedger) return NotFound();
+        if (entity == null || !entity.HasLedger) return NotFound();
 
         year ??= DateTime.UtcNow.Year;
         var rates = await exchangeRateService.GetLatestExchangeRatesAsync(id, entity.BaseCurrency);
@@ -225,7 +235,7 @@ public class LedgerController(
     public async Task<IActionResult> DashboardTransactionsApi(int id, int? accountId, int? year, int? month)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
-        if (entity == null || !entity.CreateLedger) return NotFound();
+        if (entity == null || !entity.HasLedger) return NotFound();
 
         year ??= DateTime.UtcNow.Year;
         var (startTime, endTime) = GetPeriodRange(year.Value, month);
@@ -259,7 +269,7 @@ public class LedgerController(
     public async Task<IActionResult> DashboardDistributionApi(int id, int accountId, int? year, int? month)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
-        if (entity == null || !entity.CreateLedger) return NotFound();
+        if (entity == null || !entity.HasLedger) return NotFound();
 
         year ??= DateTime.UtcNow.Year;
         var (startTime, endTime) = GetPeriodRange(year.Value, month);
@@ -291,8 +301,12 @@ public class LedgerController(
     }
 
     [HttpGet]
-    public IActionResult CreateAccount(int id)
+    public async Task<IActionResult> CreateAccount(int id)
     {
+        if (!await dbContext.CompanyEntities.Where(CompanyEntity.LedgerEligibility).AnyAsync(company => company.Id == id))
+            return NotFound();
+
+        ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync();
         return this.StackView(new CreateAccountViewModel
         {
             EntityId = id,
@@ -304,16 +318,34 @@ public class LedgerController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CreateAccount(CreateAccountViewModel model)
     {
+        if (!await dbContext.CompanyEntities.Where(CompanyEntity.LedgerEligibility).AnyAsync(company => company.Id == model.EntityId))
+            return NotFound();
+
         if (!ModelState.IsValid)
         {
+            ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync(model.Currency);
             model.PageTitle = localizer["Create New Account"];
             return this.StackView(model);
         }
+
+        try { model.Currency = await currencyService.RequireActiveAsync(model.Currency); }
+        catch (InvalidOperationException exception)
+        {
+            ModelState.AddModelError(nameof(model.Currency), exception.Message);
+            ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync(model.Currency);
+            return this.StackView(model);
+        }
+        if (model.IsSupplierAdvanceAccount && model.AccountType != FinanceAccountType.Asset)
+            return Conflict("Supplier prepayment accounts must be asset accounts.");
+        if (model.IsSupplierAdvanceAccount && await dbContext.FinanceAccounts.AnyAsync(a =>
+                a.CompanyEntityId == model.EntityId && a.Currency == model.Currency && a.IsSupplierAdvanceAccount))
+            return Conflict("A supplier prepayment account already exists for this entity and currency.");
 
         var account = new FinanceAccount
         {
             AccountName = model.AccountName,
             AccountType = model.AccountType,
+            IsSupplierAdvanceAccount = model.IsSupplierAdvanceAccount,
             CompanyEntityId = model.EntityId,
             Currency = model.Currency,
             ShowInDashboard = model.ShowInDashboard
@@ -334,6 +366,7 @@ public class LedgerController(
             return NotFound();
         }
 
+        ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync(account.Currency);
         var model = new EditAccountViewModel
         {
             Id = account.Id,
@@ -341,6 +374,7 @@ public class LedgerController(
             AccountName = account.AccountName,
             AccountType = account.AccountType,
             Currency = account.Currency,
+            IsSupplierAdvanceAccount = account.IsSupplierAdvanceAccount,
             ShowInDashboard = account.ShowInDashboard,
             IsArchived = account.IsArchived,
             PageTitle = $"{localizer["Edit Account"]} - {account.AccountName}"
@@ -355,6 +389,7 @@ public class LedgerController(
     {
         if (!ModelState.IsValid)
         {
+            ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync(model.Currency);
             model.PageTitle = $"{localizer["Edit Account"]} - {model.AccountName}";
             return this.StackView(model);
         }
@@ -364,10 +399,36 @@ public class LedgerController(
         {
             return NotFound();
         }
+        try { model.Currency = await currencyService.RequireActiveOrUnchangedAsync(model.Currency, account.Currency); }
+        catch (InvalidOperationException exception)
+        {
+            ModelState.AddModelError(nameof(model.Currency), exception.Message);
+            ViewBag.CurrencyOptions = await currencyService.GetOptionsAsync(account.Currency);
+            return this.StackView(model);
+        }
+        if (!await cutoverPolicy.AreWritesEnabledAsync(LegacyMigrationSourceKind.CollectionRecord) &&
+            await dbContext.Receipts.AsNoTracking().AnyAsync(receipt => receipt.LegacySource == "EmployeeCenterLegacy" && receipt.FinanceAccountId == account.Id) &&
+            (!string.Equals(account.Currency, model.Currency, StringComparison.OrdinalIgnoreCase) ||
+             account.AccountType != model.AccountType || model.IsArchived))
+            return Conflict("This account is referenced by migrated frozen collection evidence; company, currency, type, and active state cannot be changed.");
+
+        if (model.IsSupplierAdvanceAccount && (model.AccountType != FinanceAccountType.Asset || model.IsArchived))
+            return Conflict("The supplier prepayment account must remain an active asset account.");
+        if (account.IsSupplierAdvanceAccount && !model.IsSupplierAdvanceAccount &&
+            await dbContext.SupplierPrepayments.AnyAsync(p => p.AdvanceAccountId == account.Id))
+            return Conflict("An account used by supplier prepayments cannot lose its dedicated designation.");
+        if (model.IsSupplierAdvanceAccount && await dbContext.FinanceAccounts.AnyAsync(a =>
+                a.Id != account.Id && a.CompanyEntityId == account.CompanyEntityId &&
+                a.Currency == model.Currency && a.IsSupplierAdvanceAccount))
+            return Conflict("A supplier prepayment account already exists for this entity and currency.");
+        if (account.IsSupplierAdvanceAccount && await dbContext.SupplierPrepayments.AnyAsync(p => p.AdvanceAccountId == account.Id) &&
+            (!string.Equals(account.Currency, model.Currency, StringComparison.OrdinalIgnoreCase) || model.AccountType != FinanceAccountType.Asset || model.IsArchived))
+            return Conflict("An account used by supplier prepayments cannot change currency, type or active state.");
 
         account.AccountName = model.AccountName;
         account.AccountType = model.AccountType;
         account.Currency = model.Currency;
+        account.IsSupplierAdvanceAccount = model.IsSupplierAdvanceAccount;
         account.ShowInDashboard = model.ShowInDashboard;
         account.IsArchived = model.IsArchived;
 
@@ -380,7 +441,7 @@ public class LedgerController(
     public async Task<IActionResult> Transactions(int id)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
-        if (entity == null || !entity.CreateLedger)
+        if (entity == null || !entity.HasLedger)
         {
             return NotFound();
         }
@@ -405,9 +466,10 @@ public class LedgerController(
     [HttpGet]
     public async Task<IActionResult> CreateTransaction(int id)
     {
-        var accounts = await dbContext.FinanceAccounts
-            .Where(a => a.CompanyEntityId == id && !a.IsArchived)
-            .ToListAsync();
+        if (!await dbContext.CompanyEntities.Where(CompanyEntity.LedgerEligibility).AnyAsync(company => company.Id == id))
+            return NotFound();
+
+        var accounts = await ActiveTransactionAccountsAsync(id);
 
         // Also allow selecting accounts from other entities for inter-entity transactions?
         // User said "一人掌控两地公司", so maybe.
@@ -428,11 +490,12 @@ public class LedgerController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CreateTransaction(CreateTransactionViewModel model)
     {
+        if (!await dbContext.CompanyEntities.Where(CompanyEntity.LedgerEligibility).AnyAsync(company => company.Id == model.EntityId))
+            return NotFound();
+
         if (!ModelState.IsValid)
         {
-            ViewBag.Accounts = await dbContext.FinanceAccounts
-                .Where(a => a.CompanyEntityId == model.EntityId && !a.IsArchived)
-                .ToListAsync();
+            ViewBag.Accounts = await ActiveTransactionAccountsAsync(model.EntityId);
             model.PageTitle = localizer["New Transaction"];
             return this.StackView(model);
         }
@@ -444,24 +507,45 @@ public class LedgerController(
         {
             return NotFound();
         }
+        if (sourceAccount.IsSupplierAdvanceAccount || destinationAccount.IsSupplierAdvanceAccount)
+            return Conflict("Supplier prepayment asset balances can only change through the approved advance and offset workflows.");
 
         if (sourceAccount.CompanyEntityId != model.EntityId && destinationAccount.CompanyEntityId != model.EntityId)
         {
             ModelState.AddModelError(string.Empty, "At least one of the accounts must belong to the current entity.");
-            ViewBag.Accounts = await dbContext.FinanceAccounts
-                .Where(a => a.CompanyEntityId == model.EntityId && !a.IsArchived)
-                .ToListAsync();
+            ViewBag.Accounts = await ActiveTransactionAccountsAsync(model.EntityId);
             model.PageTitle = localizer["New Transaction"];
             return this.StackView(model);
         }
 
+        ExchangeRateQuote lockedQuote;
+        try
+        {
+            await currencyService.NormalizeAndValidateAmountAsync(
+                sourceAccount.Currency, model.Amount, "Transaction amount", cancellationToken: HttpContext.RequestAborted);
+            await currencyService.RequireActiveAsync(destinationAccount.Currency);
+            lockedQuote = await exchangeRateService.GetRateAsync(
+                sourceAccount.Currency, destinationAccount.Currency, model.TransactionTime);
+        }
+        catch (InvalidOperationException exception)
+        {
+            ModelState.AddModelError(string.Empty, exception.Message);
+            ViewBag.Accounts = await ActiveTransactionAccountsAsync(model.EntityId);
+            return this.StackView(model);
+        }
+        if (lockedQuote.Rate <= 0) throw new InvalidOperationException("The resolved exchange rate must be greater than zero.");
+        var actor = await userManager.GetUserAsync(User);
+        if (actor == null) return Unauthorized();
+        await using var databaseTransaction = dbContext.Database.IsRelational()
+            ? await dbContext.Database.BeginTransactionAsync()
+            : null;
         var transaction = new Transaction
         {
             Description = model.Description,
             SourceAccountId = model.SourceAccountId,
             DestinationAccountId = model.DestinationAccountId,
             Amount = model.Amount,
-            ExchangeRate = model.ExchangeRate,
+            ExchangeRate = lockedQuote.Rate,
             InvoicePath = model.InvoicePath,
             MT103Path = model.MT103Path,
             PaymentVoucherPath = model.PaymentVoucherPath,
@@ -470,6 +554,24 @@ public class LedgerController(
 
         dbContext.Transactions.Add(transaction);
         await dbContext.SaveChangesAsync();
+        auditService.Append("Transaction", transaction.Id.ToString(), "CreatedWithCentralRate", actor, after: new
+        {
+            transaction.SourceAccountId, transaction.DestinationAccountId, transaction.Amount,
+            Rate = lockedQuote.Rate, lockedQuote.DefinitionId, lockedQuote.IsReciprocal,
+            lockedQuote.EffectiveFrom, lockedQuote.Explanation,
+            Direction = $"{lockedQuote.FromCurrencyCode} -> {lockedQuote.ToCurrencyCode}"
+        });
+        outboxService.Enqueue("LedgerTransactionCreated", new
+        {
+            transaction.Id,
+            RateDefinitionId = lockedQuote.DefinitionId,
+            lockedQuote.IsReciprocal,
+            lockedQuote.EffectiveFrom,
+            lockedQuote.Explanation,
+            Direction = $"{lockedQuote.FromCurrencyCode} -> {lockedQuote.ToCurrencyCode}"
+        });
+        await dbContext.SaveChangesAsync();
+        if (databaseTransaction != null) await databaseTransaction.CommitAsync();
 
         return RedirectToAction(nameof(Dashboard), new { id = model.EntityId });
     }
@@ -483,9 +585,12 @@ public class LedgerController(
             return NotFound();
         }
 
-        var accounts = await dbContext.FinanceAccounts
-            .Where(a => a.CompanyEntityId == entityId && !a.IsArchived)
+        var accounts = await ActiveTransactionAccountsAsync(entityId);
+        var selectedAccountIds = new[] { transaction.SourceAccountId, transaction.DestinationAccountId };
+        var historicalAccounts = await dbContext.FinanceAccounts
+            .Where(account => selectedAccountIds.Contains(account.Id) && accounts.All(active => active.Id != account.Id))
             .ToListAsync();
+        accounts.AddRange(historicalAccounts);
 
         ViewBag.Accounts = accounts;
         var model = new EditTransactionViewModel
@@ -513,9 +618,7 @@ public class LedgerController(
     {
         if (!ModelState.IsValid)
         {
-            ViewBag.Accounts = await dbContext.FinanceAccounts
-                .Where(a => a.CompanyEntityId == model.EntityId && !a.IsArchived)
-                .ToListAsync();
+            ViewBag.Accounts = await ActiveTransactionAccountsAsync(model.EntityId);
             model.PageTitle = localizer["Edit Transaction"];
             return this.StackView(model);
         }
@@ -525,21 +628,67 @@ public class LedgerController(
         {
             return NotFound();
         }
+        if (await dbContext.Receipts.AnyAsync(receipt => receipt.LedgerTransactionId == model.TransactionId) ||
+            await dbContext.Payments.AnyAsync(payment => payment.LedgerTransactionId == model.TransactionId) ||
+            await dbContext.SupplierPrepayments.AnyAsync(prepayment => prepayment.LedgerTransactionId == model.TransactionId) ||
+            await dbContext.SupplierAdvanceOffsets.AnyAsync(offset => offset.LedgerTransactionId == model.TransactionId))
+        {
+            return Conflict("This transaction is linked to a confirmed receipt or payment and cannot be edited. Use a reversal workflow instead.");
+        }
 
+        var sourceAccount = await dbContext.FinanceAccounts.FindAsync(model.SourceAccountId);
+        var destinationAccount = await dbContext.FinanceAccounts.FindAsync(model.DestinationAccountId);
+        if (sourceAccount == null || destinationAccount == null) return NotFound();
+        if (sourceAccount.IsSupplierAdvanceAccount || destinationAccount.IsSupplierAdvanceAccount)
+            return Conflict("Supplier prepayment asset balances can only change through the approved advance and offset workflows.");
+        if (sourceAccount.CompanyEntityId != model.EntityId && destinationAccount.CompanyEntityId != model.EntityId)
+            return BadRequest("At least one account must belong to the current entity.");
+        ExchangeRateQuote lockedQuote;
+        try
+        {
+            await currencyService.NormalizeAndValidateAmountAsync(
+                sourceAccount.Currency, model.Amount, "Transaction amount", cancellationToken: HttpContext.RequestAborted);
+            await currencyService.RequireActiveAsync(destinationAccount.Currency);
+            lockedQuote = await exchangeRateService.GetRateAsync(
+                sourceAccount.Currency, destinationAccount.Currency, model.TransactionTime);
+        }
+        catch (InvalidOperationException exception)
+        {
+            ModelState.AddModelError(string.Empty, exception.Message);
+            ViewBag.Accounts = await ActiveTransactionAccountsAsync(model.EntityId);
+            return this.StackView(model);
+        }
+        if (lockedQuote.Rate <= 0) throw new InvalidOperationException("The resolved exchange rate must be greater than zero.");
+        var actor = await userManager.GetUserAsync(User);
+        if (actor == null) return Unauthorized();
         transaction.Description = model.Description;
         transaction.SourceAccountId = model.SourceAccountId;
         transaction.DestinationAccountId = model.DestinationAccountId;
         transaction.Amount = model.Amount;
-        transaction.ExchangeRate = model.ExchangeRate;
+        transaction.ExchangeRate = lockedQuote.Rate;
         transaction.InvoicePath = model.InvoicePath;
         transaction.MT103Path = model.MT103Path;
         transaction.PaymentVoucherPath = model.PaymentVoucherPath;
         transaction.TransactionTime = model.TransactionTime;
+        auditService.Append("Transaction", transaction.Id.ToString(), "UpdatedWithCentralRate", actor, after: new
+        {
+            transaction.SourceAccountId, transaction.DestinationAccountId, transaction.Amount,
+            Rate = lockedQuote.Rate, lockedQuote.DefinitionId, lockedQuote.IsReciprocal,
+            lockedQuote.EffectiveFrom, Direction = $"{lockedQuote.FromCurrencyCode} -> {lockedQuote.ToCurrencyCode}"
+        });
+        outboxService.Enqueue("LedgerTransactionUpdated", new { transaction.Id, RateDefinitionId = lockedQuote.DefinitionId });
 
         await dbContext.SaveChangesAsync();
 
         return RedirectToAction(nameof(Dashboard), new { id = model.EntityId });
     }
+
+    private Task<List<FinanceAccount>> ActiveTransactionAccountsAsync(int entityId) =>
+        dbContext.FinanceAccounts
+            .Where(account => account.CompanyEntityId == entityId && !account.IsArchived &&
+                              dbContext.CurrencyDefinitions.Any(currency =>
+                                  currency.Code == account.Currency && currency.IsActive))
+            .ToListAsync();
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -549,6 +698,13 @@ public class LedgerController(
         if (transaction == null)
         {
             return NotFound();
+        }
+        if (await dbContext.Receipts.AnyAsync(receipt => receipt.LedgerTransactionId == id) ||
+            await dbContext.Payments.AnyAsync(payment => payment.LedgerTransactionId == id) ||
+            await dbContext.SupplierPrepayments.AnyAsync(prepayment => prepayment.LedgerTransactionId == id) ||
+            await dbContext.SupplierAdvanceOffsets.AnyAsync(offset => offset.LedgerTransactionId == id))
+        {
+            return Conflict("This transaction is linked to a receipt or payment and cannot be deleted. Use a reversal workflow instead.");
         }
 
         dbContext.Transactions.Remove(transaction);

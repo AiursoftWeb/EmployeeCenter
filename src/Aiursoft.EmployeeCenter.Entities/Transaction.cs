@@ -27,8 +27,8 @@ public class Transaction
     public decimal Amount { get; set; }
 
     /// <summary>
-    /// Source Currency / Destination Currency.
-    /// Default is 1 if same currency.
+    /// Destination-currency units per one source-currency unit.
+    /// The destination amount is Amount * ExchangeRate; same currency is always 1.
     /// </summary>
     public decimal ExchangeRate { get; set; } = 1;
 

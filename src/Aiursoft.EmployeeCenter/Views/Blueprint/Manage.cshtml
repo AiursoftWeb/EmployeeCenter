@@ -8,21 +8,21 @@
         <h3>
             @Localizer["Manage Blueprints"] @(Model.CurrentFolder != null ? $"- {Model.CurrentFolder.Name}" : "")
             @if (Model.CurrentFolder != null)
-            {
-                <a asp-action="EditFolder" asp-route-id="@Model.CurrentFolder.Id" class="btn btn-sm btn-outline-primary ms-2">
+{
+    <a asp-action="EditFolder" asp-route-id="@Model.CurrentFolder.Id" class="btn btn-sm btn-outline-primary ms-2">
                     <i class="align-middle" data-lucide="edit-2"></i> @Localizer["Rename"]
                 </a>
-            }
+}
         </h3>
     </div>
 
     <div class="col-auto ms-auto mt-n1">
         @if (Model.FolderId != null)
-        {
-            <a asp-action="Manage" asp-route-id="@Model.CurrentFolder?.ParentFolderId" class="btn btn-secondary me-2">
+{
+    <a asp-action="Manage" asp-route-id="@Model.CurrentFolder?.ParentFolderId" class="btn btn-secondary me-2">
                 <i class="align-middle" data-lucide="arrow-left"></i> @Localizer["Back"]
             </a>
-        }
+}
         <a asp-action="CreateFolder" asp-route-id="@Model.FolderId" class="btn btn-outline-primary me-2">
             <i class="align-middle" data-lucide="folder-plus"></i> @Localizer["Create Folder"]
         </a>
@@ -49,8 +49,8 @@
             </thead>
             <tbody>
             @foreach (var folder in Model.SubFolders)
-            {
-                <tr>
+{
+    <tr>
                     <td>
                         <a asp-action="Manage" asp-route-id="@folder.Id">
                             <i class="align-middle me-2" data-lucide="folder"></i> @folder.Name
@@ -70,25 +70,25 @@
                         </form>
                     </td>
                 </tr>
-            }
+}
             @foreach (var doc in Model.Blueprints)
-            {
-                <tr>
+{
+    <tr>
                     <td>
                         <i class="align-middle me-2" data-lucide="map"></i> @doc.Title
                     </td>
                     <td class="align-middle">
                         @if (doc.Author != null)
-                        {
-                            <a asp-controller="Users" asp-action="Details" asp-route-id="@doc.AuthorId" class="text-body d-flex align-items-center">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@doc.AuthorId" class="text-body d-flex align-items-center">
                                 <img src="@StorageService.RelativePathToInternetUrl(doc.Author?.AvatarRelativePath ?? "images/default-avatar.jpg")?w=30&square=true" class="avatar img-fluid rounded me-1" alt="@doc.Author?.DisplayName" />
                                 @doc.Author?.DisplayName
                             </a>
-                        }
-                        else
-                        {
-                            <span class="text-muted">@Localizer["Unknown Author"]</span>
-                        }
+}
+else
+{
+    <span class="text-muted">@Localizer["Unknown Author"]</span>
+}
                     </td>
                     <td>
                         <label class="text-muted" data-utc-time="@doc.CreationTime.ToHtmlDateTime()"></label>
@@ -110,7 +110,7 @@
                         </form>
                     </td>
                 </tr>
-            }
+}
             </tbody>
         </table>
     </div>

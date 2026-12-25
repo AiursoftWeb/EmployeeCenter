@@ -1,0 +1,83 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@inject Aiursoft.EmployeeCenter.Services.Currencies.CurrencyService PlanCurrencyService
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.ContractPaymentPlanInput
+@{
+    var planTiming = Model.Timing;
+    var planTerms = Model.Terms;
+    var rows = Model.Stages.Count > 0 ? Model.Stages : new List<ContractPaymentPlanStage> {
+        new(planTiming == ContractPaymentTiming.BeforeDelivery ? ContractPaymentTiming.BeforeDelivery : ContractPaymentTiming.AfterAcceptance, 100, "", false) };
+    var currency = (string)ViewData["PlanCurrency"]!;
+    var amount = ViewData["PlanAmount"];
+    var posted = Context.Request.Method == "POST" && Context.Request.HasFormContentType;
+    var saved = (bool?)ViewData["HasSavedStages"] == true;
+    var supplement = (bool?)ViewData["SupplementOnly"] == true;
+    string Field(string name, string? fallback) => posted && Context.Request.Form.ContainsKey(name) ? Context.Request.Form[name].ToString() : fallback ?? "";
+}
+        @if (supplement && planTiming != ContractPaymentTiming.Unspecified)
+        { <p>付款计划类型：@planTiming（已保存）</p><select id="plan-timing" name="timing" hidden><option value="@planTiming" selected>@planTiming</option></select> }
+        else
+        { <label>付款计划类型<select id="plan-timing" name="timing" required class="form-select">
+            <option value="" selected="@(planTiming == ContractPaymentTiming.Unspecified)">请核对原件后选择</option>
+            @if ((bool?)ViewData["NewPrepaymentArrangement"] != true)
+            { <option value="AfterAcceptance" selected="@(planTiming == ContractPaymentTiming.AfterAcceptance)">验收后付款（单节点 100%）</option> }
+            else if (planTiming == ContractPaymentTiming.AfterAcceptance)
+            { <option value="AfterAcceptance" selected disabled>验收后付款不适用于新建采购预付，请改用采购订单</option> }
+            <option value="BeforeDelivery" selected="@(planTiming == ContractPaymentTiming.BeforeDelivery)">全额先付款后发货（单节点 100%）</option>
+            <option value="Staged" selected="@(planTiming == ContractPaymentTiming.Staged)">分期：部分预付款 + 验收后尾款</option>
+        </select></label> }
+        @if (supplement && !string.IsNullOrWhiteSpace(planTerms))
+        { <p>合同付款条款原文：@planTerms</p><input name="terms" type="hidden" value="@planTerms" /> }
+        else
+        { <label>合同付款条款原文（不自动生成或改写）<textarea name="terms" maxlength="1000" required class="form-control" aria-describedby="payment-terms-help">@Field("terms", planTerms)</textarea></label> }
+        <details class="mt-2"><summary>@FinanceLocalizer["Payment plan guidance"]</summary>
+        <p id="payment-terms-help" class="form-text">请按原件完整填写付款金额或比例、付款触发条件、付款期限及发票要求；示例不代表本合同条款，请勿只填写总金额。</p>
+        <p>每个节点的触发条件及发票要求均须对照原件明确填写。简单计划仅一个 100% 节点；多个节点请选分期。</p>
+        <p class="staged-only">同一计划只能使用比例或固定合同金额。比例合计须 100%；固定金额合计须 <span id="fixed-contract-total">@currency @amount</span>，每行选择同一分配方式。按合同金额分配允许部分订单，累计分配按币种精度计算，末节点吸收尾差；不允许部分订单则必须一次提交全额订单。发货前节点走预付款，验收后节点走普通应付款，预付款须冲抵，不重复支付。</p>
+        </details>
+        <div id="payment-plan-assistant" data-posted="@posted.ToString().ToLowerInvariant()" data-preserve="@((posted || saved || Model.Stages.Count > 0).ToString().ToLowerInvariant())" data-amount="@(Convert.ToString(amount, System.Globalization.CultureInfo.InvariantCulture))" data-currency="@currency" data-decimals="@(await PlanCurrencyService.GetDecimalPlacesAsync(currency))"
+             data-transition="@FinanceLocalizer["Payment mode changed. Keep and adjust the entered stages, or reset after confirmation. Cancel restores the previous plan."]"
+             data-split="@FinanceLocalizer["The original advance is unchanged. Enter the advance percentage to split it; a blank after-acceptance balance has been added. Confirm its trigger and invoice requirement from the contract."]"
+             data-manual="@FinanceLocalizer["All stages and payment timings are preserved. Review them in Advanced to match the selected mode, or cancel. Reducing to one stage requires a confirmed reset or explicit manual removal."]"
+             data-reset="@FinanceLocalizer["Resetting the template removes the current stages. Continue?"]"
+             data-mode-error="@FinanceLocalizer["The stages do not match this payment mode. Keep and edit them, or explicitly reset the template."]"
+             data-timing-error="@FinanceLocalizer["Staged payment requires an advance before delivery and a balance after acceptance. Multiple all-before-delivery stages are not supported; do not change the legal terms to fit."]"
+             data-sum-error="@FinanceLocalizer["Use one amount basis: positive percentages totaling 100%, or fixed amounts totaling the contract amount."]"
+             data-fixed-error="@FinanceLocalizer["Fixed stages require the contract currency, distinct triggers, and the same explicit partial-order policy."]"
+             data-trigger-error="@FinanceLocalizer["Enter the contractual trigger."]" data-invoice-error="@FinanceLocalizer["Choose the contractual invoice requirement."]"
+             data-required-error="@FinanceLocalizer["Check the original and explicitly enter the trigger and invoice requirement."]"
+             data-amount-error="@FinanceLocalizer["Enter a complete positive amount at the currency precision. Every rounded stage must remain positive."]"
+             data-summary="@FinanceLocalizer["Preview: total {0}; advance {1}; balance {2}."]"
+             data-advance="@FinanceLocalizer["Before delivery — advance"]" data-balance="@FinanceLocalizer["After acceptance — balance"]">
+            <p>@FinanceLocalizer["Choose the payment mode, enter the percentages, then check the preview. Only an untouched balance is suggested; triggers, invoices and legal terms are never inferred."]</p>
+            <button type="button" class="btn btn-outline-secondary" id="reset-stage-template">@FinanceLocalizer["Reset stages to selected payment mode"]</button>
+            <section id="payment-mode-decision" class="alert alert-info mt-2" aria-label="@FinanceLocalizer["Payment mode change"]" hidden>
+                <p id="payment-mode-message" role="status" aria-live="polite"></p>
+                <button type="button" class="btn btn-primary" id="retain-stage-values" aria-describedby="payment-mode-message">@FinanceLocalizer["Keep and adjust entered stages"]</button>
+                <button type="button" class="btn btn-outline-secondary" id="cancel-mode-change">@FinanceLocalizer["Cancel payment mode change"]</button>
+            </section>
+            <div id="payment-plan-errors" class="text-danger" aria-live="polite"></div>
+            <p id="payment-plan-summary" role="status" aria-live="polite"></p>
+            <details id="stage-advanced"><summary>@FinanceLocalizer["Advanced: multiple stages and fixed contractual amounts"]</summary>
+                <p>@FinanceLocalizer["Advanced controls retain all entered stages. Switching the payment mode never discards them without an explicit reset."]</p>
+            </details>
+        </div>
+        <div id="stage-rows">
+        @for (var index = 0; index < rows.Count; index++)
+        {
+            var stage = rows[index];
+            <div class="border p-2 mb-2 stage-row">
+                <label class="staged-only">金额类型<select class="form-select stage-basis"><option value="percentage" selected="@(string.IsNullOrEmpty(Field($"stages[{index}].FixedAmount", stage.FixedAmount?.ToString(System.Globalization.CultureInfo.InvariantCulture))))">比例</option><option value="fixed" selected="@(!string.IsNullOrEmpty(Field($"stages[{index}].FixedAmount", stage.FixedAmount?.ToString(System.Globalization.CultureInfo.InvariantCulture))))">固定合同金额</option></select></label>
+                <label class="staged-only">付款顺序<select data-field="Timing" name="stages[@index].Timing" required class="form-select"><option value="BeforeDelivery" selected="@(Field($"stages[{index}].Timing", stage.Timing.ToString()) == "BeforeDelivery")">发货前预付款</option><option value="AfterAcceptance" selected="@(Field($"stages[{index}].Timing", stage.Timing.ToString()) == "AfterAcceptance")">验收后普通应付款</option></select></label>
+                <label class="staged-only">比例 %<input data-field="Percentage" name="stages[@index].Percentage" value="@Field($"stages[{index}].Percentage", stage.Percentage.ToString(System.Globalization.CultureInfo.InvariantCulture))" type="number" step="0.0001" min="0" max="100" class="form-control stage-percentage" /></label>
+                <label>固定合同金额 @currency<input data-field="FixedAmount" name="stages[@index].FixedAmount" value="@Field($"stages[{index}].FixedAmount", stage.FixedAmount?.ToString(System.Globalization.CultureInfo.InvariantCulture))" type="number" step="0.0001" min="0.0001" class="form-control stage-fixed" /></label>
+                <label>@FinanceLocalizer["Currency"]<input data-field="Currency" name="stages[@index].Currency" maxlength="3" value="@Field($"stages[{index}].Currency", stage.Currency ?? currency)" class="form-control stage-fixed" /></label>
+                <label>固定金额部分订单政策<select data-field="Allocation" name="stages[@index].Allocation" required class="form-select stage-fixed"><option value="">必须明确选择</option><option value="FullContractOrderOnly" selected="@(Field($"stages[{index}].Allocation", stage.Allocation.ToString()) == "FullContractOrderOnly")">仅单笔全额合同订单，不允许部分订单</option><option value="ProportionalPartialOrders" selected="@(Field($"stages[{index}].Allocation", stage.Allocation.ToString()) == "ProportionalPartialOrders")">允许部分订单，按订单占合同金额累计分配固定金额</option></select></label>
+                <label>合同触发条件<input data-field="Trigger" name="stages[@index].Trigger" value="@Field($"stages[{index}].Trigger", stage.Trigger)" maxlength="200" required class="form-control" /></label>
+                <label>发票要求（必须明确选择）<select data-field="RequiresInvoiceBeforePayment" name="stages[@index].RequiresInvoiceBeforePayment" required class="form-select"><option value="" selected="@(posted ? Field($"stages[{index}].RequiresInvoiceBeforePayment", null) == "" : !saved)">核对原件后选择</option><option value="true" selected="@(posted ? Field($"stages[{index}].RequiresInvoiceBeforePayment", null) == "true" : saved && stage.RequiresInvoiceBeforePayment)">付款前须取得真实已登记发票</option><option value="false" selected="@(posted ? Field($"stages[{index}].RequiresInvoiceBeforePayment", null) == "false" : saved && !stage.RequiresInvoiceBeforePayment)">合同允许先款后票</option></select></label>
+                <button type="button" class="btn btn-outline-danger remove-stage staged-only">删除节点</button>
+            </div>
+        }
+        </div>
+        <button type="button" class="btn btn-outline-secondary staged-only" id="add-stage">添加节点</button>

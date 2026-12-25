@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="Access Denied" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Access Denied" xml:space="preserve">
     <value>访问被拒绝</value>
   </data>
   <data name="Account Settings" xml:space="preserve">
@@ -831,5 +830,84 @@
   <data name="Write a comment..." xml:space="preserve">
     <value>写下评论...</value>
   </data>
-
+  <data name="Expense Claims" xml:space="preserve">
+    <value>费用报销</value>
+  </data>
+  <data name="Expense Rules" xml:space="preserve">
+    <value>费用规则</value>
+  </data>
+  <data name="Procurement" xml:space="preserve">
+    <value>采购</value>
+  </data>
+  <data name="Purchase Orders" xml:space="preserve">
+    <value>采购订单</value>
+  </data>
+  <data name="Purchase Contracts" xml:space="preserve">
+    <value>采购合同</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>供应商</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>付款</value>
+  </data>
+  <data name="Project Billing" xml:space="preserve">
+    <value>项目开票</value>
+  </data>
+  <data name="Sales Contracts" xml:space="preserve">
+    <value>销售合同</value>
+  </data>
+  <data name="My Invoice Applications" xml:space="preserve">
+    <value>我的开票申请</value>
+  </data>
+  <data name="Billing Approval Inbox" xml:space="preserve">
+    <value>开票审批待办</value>
+  </data>
+  <data name="Receivables" xml:space="preserve">
+    <value>应收款</value>
+  </data>
+  <data name="Customer Receipts" xml:space="preserve">
+    <value>客户收款</value>
+  </data>
+  <data name="Business Projects" xml:space="preserve">
+    <value>经营项目</value>
+  </data>
+  <data name="Invoice Documents" xml:space="preserve">
+    <value>发票文件</value>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>客户</value>
+  </data>
+  <data name="Currencies &amp; Exchange Rates" xml:space="preserve">
+    <value>币种与汇率</value>
+  </data>
+  <data name="Legacy Finance Migration" xml:space="preserve">
+    <value>旧财务数据迁移</value>
+  </data>
+  <data name="Expense Approval Inbox" xml:space="preserve">
+    <value>费用审批待办</value>
+  </data>
+  <data name="My Expense Claims" xml:space="preserve">
+    <value>我的费用报销</value>
+  </data>
+  <data name="Payables" xml:space="preserve">
+    <value>应付款</value>
+  </data>
+  <data name="Project Customers" xml:space="preserve">
+    <value>项目客户</value>
+  </data>
+  <data name="Project Finance Dashboards" xml:space="preserve">
+    <value>项目财务看板</value>
+  </data>
+  <data name="Companies and Contacts" xml:space="preserve"><value>公司与联系人</value></data>
+  <data name="Procurement Management" xml:space="preserve">
+    <value>采购管理</value>
+  </data>
+  <data name="Procurement Prepayments" xml:space="preserve">
+    <value>采购预付</value>
+  </data>
+  <data name="Asset Candidates" xml:space="preserve"><value>资产候选</value></data>
+  <data name="Prepare supplier invoices" xml:space="preserve"><value>准备供应商发票</value></data>
+  <data name="Supplier Invoices" xml:space="preserve"><value>供应商发票</value></data>
+  <data name="Supplier Prepayments" xml:space="preserve"><value>供应商预付款</value></data>
 </root>

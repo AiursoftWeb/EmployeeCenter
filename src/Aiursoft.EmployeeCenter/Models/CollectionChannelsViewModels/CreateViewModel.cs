@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Aiursoft.EmployeeCenter.Entities;
+using Aiursoft.EmployeeCenter.Models.CurrencyViewModels;
 using Aiursoft.UiStack.Layout;
 
 namespace Aiursoft.EmployeeCenter.Models.CollectionChannelsViewModels;
@@ -23,6 +24,7 @@ public class CreateViewModel : UiStackLayoutViewModel
     public int? ContractId { get; set; }
 
     [Required]
+    [Range(typeof(decimal), "0", "999999999999999.99", ParseLimitsInInvariantCulture = true)]
     [Display(Name = "Reference Amount")]
     public decimal ReferenceAmount { get; set; }
 
@@ -52,4 +54,5 @@ public class CreateViewModel : UiStackLayoutViewModel
 
     public List<CompanyEntity> AllCompanyEntities { get; set; } = [];
     public List<Contract> AllContracts { get; set; } = [];
+    public IReadOnlyList<CurrencyOption> CurrencyOptions { get; set; } = [];
 }

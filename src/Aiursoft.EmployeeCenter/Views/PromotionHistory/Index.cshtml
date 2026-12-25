@@ -11,13 +11,13 @@
     </div>
 
     @if ((await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanEditAndViewDetailsOfUsers)).Succeeded)
-    {
-        <div class="col-auto ms-auto text-end mt-n1">
+{
+    <div class="col-auto ms-auto text-end mt-n1">
             <a asp-action="Create" class="btn btn-primary shadow-sm">
                 <i class="align-middle" data-lucide="plus"></i> @Localizer["Create Promotion"]
             </a>
         </div>
-    }
+}
 </div>
 
 <div class="row">
@@ -61,15 +61,15 @@
                 <div class="d-flex align-items-start">
                     <div class="flex-grow-1">
                         @if (Model.HasNeverBeenPromoted)
-                        {
-                            <h3 class="mb-2">@Model.TimeSinceLastPromotion.TotalDays.ToString("F0") @Localizer["Days"]</h3>
+{
+    <h3 class="mb-2">@Model.TimeSinceLastPromotion.TotalDays.ToString("F0") @Localizer["Days"]</h3>
                             <p class="mb-2">@Localizer["Days since joining (No promotions yet)"]</p>
-                        }
-                        else
-                        {
-                            <h3 class="mb-2">@Model.TimeSinceLastPromotion.TotalDays.ToString("F0") @Localizer["Days"]</h3>
+}
+else
+{
+    <h3 class="mb-2">@Model.TimeSinceLastPromotion.TotalDays.ToString("F0") @Localizer["Days"]</h3>
                             <p class="mb-2">@Localizer["Days since last promotion"]</p>
-                        }
+}
                     </div>
                     <div class="d-inline-block ms-3">
                         <div class="stat">
@@ -102,20 +102,20 @@
                         </thead>
                         <tbody>
                             @foreach (var history in Model.Histories)
-                            {
-                                <tr>
+{
+    <tr>
                             <td data-order="@history.User?.DisplayName">
                                 @if (history.User != null)
-                                {
-                                    <a asp-controller="Users" asp-action="Details" asp-route-id="@history.UserId" class="text-body d-flex align-items-center">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@history.UserId" class="text-body d-flex align-items-center">
                                         <img src="@StorageService.RelativePathToInternetUrl(history.User?.AvatarRelativePath ?? Aiursoft.EmployeeCenter.Entities.User.DefaultAvatarPath)?w=40&h=40&square=true" class="rounded-circle me-2" width="32" height="32" alt="@history.User?.DisplayName">
                                         <div class="fw-bold">@history.User?.DisplayName</div>
                                     </a>
-                                }
-                                else
-                                {
-                                    <span class="text-muted">@Localizer["Unknown User"]</span>
-                                }
+}
+else
+{
+    <span class="text-muted">@Localizer["Unknown User"]</span>
+}
                             </td>
                                     <td>
                                         <span class="badge bg-secondary">@(history.OldJobLevel ?? "N/A")</span>
@@ -130,27 +130,27 @@
                                     </td>
                             <td>
                                 @if (history.Promoter != null)
-                                {
-                                    <a asp-controller="Users" asp-action="Details" asp-route-id="@history.PromoterId" class="text-body d-flex align-items-center">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@history.PromoterId" class="text-body d-flex align-items-center">
                                         <img src="@StorageService.RelativePathToInternetUrl(history.Promoter.AvatarRelativePath)?w=40&h=40&square=true" class="rounded-circle me-2" width="24" height="24" alt="@history.Promoter.DisplayName">
                                         <span class="small">@history.Promoter.DisplayName</span>
                                     </a>
-                                }
-                                else
-                                {
-                                    <span class="text-muted small">@Localizer["System"]</span>
-                                }
+}
+else
+{
+    <span class="text-muted small">@Localizer["System"]</span>
+}
                             </td>
                                 </tr>
-                            }
+}
                             @if (!Model.Histories.Any())
-                            {
-                                <tr>
+{
+    <tr>
                                     <td colspan="5" class="text-center py-4 text-muted">
                                         @Localizer["No promotion history found."]
                                     </td>
                                 </tr>
-                            }
+}
                         </tbody>
                     </table>
                 </div>

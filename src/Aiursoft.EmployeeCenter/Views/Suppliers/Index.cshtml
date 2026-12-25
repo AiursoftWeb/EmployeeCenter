@@ -1,0 +1,14 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.SupplierIndexViewModel
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Suppliers"]</h3><div class="text-muted">@FinanceLocalizer["Procurement suppliers are independent from legacy asset vendors."]</div></div></div>
+@if (TempData["SupplierCreated"] is true)
+{
+    <div class="alert alert-success" role="status">@FinanceLocalizer["Supplier created successfully."]</div>
+}
+@if (TempData["SupplierBankNotice"] is string supplierBankNotice)
+{ <div class="alert alert-success" role="status">@supplierBankNotice</div> }<div class="row"><div class="col-lg-8"><div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>@FinanceLocalizer["Code"]</th><th>@FinanceLocalizer["Legal Name"]</th><th>@FinanceLocalizer["Tax ID"]</th><th>@FinanceLocalizer["Contact"]</th><th>@FinanceLocalizer["Active"]</th></tr></thead><tbody>@foreach (var supplier in Model.Suppliers)
+{
+    <tr><td>@supplier.Code</td><td>@supplier.LegalName</td><td>@supplier.TaxIdentifier</td><td>@supplier.ContactName @supplier.ContactInfo</td><td>@supplier.IsActive <a asp-action="EditBank" asp-route-id="@supplier.Id" class="btn btn-sm btn-outline-primary ms-2">核对并维护收款账户</a></td></tr>
+}</tbody></table></div></div></div><div class="col-lg-4"><div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Create Supplier"]</h5></div><div class="card-body"><partial name="_SupplierEditor" model="Model.Editor" /></div></div></div></div>

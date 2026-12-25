@@ -1,0 +1,26 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ExpenseClaimViewModels.ExpenseClaimIndexViewModel
+
+<div class="row mb-2 mb-xl-3">
+    <div class="col"><h3>@FinanceLocalizer["My Expense Claims"]</h3><div class="text-muted">@FinanceLocalizer["Create multi-item expense claims and allocate costs to projects."]</div></div>
+    <div class="col-auto ms-auto"><a asp-action="Create" class="btn btn-primary"><i class="align-middle" data-lucide="plus"></i> @FinanceLocalizer["Create Expense Claim"]</a></div>
+</div>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>@FinanceLocalizer["Claim No."]</th><th>@FinanceLocalizer["Title"]</th><th>@FinanceLocalizer["Items"]</th><th>@FinanceLocalizer["Total"]</th><th>@FinanceLocalizer["Status"]</th><th>@FinanceLocalizer["Updated"]</th><th></th></tr></thead>
+            <tbody>
+            @if (!Model.Claims.Any())
+{
+    <tr><td colspan="7" class="text-center text-muted">@FinanceLocalizer["No expense claims found."]</td></tr>
+}
+            @foreach (var claim in Model.Claims)
+{
+    <tr><td>@claim.ClaimNo</td><td>@claim.Title</td><td>@claim.Items.Count</td><td>@claim.ClaimCurrency @((claim.BusinessStatus is ExpenseClaimBusinessStatus.Draft or ExpenseClaimBusinessStatus.Returned or ExpenseClaimBusinessStatus.Withdrawn ? claim.Items.Sum(item => item.ReimbursableAmount) : claim.SubmittedTotal ?? claim.Items.Sum(item => item.ReimbursableAmount)).ToString("N2"))</td><td><span class="badge bg-info">@FinanceLocalizer[claim.BusinessStatus.ToString()]</span></td><td data-utc-time="@claim.UpdateTime.ToHtmlDateTime()"></td><td class="text-end"><a asp-action="Details" asp-route-id="@claim.Id" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["View"]</a></td></tr>
+}
+            </tbody>
+        </table>
+    </div>
+</div>

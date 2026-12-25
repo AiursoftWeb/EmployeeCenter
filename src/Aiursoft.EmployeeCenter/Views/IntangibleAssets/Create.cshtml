@@ -94,13 +94,16 @@
                             <div class="col-md-6 mb-3">
                                 <label asp-for="PurchasePrice" class="form-label">@Localizer["Purchase Price"]</label>
                                 <div class="input-group">
-                                    <input asp-for="PurchasePrice" type="number" step="0.01" class="form-control" />
+                                    <input asp-for="PurchasePrice" type="number" step="0.01" class="form-control" data-money-input data-currency-source="Currency" />
                                 </div>
                                 <span asp-validation-for="PurchasePrice" class="text-danger"></span>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label asp-for="Currency" class="form-label">@Localizer["Currency"]</label>
-                                <select asp-for="Currency" class="form-select" asp-items="@(new SelectList(Model.CurrencyOptions, "Key", "Value"))"></select>
+                                <select asp-for="Currency" class="form-select" data-currency-select>@foreach(var option in Model.CurrencyOptions)
+{
+    <option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol" disabled="@(!option.IsActive && option.Code != Model.Currency)">@option.Label</option>
+}</select>
                                 <span asp-validation-for="Currency" class="text-danger"></span>
                             </div>
                         </div>
@@ -131,9 +134,9 @@
                                 <select asp-for="AssigneeId" class="form-select">
                                     <option value="">@Localizer["None"]</option>
                                     @foreach (var user in Model.AllUsers)
-                                    {
-                                        <option value="@user.Id">@user.DisplayName</option>
-                                    }
+{
+    <option value="@user.Id">@user.DisplayName</option>
+}
                                 </select>
                                 <span asp-validation-for="AssigneeId" class="text-danger"></span>
                             </div>

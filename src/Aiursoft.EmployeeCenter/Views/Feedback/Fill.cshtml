@@ -5,9 +5,9 @@
     <div class="col-auto d-none d-sm-block">
         <h3>@Model.Questionnaire!.Title</h3>
         @if (!string.IsNullOrEmpty(Model.Questionnaire.Description))
-        {
-            <p class="text-muted">@Model.Questionnaire.Description</p>
-        }
+{
+    <p class="text-muted">@Model.Questionnaire.Description</p>
+}
     </div>
 </div>
 
@@ -58,7 +58,7 @@
                                             @opt
                                         </label>
                                     </div>
-                                }
+}
                             }
                             else if (q.Type == SignalQuestionType.FillInTheBlank)
                             {
@@ -70,9 +70,9 @@
                             else if (q.Type == SignalQuestionType.ShortAnswer)
                             {
                                 <textarea name="Answers[@q.Id]" class="form-control" rows="3" placeholder="@Localizer["Type your response here..."]" required></textarea>
-                            }
+}
                         </div>
-                    }
+}
 
                     <div class="mt-4">
                         <button type="submit" class="btn btn-success btn-lg">@Localizer["Submit Feedback"]</button>

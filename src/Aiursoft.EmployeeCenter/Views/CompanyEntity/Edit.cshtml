@@ -1,3 +1,7 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@using Aiursoft.EmployeeCenter.Services
 @model Aiursoft.EmployeeCenter.Models.CompanyEntityViewModels.EditViewModel
 
 <div class="container-fluid">
@@ -11,6 +15,33 @@
             <form asp-controller="CompanyEntity" asp-action="Edit" method="post">
                 <input asp-for="Id" type="hidden" />
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="card border-primary mb-4">
+                    <div class="card-header"><strong>@Localizer["Business Roles"]</strong></div>
+                    <div class="card-body">
+                        <p class="text-muted">@Localizer["Customer Company feeds project, contract, and customer selections. Owning Company Entity identifies our signing and accounting entity."]</p>
+                        <div class="row">
+                            <div class="col-md-4 form-check ms-3">
+                                <input asp-for="CanBeCustomer" class="form-check-input" />
+                                <label asp-for="CanBeCustomer" class="form-check-label"></label>
+                            </div>
+                            <div class="col-md-4 form-check">
+                                <input asp-for="CanOwnProjects" class="form-check-input" />
+                                <label asp-for="CanOwnProjects" class="form-check-label"></label>
+                            </div>
+                            <div class="col-md-3 form-check">
+                                <input asp-for="IsActive" class="form-check-input" />
+                                <label asp-for="IsActive" class="form-check-label"></label>
+                            </div>
+                        </div>
+                        <div class="form-group mt-3">
+                            <label asp-for="CustomerCode"></label>
+                            <input asp-for="CustomerCode" class="form-control" />
+                            <div class="form-text">@Localizer["Required for the customer role. Disabling the role retains but deactivates the compatibility customer record."]</div>
+                            <span asp-validation-for="CustomerCode" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="row">
                     <div class="col-md-6">
@@ -161,26 +192,23 @@
                         </div>
                         <div class="form-group">
                             <label asp-for="BaseCurrency"></label>
-                            <select asp-for="BaseCurrency" class="form-control">
-                                <option value="CNY">CNY - Chinese Yuan</option>
-                                <option value="HKD">HKD - Hong Kong Dollar</option>
-                                <option value="USD">USD - US Dollar</option>
-                                <option value="EUR">EUR - Euro</option>
-                                <option value="GBP">GBP - British Pound</option>
-                                <option value="JPY">JPY - Japanese Yen</option>
-                            </select>
+                            <select asp-for="BaseCurrency" class="form-control">@foreach(var option in (IReadOnlyList<Aiursoft.EmployeeCenter.Models.CurrencyViewModels.CurrencyOption>)ViewBag.CurrencyOptions)
+{
+    <option value="@option.Code" disabled="@(!option.IsActive && option.Code != Model.BaseCurrency)">@option.Label</option>
+}</select>
                             <span asp-validation-for="BaseCurrency" class="text-danger"></span>
                         </div>
                         <div class="form-group form-check">
                             <input asp-for="CreateLedger" class="form-check-input" />
                             <label asp-for="CreateLedger" class="form-check-label"></label>
                             <span asp-validation-for="CreateLedger" class="text-danger"></span>
+                            <div class="form-text">@FinanceLocalizer["Active owned companies have a ledger automatically."]</div>
                         </div>
                     </div>
                  </div>
 
                 <button type="submit" class="btn btn-primary">@Localizer["Save Changes"]</button>
-                <a asp-action="Index" class="btn btn-secondary">@Localizer["Cancel"]</a>
+                <a href="@Url.CompanyContactHub()" class="btn btn-secondary">@Localizer["Cancel"]</a>
             </form>
         </div>
     </div>

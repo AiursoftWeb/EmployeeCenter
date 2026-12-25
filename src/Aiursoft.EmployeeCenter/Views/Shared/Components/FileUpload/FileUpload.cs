@@ -13,9 +13,10 @@ public class FileUpload(StorageService storage) : ViewComponent
         string? allowedExtensions = null,
         bool isVault = false,
         bool? existingFileIsVault = null,
-        string? fieldName = null)
+        string? fieldName = null,
+        string? signedUploadEndpoint = null)
     {
-        var uploadEndpoint = storage.GetUploadUrl(
+        var uploadEndpoint = signedUploadEndpoint ?? storage.GetUploadUrl(
             subfolder.TrimEnd('/', '\\'),
             isVault,
             maxSizeInMb,

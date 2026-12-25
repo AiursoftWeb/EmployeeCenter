@@ -31,19 +31,19 @@
                     <label class="form-label text-muted">@Localizer["Manager"]</label>
                     <div>
                         @if (Model.MarketChannel.Manager != null)
-                        {
-                            <a asp-controller="Users" asp-action="Details" asp-route-id="@Model.MarketChannel.ManagerId" class="text-body d-flex align-items-center">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@Model.MarketChannel.ManagerId" class="text-body d-flex align-items-center">
                                 <img src="@StorageService.RelativePathToInternetUrl(Model.MarketChannel.Manager?.AvatarRelativePath ?? "images/default-avatar.jpg")?w=40&square=true" class="avatar img-fluid rounded me-2" alt="@Model.MarketChannel.Manager?.DisplayName" />
                                 <div>
                                     <div class="fw-bold">@Model.MarketChannel.Manager?.DisplayName</div>
                                     <div class="small text-muted">@Model.MarketChannel.Manager?.Email</div>
                                 </div>
                             </a>
-                        }
-                        else
-                        {
-                            <span class="text-muted">@Localizer["Unknown Manager"]</span>
-                        }
+}
+else
+{
+    <span class="text-muted">@Localizer["Unknown Manager"]</span>
+}
                     </div>
                 </div>
                 <div class="mb-3">
@@ -64,15 +64,15 @@
             </div>
             <div class="card-body">
                 @if (string.IsNullOrWhiteSpace(Model.MarketChannel.Description))
-                {
-                    <p class="text-muted mb-0">@Localizer["No remarks provided."]</p>
-                }
-                else
-                {
-                    <div class="markdown-content">
+{
+    <p class="text-muted mb-0">@Localizer["No remarks provided."]</p>
+}
+else
+{
+    <div class="markdown-content">
                         @MarkdownDisplay.RenderMarkdown(Model.MarketChannel.Description)
                     </div>
-                }
+}
             </div>
         </div>
     </div>

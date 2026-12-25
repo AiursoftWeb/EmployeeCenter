@@ -169,6 +169,24 @@ public class FilesControllerTests : TestBase
     }
 
     [TestMethod]
+    public async Task ExpenseEvidenceGrantRejectsFakePdfAndRasterFiles()
+    {
+        await LoginAsAdmin();
+        var storage = GetService<StorageService>();
+        var uploadUrl = storage.GetExpenseEvidenceUploadUrl("expense-evidence", isVault: true, maxSizeInMb: 1);
+        foreach (var name in new[] { "fake.pdf", "fake.jpg", "fake.png" })
+        {
+            using var content = new MultipartFormDataContent();
+            content.Add(new StringContent("not an allowed file"), "file", name);
+            var response = await Http.PostAsync(uploadUrl, content);
+            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode, name);
+        }
+        using var validPdf = new MultipartFormDataContent();
+        validPdf.Add(new StringContent("%PDF-1.4 minimal"), "file", "valid.pdf");
+        Assert.AreEqual(HttpStatusCode.OK, (await Http.PostAsync(uploadUrl, validPdf)).StatusCode);
+    }
+
+    [TestMethod]
     public async Task TestImageGrantRejectsHtmlAndFakeImage()
     {
         await LoginAsAdmin();

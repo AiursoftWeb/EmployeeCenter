@@ -1,0 +1,66 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Aiursoft.EmployeeCenter.Models.ExpenseClaimViewModels
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model ExpenseItemEvidenceViewModel
+@{
+    var claimModel = Model.ClaimModel;
+    var claim = claimModel.Claim;
+    var item = Model.Item;
+    var invoices = Model.Files.Where(file => file.ClaimLink.Category == AttachmentCategory.Invoice).ToArray();
+    var supporting = Model.Files.Where(file => file.ClaimLink.Category != AttachmentCategory.Invoice).ToArray();
+    var coverage = claimModel.InvoiceCompliance?.Items.SingleOrDefault(value => value.ItemId == item.Id);
+}
+<section class="border rounded p-3 mt-3" aria-labelledby="invoice-heading-@item.Id">
+    <h6 id="invoice-heading-@item.Id">@FinanceLocalizer["Item invoices"]</h6>
+    <p class="small text-muted">@FinanceLocalizer["Upload each invoice to its one expense item. OCR automatically creates canonical invoice data and validates the item's exact recognized gross total. No manual confirmation, allocation, or release is available."]</p>
+    @if (coverage != null)
+{
+    <div class="small mb-2">@FinanceLocalizer["Expense amount"]: @coverage.Required.ToString("N2") @claim.ClaimCurrency · @FinanceLocalizer["Recognized invoice total"]: @coverage.Covered.ToString("N2") @claim.ClaimCurrency · <strong>@(coverage.IsCovered ? FinanceLocalizer["Amount matched"] : FinanceLocalizer["Amount mismatch; the recognized invoice total must exactly equal the expense amount"])</strong></div>
+}
+    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>@FinanceLocalizer["File"]</th><th>@FinanceLocalizer["Invoice Number"] / @FinanceLocalizer["Seller Name"]</th><th>@FinanceLocalizer["Status"]</th><th>@FinanceLocalizer["Recognized amount"]</th><th>@FinanceLocalizer["Actions"]</th></tr></thead><tbody>
+    @foreach (var file in invoices)
+    {
+        var invoice = file.Invoice;
+        <tr><td><a asp-action="AttachmentDownloadUrl" asp-route-id="@claim.Id" asp-route-attachmentId="@file.ClaimLink.AttachmentId">@file.ClaimLink.Attachment?.OriginalFileName</a></td>
+        <td>@(invoice?.InvoiceNumber ?? FinanceLocalizer["Waiting for OCR"].Value)<div class="small">@invoice?.SellerName · @(invoice == null ? "—" : FinanceLocalizer[invoice.DocumentType.ToString()].Value) · @invoice?.IssueDate?.ToString("yyyy-MM-dd")</div></td>
+        <td>@if (invoice != null)
+{
+    <div>@FinanceLocalizer[invoice.ProcessingStatus.ToString()]</div><div>@FinanceLocalizer[invoice.VerificationStatus.ToString()] · @FinanceLocalizer[invoice.DuplicateStatus.ToString()]</div>
+} else { @FinanceLocalizer["Waiting for OCR"] }</td>
+        <td>@(invoice?.GrossAmount?.ToString("N2") ?? "—") @claim.ClaimCurrency</td>
+        <td>@if (invoice != null)
+{
+    <a asp-controller="InvoiceDocuments" asp-action="Details" asp-route-id="@invoice.Id" asp-route-targetItemId="@item.Id" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["View OCR result"]</a>
+}
+        @if (claimModel.CanEdit && file.EvidenceId.HasValue && invoice?.VerificationStatus != InvoiceVerificationStatus.MachineConfirmed)
+{
+    <form asp-action="UnlinkEvidence" asp-route-id="@claim.Id" method="post" class="mt-1"><input type="hidden" name="expenseItemId" value="@item.Id" /><input type="hidden" name="claimLinkId" value="@file.ClaimLink.Id" /><button class="btn btn-sm btn-outline-danger">@FinanceLocalizer["Unlink from item"]</button></form>
+}</td></tr>
+}
+    @if (invoices.Length == 0)
+{
+    <tr><td colspan="5">@FinanceLocalizer["No invoices attached to this item."]</td></tr>
+}
+    </tbody></table></div>
+</section>
+@if (claimModel.CanEdit)
+{
+    <partial name="_EvidencePicker" model="@(new ExpenseEvidencePickerViewModel(claimModel, item))" />
+    <partial name="_ExistingEvidencePicker" model="@(new ExistingExpenseEvidencePickerViewModel(claimModel, item))" />
+}
+<section class="border rounded p-3 mt-2" aria-labelledby="supporting-heading-@item.Id">
+    <h6 id="supporting-heading-@item.Id">@FinanceLocalizer["Item supporting evidence"]</h6>
+    <p class="small text-muted">@FinanceLocalizer["Supporting evidence explains the expense but never provides invoice coverage."]</p>
+    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>@FinanceLocalizer["Category"]</th><th>@FinanceLocalizer["File"]</th><th>@FinanceLocalizer["Actions"]</th></tr></thead><tbody>
+    @foreach (var file in supporting) { <tr><td>@FinanceLocalizer[file.ClaimLink.Category == AttachmentCategory.General ? "Supporting evidence" : file.ClaimLink.Category == AttachmentCategory.Requirement ? "requirement" : file.ClaimLink.Category.ToString()]</td><td><a asp-action="AttachmentDownloadUrl" asp-route-id="@claim.Id" asp-route-attachmentId="@file.ClaimLink.AttachmentId">@file.ClaimLink.Attachment?.OriginalFileName</a></td><td>@if (claimModel.CanEdit)
+{
+    <form asp-action="UnlinkEvidence" asp-route-id="@claim.Id" method="post"><input type="hidden" name="expenseItemId" value="@item.Id" /><input type="hidden" name="claimLinkId" value="@file.ClaimLink.Id" /><button class="btn btn-sm btn-outline-danger">@FinanceLocalizer["Unlink from item"]</button></form>
+}</td></tr>
+}
+    @if (supporting.Length == 0)
+{
+    <tr><td colspan="3">@FinanceLocalizer["No supporting evidence attached to this item."]</td></tr>
+}
+    </tbody></table></div>
+</section>

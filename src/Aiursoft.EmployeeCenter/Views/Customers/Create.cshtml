@@ -1,0 +1,25 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.CustomerViewModels.CustomerEditorViewModel
+
+<div class="row mb-2 mb-xl-3"><div class="col-auto d-none d-sm-block"><h3>@FinanceLocalizer["Create Customer"]</h3></div></div>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="card shadow-sm">
+        <div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Customer Master Data"]</h5></div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-3"><label asp-for="Code" class="form-label"></label><input asp-for="Code" class="form-control" /><span asp-validation-for="Code" class="text-danger"></span></div>
+                <div class="col-md-8 mb-3"><label asp-for="LegalName" class="form-label"></label><input asp-for="LegalName" class="form-control" /><span asp-validation-for="LegalName" class="text-danger"></span></div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3"><label asp-for="ShortName" class="form-label"></label><input asp-for="ShortName" class="form-control" /></div>
+                <div class="col-md-3 mb-3"><label asp-for="TaxIdentifier" class="form-label"></label><input asp-for="TaxIdentifier" class="form-control" /></div>
+                <div class="col-md-3 mb-3"><label asp-for="BaseCurrency" class="form-label"></label><input asp-for="BaseCurrency" class="form-control" /></div>
+            </div>
+            <div class="mb-3"><label asp-for="RegisteredAddress" class="form-label"></label><textarea asp-for="RegisteredAddress" class="form-control" rows="3"></textarea></div>
+        </div>
+    </div>
+    <div class="mb-3"><a asp-action="Index" class="btn btn-secondary">@FinanceLocalizer["Cancel"]</a><button type="submit" class="btn btn-primary">@FinanceLocalizer["Save"]</button></div>
+</form>

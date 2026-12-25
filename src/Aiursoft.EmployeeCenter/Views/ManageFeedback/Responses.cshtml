@@ -25,8 +25,8 @@
                     </thead>
                     <tbody>
                         @foreach (var r in Model.Responses)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>
                                     <a asp-controller="Users" asp-action="Details" asp-route-id="@r.UserId" class="text-body">
                                         @r.User.DisplayName
@@ -37,13 +37,13 @@
                                     <a asp-action="ResponseDetail" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">@Localizer["View Details"]</a>
                                 </td>
                             </tr>
-                        }
+}
                         @if (!Model.Responses.Any())
-                        {
-                            <tr>
+{
+    <tr>
                                 <td colspan="3" class="text-center text-muted py-4">@Localizer["No responses yet."]</td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>

@@ -8,7 +8,7 @@ public class CustomerRelationshipsTests : TestBase
     {
         await LoginAsAdmin();
         var response = await Http.GetAsync("/CustomerRelationships/Manage");
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        AssertRedirect(response, "/CompanyEntity/Index?tab=contacts&role=all&page=1");
     }
 
     [TestMethod]
@@ -27,10 +27,10 @@ public class CustomerRelationshipsTests : TestBase
             { "Remark", "Test Remark" }
         });
 
-        AssertRedirect(response, "/CustomerRelationships/Manage");
+        AssertRedirect(response, "/CompanyEntity/Index?tab=contacts&role=all&page=1");
 
         // Verify it's created
-        var managePage = await Http.GetStringAsync("/CustomerRelationships/Manage");
+        var managePage = await Http.GetStringAsync($"/CompanyEntity/Index?tab=contacts&keyword={Uri.EscapeDataString(name)}");
         Assert.IsTrue(managePage.Contains(name));
     }
 
@@ -47,7 +47,7 @@ public class CustomerRelationshipsTests : TestBase
             { "EntityCode", "USC" + Guid.NewGuid().ToString().Substring(0, 8) },
             { "CreateLedger", "false" }
         });
-        AssertRedirect(entityResponse, "/CompanyEntity/Manage");
+        AssertRedirect(entityResponse, "/CompanyEntity/Index?tab=companies&role=all&page=1");
 
         // Get the entity from DB
         using (var scope = Server!.Services.CreateScope())
@@ -70,10 +70,10 @@ public class CustomerRelationshipsTests : TestBase
                 { "CompanyEntityId", entity.Id.ToString() }
             });
 
-            AssertRedirect(createRelationshipResponse, "/CustomerRelationships/Manage");
+            AssertRedirect(createRelationshipResponse, $"/CompanyEntity/Index?tab=contacts&role=all&companyEntityId={entity.Id}&page=1");
 
             // 4. Verify it's created and correctly associated
-            var managePage = await Http.GetStringAsync("/CustomerRelationships/Manage");
+            var managePage = await Http.GetStringAsync($"/CompanyEntity/Index?tab=contacts&keyword={Uri.EscapeDataString(relationshipName)}");
             Assert.IsTrue(managePage.Contains(relationshipName));
             Assert.IsTrue(managePage.Contains(companyName));
         }
@@ -86,7 +86,7 @@ public class CustomerRelationshipsTests : TestBase
 
         // Can access Index
         var indexResponse = await Http.GetAsync("/CustomerRelationships/Index");
-        Assert.AreEqual(HttpStatusCode.OK, indexResponse.StatusCode);
+        AssertRedirect(indexResponse, "/CompanyEntity/Index?tab=contacts&role=all&page=1");
 
         // Cannot access Manage (should redirect to Code403)
         var manageResponse = await Http.GetAsync("/CustomerRelationships/Manage");

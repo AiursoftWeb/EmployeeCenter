@@ -16,7 +16,8 @@ namespace Aiursoft.EmployeeCenter.Controllers;
 [LimitPerMin]
 public class InvoiceController(
     EmployeeCenterDbContext dbContext,
-    IStringLocalizer<InvoiceController> localizer) : Controller
+    IStringLocalizer<InvoiceController> localizer,
+    Services.Currencies.CurrencyService currencyService) : Controller
 {
     [HttpGet]
     [RenderInNavBar(
@@ -75,6 +76,7 @@ public class InvoiceController(
             BankAddress = seller.BankAddress,
 
             Currency = buyer?.BaseCurrency == "CNY" ? "CNY" : "HKD",
+            CurrencyOptions = await currencyService.GetOptionsAsync(),
             Items = new List<InvoiceItemViewModel>
             {
                 new()
@@ -87,13 +89,22 @@ public class InvoiceController(
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Preview(CreateViewModel model)
+    public async Task<IActionResult> Preview(CreateViewModel model)
     {
+        try
+        {
+            model.Currency = await currencyService.RequireActiveAsync(model.Currency);
+            foreach (var (item, index) in model.Items.Select((item, index) => (item, index)))
+                await currencyService.ValidateAmountScaleAsync(model.Currency, item.UnitPrice, $"Item {index + 1} unit price");
+            await currencyService.ValidateAmountScaleAsync(model.Currency, model.Tax, "Tax amount", allowZero: true);
+        }
+        catch (InvalidOperationException exception) { ModelState.AddModelError(string.Empty, exception.Message); }
         if (!ModelState.IsValid)
         {
+            model.CurrencyOptions = await currencyService.GetOptionsAsync(model.Currency);
             return this.StackView(model, nameof(Create));
         }
 
-        return View(model);
+        return this.SimpleView(model);
     }
 }

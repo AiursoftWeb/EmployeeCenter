@@ -1,0 +1,26 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ExpenseClaimViewModels.ExpenseEvidencePickerViewModel
+@{
+    var scope = $"evidence-{Model.Item.Id}-upload";
+}
+<div data-evidence-picker data-item-id="@Model.Item.Id" data-upload-url="@Model.ClaimModel.AttachmentUploadUrl" data-register-url="@Url.Action("RegisterEvidence", new { id = Model.ClaimModel.Claim.Id })">
+    <div data-evidence-upload hidden>
+        @Html.AntiForgeryToken()
+        <label class="form-label" for="@scope-files" data-evidence-upload-focus>@FinanceLocalizer["Select files to preview their categories"]</label>
+        <input id="@scope-files" type="file" multiple class="form-control" data-evidence-files accept="@string.Join(",", Aiursoft.EmployeeCenter.Services.Expenses.ExpenseEvidenceFilePolicy.SupportingExtensions)" aria-describedby="@scope-help" />
+        <div id="@scope-help" class="form-text">
+            @FinanceLocalizer["Filename suggestions use Chinese and English keywords only: 发票 / 發票 / invoice; 行程报销单 / 行程单 / itinerary / trip record; 流水 / 银行回单 / bank statement / payment record; 收据 / receipt. English matching ignores case."]
+            <br/>@FinanceLocalizer["Review each suggested category before uploading. No match or conflicting keywords requires a manual choice. You can correct any suggestion; files are placed in the invoice or supporting section according to your final choice."]
+            <br/>@FinanceLocalizer["Each file must be non-empty and at most 20 MB. Invoices and supporting evidence: PDF, OFD, JPG/JPEG, PNG only. Renaming a file does not change its format."]
+            <br/>@FinanceLocalizer["Filename classification does not confirm invoice authenticity, resolve duplicates or allocate any amount. Receipts, itineraries and bank statements do not replace invoices."]
+        </div>
+        <button type="button" class="btn btn-outline-primary mt-2" data-evidence-confirm hidden>@FinanceLocalizer["Confirm categories and upload"]</button>
+        <button type="button" class="btn btn-outline-secondary mt-2" data-evidence-retry hidden>@FinanceLocalizer["Retry failed files"]</button>
+        <ul class="list-unstyled mt-2" data-evidence-queue aria-live="polite"></ul>
+        <p class="small" data-evidence-summary aria-live="polite"></p>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-evidence-refresh hidden>@FinanceLocalizer["Refresh evidence after saving other changes"]</button>
+    </div>
+    <noscript><p class="small">@FinanceLocalizer["File uploads require JavaScript. Existing evidence remains readable and can be linked using the forms below."]</p></noscript>
+</div>

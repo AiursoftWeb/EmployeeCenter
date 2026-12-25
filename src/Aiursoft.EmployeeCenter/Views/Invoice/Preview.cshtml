@@ -299,9 +299,9 @@
                 <span><strong>@(Model.Type == Aiursoft.EmployeeCenter.Models.InvoiceViewModels.InvoiceType.Receipt ? "Receipt No" : "Invoice No"):</strong> @Model.InvoiceNo</span><br>
                 <span><strong>Date:</strong> @Model.Date.ToString("MMMM dd, yyyy")</span><br>
                 @if (!string.IsNullOrEmpty(Model.ContractNo))
-                {
-                    <span><strong>Contract No:</strong> @Model.ContractNo</span>
-                }
+{
+    <span><strong>Contract No:</strong> @Model.ContractNo</span>
+}
             </div>
         </div>
     </div>
@@ -313,9 +313,9 @@
                 <strong>@Model.SellerName</strong>
                 @Html.Raw(Model.SellerAddress.Replace("\n", "<br>"))
                 @if (!string.IsNullOrEmpty(Model.SellerContact))
-                {
-                    <br><span>Contact: @Model.SellerContact</span>
-                }
+{
+    <br><span>Contact: @Model.SellerContact</span>
+}
             </div>
         </div>
         <div class="address-box">
@@ -324,13 +324,13 @@
                 <strong>@Model.BuyerName</strong>
                 @Html.Raw(Model.BuyerAddress.Replace("\n", "<br>"))
                 @if (!string.IsNullOrEmpty(Model.BuyerCRNo))
-                {
-                    <br><span>CR No: @Model.BuyerCRNo</span>
-                }
+{
+    <br><span>CR No: @Model.BuyerCRNo</span>
+}
                 @if (!string.IsNullOrEmpty(Model.BuyerAttn))
-                {
-                    <br><span>Attn: @Model.BuyerAttn</span>
-                }
+{
+    <br><span>Attn: @Model.BuyerAttn</span>
+}
             </div>
         </div>
     </div>
@@ -346,8 +346,8 @@
         </thead>
         <tbody>
             @foreach (var item in Model.Items)
-            {
-                <tr>
+{
+    <tr>
                     <td>
                         @Html.Raw(item.Description.Replace("\n", "<br>"))
                     </td>
@@ -355,7 +355,7 @@
                     <td class="price">@item.UnitPrice.ToString("N2")</td>
                     <td class="total">@((item.Quantity * item.UnitPrice).ToString("N2"))</td>
                 </tr>
-            }
+}
         </tbody>
     </table>
 
@@ -394,19 +394,19 @@
                         <td><strong>@Model.BankAccount</strong></td>
                     </tr>
                     @if (!string.IsNullOrEmpty(Model.SwiftCode))
-                    {
-                        <tr>
+{
+    <tr>
                             <td style="color: #666;">SWIFT Code:</td>
                             <td><strong>@Model.SwiftCode</strong></td>
                         </tr>
-                    }
+}
                     @if (!string.IsNullOrEmpty(Model.BankAddress))
-                    {
-                        <tr>
+{
+    <tr>
                             <td style="color: #666; vertical-align: top;">Bank Address:</td>
                             <td>@Model.BankAddress</td>
                         </tr>
-                    }
+}
                     <tr>
                         <td style="color: #666;">Reference:</td>
                         <td>@Model.InvoiceNo</td>

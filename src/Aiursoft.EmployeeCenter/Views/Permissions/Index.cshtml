@@ -43,26 +43,26 @@
                         <td>@PermissionLocalizer[item.Permission.Description]</td>
                         <td>
                             @if (item.RoleCount > 0)
-                            {
-                                    <span>@item.RoleCount @Localizer["role(s)"]</span>
-                            }
-                            else
-                            {
-                                    <span class="text-muted">@Localizer["Not assigned"]</span>
-                            }
+{
+    <span>@item.RoleCount @Localizer["role(s)"]</span>
+}
+else
+{
+    <span class="text-muted">@Localizer["Not assigned"]</span>
+}
                         </td>
                         <td>
                             @if (item.UserCount > 0)
-                            {
-                                    <span>@item.UserCount @Localizer["user(s)"]</span>
-                            }
-                            else
-                            {
-                                    <span class="text-muted">@Localizer["No users"]</span>
-                            }
+{
+    <span>@item.UserCount @Localizer["user(s)"]</span>
+}
+else
+{
+    <span class="text-muted">@Localizer["No users"]</span>
+}
                         </td>
                     </tr>
-                }
+}
             </tbody>
         </table>
     </div>

@@ -5,15 +5,22 @@
         <h3>@Localizer["Collection Channel Details"]</h3>
     </div>
     <div class="col-auto ms-auto mt-n1">
-        <a asp-action="Edit" asp-route-id="@Model.Channel.Id" class="btn btn-secondary">
-            <i class="align-middle" data-lucide="edit"></i> @Localizer["Edit Channel"]
-        </a>
-        @if (Model.Channel.IsRecurring || Model.Channel.Records.Count == 0)
-        {
-            <a asp-controller="CollectionRecords" asp-action="Create" asp-route-channelId="@Model.Channel.Id" class="btn btn-primary">
-                <i class="align-middle" data-lucide="plus-circle"></i> @Localizer["Add record"]
+        @if (Model.WritesEnabled)
+{
+    <a asp-action="Edit" asp-route-id="@Model.Channel.Id" class="btn btn-secondary">
+                <i class="align-middle" data-lucide="edit"></i> @Localizer["Edit Channel"]
             </a>
+            @if (Model.Channel.IsRecurring || Model.Channel.Records.Count == 0)
+{
+    <a asp-controller="CollectionRecords" asp-action="Create" asp-route-channelId="@Model.Channel.Id" class="btn btn-primary">
+                    <i class="align-middle" data-lucide="plus-circle"></i> @Localizer["Add record"]
+                </a>
+}
         }
+else
+{
+    <span class="badge bg-warning">@Localizer["Legacy history is read-only"]</span>
+}
     </div>
 </div>
 
@@ -53,13 +60,13 @@
                         <th>@Localizer["Recurring"]</th>
                         <td>
                             @if (Model.Channel.IsRecurring)
-                            {
-                                <span class="badge bg-info">@Model.Channel.RecurringPeriod</span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-secondary">@Localizer["One-time"]</span>
-                            }
+{
+    <span class="badge bg-info">@Model.Channel.RecurringPeriod</span>
+}
+else
+{
+    <span class="badge bg-secondary">@Localizer["One-time"]</span>
+}
                         </td>
                     </tr>
                     <tr>
@@ -83,11 +90,11 @@
                         <th>@Localizer["Contract"]</th>
                         <td>
                             @if (Model.Channel.Contract != null)
-                            {
-                                <a asp-controller="Contract" asp-action="Preview" asp-route-id="@Model.Channel.ContractId">
+{
+    <a asp-controller="Contract" asp-action="Preview" asp-route-id="@Model.Channel.ContractId">
                                     @Model.Channel.Contract.Name
                                 </a>
-                            }
+}
                             else
                             {
                                 @Localizer["N/A"]
@@ -118,8 +125,8 @@
                     </thead>
                     <tbody>
                     @foreach (var record in Model.Channel.Records.OrderByDescending(r => r.DueDate))
-                    {
-                        <tr>
+{
+    <tr>
                             <td>@record.DueDate.ToShortDateString()</td>
                             <td>@(record.Remark ?? Localizer["N/A"].Value)</td>
                             <td>@((record.ExpectedAmount / 100.0).ToString("N2")) @Model.Channel.Currency</td>
@@ -146,20 +153,23 @@
                                 }
                             </td>
                             <td class="text-end">
-                                <div class="btn-group">
-                                    <a asp-controller="CollectionRecords" asp-action="Edit" asp-route-id="@record.Id" class="btn btn-sm btn-outline-secondary" title="@Localizer["Edit"]">
-                                        <i class="align-middle" data-lucide="edit"></i>
-                                    </a>
-                                </div>
+                                @if (Model.WritesEnabled)
+{
+    <div class="btn-group">
+                                        <a asp-controller="CollectionRecords" asp-action="Edit" asp-route-id="@record.Id" class="btn btn-sm btn-outline-secondary" title="@Localizer["Edit"]">
+                                            <i class="align-middle" data-lucide="edit"></i>
+                                        </a>
+                                    </div>
+}
                             </td>
                         </tr>
-                    }
+}
                     @if (!Model.Channel.Records.Any())
-                    {
-                        <tr>
+{
+    <tr>
                             <td colspan="7" class="text-center">@Localizer["No records found."]</td>
                         </tr>
-                    }
+}
                     </tbody>
                 </table>
             </div>

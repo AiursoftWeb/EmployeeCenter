@@ -1,0 +1,84 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.CurrencyViewModels.CurrencyManagementViewModel
+@{
+    var active = Model.Currencies.Where(currency => currency.IsActive).ToList();
+}
+<div class="row mb-3"><div class="col"><h3>@FinanceLocalizer["Currencies & Exchange Rates"]</h3><p class="text-muted mb-0">@FinanceLocalizer["Rates are global and directed: 1 From Currency = Rate To Currency. The latest active rate effective on or before the business date is used. A direct rate wins; otherwise the exact reciprocal of the latest reverse rate is used. Same-currency rates are always 1. Multi-hop triangulation is never used."]</p></div></div>
+@if (TempData["CurrencyManagementError"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+@if (Model.CanManage)
+{
+    <div class="card mb-3"><div class="card-header"><h5 class="mb-0">@FinanceLocalizer["Add Currency"]</h5></div><div class="card-body">
+        <form asp-action="CreateCurrency" method="post"><div class="row g-2">
+            <div class="col-md-2"><label class="form-label">@FinanceLocalizer["ISO Code"]</label><input name="Code" maxlength="3" pattern="[A-Za-z]{3}" required class="form-control text-uppercase" /></div>
+            <div class="col-md-3"><label class="form-label">@FinanceLocalizer["Name"]</label><input name="Name" maxlength="100" required class="form-control" /></div>
+            <div class="col-md-2"><label class="form-label">@FinanceLocalizer["Symbol"]</label><input name="Symbol" maxlength="10" required class="form-control" /></div>
+            <div class="col-md-2"><label class="form-label">@FinanceLocalizer["Decimal Places"]</label><input name="DecimalPlaces" type="number" min="0" max="4" value="2" required class="form-control" /></div>
+            <div class="col-md-2"><label class="form-label">@FinanceLocalizer["Display Order"]</label><input name="DisplayOrder" type="number" value="100" required class="form-control" /></div>
+            <div class="col-md-1 d-flex align-items-end"><button class="btn btn-primary w-100">@FinanceLocalizer["Add"]</button></div>
+        </div></form>
+    </div></div>
+}
+<div class="card mb-3"><div class="card-header"><h5 class="mb-0">@FinanceLocalizer["Currency Master"]</h5></div><div class="table-responsive"><table class="table table-striped mb-0"><thead><tr><th>@FinanceLocalizer["Code"]</th><th>@FinanceLocalizer["Name"]</th><th>@FinanceLocalizer["Symbol"]</th><th>@FinanceLocalizer["Decimals"]</th><th>@FinanceLocalizer["Order"]</th><th>@FinanceLocalizer["Status"]</th>@if(Model.CanManage)
+{
+    <th>@FinanceLocalizer["Actions"]</th>
+}</tr></thead><tbody>
+@foreach (var currency in Model.Currencies)
+{
+    <tr>
+<td><strong>@currency.Code</strong></td><td>@currency.Name</td><td>@currency.Symbol</td><td>@currency.DecimalPlaces</td><td>@currency.DisplayOrder</td><td>@if(currency.IsActive)
+{
+    <span class="badge bg-success">@FinanceLocalizer["Active"]</span>
+}
+else
+{
+    <span class="badge bg-secondary">@FinanceLocalizer["Inactive"]</span>
+}</td>
+@if(Model.CanManage)
+{
+    <td class="text-nowrap"><button type="button" class="btn btn-sm btn-primary" data-bs-toggle="collapse" data-bs-target="#edit-@currency.Code">@FinanceLocalizer["Edit"]</button> <form asp-action="@(currency.IsActive ? "DeactivateCurrency" : "ReactivateCurrency")" method="post" class="d-inline"><input type="hidden" name="Code" value="@currency.Code" /><input type="hidden" name="Version" value="@currency.Version" /><button class="btn btn-sm @(currency.IsActive ? "btn-warning" : "btn-success")">@(currency.IsActive ? FinanceLocalizer["Deactivate"] : FinanceLocalizer["Reactivate"])</button></form></td>
+}
+</tr>
+@if(Model.CanManage)
+{
+    <tr class="collapse" id="edit-@currency.Code"><td colspan="7"><form asp-action="EditCurrency" method="post"><input type="hidden" name="Code" value="@currency.Code" /><input type="hidden" name="Version" value="@currency.Version" /><div class="row g-2"><div class="col"><input name="Name" value="@currency.Name" maxlength="100" required class="form-control" /></div><div class="col"><input name="Symbol" value="@currency.Symbol" maxlength="10" required class="form-control" /></div><div class="col"><input name="DecimalPlaces" type="number" value="@currency.DecimalPlaces" readonly aria-label="@FinanceLocalizer["Decimal Places (immutable)"]" class="form-control" /></div><div class="col"><input name="DisplayOrder" type="number" value="@currency.DisplayOrder" required class="form-control" /></div><div class="col"><button class="btn btn-primary">@FinanceLocalizer["Save"]</button></div></div></form></td></tr>
+}
+}
+</tbody></table></div></div>
+@if (Model.CanManage)
+{
+    <div class="card mb-3"><div class="card-header"><h5 class="mb-0">@FinanceLocalizer["Add Effective-Dated Rate"]</h5></div><div class="card-body"><form asp-action="CreateRate" method="post"><div class="row g-2">
+<div class="col-md-2"><label class="form-label">@FinanceLocalizer["From"]</label><select name="FromCurrencyCode" class="form-select" required>@foreach(var currency in active)
+{
+    <option value="@currency.Code">@currency.Code — @currency.Name (@currency.Symbol)</option>
+}</select></div>
+<div class="col-md-2"><label class="form-label">@FinanceLocalizer["To"]</label><select name="ToCurrencyCode" class="form-select" required>@foreach(var currency in active)
+{
+    <option value="@currency.Code">@currency.Code — @currency.Name (@currency.Symbol)</option>
+}</select></div>
+<div class="col-md-2"><label class="form-label">@FinanceLocalizer["Rate"]</label><input name="Rate" type="number" min="0.00000001" step="0.00000001" required class="form-control" /></div>
+<div class="col-md-2"><label class="form-label">@FinanceLocalizer["Effective From"]</label><input name="EffectiveFrom" type="date" value="@DateTime.UtcNow.ToString("yyyy-MM-dd")" required class="form-control" /></div>
+<div class="col-md-2"><label class="form-label">@FinanceLocalizer["Source"]</label><input name="Source" maxlength="100" class="form-control" /></div>
+<div class="col-md-2"><label class="form-label">@FinanceLocalizer["Note"]</label><input name="Note" maxlength="500" class="form-control" /></div>
+</div><button class="btn btn-primary mt-3">@FinanceLocalizer["Add Rate"]</button><div class="form-text">@FinanceLocalizer["Example: From USD, To CNY, Rate 7.20000000 means 1 USD = 7.20000000 CNY. Entries are append-only; deactivate an incorrect row and add a new effective date."]</div></form></div></div>
+}
+<div class="card"><div class="card-header"><h5 class="mb-0">@FinanceLocalizer["Exchange-Rate History"]</h5></div><div class="table-responsive"><table class="table table-striped mb-0"><thead><tr><th>@FinanceLocalizer["Equation"]</th><th>@FinanceLocalizer["Effective From"]</th><th>@FinanceLocalizer["Source"]</th><th>@FinanceLocalizer["Note"]</th><th>@FinanceLocalizer["Status"]</th>@if(Model.CanManage)
+{
+    <th></th>
+}</tr></thead><tbody>
+@foreach(var rate in Model.ExchangeRates){<tr><td><strong>1 @rate.FromCurrencyCode = @rate.Rate.ToString("0.00000000") @rate.ToCurrencyCode</strong><div class="small text-muted">@FinanceLocalizer["Direct configured direction; reciprocal is fallback only when no applicable direct row exists."]</div></td><td>@rate.EffectiveFrom.ToString("yyyy-MM-dd")</td><td>@rate.Source</td><td>@rate.Note</td><td>@if(rate.IsActive){<span class="badge bg-success">@FinanceLocalizer["Active"]</span>
+}
+else
+{
+    <span class="badge bg-secondary">@FinanceLocalizer["Inactive"]</span>
+}</td>@if(Model.CanManage){<td>@if(rate.IsActive)
+{
+    <form asp-action="DeactivateRate" method="post"><input type="hidden" name="Id" value="@rate.Id" /><input type="hidden" name="Version" value="@rate.Version" /><button class="btn btn-sm btn-warning">@FinanceLocalizer["Deactivate"]</button></form>
+}</td>
+}</tr>
+}
+</tbody></table></div></div>

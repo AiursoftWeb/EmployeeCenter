@@ -1,0 +1,85 @@
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.ProcurementInvoicePreparationViewModel
+<h3>Prepare supplier invoices</h3>
+@if (Model.Order == null)
+{
+    <p>采购跟票待办：这些订单已验收，但经独立财务经办登记的真实供应商发票尚未足额覆盖订单金额。请向供应商取得原件，关联到对应订单并核对发票资料；即使先款后票且应付已冲抵，跟票仍须继续。</p>
+    <table class="table"><thead><tr><th>Order</th><th>Supplier</th><th>Total</th><th>操作</th></tr></thead><tbody>
+    @foreach (var order in Model.AvailableOrders)
+    {
+        <tr><td>@order.OrderNo</td><td>@order.Supplier?.LegalName</td><td>@order.Currency @order.TotalAmount.ToString("N2")</td><td><a asp-action="Index" asp-route-orderId="@order.Id" class="btn btn-primary btn-sm">上传并准备发票</a></td></tr>
+    }
+    </tbody></table>
+}
+else
+{
+    <p><a asp-controller="PurchaseOrders" asp-action="Details" asp-route-id="@Model.Order.Id">Back to order</a></p>
+    <p><strong>@Model.Order.OrderNo</strong> · @Model.Order.Supplier?.LegalName · CNY @Model.Order.TotalAmount.ToString("N2")</p>
+    @if (TempData["InvoicePreparationError"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+    @if (TempData["InvoicePreparationNotice"] is string notice) { <div class="alert alert-success" role="status">@notice</div> }
+    <p>Local extraction produces preliminary candidates only. Procurement must verify the original and explicitly prepare facts; AP independently reviews and confirms. Extraction never approves or pays an invoice.</p>
+    @if (Model.InvoiceUploadUrl != null)
+    {
+        <div class="card card-body mb-3"><h4>采购关联收到的真实发票原件</h4>
+            <p>只关联属于 @Model.Order.OrderNo 的真实发票；合同、采购单和收货单不能代替发票。收货人可将原件交给采购，不在本页面代替 AP 核验。</p>
+            <form asp-action="LinkInvoiceFile" method="post" id="procurement-invoice-link-form">
+                <input type="hidden" name="orderId" value="@Model.Order.Id" /><input type="hidden" name="storagePath" id="procurement-invoice-path" />
+                <label for="procurement-invoice-file">真实发票原件（PDF/JPG/PNG）</label>
+                <input type="file" id="procurement-invoice-file" class="form-control mb-2" accept=".pdf,.jpg,.jpeg,.png" />
+                <p id="procurement-invoice-upload-status" class="small text-muted">选择文件后上传并关联到本采购订单。</p>
+                <button type="button" id="procurement-invoice-upload" class="btn btn-primary">上传并关联发票原件</button>
+            </form>
+        </div>
+        <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('procurement-invoice-upload');
+            const file = document.getElementById('procurement-invoice-file');
+            const status = document.getElementById('procurement-invoice-upload-status');
+            const form = document.getElementById('procurement-invoice-link-form');
+            const path = document.getElementById('procurement-invoice-path');
+            button?.addEventListener('click', async () => {
+                if (!file?.files.length) { status.textContent = '请先选择真实发票原件。'; return; }
+                button.disabled = true; status.textContent = '正在上传原件…';
+                try {
+                    const body = new FormData(); body.append('file', file.files[0]);
+                    const response = await fetch(@Json.Serialize(Model.InvoiceUploadUrl), { method: 'POST', body, credentials: 'same-origin' });
+                    if (!response.ok) throw new Error('上传失败：' + await response.text());
+                    const result = await response.json();
+                    if (typeof result.Path !== 'string' || !result.Path) throw new Error('上传接口未返回文件路径。');
+                    path.value = result.Path; status.textContent = '上传成功，正在关联本订单…'; form.submit();
+                } catch (error) { status.textContent = error.message; button.disabled = false; }
+            });
+        });
+        </script>
+    }
+    <form asp-action="Repair" method="post"><input type="hidden" name="orderId" value="@Model.Order.Id" /><button class="btn btn-outline-secondary mb-2">Extract previously linked invoices without results</button></form>
+    <table class="table"><thead><tr><th>Original</th><th>Extraction</th><th>Preliminary facts</th><th>Diagnostic</th></tr></thead><tbody>
+    @foreach (var evidence in Model.AvailableEvidence)
+    {
+        var candidate = Model.Extractions.FirstOrDefault(e => e.AttachmentId == evidence.Id);
+        <tr><td><a asp-action="Evidence" asp-route-orderId="@Model.Order.Id" asp-route-attachmentId="@evidence.Id" target="_blank" rel="noopener">@evidence.OriginalFileName</a></td><td>@(candidate?.Status.ToString() ?? "Not extracted")</td><td>@candidate?.InvoiceNumber · @candidate?.IssueDate?.ToString("yyyy-MM-dd") · @candidate?.GrossAmount · @candidate?.Seller · @candidate?.Currency</td><td>@candidate?.Error
+            <form asp-action="WithdrawMistakenInvoice" method="post" class="mt-2"><input type="hidden" name="orderId" value="@Model.Order.Id" /><input type="hidden" name="attachmentId" value="@evidence.Id" /><label>删除原因<input name="reason" class="form-control form-control-sm" maxlength="500" required placeholder="例如误传其他单据发票" /></label><button class="btn btn-outline-danger btn-sm mt-1">删除误传发票（解除本订单关联）</button><small class="d-block text-muted">仅从本订单待处理列表移除；原文件和识别记录留审计，不修改其他单据。</small></form>
+        </td></tr>
+    }
+    </tbody></table>
+    @if (Model.WithdrawnEvidence.Count > 0)
+    { <div class="alert alert-secondary">已从本订单删除关联（后台保留审计，不供 AP 登记）：@string.Join("、", Model.WithdrawnEvidence.Select(item => item.OriginalFileName))</div> }
+    <table class="table"><thead><tr><th>Invoice</th><th>Issue date</th><th>Amount</th><th>Prepared by</th><th>Original</th><th>Status</th></tr></thead><tbody>
+    @foreach (var item in Model.Preparations)
+    {
+        <tr><td>@item.InvoiceNumber</td><td>@item.IssueDate.ToString("yyyy-MM-dd")</td><td>CNY @item.GrossAmount.ToString("N2")</td><td>@item.PreparedById · @item.PreparedAt.ToString("yyyy-MM-dd HH:mm")</td><td><a asp-action="Evidence" asp-route-orderId="@Model.Order.Id" asp-route-attachmentId="@item.AttachmentId" target="_blank" rel="noopener">@item.Attachment?.OriginalFileName</a></td><td>@(Model.ConfirmedInvoices.Any(i => i.AttachmentId == item.AttachmentId) ? "AP confirmed" : "Awaiting AP") @if (item.IsUatSimulation) { <span class="badge bg-warning">UAT 模拟 · 禁止付款</span> }</td></tr>
+    }
+    </tbody></table>
+    @if (Model.AvailableEvidence.Count > 0)
+    {
+        <form asp-action="Prepare" method="post">
+            <input asp-for="PurchaseOrderId" type="hidden" />
+            <div class="mb-2"><label asp-for="AttachmentId">Linked invoice evidence</label><select asp-for="AttachmentId" class="form-select" required><option value="">Select original</option>@foreach (var evidence in Model.AvailableEvidence) { <option value="@evidence.Id">@evidence.OriginalFileName · @evidence.CreatedAt.ToString("yyyy-MM-dd HH:mm")</option> }</select></div>
+            <div class="mb-2"><label asp-for="InvoiceNumber">Invoice number</label><input asp-for="InvoiceNumber" class="form-control" required maxlength="100" /></div>
+            <div class="mb-2"><label asp-for="IssueDate">Issue date</label><input asp-for="IssueDate" type="date" class="form-control" required /></div>
+            <div class="mb-2"><label asp-for="GrossAmount">Gross amount (CNY)</label><input asp-for="GrossAmount" type="number" min="0.0001" step="0.0001" class="form-control" required /></div>
+            <div class="alert alert-warning"><label><input asp-for="IsUatSimulation" type="checkbox" /> UAT 模拟资料：与原始发票不符；仅测试财务经办流程，不能作为真实付款依据。</label></div>
+            <button class="btn btn-primary">Prepare for AP review</button>
+        </form>
+    }
+    else { <p>No unused invoice-category Vault evidence is linked to this order. Link a genuine invoice to the PO before preparing metadata.</p> }
+}

@@ -1,0 +1,2 @@
+@model IReadOnlyList<Aiursoft.EmployeeCenter.Views.Shared.Components.CurrencyMetadata.CurrencyMetadataItem>
+<script type="application/json" id="currency-metadata">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ToDictionary(item => item.Code, item => new { symbol = item.Symbol, decimals = item.DecimalPlaces })))</script>

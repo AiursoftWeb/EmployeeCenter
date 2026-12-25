@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="Access Denied" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Access Denied" xml:space="preserve">
     <value>Accès refusé</value>
   </data>
   <data name="Account Settings" xml:space="preserve">
@@ -67,7 +66,7 @@
     <value>Demander un congé</value>
   </data>
   <data name="Approval Center" xml:space="preserve">
-    <value>Centre d&apos;approbation</value>
+    <value>Centre d'approbation</value>
   </data>
   <data name="Approval History" xml:space="preserve">
     <value>Historique des approbations</value>
@@ -82,10 +81,10 @@
     <value>Projets approuvés</value>
   </data>
   <data name="Asset Categories" xml:space="preserve">
-    <value>Catégories d&apos;actifs</value>
+    <value>Catégories d'actifs</value>
   </data>
   <data name="Asset Models" xml:space="preserve">
-    <value>Modèles d&apos;actifs</value>
+    <value>Modèles d'actifs</value>
   </data>
   <data name="Assets" xml:space="preserve">
     <value>Actifs</value>
@@ -121,16 +120,16 @@
     <value>Plans</value>
   </data>
   <data name="Business License" xml:space="preserve">
-    <value>Permis d&apos;entreprise</value>
+    <value>Permis d'entreprise</value>
   </data>
   <data name="Career" xml:space="preserve">
     <value>Carrière</value>
   </data>
   <data name="Certificate of Employeement" xml:space="preserve">
-    <value>Certificat d&apos;emploi</value>
+    <value>Certificat d'emploi</value>
   </data>
   <data name="Certificate of Employment" xml:space="preserve">
-    <value>Attestation d&apos;emploi</value>
+    <value>Attestation d'emploi</value>
   </data>
   <data name="Certificate of Income" xml:space="preserve">
     <value>Certificat de revenus</value>
@@ -139,7 +138,7 @@
     <value>Imprimer le certificat</value>
   </data>
   <data name="Change Avatar" xml:space="preserve">
-    <value>Changer l&apos;avatar</value>
+    <value>Changer l'avatar</value>
   </data>
   <data name="Change Bank Information" xml:space="preserve">
     <value>Modifier les informations bancaires</value>
@@ -169,28 +168,28 @@
     <value>Commentaires</value>
   </data>
   <data name="Company Entities" xml:space="preserve">
-    <value>Entités de l&apos;entreprise</value>
+    <value>Entités de l'entreprise</value>
   </data>
   <data name="Company Entity Details" xml:space="preserve">
-    <value>Détails de l&apos;entité de l&apos;entreprise</value>
+    <value>Détails de l'entité de l'entreprise</value>
   </data>
   <data name="Company Entity Info" xml:space="preserve">
-    <value>Informations sur l&apos;entité de l&apos;entreprise</value>
+    <value>Informations sur l'entité de l'entreprise</value>
   </data>
   <data name="Company Info Consultation" xml:space="preserve">
-    <value>Consultation sur les informations de l&apos;entreprise</value>
+    <value>Consultation sur les informations de l'entreprise</value>
   </data>
   <data name="Company Intangible Assets" xml:space="preserve">
-    <value>Actifs incorporels de l&apos;entreprise</value>
+    <value>Actifs incorporels de l'entreprise</value>
   </data>
   <data name="Company Name" xml:space="preserve">
-    <value>Nom de l&apos;entreprise</value>
+    <value>Nom de l'entreprise</value>
   </data>
   <data name="Company Public Contracts" xml:space="preserve">
-    <value>Contrats publics de l&apos;entreprise</value>
+    <value>Contrats publics de l'entreprise</value>
   </data>
   <data name="Company Type" xml:space="preserve">
-    <value>Type d&apos;entreprise</value>
+    <value>Type d'entreprise</value>
   </data>
   <data name="Confirm Delete" xml:space="preserve">
     <value>Confirmer la suppression</value>
@@ -214,7 +213,7 @@
     <value>Créer un actif</value>
   </data>
   <data name="Create Company Entity" xml:space="preserve">
-    <value>Créer une entité d&apos;entreprise</value>
+    <value>Créer une entité d'entreprise</value>
   </data>
   <data name="Create New" xml:space="preserve">
     <value>Créer un nouveau</value>
@@ -229,7 +228,7 @@
     <value>Créer un nouveau dossier</value>
   </data>
   <data name="Create Onboarding Task" xml:space="preserve">
-    <value>Créer une tâche d&apos;intégration</value>
+    <value>Créer une tâche d'intégration</value>
   </data>
   <data name="Create Password" xml:space="preserve">
     <value>Créer un mot de passe</value>
@@ -271,7 +270,7 @@
     <value>Supprimer le rôle</value>
   </data>
   <data name="Delete User" xml:space="preserve">
-    <value>Supprimer l&apos;utilisateur</value>
+    <value>Supprimer l'utilisateur</value>
   </data>
   <data name="Details" xml:space="preserve">
     <value>Détails</value>
@@ -295,7 +294,7 @@
     <value>Modifier le compte</value>
   </data>
   <data name="Edit Asset" xml:space="preserve">
-    <value>Modifier l&apos;actif</value>
+    <value>Modifier l'actif</value>
   </data>
   <data name="Edit Blueprint" xml:space="preserve">
     <value>Modifier le plan</value>
@@ -304,7 +303,7 @@
     <value>Modifier le dossier de schéma</value>
   </data>
   <data name="Edit Company Entity" xml:space="preserve">
-    <value>Modifier l&apos;entité société</value>
+    <value>Modifier l'entité société</value>
   </data>
   <data name="Edit Contract" xml:space="preserve">
     <value>Modifier le contrat</value>
@@ -316,10 +315,10 @@
     <value>Modifier le dossier</value>
   </data>
   <data name="Edit Meeting Recording" xml:space="preserve">
-    <value>Modifier l&apos;enregistrement de la réunion</value>
+    <value>Modifier l'enregistrement de la réunion</value>
   </data>
   <data name="Edit Onboarding Task" xml:space="preserve">
-    <value>Modifier la tâche d&apos;intégration</value>
+    <value>Modifier la tâche d'intégration</value>
   </data>
   <data name="Edit Password" xml:space="preserve">
     <value>Modifier le mot de passe</value>
@@ -355,7 +354,7 @@
     <value>Modifier la transcription</value>
   </data>
   <data name="Edit User" xml:space="preserve">
-    <value>Modifier l&apos;utilisateur</value>
+    <value>Modifier l'utilisateur</value>
   </data>
   <data name="Edit Weekly Report" xml:space="preserve">
     <value>Modifier le rapport hebdomadaire</value>
@@ -376,10 +375,10 @@
     <value>Liste des entités</value>
   </data>
   <data name="Entity Code" xml:space="preserve">
-    <value>Code de l&apos;entité</value>
+    <value>Code de l'entité</value>
   </data>
   <data name="Entity Details" xml:space="preserve">
-    <value>Détails de l&apos;entité</value>
+    <value>Détails de l'entité</value>
   </data>
   <data name="Error" xml:space="preserve">
     <value>Erreur</value>
@@ -388,7 +387,7 @@
     <value>Établissement</value>
   </data>
   <data name="Expiry Date" xml:space="preserve">
-    <value>Date d&apos;expiration</value>
+    <value>Date d'expiration</value>
   </data>
   <data name="Features" xml:space="preserve">
     <value>Fonctionnalités</value>
@@ -397,7 +396,7 @@
     <value>Remplir le questionnaire</value>
   </data>
   <data name="Finance" xml:space="preserve">
-    <value>Finances</value>
+    <value>Finance</value>
   </data>
   <data name="Global Settings" xml:space="preserve">
     <value>Paramètres globaux</value>
@@ -424,7 +423,7 @@
     <value>Accueil</value>
   </data>
   <data name="Index Server" xml:space="preserve">
-    <value>Serveur d&apos;indexation</value>
+    <value>Serveur d'indexation</value>
   </data>
   <data name="Info" xml:space="preserve">
     <value>Informations</value>
@@ -490,7 +489,7 @@
     <value>Gérer les catégories</value>
   </data>
   <data name="Manage Company Entities" xml:space="preserve">
-    <value>Gérer les entités de l&apos;entreprise</value>
+    <value>Gérer les entités de l'entreprise</value>
   </data>
   <data name="Manage Contracts" xml:space="preserve">
     <value>Gérer les contrats</value>
@@ -523,10 +522,10 @@
     <value>Gérer les modèles</value>
   </data>
   <data name="Manage Onboarding" xml:space="preserve">
-    <value>Gérer l&apos;intégration</value>
+    <value>Gérer l'intégration</value>
   </data>
   <data name="Manage Onboarding Tasks" xml:space="preserve">
-    <value>Gérer les tâches d&apos;onboarding</value>
+    <value>Gérer les tâches d'onboarding</value>
   </data>
   <data name="Manage Password Shares" xml:space="preserve">
     <value>Gérer les partages de mots de passe</value>
@@ -535,7 +534,7 @@
     <value>Gérer les paies</value>
   </data>
   <data name="Manage Printing" xml:space="preserve">
-    <value>Gérer l&apos;impression</value>
+    <value>Gérer l'impression</value>
   </data>
   <data name="Manage Providers" xml:space="preserve">
     <value>Gérer les fournisseurs</value>
@@ -610,7 +609,7 @@
     <value>Intégration</value>
   </data>
   <data name="Onboarding Process" xml:space="preserve">
-    <value>Process d&apos;intégration</value>
+    <value>Process d'intégration</value>
   </data>
   <data name="Password Details" xml:space="preserve">
     <value>Détails du mot de passe</value>
@@ -628,7 +627,7 @@
     <value>Paies</value>
   </data>
   <data name="PendingApproval" xml:space="preserve">
-    <value>En attente d&apos;approbation</value>
+    <value>En attente d'approbation</value>
   </data>
   <data name="Permission Details" xml:space="preserve">
     <value>Détails des autorisations</value>
@@ -670,7 +669,7 @@
     <value>Capital enregistré</value>
   </data>
   <data name="Register" xml:space="preserve">
-    <value>S&apos;inscrire</value>
+    <value>S'inscrire</value>
   </data>
   <data name="Reimbursement" xml:space="preserve">
     <value>Remboursement</value>
@@ -682,7 +681,7 @@
     <value>Rejeté</value>
   </data>
   <data name="Rename Meeting Recording" xml:space="preserve">
-    <value>Renommer l&apos;enregistrement de réunion</value>
+    <value>Renommer l'enregistrement de réunion</value>
   </data>
   <data name="Reply" xml:space="preserve">
     <value>Répondre</value>
@@ -784,7 +783,7 @@
     <value>Informations système</value>
   </data>
   <data name="Team Calendar" xml:space="preserve">
-    <value>Calendrier d&apos;équipe</value>
+    <value>Calendrier d'équipe</value>
   </data>
   <data name="Template" xml:space="preserve">
     <value>Modèle</value>
@@ -796,10 +795,10 @@
     <value>Non autorisé</value>
   </data>
   <data name="Upload Audio" xml:space="preserve">
-    <value>Télécharger l&apos;audio</value>
+    <value>Télécharger l'audio</value>
   </data>
   <data name="User Details" xml:space="preserve">
-    <value>Détails de l&apos;utilisateur</value>
+    <value>Détails de l'utilisateur</value>
   </data>
   <data name="Users" xml:space="preserve">
     <value>Utilisateurs</value>
@@ -825,5 +824,84 @@
   <data name="Write a comment..." xml:space="preserve">
     <value>Écrire un commentaire...</value>
   </data>
-
+  <data name="Expense Claims" xml:space="preserve">
+    <value>Expense Claims</value>
+  </data>
+  <data name="Expense Rules" xml:space="preserve">
+    <value>Expense Rules</value>
+  </data>
+  <data name="Procurement" xml:space="preserve">
+    <value>Procurement</value>
+  </data>
+  <data name="Purchase Orders" xml:space="preserve">
+    <value>Purchase Orders</value>
+  </data>
+  <data name="Purchase Contracts" xml:space="preserve">
+    <value>Purchase Contracts</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>Suppliers</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>Payments</value>
+  </data>
+  <data name="Project Billing" xml:space="preserve">
+    <value>Project Billing</value>
+  </data>
+  <data name="Sales Contracts" xml:space="preserve">
+    <value>Sales Contracts</value>
+  </data>
+  <data name="My Invoice Applications" xml:space="preserve">
+    <value>My Invoice Applications</value>
+  </data>
+  <data name="Billing Approval Inbox" xml:space="preserve">
+    <value>Billing Approval Inbox</value>
+  </data>
+  <data name="Receivables" xml:space="preserve">
+    <value>Receivables</value>
+  </data>
+  <data name="Customer Receipts" xml:space="preserve">
+    <value>Customer Receipts</value>
+  </data>
+  <data name="Business Projects" xml:space="preserve">
+    <value>Business Projects</value>
+  </data>
+  <data name="Invoice Documents" xml:space="preserve">
+    <value>Invoice Documents</value>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="Currencies &amp; Exchange Rates" xml:space="preserve">
+    <value>Currencies &amp; Exchange Rates</value>
+  </data>
+  <data name="Legacy Finance Migration" xml:space="preserve">
+    <value>Legacy Finance Migration</value>
+  </data>
+  <data name="Expense Approval Inbox" xml:space="preserve">
+    <value>Expense Approval Inbox</value>
+  </data>
+  <data name="My Expense Claims" xml:space="preserve">
+    <value>My Expense Claims</value>
+  </data>
+  <data name="Payables" xml:space="preserve">
+    <value>Payables</value>
+  </data>
+  <data name="Project Customers" xml:space="preserve">
+    <value>Project Customers</value>
+  </data>
+  <data name="Project Finance Dashboards" xml:space="preserve">
+    <value>Project Finance Dashboards</value>
+  </data>
+  <data name="Procurement Management" xml:space="preserve">
+    <value>Procurement Management</value>
+  </data>
+  <data name="Procurement Prepayments" xml:space="preserve">
+    <value>Procurement Prepayments</value>
+  </data>
+  <data name="Asset Candidates" xml:space="preserve"><value>Asset Candidates</value></data>
+  <data name="Companies and Contacts" xml:space="preserve"><value>Companies and Contacts</value></data>
+  <data name="Prepare supplier invoices" xml:space="preserve"><value>Prepare supplier invoices</value></data>
+  <data name="Supplier Invoices" xml:space="preserve"><value>Supplier Invoices</value></data>
+  <data name="Supplier Prepayments" xml:space="preserve"><value>Supplier Prepayments</value></data>
 </root>

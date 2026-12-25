@@ -2,6 +2,9 @@ using Aiursoft.EmployeeCenter.Authorization;
 using Aiursoft.EmployeeCenter.Entities;
 using Aiursoft.EmployeeCenter.Models.RequirementViewModels;
 using Aiursoft.EmployeeCenter.Services;
+using Aiursoft.EmployeeCenter.Services.Auditing;
+using Aiursoft.EmployeeCenter.Services.Messaging;
+using Aiursoft.EmployeeCenter.Services.ProjectManagement;
 using Aiursoft.UiStack.Navigation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -16,6 +19,11 @@ namespace Aiursoft.EmployeeCenter.Controllers;
 public class RequirementsController(
     EmployeeCenterDbContext dbContext,
     UserManager<User> userManager,
+    IAuthorizationService authorizationService,
+    ProjectApplicationService projectApplicationService,
+    ProjectQueryService projectQueryService,
+    AuditService auditService,
+    OutboxService outboxService,
     IStringLocalizer<RequirementsController> localizer) : Controller
 {
     [HttpGet]
@@ -107,9 +115,9 @@ public class RequirementsController(
         LinkOrder = 4)]
     public async Task<IActionResult> Manage()
     {
-        var requirements = await dbContext.Requirements
-            .Include(t => t.Submitter)
+        var requirements = await dbContext.Requirements.AsNoTracking()
             .Where(t => t.Status == RequirementStatus.PendingApproval)
+            .Include(t => t.Submitter)
             .OrderByDescending(t => t.CreationTime)
             .ToListAsync();
 
@@ -153,8 +161,26 @@ public class RequirementsController(
             UpdateTime = DateTime.UtcNow
         };
 
+        await using var transaction = dbContext.Database.IsRelational()
+            ? await dbContext.Database.BeginTransactionAsync()
+            : null;
         dbContext.Requirements.Add(requirement);
         await dbContext.SaveChangesAsync();
+        auditService.Append("Requirement", requirement.Id.ToString(), "Created", user, after: new
+        {
+            requirement.Title,
+            Status = requirement.Status.ToString()
+        });
+        outboxService.Enqueue("RequirementCreated", new
+        {
+            requirement.Id,
+            requirement.Title
+        });
+        await dbContext.SaveChangesAsync();
+        if (transaction != null)
+        {
+            await transaction.CommitAsync();
+        }
 
         return RedirectToAction(nameof(View), new { id = requirement.Id });
     }
@@ -210,15 +236,41 @@ public class RequirementsController(
             return BadRequest(localizer["Cannot edit a requirement that is already approved."]);
         }
 
+        if (user == null) return Unauthorized();
+        var before = new
+        {
+            requirement.Title,
+            requirement.Content,
+            Status = requirement.Status.ToString()
+        };
         requirement.Title = model.Title;
         requirement.Content = model.InputMarkdown;
         if (!canManage)
         {
-            requirement.Status = RequirementStatus.PendingApproval; // Re-submit for approval
+            requirement.Status = RequirementStatus.PendingApproval;
         }
         requirement.UpdateTime = DateTime.UtcNow;
+        auditService.Append("Requirement", requirement.Id.ToString(), "Updated", user, before: before, after: new
+        {
+            requirement.Title,
+            requirement.Content,
+            Status = requirement.Status.ToString()
+        });
+        outboxService.Enqueue("RequirementUpdated", new
+        {
+            requirement.Id,
+            requirement.Title,
+            Status = requirement.Status.ToString()
+        });
 
-        await dbContext.SaveChangesAsync();
+        try
+        {
+            await dbContext.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Conflict("The requirement changed concurrently. Reload and try again.");
+        }
 
         return RedirectToAction(nameof(View), new { id = requirement.Id });
     }
@@ -228,6 +280,7 @@ public class RequirementsController(
     {
         var requirement = await dbContext.Requirements
             .Include(t => t.Submitter)
+            .Include(t => t.Project)
             .Include(t => t.Comments)
                 .ThenInclude(c => c.Author)
             .Include(t => t.Comments)
@@ -237,9 +290,20 @@ public class RequirementsController(
 
         if (requirement == null) return NotFound();
 
+        var canCreateProjects = (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanCreateProjects)).Succeeded;
+        var currentUser = await userManager.GetUserAsync(User);
+        var canViewAllProjects =
+            (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewAllProjects)).Succeeded ||
+            (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanAdministerProjects)).Succeeded;
+        var canAccessLinkedProject = currentUser != null && requirement.ProjectId.HasValue &&
+            await projectQueryService.CanAccessAsync(requirement.ProjectId.Value, currentUser.Id, canViewAllProjects);
         var model = new ReaderViewModel
         {
             Requirement = requirement,
+            LinkableProjects = canCreateProjects && currentUser != null && requirement.Status == RequirementStatus.Approved && requirement.ProjectId == null
+                ? await projectQueryService.AccessibleProjects(currentUser.Id, canViewAllProjects).OrderBy(project => project.Code).ToListAsync()
+                : [],
+            CanAccessLinkedProject = canAccessLinkedProject,
             PageTitle = requirement.Title
         };
         return this.StackView(model);
@@ -267,53 +331,147 @@ public class RequirementsController(
         };
 
         dbContext.RequirementComments.Add(comment);
+        auditService.Append("Requirement", id.ToString(), "CommentAdded", user, metadata: new
+        {
+            ReplyToCommentId = replyToId
+        });
+        outboxService.Enqueue("RequirementCommentAdded", new
+        {
+            RequirementId = id,
+            AuthorId = user.Id,
+            ReplyToCommentId = replyToId
+        });
         await dbContext.SaveChangesAsync();
 
         return RedirectToAction(nameof(View), new { id });
     }
 
-    [HttpPost]
-    [Authorize(Policy = AppPermissionNames.CanApproveProjectRequirements)]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Approve(int id)
+    [HttpGet]
+    [Authorize(Policy = AppPermissionNames.CanCreateProjects)]
+    public async Task<IActionResult> CreateProject(int id)
     {
         var requirement = await dbContext.Requirements.FindAsync(id);
         if (requirement == null) return NotFound();
+        if (requirement.ProjectId.HasValue)
+        {
+            var user = await userManager.GetUserAsync(User);
+            if (user == null) return Unauthorized();
+            var canViewAll =
+                (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewAllProjects)).Succeeded ||
+                (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanAdministerProjects)).Succeeded;
+            if (!await projectQueryService.CanAccessAsync(requirement.ProjectId.Value, user.Id, canViewAll))
+            {
+                return NotFound();
+            }
+            return RedirectToAction("Details", "ProjectManagement", new { id = requirement.ProjectId.Value });
+        }
+        if (requirement.Status != RequirementStatus.Approved)
+        {
+            return BadRequest("Only approved requirements can create projects.");
+        }
 
-        requirement.Status = RequirementStatus.Approved;
-        requirement.UpdateTime = DateTime.UtcNow;
-        await dbContext.SaveChangesAsync();
+        return RedirectToAction("Create", "ProjectManagement", new { sourceRequirementId = id });
+    }
 
-        return RedirectToAction(nameof(Manage));
+    [HttpPost]
+    [Authorize(Policy = AppPermissionNames.CanCreateProjects)]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> LinkProject(int id, int projectId)
+    {
+        var user = await userManager.GetUserAsync(User);
+        if (user == null) return Unauthorized();
+        var requirement = await dbContext.Requirements.FindAsync(id);
+        if (requirement == null) return NotFound();
+        if (requirement.ProjectId.HasValue)
+        {
+            var canViewExistingProject =
+                (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewAllProjects)).Succeeded ||
+                (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanAdministerProjects)).Succeeded;
+            if (!await projectQueryService.CanAccessAsync(requirement.ProjectId.Value, user.Id, canViewExistingProject))
+            {
+                return NotFound();
+            }
+            return RedirectToAction("Details", "ProjectManagement", new { id = requirement.ProjectId.Value });
+        }
+        if (requirement.Status != RequirementStatus.Approved)
+        {
+            return BadRequest("Only approved requirements can be linked to projects.");
+        }
+        var canViewAllProjects =
+            (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanViewAllProjects)).Succeeded ||
+            (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanAdministerProjects)).Succeeded;
+        if (!await projectQueryService.CanAccessAsync(projectId, user.Id, canViewAllProjects))
+        {
+            return NotFound();
+        }
+        try
+        {
+            var linkedProjectId = await projectApplicationService.LinkApprovedRequirementAsync(id, projectId, user);
+            return RedirectToAction("Details", "ProjectManagement", new { id = linkedProjectId });
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Conflict("The requirement changed while it was being linked. Reload and try again.");
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
 
     [HttpPost]
     [Authorize(Policy = AppPermissionNames.CanApproveProjectRequirements)]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Reject(int id)
-    {
-        var requirement = await dbContext.Requirements.FindAsync(id);
-        if (requirement == null) return NotFound();
-
-        requirement.Status = RequirementStatus.Rejected;
-        requirement.UpdateTime = DateTime.UtcNow;
-        await dbContext.SaveChangesAsync();
-
-        return RedirectToAction(nameof(Manage));
-    }
+    public Task<IActionResult> Approve(int id) =>
+        ChangeRequirementStatusAsync(id, RequirementStatus.Approved);
 
     [HttpPost]
     [Authorize(Policy = AppPermissionNames.CanApproveProjectRequirements)]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> RequestChanges(int id)
+    public Task<IActionResult> Reject(int id) =>
+        ChangeRequirementStatusAsync(id, RequirementStatus.Rejected);
+
+    [HttpPost]
+    [Authorize(Policy = AppPermissionNames.CanApproveProjectRequirements)]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> RequestChanges(int id) =>
+        ChangeRequirementStatusAsync(id, RequirementStatus.RequestChanges);
+
+    private async Task<IActionResult> ChangeRequirementStatusAsync(int id, RequirementStatus nextStatus)
     {
         var requirement = await dbContext.Requirements.FindAsync(id);
         if (requirement == null) return NotFound();
+        if (requirement.Status != RequirementStatus.PendingApproval)
+        {
+            return Conflict("Only pending requirements can be approved, rejected, or returned for changes.");
+        }
+        if (requirement.ProjectId.HasValue && nextStatus != RequirementStatus.Approved)
+        {
+            return Conflict("A requirement linked to a project cannot be rejected or returned for changes.");
+        }
 
-        requirement.Status = RequirementStatus.RequestChanges;
+        var user = await userManager.GetUserAsync(User);
+        if (user == null) return Unauthorized();
+        var previous = requirement.Status;
+        requirement.Status = nextStatus;
         requirement.UpdateTime = DateTime.UtcNow;
-        await dbContext.SaveChangesAsync();
-
-        return RedirectToAction(nameof(Manage));
+        auditService.Append("Requirement", requirement.Id.ToString(), "StatusChanged", user,
+            before: new { Status = previous.ToString() },
+            after: new { Status = requirement.Status.ToString() });
+        outboxService.Enqueue("RequirementStatusChanged", new
+        {
+            requirement.Id,
+            From = previous.ToString(),
+            To = requirement.Status.ToString()
+        });
+        try
+        {
+            await dbContext.SaveChangesAsync();
+            return RedirectToAction(nameof(Manage));
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Conflict("The requirement status changed concurrently. Reload and try again.");
+        }
     }
 }

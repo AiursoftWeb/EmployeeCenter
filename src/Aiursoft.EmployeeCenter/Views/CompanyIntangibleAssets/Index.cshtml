@@ -24,8 +24,8 @@
                     </thead>
                     <tbody>
                     @foreach (var item in Model.Assets)
-                    {
-                        <tr>
+{
+    <tr>
                             <td>@item.Name</td>
                             <td>@item.Type</td>
                             <td>
@@ -37,13 +37,13 @@
                                 </a>
                             </td>
                         </tr>
-                    }
+}
                     @if (!Model.Assets.Any())
-                    {
-                        <tr>
+{
+    <tr>
                             <td colspan="4" class="text-center text-muted">@Localizer["No shared assets found."]</td>
                         </tr>
-                    }
+}
                     </tbody>
                 </table>
             </div>
@@ -66,8 +66,8 @@
                     </thead>
                     <tbody>
                     @foreach (var item in Model.MyAssets)
-                    {
-                        <tr>
+{
+    <tr>
                             <td>@item.Name</td>
                             <td>@item.Type</td>
                             <td>
@@ -79,13 +79,13 @@
                                 </a>
                             </td>
                         </tr>
-                    }
+}
                     @if (!Model.MyAssets.Any())
-                    {
-                        <tr>
+{
+    <tr>
                             <td colspan="4" class="text-center text-muted">@Localizer["No assigned assets found."]</td>
                         </tr>
-                    }
+}
                     </tbody>
                 </table>
             </div>

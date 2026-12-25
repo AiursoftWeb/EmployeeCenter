@@ -18,8 +18,8 @@
                     </thead>
                     <tbody>
                         @foreach (var p in Model.Providers)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>@p.Name</td>
                                 <td class="text-end">
                                     <form asp-action="DeleteProvider" asp-route-id="@p.Id" method="post" onsubmit="return confirm(getLocalizedText('confirm-are-you-sure', '@Localizer["Are you sure?"]'));">
@@ -29,7 +29,7 @@
                                     </form>
                                 </td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>

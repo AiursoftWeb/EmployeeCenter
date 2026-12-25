@@ -19,18 +19,18 @@
         <h5 class="card-title mb-0">@Localizer["All Market Channels"]</h5>
     </div>
     @if (!Model.MarketChannels.Any())
-    {
-        <div class="card-body">
+{
+    <div class="card-body">
             <div class="alert alert-info mb-0" role="alert">
                 <div class="alert-message">
                     @Localizer["No market channels found."]
                 </div>
             </div>
         </div>
-    }
-    else
-    {
-        <div class="table-responsive">
+}
+else
+{
+    <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead>
                 <tr>
@@ -43,23 +43,23 @@
                 </thead>
                 <tbody>
                 @foreach (var channel in Model.MarketChannels)
-                {
-                    <tr>
+{
+    <tr>
                         <td class="align-middle">
                             @channel.Name
                         </td>
                         <td class="align-middle">
                             @if (channel.Manager != null)
-                            {
-                                <a asp-controller="Users" asp-action="Details" asp-route-id="@channel.ManagerId" class="text-body d-flex align-items-center">
+{
+    <a asp-controller="Users" asp-action="Details" asp-route-id="@channel.ManagerId" class="text-body d-flex align-items-center">
                                     <img src="@StorageService.RelativePathToInternetUrl(channel.Manager?.AvatarRelativePath ?? "images/default-avatar.jpg")?w=30&square=true" class="avatar img-fluid rounded me-1" alt="@channel.Manager?.DisplayName" />
                                     @channel.Manager?.DisplayName
                                 </a>
-                            }
-                            else
-                            {
-                                <span class="text-muted">@Localizer["Unknown Manager"]</span>
-                            }
+}
+else
+{
+    <span class="text-muted">@Localizer["Unknown Manager"]</span>
+}
                         </td>
                         <td class="align-middle">
                             @channel.TargetAudience
@@ -100,9 +100,9 @@
                             </div>
                         </td>
                     </tr>
-                }
+}
                 </tbody>
             </table>
         </div>
-    }
+}
 </div>

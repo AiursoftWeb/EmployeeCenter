@@ -74,13 +74,13 @@
                         <p class="card-text text-muted small mb-3">
                             @Localizer["Last run"]:
                             @if (hasLastRun)
-                            {
-                                <label data-utc-time="@lastRunAt.ToHtmlDateTime()" class="text-monospace mb-0"></label>
-                            }
-                            else
-                            {
-                                <span>@Localizer["Never executed"]</span>
-                            }
+{
+    <label data-utc-time="@lastRunAt.ToHtmlDateTime()" class="text-monospace mb-0"></label>
+}
+else
+{
+    <span>@Localizer["Never executed"]</span>
+}
                         </p>
                         <div class="d-flex align-items-center justify-content-between">
                             <code class="text-muted" style="font-size: 0.75rem;">@job.JobType.Name</code>
@@ -96,7 +96,7 @@
                     </div>
                 </div>
             </div>
-        }
+}
     </div>
 }
 else
@@ -118,8 +118,8 @@ else
         <div class="card">
             <div class="table-responsive">
                 @if (Model.AllRecentJobs.Any())
-                {
-                    <table class="table table-hover mb-0">
+{
+    <table class="table table-hover mb-0">
                         <thead>
                             <tr>
                                 <th style="width: 12%;">@Localizer["Queue"]</th>
@@ -132,8 +132,8 @@ else
                         </thead>
                         <tbody>
                             @foreach (var job in Model.AllRecentJobs)
-                            {
-                                <tr>
+{
+    <tr>
                                     <td><code>@job.QueueName</code></td>
                                     <td>@job.JobName</td>
                                     <td>
@@ -159,24 +159,24 @@ else
                                                     var duration = job.CompletedAt.Value - job.StartedAt.Value;
                                                     <span class="badge bg-success">@Localizer["Success"]</span>
                                                     <small class="text-muted ms-2">(@duration.TotalSeconds.ToString("F1")s)</small>
-                                                }
-                                                else
-                                                {
-                                                    <span class="badge bg-success">@Localizer["Success"]</span>
-                                                }
+}
+else
+{
+    <span class="badge bg-success">@Localizer["Success"]</span>
+}
                                                 break;
                                             case JobStatus.Failed:
                                                 <div>
                                                     <span class="badge bg-danger">@Localizer["Failed"]</span>
                                                     @if (!string.IsNullOrEmpty(job.ErrorMessage))
-                                                    {
-                                                        <details class="mt-2">
+{
+    <details class="mt-2">
                                                             <summary class="text-danger" style="cursor: pointer; font-size: 0.85rem;">
                                                                 @job.ErrorMessage.Split('\n')[0].Trim()
                                                             </summary>
                                                             <pre class="mt-2 p-2 bg-light" style="font-size: 0.75rem; max-height: 150px; overflow-y: auto;">@job.ErrorMessage</pre>
                                                         </details>
-                                                    }
+}
                                                 </div>
                                                 break;
                                             case JobStatus.Cancelled:
@@ -187,14 +187,14 @@ else
                                     <td><label data-utc-time="@job.QueuedAt.ToHtmlDateTime()" class="text-monospace mb-0"></label></td>
                                     <td>
                                         @if (job.CompletedAt.HasValue)
-                                        {
-                                            <label data-utc-time="@job.CompletedAt.Value.ToHtmlDateTime()" class="text-monospace mb-0"></label>
-                                        }
+{
+    <label data-utc-time="@job.CompletedAt.Value.ToHtmlDateTime()" class="text-monospace mb-0"></label>
+}
                                     </td>
                                     <td>
                                         @if (job.Status == JobStatus.Pending)
-                                        {
-                                            <form asp-action="Cancel" method="post" class="d-inline">
+{
+    <form asp-action="Cancel" method="post" class="d-inline">
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="jobId" value="@job.JobId" />
                                                 <button type="submit" class="btn btn-sm btn-danger">
@@ -202,20 +202,20 @@ else
                                                     @Localizer["Cancel"]
                                                 </button>
                                             </form>
-                                        }
+}
                                     </td>
                                 </tr>
-                            }
+}
                         </tbody>
                     </table>
-                }
-                else
-                {
-                    <div class="card-body text-muted">
+}
+else
+{
+    <div class="card-body text-muted">
                         <i class="align-middle me-1" data-lucide="inbox" style="width:16px;height:16px;"></i>
                         @Localizer["No jobs have run in the last hour."]
                     </div>
-                }
+}
             </div>
         </div>
     </div>

@@ -1,0 +1,17 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.SupplierInvoiceInboxViewModel
+<h3>@FinanceLocalizer["Supplier invoices to register"] <span class="badge bg-warning">@Model.Orders.Count</span></h3>
+<p class="text-muted">以下订单已有采购核对并准备完成的发票资料，等待独立财务经办预览原件、逐张核对登记。采购尚未准备完成的发票只保留在采购跟票待办，不计入本页审批角标；先款后票及已冲抵订单仍须完成发票登记。</p>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+<thead><tr><th>@FinanceLocalizer["Purchase Order"]</th><th>@FinanceLocalizer["Supplier"]</th><th>@FinanceLocalizer["Order amount"]</th><th>@FinanceLocalizer["Registered invoice amount"]</th><th>@FinanceLocalizer["Remaining invoice amount"]</th><th>@FinanceLocalizer["Action"]</th></tr></thead>
+<tbody>
+@foreach (var order in Model.Orders)
+{
+    var registered = Model.RegisteredAmounts.GetValueOrDefault(order.Id);
+    <tr><td>@order.OrderNo</td><td>@order.Supplier?.LegalName</td><td>@order.Currency @order.TotalAmount.ToString("N2")</td>
+        <td>@order.Currency @registered.ToString("N2")</td><td>@order.Currency @((order.TotalAmount - registered).ToString("N2"))</td>
+        <td><a asp-action="Index" asp-route-orderId="@order.Id" class="btn btn-sm btn-outline-primary">@FinanceLocalizer["Review supplier invoice"]</a></td></tr>
+}
+</tbody></table></div></div>

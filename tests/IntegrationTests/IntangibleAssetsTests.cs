@@ -224,6 +224,47 @@ public class IntangibleAssetTests : TestBase
     }
 
     [TestMethod]
+    public async Task HistoricalInvalidCurrencyRendersAndSurvivesUnrelatedEdit()
+    {
+        await LoginAsAdmin();
+        var asset = new IntangibleAsset
+        {
+            Id = Guid.NewGuid(),
+            Name = "Invalid legacy currency asset",
+            Type = IntangibleAssetType.Domain,
+            Status = IntangibleAssetStatus.Active,
+            Currency = " US$ "
+        };
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            db.IntangibleAssets.Add(asset);
+            await db.SaveChangesAsync();
+        }
+
+        var editPage = await Http.GetAsync($"/IntangibleAssets/Edit/{asset.Id}");
+        editPage.EnsureSuccessStatusCode();
+        var html = await editPage.Content.ReadAsStringAsync();
+        StringAssert.Contains(html, "value=\" US$ \"");
+        StringAssert.Contains(html, "legacy/inactive (invalid code)");
+
+        var edit = await PostForm($"/IntangibleAssets/Edit/{asset.Id}", new Dictionary<string, string>
+        {
+            ["Id"] = asset.Id.ToString(),
+            ["Name"] = "Updated invalid legacy currency asset",
+            ["Type"] = ((int)asset.Type).ToString(),
+            ["Status"] = ((int)asset.Status).ToString(),
+            ["Currency"] = asset.Currency
+        });
+        AssertRedirect(edit, "/IntangibleAssets");
+        using var verifyScope = Server.Services.CreateScope();
+        var verifyDb = verifyScope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+        var updated = await verifyDb.IntangibleAssets.FindAsync(asset.Id);
+        Assert.AreEqual(" US$ ", updated!.Currency);
+        Assert.AreEqual("Updated invalid legacy currency asset", updated.Name);
+    }
+
+    [TestMethod]
     public async Task IntangibleAssetCanBeCreatedAndEditedWithoutTrademarkImageTest()
     {
         await LoginAsAdmin();

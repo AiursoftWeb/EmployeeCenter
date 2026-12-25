@@ -20,3 +20,16 @@ app.db*
 .angular/
 .yarn/
 *.tsbuildinfo
+
+# Local validation output and private database/attachment backups.
+artifacts/
+duty-test-results/
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite3
+*.bak
+*.trx
+analyze_output.xml
+Cobertura.xml

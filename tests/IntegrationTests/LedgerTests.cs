@@ -6,6 +6,57 @@ namespace Aiursoft.EmployeeCenter.Tests.IntegrationTests;
 public class LedgerTests : TestBase
 {
     [TestMethod]
+    public async Task InactiveAccountCurrencyIsExcludedAndCannotBePosted()
+    {
+        int entityId;
+        int sourceId;
+        int destinationId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var entity = new CompanyEntity
+            {
+                CompanyName = "Inactive Currency Ledger",
+                EntityCode = $"INACTIVE-FX-{Guid.NewGuid():N}",
+                CreateLedger = true
+            };
+            const string inactiveCode = "INACTIVE1";
+            var source = new FinanceAccount { AccountName = "Inactive source", AccountType = FinanceAccountType.Asset, CompanyEntity = entity, Currency = inactiveCode };
+            var destination = new FinanceAccount { AccountName = "Inactive destination", AccountType = FinanceAccountType.Expense, CompanyEntity = entity, Currency = inactiveCode };
+            var inactiveCurrency = new CurrencyDefinition
+            {
+                Code = inactiveCode, Name = "Inactive test currency", Symbol = "X", IsActive = false
+            };
+            db.AddRange(entity, source, destination, inactiveCurrency);
+            await db.SaveChangesAsync();
+            entityId = entity.Id;
+            sourceId = source.Id;
+            destinationId = destination.Id;
+        }
+        await LoginAsAdmin();
+
+        var createPage = await Http.GetAsync($"/Ledger/CreateTransaction/{entityId}");
+        createPage.EnsureSuccessStatusCode();
+        var html = await createPage.Content.ReadAsStringAsync();
+        Assert.IsFalse(html.Contains("Inactive source") || html.Contains("Inactive destination"));
+
+        var response = await PostForm("/Ledger/CreateTransaction", new Dictionary<string, string>
+        {
+            ["EntityId"] = entityId.ToString(),
+            ["Description"] = "Must not post",
+            ["SourceAccountId"] = sourceId.ToString(),
+            ["DestinationAccountId"] = destinationId.ToString(),
+            ["Amount"] = "10",
+            ["TransactionTime"] = DateTime.UtcNow.ToString("O")
+        });
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        StringAssert.Contains(await response.Content.ReadAsStringAsync(), "is not active");
+        using var verifyScope = Server.Services.CreateScope();
+        var verifyDb = verifyScope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+        Assert.IsFalse(await verifyDb.Transactions.AnyAsync(transaction => transaction.Description == "Must not post"));
+    }
+
+    [TestMethod]
     public async Task TestLedgerFlow()
     {
         // 1. Setup - Create an entity
@@ -76,6 +127,16 @@ public class LedgerTests : TestBase
             // Asset: Destination - Source = 10000 - 0 = 10000
             var bankBalance = await GetBalance(db, bankId);
             Assert.AreEqual(10000, bankBalance);
+            var created = await db.Transactions.SingleAsync(transaction => transaction.Description == "Initial Capital");
+            Assert.AreNotEqual(0, created.Id);
+            Assert.IsTrue(created.ExchangeRate > 0);
+            var audit = await db.AuditEntries.SingleAsync(entry =>
+                entry.TargetType == "Transaction" && entry.TargetId == created.Id.ToString() && entry.Action == "CreatedWithCentralRate");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(audit.ActorId));
+            StringAssert.Contains(audit.AfterJson!, "IsReciprocal");
+            var outbox = await db.OutboxMessages.SingleAsync(message => message.Type == "LedgerTransactionCreated");
+            StringAssert.Contains(outbox.PayloadJson, $"\"Id\":{created.Id}");
+            StringAssert.Contains(outbox.PayloadJson, "IsReciprocal");
 
             // Equity: Source - Destination = 10000 - 0 = 10000
             var capitalBalance = await GetBalance(db, capitalId);
@@ -276,6 +337,13 @@ public class LedgerTests : TestBase
                 ShowInDashboard = true
             };
             db.FinanceAccounts.Add(account);
+            db.ExchangeRateDefinitions.Add(new ExchangeRateDefinition
+            {
+                FromCurrencyCode = "EUR",
+                ToCurrencyCode = "USD",
+                Rate = 1.1m,
+                EffectiveFrom = DateTime.UtcNow.Date.AddDays(-1)
+            });
             await db.SaveChangesAsync();
             accountId = account.Id;
         }
@@ -392,7 +460,17 @@ public class LedgerTests : TestBase
         var filteredContent = await filteredResponse.Content.ReadAsStringAsync();
 
         // Should contain account name in the filtered view header
-        Assert.Contains("Account A - Dashboard", filteredContent);
+        Assert.IsTrue(Regex.IsMatch(filteredContent, @"Account A\s+- Dashboard"));
+
+        var selectedPeriod = await Http.GetStringAsync($"/Ledger/Dashboard/{entityId}?accountId={accountAId}&year=2024&month=3");
+        var periodForm = Regex.Match(selectedPeriod, "<form[^>]*id=\"ledger-period-filter\"[^>]*>[\\s\\S]*?</form>");
+        Assert.IsTrue(periodForm.Success);
+        Assert.Contains($"name=\"accountId\" value=\"{accountAId}\"", periodForm.Value);
+        foreach (var (field, selectedValue) in new[] { ("year", "2024"), ("month", "3") })
+        {
+            var select = Regex.Match(periodForm.Value, $"<select name=\"{field}\"[^>]*>[\\s\\S]*?</select>");
+            Assert.Contains($"<option value=\"{selectedValue}\" selected=\"selected\">", select.Value);
+        }
 
         // 4b. Verify Transactions API for filtered account contains Transaction A
         var filteredTxResponse = await Http.GetAsync($"/Ledger/DashboardTransactionsApi?id={entityId}&accountId={accountAId}");
@@ -404,39 +482,47 @@ public class LedgerTests : TestBase
     }
 
     [TestMethod]
-    public async Task TestLedgerIndexFiltering()
+    public async Task LedgerIsAvailableForActiveOwnedCompaniesWithoutAFlagAndPreservesLegacyLedgers()
     {
-        // 1. Setup - Create two entities, one with CreateLedger = true, one with false
+        var suffix = Guid.NewGuid().ToString("N")[..10];
+        var owned = new CompanyEntity { CompanyName = "Auto Ledger " + suffix, EntityCode = "AUTO-" + suffix, CanOwnProjects = true, CanBeCustomer = true };
+        var legacy = new CompanyEntity { CompanyName = "Legacy Ledger " + suffix, EntityCode = "LEGACY-" + suffix, CreateLedger = true };
+        var external = new CompanyEntity { CompanyName = "Customer Only " + suffix, EntityCode = "EXT-" + suffix, CanBeCustomer = true };
+        var inactive = new CompanyEntity { CompanyName = "Inactive Own " + suffix, EntityCode = "OFF-" + suffix, CanOwnProjects = true, IsActive = false };
         using (var scope = Server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            db.CompanyEntities.AddRange(
-                new CompanyEntity
-                {
-                    CompanyName = "Show In Ledger",
-                    EntityCode = "SIL01",
-                    CreateLedger = true
-                },
-                new CompanyEntity
-                {
-                    CompanyName = "Hide From Ledger",
-                    EntityCode = "HFL01",
-                    CreateLedger = false
-                }
-            );
+            db.CompanyEntities.AddRange(owned, legacy, external, inactive);
             await db.SaveChangesAsync();
         }
 
-        // 2. Login as Admin
         await LoginAsAdmin();
+        var content = await Http.GetStringAsync("/Ledger/Index");
+        Assert.Contains(owned.CompanyName, content);
+        Assert.Contains(legacy.CompanyName, content);
+        Assert.DoesNotContain(external.CompanyName, content);
+        Assert.DoesNotContain(inactive.CompanyName, content);
+        Assert.AreEqual(HttpStatusCode.OK, (await Http.GetAsync($"/Ledger/Dashboard/{owned.Id}")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, (await Http.GetAsync($"/Ledger/DashboardTransactionsApi?id={owned.Id}")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, (await Http.GetAsync($"/Ledger/Dashboard/{external.Id}")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, (await Http.GetAsync($"/Ledger/Dashboard/{inactive.Id}")).StatusCode);
 
-        // 3. View Ledger Index
-        var response = await Http.GetAsync("/Ledger/Index");
-        var content = await response.Content.ReadAsStringAsync();
+        var account = new Dictionary<string, string>
+        {
+            ["EntityId"] = owned.Id.ToString(), ["AccountName"] = "Automatic ledger test bank",
+            ["AccountType"] = FinanceAccountType.Asset.ToString(), ["Currency"] = "CNY"
+        };
+        var posted = await PostForm("/Ledger/CreateAccount", account, $"/Ledger/CreateAccount/{owned.Id}");
+        AssertRedirect(posted, $"/Ledger/Accounts/{owned.Id}");
+        account["EntityId"] = external.Id.ToString();
+        var denied = await PostForm("/Ledger/CreateAccount", account, $"/Ledger/CreateAccount/{owned.Id}");
+        Assert.AreEqual(HttpStatusCode.NotFound, denied.StatusCode);
 
-        // 4. Verify
-        Assert.Contains("Show In Ledger", content);
-        Assert.DoesNotContain("Hide From Ledger", content);
+        using var verifyScope = Server.Services.CreateScope();
+        var verify = verifyScope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+        Assert.HasCount(1, await verify.FinanceAccounts.Where(a => a.CompanyEntityId == owned.Id).ToListAsync());
+        Assert.IsFalse(await verify.FinanceAccounts.AnyAsync(a => a.CompanyEntityId == external.Id));
+        Assert.IsFalse(await verify.CompanyEntities.Where(c => c.Id == owned.Id).Select(c => c.CreateLedger).SingleAsync());
     }
 
     private async Task<decimal> GetBalance(EmployeeCenterDbContext db, int accountId)

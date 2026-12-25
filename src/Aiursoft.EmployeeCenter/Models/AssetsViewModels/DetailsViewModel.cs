@@ -13,4 +13,6 @@ public class DetailsViewModel : UiStackLayoutViewModel
 
     [Display(Name = "Asset")]
     public Asset Asset { get; set; } = null!;
+    public List<AssetPurchaseInvoiceViewModel> SourceInvoices { get; set; } = new();
+    public List<AssetReceiptPhotoViewModel> ReceiptPhotos { get; set; } = new();
 }

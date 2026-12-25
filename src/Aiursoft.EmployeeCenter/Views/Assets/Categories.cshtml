@@ -20,26 +20,26 @@
                     </thead>
                     <tbody>
                         @foreach (var category in Model.Categories)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>@category.Name</td>
                                 <td><code>@category.Code</code></td>
                                 <td>@category.Models.Count</td>
                                 <td>
                                     @if (category.Models.Any())
-                                    {
-                                        <button class="btn btn-sm btn-secondary" disabled>@Localizer["Delete"]</button>
-                                    }
-                                    else
-                                    {
-                                        <form asp-action="DeleteCategory" method="post" onsubmit="return confirm(getLocalizedText('delete-confirm', 'Are you sure to delete this category?'));">
+{
+    <button class="btn btn-sm btn-secondary" disabled>@Localizer["Delete"]</button>
+}
+else
+{
+    <form asp-action="DeleteCategory" method="post" onsubmit="return confirm(getLocalizedText('delete-confirm', 'Are you sure to delete this category?'));">
                                             <input type="hidden" name="id" value="@category.Id" />
                                             <button type="submit" class="btn btn-sm btn-danger">@Localizer["Delete"]</button>
                                         </form>
-                                    }
+}
                                 </td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>

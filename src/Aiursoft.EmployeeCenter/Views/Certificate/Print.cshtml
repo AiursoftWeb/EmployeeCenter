@@ -78,17 +78,17 @@
                     He/She currently holds the position of <strong>@(user.Title ?? "Employee")</strong>.
                 </p>
                 <p>This certificate is issued at the request of the employee.</p>
-            }
-            else
-            {
-                <p>
+}
+else
+{
+    <p>
                     This is to certify that Mr./Ms. <strong>@(user.LegalName ?? user.DisplayName)</strong>,
                     has been employed by <strong>@displayedCompanyName</strong> since <strong>@user.CreationTime.ToString("MMMM dd, yyyy")</strong>.
                     He/She currently holds the position of <strong>@(user.Title ?? "Employee")</strong>.
                     His/Her monthly salary is <strong>RMB @user.BaseSalary.ToString("N2")</strong>.
                 </p>
                 <p>This certificate is issued at the request of the employee.</p>
-            }
+}
         }
         else
         {
@@ -100,16 +100,16 @@
                     担任 <strong>@(user.Title ?? "员工")</strong> 一职。
                 </p>
                 <p>特此证明。</p>
-            }
-            else
-            {
-                <p>
+}
+else
+{
+    <p>
                     兹证明 <strong>@(user.LegalName ?? user.DisplayName)</strong> 先生/女士，
                     自 <strong>@user.CreationTime.ToString("yyyy年MM月dd日")</strong> 起至今在我公司任职，
                     担任 <strong>@(user.Title ?? "员工")</strong> 一职。其月薪为人民币 <strong>@user.BaseSalary.ToString("N2")</strong> 元。
                 </p>
                 <p>特此证明。</p>
-            }
+}
         }
     </div>
 

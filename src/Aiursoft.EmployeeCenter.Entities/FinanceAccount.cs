@@ -21,6 +21,8 @@ public class FinanceAccount
     [MaxLength(10)]
     public required string Currency { get; set; }
 
+    public bool IsSupplierAdvanceAccount { get; set; }
+
     public bool IsArchived { get; set; }
 
     public bool ShowInDashboard { get; set; } = true;

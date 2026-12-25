@@ -37,7 +37,8 @@ RUN if [ "$TARGETARCH" = "arm64" ]; then \
     echo "Building for arch: $TARGETARCH, using .NET RID: $RID" && \
     dotnet publish ${CSPROJ_PATH}${PROJ_NAME}.csproj --configuration Release --no-self-contained --runtime $RID --output /app --configfile nuget.config
 
-RUN cp -r ${CSPROJ_PATH}/wwwroot/* /app/wwwroot
+# Application static files are selected by the Web SDK; copy only the built frontend dependencies.
+RUN mkdir -p /app/wwwroot/node_modules && cp -a "${CSPROJ_PATH}wwwroot/node_modules/." /app/wwwroot/node_modules/
 
 # ============================
 # Prepare Runtime Environment

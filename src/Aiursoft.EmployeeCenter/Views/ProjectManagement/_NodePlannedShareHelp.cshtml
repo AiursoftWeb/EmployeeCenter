@@ -1,0 +1,9 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+
+<div id="node-planned-share-help" class="text-muted small">
+    <p class="mb-1">@FinanceLocalizer["Planned share is this node's share of the overall project work. It is not the node's completion percentage and does not allocate budget or payments."]</p>
+    <p class="mb-1">@FinanceLocalizer["Example: equipment procurement 20%, development 50%, release 30%."]</p>
+    <p class="mb-0">@FinanceLocalizer["Allocating 100% means the plan is fully distributed, not that the project is complete. Overall completion is not calculated automatically."]</p>
+</div>

@@ -1,3 +1,4 @@
+@using Aiursoft.EmployeeCenter.Services
 @model Aiursoft.EmployeeCenter.Models.CompanyEntityViewModels.DetailsViewModel
 @using Aiursoft.EmployeeCenter.Authorization
 @using Microsoft.AspNetCore.Authorization
@@ -6,6 +7,7 @@
 @inject IAuthorizationService AuthorizationService
 @inject StorageService StorageService
 @{
+    var canManageContacts = (await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanManageCustomerRelationships)).Succeeded;
     var canManage = (await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanManageCompanyEntities)).Succeeded;
 
     var summaryBuilder = new StringBuilder();
@@ -72,17 +74,49 @@
                 <i class="fas fa-copy fa-sm text-white-50"></i> @Localizer["Copy Summary"]
             </button>
             @if (canManage)
-            {
-                <button class="btn btn-sm btn-secondary shadow-sm mr-2" data-text="@fullInfo" onclick="copyToClipboard(this.getAttribute('data-text'))">
+{
+    <button class="btn btn-sm btn-secondary shadow-sm mr-2" data-text="@fullInfo" onclick="copyToClipboard(this.getAttribute('data-text'))">
                     <i class="fas fa-copy fa-sm text-white-50"></i> @Localizer["Copy Full Info"]
                 </button>
                 <a asp-controller="CompanyEntity" asp-action="Edit" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-primary shadow-sm">
                     <i class="fas fa-edit fa-sm text-white-50"></i> @Localizer["Edit"]
                 </a>
-            }
+}
         </div>
     </div>
 
+    <a href="@Url.CompanyContactHub()" class="btn btn-outline-secondary mb-3">@Localizer["Companies and Contacts"]</a>
+    <div class="card shadow mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h6 class="mb-0">@Localizer["Contacts"]</h6>
+            <div>
+                <a href="@Url.CompanyContactHub(tab: "contacts", companyEntityId: Model.Entity.Id)" class="btn btn-sm btn-outline-primary">@Localizer["All Contacts"]</a>
+                @if (canManageContacts)
+                {
+                    <a asp-controller="CustomerRelationships" asp-action="Create" asp-route-companyEntityId="@Model.Entity.Id" asp-route-returnToCompany="true" class="btn btn-sm btn-primary">@Localizer["Create Contact"]</a>
+                }
+            </div>
+        </div>
+        <div class="card-body">
+            @if (!Model.Contacts.Any()) { <p class="text-muted">@Localizer["No linked contacts."]</p> }
+            <ul class="list-group list-group-flush">
+                @foreach (var contact in Model.Contacts)
+                {
+                    <li class="list-group-item">
+                        <a asp-controller="CustomerRelationships" asp-action="Details" asp-route-id="@contact.Id">@contact.Name</a>
+                        <span class="text-muted">@contact.JobTitle @contact.Email @contact.Phone</span>
+                        @if (canManageContacts)
+                        {
+                            <a asp-controller="CustomerRelationships" asp-action="Edit" asp-route-id="@contact.Id" asp-route-returnToCompany="true" class="btn btn-sm btn-outline-primary">@Localizer["Edit"]</a>
+                            <form asp-controller="CustomerRelationships" asp-action="Delete" asp-route-id="@contact.Id" asp-route-returnToCompany="true" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">@Localizer["Delete"]</button>
+                            </form>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
     <div class="row">
         <div class="col-lg-6">
             <!-- Basic Info Card -->
@@ -92,68 +126,86 @@
                 </div>
                 <div class="card-body">
                     <dl class="row">
+                        <dt class="col-sm-4">@Localizer["Business Roles"]</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Entity.CanOwnProjects)
+{
+    <span class="badge bg-primary">@Localizer["Own / Project Entity"]</span>
+}
+                            @if (Model.Entity.CanBeCustomer)
+{
+    <span class="badge bg-info">@Localizer["Customer"]</span>
+}
+                            <span class="badge @(Model.Entity.IsActive ? "bg-success" : "bg-secondary")">@(Model.Entity.IsActive ? Localizer["Active"] : Localizer["Inactive"])</span>
+                        </dd>
+                        @if (!string.IsNullOrEmpty(Model.Entity.CustomerCode))
+{
+    <dt class="col-sm-4">@Localizer["Customer Code"]</dt>
+                            <dd class="col-sm-8">@Model.Entity.CustomerCode</dd>
+}
+
                         <dt class="col-sm-4">@Localizer["Company Name"]</dt>
                         <dd class="col-sm-8">@Model.Entity.CompanyName</dd>
 
                         @if(!string.IsNullOrEmpty(Model.Entity.CompanyNameEnglish))
-                        {
-                            <dt class="col-sm-4">@Localizer["English Name"]</dt>
+{
+    <dt class="col-sm-4">@Localizer["English Name"]</dt>
                             <dd class="col-sm-8">@Model.Entity.CompanyNameEnglish</dd>
-                        }
+}
 
                         <dt class="col-sm-4">@Localizer["Entity Code"]</dt>
                         <dd class="col-sm-8">@Model.Entity.EntityCode</dd>
 
                         @if (canManage && !string.IsNullOrEmpty(Model.Entity.CINumber))
-                        {
-                            <dt class="col-sm-4">@Localizer["CI Number"]</dt>
+{
+    <dt class="col-sm-4">@Localizer["CI Number"]</dt>
                             <dd class="col-sm-8">@Model.Entity.CINumber</dd>
-                        }
+}
 
                         <dt class="col-sm-4">@Localizer["Legal Rep / Director"]</dt>
                         <dd class="col-sm-8">@Model.Entity.LegalRepresentative</dd>
 
                         @if (!string.IsNullOrEmpty(Model.Entity.LegalRepresentativeLegalName))
-                        {
-                            <dt class="col-sm-4">@Localizer["Legal Rep Legal Name"]</dt>
+{
+    <dt class="col-sm-4">@Localizer["Legal Rep Legal Name"]</dt>
                             <dd class="col-sm-8">@Model.Entity.LegalRepresentativeLegalName</dd>
-                        }
+}
 
                         <dt class="col-sm-4">@Localizer["Address"]</dt>
                         <dd class="col-sm-8">
-                            <p class="mb-0"><strong>Reg:</strong> @Model.Entity.RegisteredAddress</p>
-                            <p class="mb-0"><strong>Office:</strong> @Model.Entity.OfficeAddress</p>
+                            <p class="mb-0"><strong>@Localizer["Reg."]</strong> @Model.Entity.RegisteredAddress</p>
+                            <p class="mb-0"><strong>@Localizer["Office"]</strong> @Model.Entity.OfficeAddress</p>
                             @if (!string.IsNullOrEmpty(Model.Entity.ZipCode))
-                            {
-                                <p class="mb-0"><strong>Zip:</strong> @Model.Entity.ZipCode</p>
-                            }
+{
+    <p class="mb-0"><strong>@Localizer["Zip"]</strong> @Model.Entity.ZipCode</p>
+}
                         </dd>
 
                         <dt class="col-sm-4">@Localizer["Bank Info"]</dt>
                         <dd class="col-sm-8">
-                            <p class="mb-0"><strong>Name:</strong> @Model.Entity.BankName</p>
+                            <p class="mb-0"><strong>@Localizer["Name"]</strong> @Model.Entity.BankName</p>
                             <p class="mb-0"><strong>Account:</strong> @Model.Entity.BankAccount</p>
                             <p class="mb-0"><strong>Account Name:</strong> @Model.Entity.BankAccountName</p>
                             @if (!string.IsNullOrEmpty(Model.Entity.SwiftCode))
-                            {
-                                <p class="mb-0"><strong>SWIFT:</strong> @Model.Entity.SwiftCode</p>
-                            }
+{
+    <p class="mb-0"><strong>SWIFT:</strong> @Model.Entity.SwiftCode</p>
+}
                             @if (!string.IsNullOrEmpty(Model.Entity.BankCode))
-                            {
-                                <p class="mb-0"><strong>Bank Code:</strong> @Model.Entity.BankCode</p>
-                            }
+{
+    <p class="mb-0"><strong>Bank Code:</strong> @Model.Entity.BankCode</p>
+}
                             @if (!string.IsNullOrEmpty(Model.Entity.BankAddress))
-                            {
-                                <p class="mb-0"><strong>Address:</strong> @Model.Entity.BankAddress</p>
-                            }
+{
+    <p class="mb-0"><strong>Address:</strong> @Model.Entity.BankAddress</p>
+}
                         </dd>
                     </dl>
                 </div>
             </div>
 
-            @if (Model.Entity.CreateLedger)
-            {
-                <!-- Invoice Guide Card -->
+            @if (Model.Entity.HasLedger)
+{
+    <!-- Invoice Guide Card -->
                 <div class="card shadow mb-4">
                     <div class="card-header py-3">
                         <h6 class="m-0 font-weight-bold text-primary">@Localizer["Invoice Issuance Guide"]</h6>
@@ -178,16 +230,16 @@
                                     <dd class="col-sm-8 text-body font-weight-bold">@Model.Entity.BankAccount</dd>
 
                                     @if (!string.IsNullOrEmpty(Model.Entity.SwiftCode))
-                                    {
-                                        <dt class="col-sm-4">@Localizer["SWIFT Code"]</dt>
+{
+    <dt class="col-sm-4">@Localizer["SWIFT Code"]</dt>
                                         <dd class="col-sm-8 small">@Model.Entity.SwiftCode</dd>
-                                    }
+}
 
                                     @if (!string.IsNullOrEmpty(Model.Entity.BankCode))
-                                    {
-                                        <dt class="col-sm-4">@Localizer["Bank Code"]</dt>
+{
+    <dt class="col-sm-4">@Localizer["Bank Code"]</dt>
                                         <dd class="col-sm-8 small">@Model.Entity.BankCode</dd>
-                                    }
+}
                                 </dl>
                             </div>
                         </div>
@@ -216,7 +268,7 @@
                         </p>
                     </div>
                 </div>
-            }
+}
 
             <!-- Staff List Card -->
             <div class="card shadow mb-4">
@@ -225,11 +277,11 @@
                 </div>
                 <div class="card-body">
                     @if (Model.SignedEmployees.Any())
-                    {
-                        <div class="row">
+{
+    <div class="row">
                             @foreach (var user in Model.SignedEmployees)
-                            {
-                                <div class="col-md-6 mb-3">
+{
+    <div class="col-md-6 mb-3">
                                     <div class="d-flex align-items-center p-2 border rounded">
                                         <img src="@StorageService.RelativePathToInternetUrl(user.AvatarRelativePath)" 
                                              class="rounded-circle mr-3" 
@@ -243,13 +295,13 @@
                                         </div>
                                     </div>
                                 </div>
-                            }
+}
                         </div>
-                    }
-                    else
-                    {
-                        <p class="text-muted mb-0">@Localizer["No employees signed with this entity."]</p>
-                    }
+}
+else
+{
+    <p class="text-muted mb-0">@Localizer["No employees signed with this entity."]</p>
+}
                 </div>
             </div>
         </div>
@@ -262,46 +314,46 @@
                 </div>
                 <div class="card-body text-center">
                     @if (!string.IsNullOrEmpty(Model.Entity.LogoPath))
-                    {
-                        <div class="mb-3">
+{
+    <div class="mb-3">
                             <h6>@Localizer["Logo"]</h6>
                             <img src="@StorageService.RelativePathToInternetUrl(Model.Entity.LogoPath)" class="img-fluid" style="max-height: 100px;" alt="Logo">
                         </div>
-                    }
+}
 
                     @if (!string.IsNullOrEmpty(Model.Entity.SealPath))
-                    {
-                        <div class="mb-3">
+{
+    <div class="mb-3">
                             <h6>@Localizer["Official Seal"]</h6>
                             <img src="@StorageService.RelativePathToInternetUrl(Model.Entity.SealPath)" class="img-fluid" style="max-height: 100px;" alt="Seal">
                         </div>
-                    }
+}
 
                     @if (!string.IsNullOrEmpty(Model.Entity.LicensePath))
-                    {
-                        <div class="mb-3">
+{
+    <div class="mb-3">
                             <h6>@Localizer["Business Registration"]</h6>
                              <a href="@StorageService.RelativePathToInternetUrl(Model.Entity.LicensePath, isVault: Model.Entity.LicensePath.StartsWith("company-certs"))" target="_blank" class="btn btn-secondary btn-sm">
                                 <i class="fas fa-file-download"></i> @Localizer["Download / View"]
                             </a>
                         </div>
-                    }
+}
 
                     @if (!string.IsNullOrEmpty(Model.Entity.OrganizationCertificatePath))
-                    {
-                        <div class="mb-3">
+{
+    <div class="mb-3">
                             <h6>@Localizer["Organization Certificate"]</h6>
                              <a href="@StorageService.RelativePathToInternetUrl(Model.Entity.OrganizationCertificatePath, isVault: true)" target="_blank" class="btn btn-secondary btn-sm">
                                 <i class="fas fa-file-download"></i> @Localizer["Download / View"]
                             </a>
                         </div>
-                    }
+}
                 </div>
             </div>
 
             @if (canManage)
-            {
-                 <div class="card shadow mb-4">
+{
+    <div class="card shadow mb-4">
                     <div class="card-header py-3">
                         <h6 class="m-0 font-weight-bold text-primary">@Localizer["Administrative Details"]</h6>
                     </div>
@@ -319,49 +371,49 @@
                             </dd>
 
                             @if (!string.IsNullOrEmpty(Model.Entity.RegisteredCapital))
-                            {
-                                <dt class="col-sm-4">@Localizer["Reg Capital"]</dt>
+{
+    <dt class="col-sm-4">@Localizer["Reg Capital"]</dt>
                                 <dd class="col-sm-8">@Model.Entity.RegisteredCapital</dd>
-                            }
+}
 
                             @if (!string.IsNullOrEmpty(Model.Entity.OperationStatus))
-                            {
-                                <dt class="col-sm-4">@Localizer["Status"]</dt>
+{
+    <dt class="col-sm-4">@Localizer["Status"]</dt>
                                 <dd class="col-sm-8">@Model.Entity.OperationStatus</dd>
-                            }
+}
 
                              @if (!string.IsNullOrEmpty(Model.Entity.SCRLocation))
-                            {
-                                <dt class="col-sm-4">@Localizer["SCR Location"]</dt>
+{
+    <dt class="col-sm-4">@Localizer["SCR Location"]</dt>
                                 <dd class="col-sm-8">@Model.Entity.SCRLocation</dd>
-                            }
+}
 
                              @if (!string.IsNullOrEmpty(Model.Entity.CompanySecretary))
-                            {
-                                <dt class="col-sm-4">@Localizer["Secretary"]</dt>
+{
+    <dt class="col-sm-4">@Localizer["Secretary"]</dt>
                                 <dd class="col-sm-8">@Model.Entity.CompanySecretary</dd>
-                            }
+}
 
                             <dt class="col-sm-4">@Localizer["Base Currency"]</dt>
                             <dd class="col-sm-8">@Model.Entity.BaseCurrency</dd>
                          </dl>
                     </div>
                 </div>
-            }
+}
 
-            @if (Model.Entity.CreateLedger)
-            {
-                <div class="card shadow mb-4">
+            @if (Model.Entity.HasLedger)
+{
+    <div class="card shadow mb-4">
                     <div class="card-header py-3">
                         <h6 class="m-0 font-weight-bold text-primary">@Localizer["Associated Servers"]</h6>
                     </div>
                     <div class="card-body">
                         @if (Model.Servers.Any())
-                        {
-                            <ul class="list-group list-group-flush">
+{
+    <ul class="list-group list-group-flush">
                                 @foreach (var server in Model.Servers)
-                                {
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+{
+    <li class="list-group-item d-flex justify-content-between align-items-center">
                                         <div>
                                             <strong>@server.Hostname</strong>
                                             <br/>
@@ -371,13 +423,13 @@
                                             <i class="fas fa-external-link-alt"></i>
                                         </a>
                                     </li>
-                                }
+}
                             </ul>
-                        }
-                        else
-                        {
-                            <p class="text-muted mb-0">@Localizer["No servers associated."]</p>
-                        }
+}
+else
+{
+    <p class="text-muted mb-0">@Localizer["No servers associated."]</p>
+}
                     </div>
                 </div>
 
@@ -387,11 +439,11 @@
                     </div>
                     <div class="card-body">
                         @if (Model.IntangibleAssets.Any())
-                        {
-                            <ul class="list-group list-group-flush">
+{
+    <ul class="list-group list-group-flush">
                                 @foreach (var asset in Model.IntangibleAssets)
-                                {
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+{
+    <li class="list-group-item d-flex justify-content-between align-items-center">
                                         <div>
                                             <strong>@asset.Name</strong>
                                             <br/>
@@ -401,16 +453,16 @@
                                             <i class="fas fa-external-link-alt"></i>
                                         </a>
                                     </li>
-                                }
+}
                             </ul>
-                        }
-                        else
-                        {
-                            <p class="text-muted mb-0">@Localizer["No intangible assets associated."]</p>
-                        }
+}
+else
+{
+    <p class="text-muted mb-0">@Localizer["No intangible assets associated."]</p>
+}
                     </div>
                 </div>
-            }
+}
         </div>
     </div>
 </div>

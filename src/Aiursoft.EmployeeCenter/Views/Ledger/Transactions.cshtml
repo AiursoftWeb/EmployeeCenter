@@ -36,8 +36,8 @@
                     </thead>
                     <tbody>
                         @foreach (var t in Model.Transactions)
-                        {
-                            <tr>
+{
+    <tr>
                                 <td>@t.TransactionTime.ToString("yyyy-MM-dd HH:mm")</td>
                                 <td>@t.Description</td>
                                 <td>@t.SourceAccount?.AccountName</td>
@@ -45,38 +45,38 @@
                                 <td>
                                     @t.Amount.ToString("N2") @t.SourceAccount?.Currency
                                     @if (t.ExchangeRate != 1)
-                                    {
-                                        <br />
+{
+    <br />
                                         <small class="text-muted">
                                             (@((t.Amount * t.ExchangeRate).ToString("N2")) @t.DestinationAccount?.Currency)
                                         </small>
-                                    }
+}
                                 </td>
                                 <td>
                                     @if (!string.IsNullOrEmpty(t.InvoicePath))
-                                    {
-                                        <a href="@StorageService.RelativePathToInternetUrl(t.InvoicePath, true)" target="_blank" class="btn btn-sm btn-info mb-1">
+{
+    <a href="@StorageService.RelativePathToInternetUrl(t.InvoicePath, true)" target="_blank" class="btn btn-sm btn-info mb-1">
                                             <i class="fas fa-file-invoice"></i> @Localizer["Invoice"]
                                         </a>
-                                    }
+}
                                     @if (!string.IsNullOrEmpty(t.MT103Path))
-                                    {
-                                        <a href="@StorageService.RelativePathToInternetUrl(t.MT103Path, true)" target="_blank" class="btn btn-sm btn-primary mb-1">
+{
+    <a href="@StorageService.RelativePathToInternetUrl(t.MT103Path, true)" target="_blank" class="btn btn-sm btn-primary mb-1">
                                             <i class="fas fa-file-contract"></i> MT103
                                         </a>
-                                    }
+}
                                     @if (!string.IsNullOrEmpty(t.PaymentVoucherPath))
-                                    {
-                                        <a href="@StorageService.RelativePathToInternetUrl(t.PaymentVoucherPath, true)" target="_blank" class="btn btn-sm btn-success mb-1">
+{
+    <a href="@StorageService.RelativePathToInternetUrl(t.PaymentVoucherPath, true)" target="_blank" class="btn btn-sm btn-success mb-1">
                                             <i class="fas fa-receipt"></i> @Localizer["Voucher"]
                                         </a>
-                                    }
+}
                                     @if (t.OcrAttemptCount > 0)
-                                    {
-                                        <a asp-action="OcrResults" asp-route-id="@t.Id" class="btn btn-sm btn-outline-warning mb-1">
+{
+    <a asp-action="OcrResults" asp-route-id="@t.Id" class="btn btn-sm btn-outline-warning mb-1">
                                             <i class="fas fa-search"></i> @Localizer["OCR"]
                                         </a>
-                                    }
+}
                                 </td>
                                 <td>
                                     <a asp-action="EditTransaction" asp-route-id="@t.Id" asp-route-entityId="@Model.Entity.Id" class="btn btn-sm btn-secondary">
@@ -84,7 +84,7 @@
                                     </a>
                                 </td>
                             </tr>
-                        }
+}
                     </tbody>
                 </table>
             </div>

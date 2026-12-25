@@ -34,8 +34,6 @@ public class EditTransactionViewModel : UiStackLayoutViewModel
     [Display(Name = "Amount")]
     public decimal Amount { get; set; }
 
-    [Required(ErrorMessage = "The {0} is required.")]
-    [Range(0.0000001, double.MaxValue, ErrorMessage = "The {0} must be between {1} and {2}.")]
     [Display(Name = "Exchange Rate")]
     public decimal ExchangeRate { get; set; } = 1;
 

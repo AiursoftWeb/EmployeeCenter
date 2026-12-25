@@ -1,10 +1,37 @@
 @model Aiursoft.EmployeeCenter.Models.AssetsViewModels.CreateAssetViewModel
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
 
 <h1 class="h3 mb-3">@Localizer["Add New Asset"]</h1>
 
 <div class="row">
     <div class="col-md-8">
-        <form asp-action="Create">
+        <form asp-action="Create" method="post">
+            <input asp-for="AssetCandidateId" type="hidden" />
+            @if (Model.Candidate != null)
+            {
+                <div class="card border-primary mb-3"><div class="card-header">@FinanceLocalizer["Purchase source (prefilled)"]</div><div class="card-body"><dl class="row mb-0">
+                    <dt class="col-sm-4">@Localizer["Acceptance"] / @Localizer["Purchase Order"]</dt><dd class="col-sm-8">@Model.Candidate.AcceptanceNo · @Model.Candidate.PurchaseOrderNo / @Model.Candidate.PurchaseOrderLineSequence</dd>
+                    <dt class="col-sm-4">@Localizer["Description"]</dt><dd class="col-sm-8">@Model.Candidate.Description @Model.Candidate.Specification</dd>
+                    <dt class="col-sm-4">@Localizer["Buyer"] / @Localizer["Supplier"]</dt><dd class="col-sm-8">@Model.Candidate.BuyerCompanyName · @Model.Candidate.SupplierName</dd>
+                    <dt class="col-sm-4">@Localizer["Quantity"] / @Localizer["Purchase Price"]</dt><dd class="col-sm-8">@Model.Candidate.AcceptedQuantity?.ToString("N2") · @Model.Candidate.Currency @Model.Candidate.AcceptedAmount.ToString("N2")</dd>
+                </dl><small class="text-muted">@FinanceLocalizer["Complete the asset model, tag, serial number, location and assignee using actual device information."]</small></div></div>
+                <div class="card mb-3"><div class="card-header">@FinanceLocalizer["Receiving photos"]</div><div class="card-body">
+                    @foreach (var photo in Model.ReceiptPhotos)
+                    {
+                        if (photo.FileAvailable)
+                        {
+                            <a asp-action="CandidateReceiptPhoto" asp-route-id="@Model.Candidate.Id" asp-route-acceptanceId="@photo.AcceptanceId" asp-route-attachmentId="@photo.AttachmentId" target="_blank" class="d-inline-block me-2">@photo.AcceptanceNo · @photo.FileName — @FinanceLocalizer["View photo"]</a>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">@photo.AcceptanceNo · @photo.FileName — @FinanceLocalizer["Original receipt photo unavailable"]</span>
+                        }
+                    }
+                </div></div>
+                <input asp-for="CompanyEntityId" type="hidden" />
+            }
             <div class="card">
                 <div class="card-header">
                     <h5 class="card-title mb-0">@Localizer["Basic Information"]</h5>
@@ -14,9 +41,8 @@
                     
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label asp-for="AssetTag" class="form-label"></label>
-                            <input asp-for="AssetTag" class="form-control" placeholder="@Localizer["e.g. ASM-2024-001"]" />
-                            <span asp-validation-for="AssetTag" class="text-danger"></span>
+                            <label class="form-label">@Localizer["Asset Tag"]</label>
+                            <div class="form-control bg-light text-muted">@FinanceLocalizer["Generated automatically when saved"]</div>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label asp-for="SerialNumber" class="form-label"></label>
@@ -98,7 +124,7 @@
                     <div class="mb-3">
                         <label asp-for="CompanyEntityId" class="form-label"></label>
                         <div class="input-group">
-                            <select asp-for="CompanyEntityId" class="form-select" asp-items="@(new SelectList(Model.AllCompanyEntities, "Id", "CompanyName"))">
+                            <select asp-for="CompanyEntityId" class="form-select" disabled="@(Model.Candidate != null)" asp-items="@(new SelectList(Model.AllCompanyEntities, "Id", "CompanyName"))">
                                 <option value="">-- @Localizer["Select Entity"] --</option>
                             </select>
                             <a asp-controller="CompanyEntity" asp-action="Create" target="_blank" class="btn btn-outline-secondary" title="@Localizer["New"]">
@@ -126,14 +152,14 @@
                     <div class="row">
                         <div class="col-md-6 mb-3">
                             <label asp-for="PurchaseDate" class="form-label"></label> <span class="badge bg-info">@Localizer["事件记录时间是协调世界时！"]</span>
-                            <input asp-for="PurchaseDate" class="form-control" type="date" />
+                            <input asp-for="PurchaseDate" class="form-control" type="date" readonly="@(Model.Candidate != null)" />
                             <span asp-validation-for="PurchaseDate" class="text-danger"></span>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label asp-for="PurchasePrice" class="form-label"></label>
                             <div class="input-group">
-                                <span class="input-group-text">$</span>
-                                <input asp-for="PurchasePrice" class="form-control" type="number" step="0.01" />
+                                <span class="input-group-text">CNY</span>
+                                <input asp-for="PurchasePrice" class="form-control" type="number" step="0.01" readonly="@(Model.Candidate != null)" data-money-input data-currency="CNY" data-money-label="Purchase Price" />
                             </div>
                             <span asp-validation-for="PurchasePrice" class="text-danger"></span>
                         </div>
@@ -141,6 +167,14 @@
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
+                            @if (Model.Candidate != null)
+                            {
+                                <label class="form-label">@FinanceLocalizer["Supplier"]</label>
+                                <div class="form-control bg-light">@Model.Candidate.SupplierName</div>
+                                <small class="text-muted">@FinanceLocalizer["Linked from purchase order"]</small>
+                            }
+                            else
+                            {
                             <label asp-for="VendorId" class="form-label"></label>
                             <div class="input-group">
                                 <select asp-for="VendorId" class="form-select" asp-items="@(new SelectList(Model.AllVendors, "Id", "Name"))">
@@ -158,6 +192,7 @@
                                 </button>
                             </div>
                             <span asp-validation-for="VendorId" class="text-danger"></span>
+                            }
                         </div>
                         <div class="col-md-6 mb-3">
                             <label asp-for="WarrantyExpireDate" class="form-label"></label> <span class="badge bg-info">@Localizer["事件记录时间是协调世界时！"]</span>
@@ -167,17 +202,28 @@
                     </div>
 
                     <div class="mb-3">
-                        <label asp-for="InvoiceFileUrl" class="form-label"></label>
-                        <vc:file-upload asp-for="InvoiceFileUrl" subfolder="asset-invoices" is-vault="true" allowed-extensions="pdf jpg png" max-size-in-mb="10"></vc:file-upload>
-                        <span asp-validation-for="InvoiceFileUrl" class="text-danger"></span>
+                        <label class="form-label">@FinanceLocalizer["Supplier invoice"]</label>
+                        @if (Model.Candidate != null)
+                        {
+                            <div class="form-control bg-light">@(Model.SourceInvoices.Count == 0 ? FinanceLocalizer["Awaiting supplier invoice"].Value : FinanceLocalizer["Linked from purchase order"].Value)</div>
+                            <small class="text-muted">@FinanceLocalizer["No duplicate upload is needed. A supplier invoice linked to the purchase order will appear on the asset details page."]</small>
+                        }
+                        else
+                        {
+                            <vc:file-upload asp-for="InvoiceFileUrl" subfolder="asset-invoices" is-vault="true" allowed-extensions="pdf jpg png" max-size-in-mb="10"></vc:file-upload>
+                            <span asp-validation-for="InvoiceFileUrl" class="text-danger"></span>
+                        }
                     </div>
 
-                    <div class="mb-3">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" asp-for="IsReimbursed">
-                            <label class="form-check-label" asp-for="IsReimbursed">@Localizer["Already Reimbursed"]</label>
+                    @if (Model.Candidate == null)
+                    {
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" asp-for="IsReimbursed">
+                                <label class="form-check-label" asp-for="IsReimbursed">@Localizer["Already Reimbursed"]</label>
+                            </div>
                         </div>
-                    </div>
+                    }
                 </div>
                 <div class="card-footer text-end">
                     <button type="submit" class="btn btn-primary">@Localizer["Save Asset"]</button>
@@ -193,8 +239,15 @@
                 <h5 class="card-title mb-0">@Localizer["Tips"]</h5>
             </div>
             <div class="card-body">
-                <p class="text-muted">@Localizer["Asset Tag must be unique. It's recommended to follow a consistent naming convention like ASM-YYYY-NNN."]</p>
-                <p class="text-muted">@Localizer["Upload the invoice to keep financial records traceable."]</p>
+                <p class="text-muted">@FinanceLocalizer["The asset tag is generated automatically when saved."]</p>
+                @if (Model.Candidate != null)
+                {
+                    <p class="text-muted">@FinanceLocalizer["The supplier invoice is linked from the purchase order when available; no duplicate upload is needed."]</p>
+                }
+                else
+                {
+                    <p class="text-muted">@Localizer["Upload the invoice to keep financial records traceable."]</p>
+                }
             </div>
         </div>
     </div>

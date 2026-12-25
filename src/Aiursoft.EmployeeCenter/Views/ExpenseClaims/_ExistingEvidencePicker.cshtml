@@ -1,0 +1,51 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Aiursoft.EmployeeCenter.Services.Expenses
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ExpenseClaimViewModels.ExistingExpenseEvidencePickerViewModel
+@{
+    var scope = $"existing-evidence-{Model.Item.Id}";
+    var safeCandidates = Model.ClaimModel.Attachments
+        .Where(link => link.Attachment is { DeletedAt: null, StorageArea: AttachmentStorageArea.Vault } &&
+            link.Attachment.ScanStatus != AttachmentScanStatus.Rejected &&
+            ExpenseEvidenceFilePolicy.IsAllowedFileName(link.Attachment.OriginalFileName, link.Category))
+        .ToArray();
+    var invoiceCandidates = safeCandidates
+        .Where(link => link.Category is AttachmentCategory.Invoice or AttachmentCategory.General)
+        .GroupBy(link => link.AttachmentId)
+        .Select(group => group.OrderByDescending(link => link.Category == AttachmentCategory.Invoice).First())
+        .ToArray();
+    var supportingCandidates = safeCandidates.Where(link => link.Category != AttachmentCategory.Invoice).ToArray();
+}
+<details class="mt-2" data-existing-evidence-picker>
+    <summary>@FinanceLocalizer["Link existing claim files"]</summary>
+    <p class="small text-muted">@FinanceLocalizer["Use this only to reuse a file already on this claim. A file may be linked to several expense items; invoice coverage is assigned separately."]</p>
+    <form asp-action="LinkEvidence" asp-route-id="@Model.ClaimModel.Claim.Id" method="post">
+        <input type="hidden" name="ExpenseItemId" value="@Model.Item.Id" />
+        <fieldset class="mb-2">
+            <legend class="form-label fs-6">@FinanceLocalizer["Use selected files as"]</legend>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="UseAsInvoice" id="@scope-invoice" value="true" checked data-existing-evidence-mode="invoice" />
+                <label class="form-check-label" for="@scope-invoice">@FinanceLocalizer["Invoice"]</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="UseAsInvoice" id="@scope-supporting" value="false" data-existing-evidence-mode="supporting" />
+                <label class="form-check-label" for="@scope-supporting">@FinanceLocalizer["Supporting evidence"]</label>
+            </div>
+        </fieldset>
+        <p class="small" data-existing-evidence-help="invoice">@FinanceLocalizer["Invoice use accepts existing Invoice files and General files only. A General file is explicitly linked as an invoice; its original category and history are preserved."]</p>
+        <p class="small" data-existing-evidence-help="supporting">@FinanceLocalizer["Supporting use preserves each supporting subtype. Existing invoice files are not eligible as supporting evidence."]</p>
+        <label class="form-label" for="@scope-files">@FinanceLocalizer["Select existing files (multiple allowed)"]</label>
+        <select id="@scope-files" name="ClaimLinkIds" multiple required class="form-select" size="4" data-existing-evidence-files>
+            @foreach (var link in invoiceCandidates)
+{
+    <option value="@link.Id" data-existing-evidence-candidate="invoice">@link.Attachment?.OriginalFileName — @FinanceLocalizer[link.Category == AttachmentCategory.General ? "Supporting evidence" : "Invoice"]</option>
+}
+            @foreach (var link in supportingCandidates)
+{
+    <option value="@link.Id" data-existing-evidence-candidate="supporting">@link.Attachment?.OriginalFileName — @FinanceLocalizer[link.Category == AttachmentCategory.General ? "Supporting evidence" : link.Category.ToString()]</option>
+}
+        </select>
+        <button class="btn btn-sm btn-outline-primary mt-2">@FinanceLocalizer["Link selected claim files"]</button>
+    </form>
+</details>

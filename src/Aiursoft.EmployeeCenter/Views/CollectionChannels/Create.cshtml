@@ -31,12 +31,15 @@
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label asp-for="ReferenceAmount" class="form-label"></label>
-                    <input asp-for="ReferenceAmount" class="form-control" type="number" step="0.01" />
+                    <input asp-for="ReferenceAmount" class="form-control" type="number" step="0.01" data-money-input data-money-decimals="2" data-currency-source="Currency" />
                     <span asp-validation-for="ReferenceAmount" class="text-danger"></span>
                 </div>
                 <div class="col-md-6 mb-3">
                     <label asp-for="Currency" class="form-label"></label>
-                    <input asp-for="Currency" class="form-control" />
+                    <select asp-for="Currency" class="form-select" data-currency-select>@foreach(var option in Model.CurrencyOptions)
+{
+    <option value="@option.Code" data-currency-decimals="@option.DecimalPlaces" data-currency-symbol="@option.Symbol" disabled="@(!option.IsActive && option.Code != Model.Currency)">@option.Label</option>
+}</select>
                     <span asp-validation-for="Currency" class="text-danger"></span>
                 </div>
             </div>

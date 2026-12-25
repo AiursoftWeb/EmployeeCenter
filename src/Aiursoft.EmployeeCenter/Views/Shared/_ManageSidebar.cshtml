@@ -31,8 +31,8 @@
         </a>
 
         @if (AppSettings.Value.LocalEnabled)
-        {
-            <a asp-controller="Manage" asp-action="ChangeProfile"
+{
+    <a asp-controller="Manage" asp-action="ChangeProfile"
                 class="list-group-item list-group-item-action @IsActive("Manage", "ChangeProfile")">
                 <i class="align-middle me-2" data-lucide="user"></i>
                 @Localizer["Change your profile"]
@@ -42,8 +42,7 @@
                 <i class="align-middle me-2" data-lucide="lock"></i>
                 @Localizer["Change your password"]
             </a>
-
-        }
+}
         <a asp-controller="Manage" asp-action="ChangeBankInfo"
             class="list-group-item list-group-item-action @IsActive("Manage", "ChangeBankInfo")">
             <i class="align-middle me-2" data-lucide="credit-card"></i>

@@ -10,21 +10,21 @@
         <h3>
             @Localizer["Contracts"] @(Model.CurrentFolder != null ? $"- {Model.CurrentFolder.Name}" : "")
             @if (Model.CurrentFolder != null && (await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanCreateContract)).Succeeded)
-            {
-                <a asp-controller="ManageContract" asp-action="EditFolder" asp-route-id="@Model.CurrentFolder.Id" class="btn btn-sm btn-outline-primary ms-2">
+{
+    <a asp-controller="ManageContract" asp-action="EditFolder" asp-route-id="@Model.CurrentFolder.Id" class="btn btn-sm btn-outline-primary ms-2">
                     <i class="align-middle" data-lucide="edit-2"></i> @Localizer["Rename"]
                 </a>
-            }
+}
         </h3>
     </div>
 
     <div class="col-auto ms-auto mt-n1">
         @if (Model.FolderId != null)
-        {
-            <a asp-action="Index" asp-route-id="@Model.CurrentFolder?.ParentFolderId" class="btn btn-secondary">
+{
+    <a asp-action="Index" asp-route-id="@Model.CurrentFolder?.ParentFolderId" class="btn btn-secondary">
                 <i class="align-middle" data-lucide="arrow-left"></i> @Localizer["Back"]
             </a>
-        }
+}
     </div>
 </div>
 
@@ -34,25 +34,25 @@
         <h6 class="card-subtitle text-muted">@Localizer["A list of folders and contracts in this location."]</h6>
     </div>
     @if (!Model.SubFolders.Any() && !Model.Contracts.Any())
-    {
-        <div class="card-body">
+{
+    <div class="card-body">
             <div class="alert alert-info mb-0" role="alert">
                 <div class="alert-message">
                     <h4 class="alert-heading"><i class="align-middle" data-lucide="info"></i> @Localizer["It's empty here!"]</h4>
                     <p class="mb-0">
                         @Localizer["This folder is currently empty."]
                         @if ((await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanCreateContract)).Succeeded)
-                        {
-                            <a asp-controller="ManageContract" asp-action="Index" asp-route-folderId="@Model.FolderId">@Localizer["Click here to manage contents."]</a>
-                        }
+{
+    <a asp-controller="ManageContract" asp-action="Index" asp-route-folderId="@Model.FolderId">@Localizer["Click here to manage contents."]</a>
+}
                     </p>
                 </div>
             </div>
         </div>
-    }
-    else
-    {
-        <div class="table-responsive">
+}
+else
+{
+    <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead>
                 <tr>
@@ -64,8 +64,8 @@
                 </thead>
                 <tbody>
                 @foreach (var folder in Model.SubFolders)
-                {
-                    <tr>
+{
+    <tr>
                         <td>
                             <a asp-action="Index" asp-route-id="@folder.Id">
                                 <i class="align-middle me-2" data-lucide="folder"></i> @folder.Name
@@ -78,8 +78,8 @@
                                 <i class="align-middle" data-lucide="external-link"></i> @Localizer["Open"]
                             </a>
                             @if ((await AuthorizationService.AuthorizeAsync(User, AppPermissionNames.CanCreateContract)).Succeeded)
-                            {
-                                <a asp-controller="ManageContract" asp-action="EditFolder" asp-route-id="@folder.Id" class="btn btn-sm btn-outline-primary">
+{
+    <a asp-controller="ManageContract" asp-action="EditFolder" asp-route-id="@folder.Id" class="btn btn-sm btn-outline-primary">
                                     <i class="align-middle" data-lucide="edit-2"></i> @Localizer["Edit"]
                                 </a>
                                 <form asp-controller="ManageContract" asp-action="DeleteFolder" asp-route-id="@folder.Id" method="post" class="d-inline" onsubmit="return confirm(getLocalizedText('delete-folder-confirm', 'Are you sure you want to delete this folder?'));">
@@ -87,13 +87,13 @@
                                         <i class="align-middle" data-lucide="trash-2"></i> @Localizer["Delete"]
                                     </button>
                                 </form>
-                            }
+}
                         </td>
                     </tr>
-                }
+}
                 @foreach (var item in Model.Contracts)
-                {
-                    <tr>
+{
+    <tr>
                         <td>
                             <i class="align-middle me-2" data-lucide="file-text"></i> @item.Name
                         </td>
@@ -121,11 +121,11 @@
                             </a>
                         </td>
                     </tr>
-                }
+}
                 </tbody>
             </table>
         </div>
-    }
+}
 </div>
 
 <div id="loc-data" hidden>

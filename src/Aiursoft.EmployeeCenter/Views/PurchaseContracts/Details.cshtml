@@ -1,0 +1,197 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Aiursoft.EmployeeCenter.Services.FileStorage
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ProcurementViewModels.PurchaseContractDetailsViewModel
+@{
+    var contract = Model.Contract;
+    var canEditPlan = Model.CanManage && contract.Status == PurchaseContractStatus.Draft && contract.ConfirmationAssigneeId == null && (!contract.UsesDutyWorkflow || contract.DutyStage is ProcurementDutyStage.Draft or ProcurementDutyStage.Returned);
+}
+<div class="alert alert-info">
+    @FinanceLocalizer["Project budget: {0} {1}; committed: {2}; actual costs: {3}; available: {4}.", contract.Currency, Model.Budget?.Budget.ToString("N2") ?? "0", Model.Budget?.Committed.ToString("N2") ?? "0", Model.Budget?.Actual.ToString("N2") ?? "0", Model.Budget?.Available.ToString("N2") ?? "0"]
+    <p>@FinanceLocalizer["Procurement commitment budget policy"]</p>
+    @if (Model.Budget?.Controlled != true)
+    { <div>@FinanceLocalizer["Arrangement budget unavailable"]</div> }
+    @if (Model.Reservation == null)
+    { <div>@FinanceLocalizer["Arrangement legacy budget compatibility"]</div> }
+    else
+    { <div>@FinanceLocalizer["Arrangement remaining reservation: {0}. Order commitments are accounted for separately.", Model.Reservation.Status == BudgetCommitmentStatus.Active ? Model.Reservation.Amount.ToString("N2") : "0.00"]</div> }
+</div>
+@if (Model.CanManage && Model.Reservation != null && contract.Status is PurchaseContractStatus.Draft or PurchaseContractStatus.Active)
+{
+    <form asp-action="Cancel" asp-route-id="@contract.Id" method="post" class="card card-body mb-3">
+        <input type="hidden" name="version" value="@contract.Version" />
+        <label>@FinanceLocalizer["Cancellation reason"]<input name="reason" required maxlength="1000" class="form-control" /></label>
+        <button class="btn btn-outline-danger mt-2">@FinanceLocalizer["Cancel unfulfilled arrangement and release budget"]</button>
+    </form>
+}
+@if (TempData["ContractDraftError"] is string deletionError)
+{ <div class="alert alert-danger" role="alert">@deletionError</div> }
+@if (contract.UsesDutyWorkflow)
+{
+    <div class="alert alert-info">@FinanceLocalizer["Duty queue"]: @FinanceLocalizer[contract.DutyStage.ToString()] · @Model.DutyOwnerName · <span data-utc-time="@contract.UpdateTime.ToHtmlDateTime()"></span></div>
+    @if (Model.DutyAssignmentStatus != null) { <div class="alert alert-info">@FinanceLocalizer[Model.DutyAssignmentStatus] @Model.DutyOwnerName</div> }
+    @if (Model.CanClaimDuty)
+    {
+        <form asp-action="ClaimDuty" asp-route-id="@contract.Id" method="post"><input type="hidden" name="version" value="@contract.Version" /><button class="btn btn-primary">@FinanceLocalizer["Claim duty"]</button></form>
+    }
+    @if (contract.Status == PurchaseContractStatus.Active)
+    {
+        <p>@FinanceLocalizer["An independently approved purchase order is required before preparing payment."]</p>
+        <a asp-controller="PurchaseOrders" asp-action="Create" asp-route-purchaseContractId="@contract.Id">@FinanceLocalizer["Create Purchase Order"]</a>
+        <a asp-controller="SupplierPrepayments" asp-action="Index">@FinanceLocalizer["Supplier Prepayments"]</a>
+        @foreach (var order in Model.LinkedOrders)
+        { <a asp-controller="PurchaseOrders" asp-action="Details" asp-route-id="@order.Id">@order.OrderNo</a> }
+    }
+}
+@if (contract.ConfirmationAssigneeId != null)
+{
+    <div class="alert alert-info">当前责任人：@Model.DutyOwnerName · 交接时间：<span data-utc-time="@contract.ConfirmationSubmittedAt?.ToHtmlDateTime()"></span> · 停留：@((DateTime.UtcNow - (contract.ConfirmationSubmittedAt ?? DateTime.UtcNow)).TotalHours.ToString("N1")) 小时。未设置逾期阈值。</div>
+}
+@if (!contract.RequiresOwnerConfirmation && contract.Status == PurchaseContractStatus.Active)
+{ <div class="alert alert-secondary">@FinanceLocalizer["Historical active contracts retain their original facts and orders; no retrospective approval or payment authorization."]</div> }
+@if (contract.ConfirmationReturnReason != null)
+{ <div class="alert alert-warning">@FinanceLocalizer["Returned to project manager"]：@contract.ConfirmationReturnReason · 交接时间：<span data-utc-time="@contract.UpdateTime.ToHtmlDateTime()"></span></div> }
+@if (Model.CanConfirm)
+{
+    <form asp-action="Confirm" asp-route-id="@contract.Id" method="post" class="card card-body mb-3">
+        <input type="hidden" name="version" value="@contract.Version" />
+        <label>核对签署原件及付款计划后的意见<textarea name="reason" maxlength="1000" required class="form-control mb-2"></textarea></label>
+        <button name="approve" value="true" class="btn btn-success">@FinanceLocalizer[contract.UsesDutyWorkflow && contract.DutyStage == ProcurementDutyStage.Procurement ? "Approve procurement and send to finance" : "Approve contract and activate (not payment authorization)"]</button>
+        <button name="approve" value="false" class="btn btn-outline-warning mt-2">@FinanceLocalizer["Return to creating project manager"]</button>
+    </form>
+}
+<p class="alert alert-info">@FinanceLocalizer["Confirmed prepayment arrangements still require orders, budget checks and payment approval."]</p>
+<p>@FinanceLocalizer["Use procurement prepayments for full advance payment or stages including an advance; use purchase orders for acceptance-first purchases. Supplier Prepayments handles actual requests, approval and execution. Historical records remain unchanged."]</p>
+<div class="row mb-2 mb-xl-3"><div class="col"><h3>@FinanceLocalizer["Procurement Prepayment Arrangement"] — @contract.ContractNo — @contract.Name</h3><div class="text-muted">@contract.Project?.Name · @contract.Supplier?.LegalName</div></div><div class="col-auto"><a asp-action="Index" class="btn btn-secondary">@FinanceLocalizer["Back"]</a></div></div><div class="card"><div class="card-body"><div class="datagrid"><div class="datagrid-item"><div class="datagrid-title">签署合同原件编号</div><div class="datagrid-content">@(contract.ExternalContractNo ?? "未填写")</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Status"]</div><div class="datagrid-content">@FinanceLocalizer[contract.UsesDutyWorkflow ? contract.DutyStage.ToString() : contract.Status == PurchaseContractStatus.Draft && contract.ConfirmationSubmittedAt != null && contract.ConfirmationAssigneeId != null ? "Pending procurement review" : contract.Status.ToString()]</div></div><div class="datagrid-item"><div class="datagrid-title">合同含税金额</div><div class="datagrid-content">@contract.Currency @contract.ContractAmount.ToString("N2")</div></div><div class="datagrid-item"><div class="datagrid-title">@FinanceLocalizer["Buyer"]</div><div class="datagrid-content">@contract.BuyerCompanyEntity?.CompanyName</div></div></div></div></div><div class="card"><div class="card-header"><h5 class="card-title mb-0">@FinanceLocalizer["Attachments"]</h5></div><div class="list-group list-group-flush" id="purchase-contract-attachments">@foreach (var link in Model.Attachments) { <div class="list-group-item d-flex align-items-center gap-2"><span>@FinanceLocalizer[link.Category.ToString()] — @link.Attachment?.OriginalFileName</span>@if (ProcurementEvidenceFilePolicy.IsInlinePreviewable(link.Attachment?.OriginalFileName)) { <button type="button" class="btn btn-sm btn-outline-primary ms-auto procurement-preview" data-preview-url="@Url.Action("PreviewAttachment", new { id = contract.Id, attachmentId = link.AttachmentId })">@FinanceLocalizer["Preview"]</button> } else { <a asp-action="Attachment" asp-route-id="@contract.Id" asp-route-attachmentId="@link.AttachmentId" class="btn btn-sm btn-outline-secondary ms-auto">@FinanceLocalizer["Download"]</a> }
+@if (Model.CanManage && contract.Status == PurchaseContractStatus.Draft && contract.ConfirmationAssigneeId == null && (!contract.UsesDutyWorkflow || contract.DutyStage is ProcurementDutyStage.Draft or ProcurementDutyStage.Returned) && contract.ArchiveContractId == null)
+{
+    <form asp-action="RemoveAttachment" asp-route-id="@contract.Id" method="post" class="ms-2">
+        <input type="hidden" name="linkId" value="@link.Id" />
+        <input type="hidden" name="version" value="@contract.Version" />
+        <input name="reason" maxlength="1000" required class="form-control form-control-sm" placeholder="解除原因（必填）" aria-label="解除原因" />
+        <button class="btn btn-sm btn-outline-danger">解除此关联（保留原件及审计）</button>
+    </form>
+}
+</div>
+}</div>@if (Model.AttachmentUploadUrl != null)
+{
+    <div class="card-body">
+        <form asp-action="AddAttachment" asp-route-id="@contract.Id" method="post" id="purchase-contract-attachment-form" data-multiple-evidence-upload data-attachment-list="purchase-contract-attachments" data-upload-url="@Model.AttachmentUploadUrl">
+            <input type="hidden" name="storagePath" id="purchase-contract-attachment-path" />
+            <label for="purchase-contract-attachment-category">先选择附件类别</label>
+            <select id="purchase-contract-attachment-category" name="category" asp-items="@(FinanceUiSelectList.ForEnum<AttachmentCategory>(FinanceLocalizer).Select(item => { item.Selected = item.Value == ((int)AttachmentCategory.Contract).ToString(); return item; }))" class="form-select mb-2"></select>
+            <label for="purchase-contract-attachment-file">选择文件即上传并关联</label>
+            <input type="file" multiple id="purchase-contract-attachment-file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" class="form-control mb-2" />
+            <div class="form-text mb-2">@FinanceLocalizer["Only PDF, JPG, JPEG, and PNG files are accepted for procurement evidence."] 上传不会提交合同、启用合同或确认付款计划。</div>
+            <div id="purchase-contract-attachment-status" data-upload-status role="status" aria-live="polite"></div>
+            <button type="button" id="purchase-contract-attachment-retry" data-upload-retry class="btn btn-outline-primary" hidden>重试上传 / 关联</button>
+        </form>
+    </div>
+}</div>
+@if (!canEditPlan)
+{
+<div class="card mt-3"><div class="card-body"><strong>合同约定的付款与交付顺序：</strong>
+    @(contract.PaymentTiming == ContractPaymentTiming.BeforeDelivery ? "先付款后发货" : contract.PaymentTiming == ContractPaymentTiming.AfterAcceptance ? "先验收后付款" : contract.PaymentTiming == ContractPaymentTiming.Staged ? "分期：部分预付款 + 验收后尾款" : "尚未结构化确认")
+    <div>合同付款条款原文：@(contract.PaymentTerms ?? "未填写")</div>
+</div></div>
+}
+@if (Model.CanCorrectLegacyContracts && contract.Status == PurchaseContractStatus.Active && contract.PaymentTiming == ContractPaymentTiming.Unspecified &&
+    Model.Attachments.Any(link => link.Category == AttachmentCategory.Contract))
+{
+    <div class="card mt-3"><div class="card-header">核对已有合同的付款顺序</div><div class="card-body">
+        <p class="text-warning">仅记录已签合同原文的结构化分类，不更改合同条款或生成付款。已有订单若已批准或存在付款节点，服务端将拒绝。</p>
+        <form asp-action="ClassifyPaymentTiming" asp-route-id="@contract.Id" method="post">
+            <input type="hidden" name="version" value="@contract.Version" />
+            <label for="timingEvidence">已核对的签署合同原件</label>
+            <select id="timingEvidence" name="attachmentId" class="form-select mb-2" required>
+                @foreach (var link in Model.Attachments.Where(link => link.Category == AttachmentCategory.Contract))
+                { <option value="@link.AttachmentId">@link.Attachment?.OriginalFileName</option> }
+            </select>
+            <label for="timing">付款/交付顺序</label>
+            <select id="timing" name="timing" class="form-select mb-2" required><option value="">请对照原件选择</option><option value="BeforeDelivery">先付款后发货</option><option value="AfterAcceptance">先验收后付款</option><option value="Staged">分期：部分预付款 + 验收后尾款</option></select>
+            <label for="classificationReason">分类理由</label><textarea id="classificationReason" name="reason" maxlength="500" class="form-control mb-2" required></textarea>
+            <button class="btn btn-outline-warning">核对并记录顺序</button>
+        </form>
+    </div></div>
+}
+<partial name="_ProcurementAttachmentPreview" />
+@if (Model.AttachmentUploadUrl != null || Model.Attachments.Any())
+{
+@section scripts {
+<script src="~/scripts/procurement-attachment-preview.js" asp-append-version="true"></script>
+@if (Model.AttachmentUploadUrl != null)
+{
+<script src="~/scripts/purchase-contract-attachment-upload.js" asp-append-version="true"></script>
+}
+}
+}
+
+@{
+    var savedStages = string.IsNullOrEmpty(contract.PaymentPlanJson) ? new List<ContractPaymentPlanStage>() :
+        System.Text.Json.JsonSerializer.Deserialize<List<ContractPaymentPlanStage>>(contract.PaymentPlanJson) ?? [];
+    var completePlan = savedStages.Count is >= 1 and <= 20 && savedStages.All(stage => !string.IsNullOrWhiteSpace(stage.Trigger) && stage.Timing is ContractPaymentTiming.BeforeDelivery or ContractPaymentTiming.AfterAcceptance) && !string.IsNullOrWhiteSpace(contract.PaymentTerms) && contract.PaymentTiming != ContractPaymentTiming.Unspecified;
+    ViewData["PlanCurrency"] = contract.Currency;
+    ViewData["PlanAmount"] = contract.ContractAmount;
+    ViewData["HasSavedStages"] = savedStages.Count > 0;
+    ViewData["SupplementOnly"] = !completePlan;
+}
+<div class="card card-body mt-3" id="saved-payment-plan"><h5>已保存的合同付款计划</h5>
+    <p>合同付款条款原文：@(contract.PaymentTerms ?? "尚未填写")</p>
+    @foreach (var stage in savedStages)
+    { <p>@(stage.Timing == ContractPaymentTiming.BeforeDelivery ? "发货前预付款" : "验收后普通应付款") · @(stage.FixedAmount.HasValue ? $"{stage.Currency} {stage.FixedAmount}（{stage.Allocation}）" : $"{stage.Percentage}%") · @stage.Trigger · @(stage.RequiresInvoiceBeforePayment ? "付款前须取得真实已登记发票" : "合同允许先款后票")</p> }
+</div>
+@if (canEditPlan)
+{
+    @if (completePlan)
+    {
+        <form asp-action="SubmitSavedConfirmation" asp-route-id="@contract.Id" method="post" class="card card-body mt-3">
+            <input name="version" type="hidden" value="@contract.Version" />
+            <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+            <p>@FinanceLocalizer["Project manager creates and uploads the signed original; procurement independently approves. Orders, finance and payments are unchanged."]</p>
+            <label class="form-label">@FinanceLocalizer["Procurement approver"]</label>
+            <select name="procurementAssigneeId" required="@(!contract.UsesDutyWorkflow)" hidden="@(contract.UsesDutyWorkflow)" class="form-select mb-2"><option value="">@FinanceLocalizer["Select independent procurement approver"]</option>@foreach (var approver in Model.ProcurementApprovers) { <option value="@approver.Id">@approver.DisplayName</option> }</select>
+            <button class="btn btn-success">@FinanceLocalizer["Submit for procurement approval (not payment authorization)"]</button>
+        </form>
+    }
+    <details class="mt-3" open="@(!completePlan || Model.PostedPlan != null)">
+        <summary class="btn btn-outline-secondary">@(completePlan ? "编辑付款计划" : "补充缺失的付款计划信息")</summary>
+        <form asp-action="SubmitConfirmation" asp-route-id="@contract.Id" method="post" class="card card-body mt-2" id="stage-editor">
+            <input name="version" type="hidden" value="@(Model.PostedPlan?.Version ?? contract.Version)" />
+            <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+            <p>已保存的有效信息无需重填。触发条件和发票要求须对照原件明确填写，不自动推测。当前输入验证通过后一次性保存并提交。</p>
+            <partial name="_PaymentPlanEditor" model="@(Model.PostedPlan ?? new Aiursoft.EmployeeCenter.Models.ProcurementViewModels.ContractPaymentPlanInput { Timing = contract.PaymentTiming, Terms = contract.PaymentTerms, Stages = savedStages })" />
+            <label class="form-label">@FinanceLocalizer["Procurement approver"]</label>
+            <select name="procurementAssigneeId" required="@(!contract.UsesDutyWorkflow)" hidden="@(contract.UsesDutyWorkflow)" class="form-select mb-2"><option value="">@FinanceLocalizer["Select independent procurement approver"]</option>@foreach (var approver in Model.ProcurementApprovers) { <option value="@approver.Id">@approver.DisplayName</option> }</select>
+            <button type="submit" class="btn btn-success mt-2">@FinanceLocalizer["Save plan and submit for procurement approval (not payment authorization)"]</button>
+        </form>
+    </details>
+    <script src="~/scripts/contract-payment-plan-editor.js" asp-append-version="true"></script>
+}
+@if (Model.CanManageArchives || contract.ArchiveContract != null)
+{
+    <details class="mt-3" id="contract-more-actions"><summary class="btn btn-outline-secondary">更多操作</summary>
+    @if (contract.ArchiveContract != null)
+    { <div class="card card-body mt-2">已关联法律归档：<a asp-controller="Contract" asp-action="Preview" asp-route-id="@contract.ArchiveContract.Id">@contract.ArchiveContract.Name</a>（不重复归档）</div> }
+@if (Model.CanManageArchives && contract.ArchiveContractId == null)
+{
+    <div class="card card-body mt-3"><h5>直接归档 / 关联已有法律归档（不重复创建采购预付安排）</h5>
+        <form asp-action="LinkArchive" asp-route-id="@contract.Id" method="post">
+            <input name="version" type="hidden" value="@contract.Version" />
+            <label>可访问的已有归档<select name="archiveId" class="form-select" required><option value="">选择归档</option>@foreach (var archive in Model.AvailableArchives) { <option value="@archive.Id">@archive.Name</option> }</select></label>
+            <button class="btn btn-outline-primary mt-2">关联并留痕</button>
+        </form>
+        @if (Model.CanArchive)
+        {
+            <form asp-action="ArchiveOriginal" asp-route-id="@contract.Id" method="post" class="mt-3">
+                <input name="version" type="hidden" value="@contract.Version" />
+                <label>已核对的签署原件<select name="attachmentId" class="form-select" required><option value="">选择原件</option>@foreach (var original in Model.Attachments.Where(item => item.Category == AttachmentCategory.Contract)) { <option value="@original.AttachmentId">@original.Attachment?.OriginalFileName</option> }</select></label>
+                <p class="small text-muted">使用已有原件创建私人法律归档，不复制上传；不公开私人法律记录，不授权付款。</p>
+                <button class="btn btn-outline-secondary">归档原件并关联</button>
+            </form>
+        }
+    </div>
+}
+
+    </details>
+}

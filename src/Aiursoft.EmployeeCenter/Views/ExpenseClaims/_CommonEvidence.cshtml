@@ -1,0 +1,24 @@
+@using Aiursoft.EmployeeCenter.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<FinanceUiResource> FinanceLocalizer
+@model Aiursoft.EmployeeCenter.Models.ExpenseClaimViewModels.ExpenseClaimDetailsViewModel
+@if (Model.CommonAttachments.Count > 0)
+{
+    <section class="card shadow-sm" id="legacy-unassigned-evidence" aria-labelledby="legacy-unassigned-evidence-heading">
+        <div class="card-header"><h5 class="card-title mb-0" id="legacy-unassigned-evidence-heading">@FinanceLocalizer["Historical files awaiting assignment"]</h5></div>
+        <div class="card-body small">
+            @FinanceLocalizer["These are historical files only. New uploads must start from an expense item and never appear here. Removing an item or unlinking an exclusive file also removes it from this claim; files still used by another item remain. These records are read-only for audit. Use Link existing claim files under the relevant expense item to associate an eligible file. This section disappears after all files are assigned."]
+        </div>
+        <div class="list-group list-group-flush">
+        @foreach (var link in Model.CommonAttachments)
+{
+    <div class="list-group-item"><a asp-action="AttachmentDownloadUrl" asp-route-id="@Model.Claim.Id" asp-route-attachmentId="@link.AttachmentId">@link.Attachment?.OriginalFileName</a><div class="small">@FinanceLocalizer[link.Category == AttachmentCategory.Requirement ? "requirement" : link.Category.ToString()]</div>
+            @if (link.Category == AttachmentCategory.Invoice && Model.InvoiceDocumentsByAttachment.TryGetValue(link.AttachmentId, out var invoice))
+{
+    <a asp-controller="InvoiceDocuments" asp-action="Details" asp-route-id="@invoice.Id">@FinanceLocalizer["Invoice Document"]</a>
+}
+            </div>
+}
+        </div>
+    </section>
+}

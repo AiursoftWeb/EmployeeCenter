@@ -4,6 +4,7 @@ using Aiursoft.EmployeeCenter.Services;
 using Aiursoft.EmployeeCenter.Services.FileStorage;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Http.Features;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Aiursoft.EmployeeCenter.Controllers;
@@ -58,14 +59,23 @@ public class FilesController(
         {
             return Unauthorized("Anonymous uploads are not allowed.");
         }
+        if (grant.SubjectUserId != null &&
+            !string.Equals(
+                User.FindFirstValue(ClaimTypes.NameIdentifier),
+                grant.SubjectUserId,
+                StringComparison.Ordinal))
+        {
+            return Unauthorized("This upload grant belongs to another user.");
+        }
 
-        return await ProcessUpload(subfolder, isVault, uploadPolicy);
+        return await ProcessUpload(subfolder, isVault, uploadPolicy, grant.SubjectUserId);
     }
 
     private async Task<IActionResult> ProcessUpload(
         string subfolder,
         bool isVault,
-        FileUploadPolicy uploadPolicy)
+        FileUploadPolicy uploadPolicy,
+        string? subjectUserId)
     {
         var maxRequestBytes = checked(uploadPolicy.MaxBytes + MultipartOverheadAllowance);
 
@@ -120,10 +130,34 @@ public class FilesController(
             return BadRequest("The file extension is not allowed by this upload grant.");
         }
 
+        var extension = Path.GetExtension(fileName);
         if (uploadPolicy.ValidationKind == FileValidationKind.RasterImage &&
             !await imageCompressor.IsValidImageAsync(file))
         {
             return BadRequest("The uploaded file is not a valid raster image.");
+        }
+        if (uploadPolicy.ValidationKind is FileValidationKind.ExpenseEvidence or FileValidationKind.ProcurementEvidence)
+        {
+            if (extension.Equals(".pdf", StringComparison.OrdinalIgnoreCase) && !await HasPdfSignatureAsync(file))
+                return BadRequest("The uploaded file is not a valid PDF.");
+            if ((extension.Equals(".jpg", StringComparison.OrdinalIgnoreCase) ||
+                 extension.Equals(".jpeg", StringComparison.OrdinalIgnoreCase) ||
+                 extension.Equals(".png", StringComparison.OrdinalIgnoreCase)) &&
+                !await imageCompressor.IsValidImageAsync(file))
+                return BadRequest("The uploaded file is not a valid raster image.");
+        }
+        if (extension.Equals(".ofd", StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                await using var stream = file.OpenReadStream();
+                await OfdContainerValidator.ValidateAsync(stream, HttpContext.RequestAborted);
+            }
+            catch (Exception exception) when (exception is InvalidDataException or IOException)
+            {
+                logger.LogWarning(exception, "Rejected an unsafe OFD upload.");
+                return BadRequest(exception.Message);
+            }
         }
 
         var storePath = Path.Combine(subfolder, fileName);
@@ -131,8 +165,15 @@ public class FilesController(
         return Ok(new
         {
             Path = relativePath,
-            InternetPath = storage.RelativePathToInternetUrl(relativePath, HttpContext, isVault)
+            InternetPath = storage.RelativePathToInternetUrl(relativePath, HttpContext, isVault, subjectUserId)
         });
+    }
+
+    private static async Task<bool> HasPdfSignatureAsync(IFormFile file)
+    {
+        await using var stream = file.OpenReadStream();
+        var signature = new byte[5];
+        return await stream.ReadAsync(signature) == signature.Length && signature.AsSpan().SequenceEqual("%PDF-"u8);
     }
 
     [Route("download/{**folderNames}")]
@@ -146,13 +187,22 @@ public class FilesController(
         [FromRoute] string folderNames,
         [FromQuery] string token)
     {
-        if (!storage.ValidateToken(
+        if (!storage.TryValidateToken(
                 folderNames,
                 token,
                 requiredPermission: FilePermission.Download,
-                isVault: true))
+                isVault: true,
+                out var grant))
         {
             return Unauthorized("Invalid or expired token.");
+        }
+        if (grant.SubjectUserId != null &&
+            !string.Equals(
+                User.FindFirstValue(ClaimTypes.NameIdentifier),
+                grant.SubjectUserId,
+                StringComparison.Ordinal))
+        {
+            return Unauthorized("This download grant belongs to another user.");
         }
 
         return await ProcessDownload(folderNames, isVault: true);

@@ -1,0 +1,40 @@
+.expense-evidence-panel,
+.expense-evidence-panel .table,
+.expense-evidence-panel .form-control,
+.expense-evidence-panel .form-select {
+    color: var(--bs-body-color);
+}
+
+.expense-evidence-panel {
+    background-color: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    padding: 1rem;
+}
+
+.expense-evidence-panel .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-striped-bg: var(--bs-secondary-bg);
+    --bs-table-striped-color: var(--bs-body-color);
+    --bs-table-hover-bg: var(--bs-secondary-bg);
+    --bs-table-hover-color: var(--bs-body-color);
+    --bs-table-border-color: var(--bs-border-color);
+}
+
+.expense-evidence-panel .form-control,
+.expense-evidence-panel .form-select {
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+}
+
+.expense-evidence-panel .evidence-advanced-actions {
+    border-top: 1px solid var(--bs-border-color);
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+
+.expense-evidence-panel .evidence-advanced-actions > summary {
+    cursor: pointer;
+    color: var(--bs-secondary-color);
+}
