@@ -27,7 +27,7 @@ public abstract class TestBase
         _storagePath = Directory.CreateTempSubdirectory("AiursoftTests-").FullName;
         try
         {
-            Server = await AppAsync<Startup>([..ServerArguments, $"Storage:Path={_storagePath}"], port: reservation.Port);
+            Server = await AppAsync<Startup>([..ServerArguments, $"Storage:Path={_storagePath}", $"applicationName={typeof(Startup).Assembly.GetName().Name}"], port: reservation.Port);
             reservation.ConfigureServer(Server);
             await Server.UpdateDbAsync<EmployeeCenterDbContext>();
             await Server.SeedAsync();
