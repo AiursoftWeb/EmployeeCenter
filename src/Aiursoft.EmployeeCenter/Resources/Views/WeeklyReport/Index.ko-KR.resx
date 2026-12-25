@@ -58,7 +58,7 @@
     <value>보고서 게시</value>
   </data>
   <data name="Post as myself" xml:space="preserve">
-    <value>내가 작성한 것처럼 게시</value>
+    <value>본인 명의로 게시</value>
   </data>
   <data name="Project Associations" xml:space="preserve">
     <value>프로젝트 연관 정보</value>
@@ -118,4 +118,10 @@
     <value>이벤트 기록 시간은 세계 표준시입니다!</value>
   </data>
 
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>이벤트 기록 시간은 UTC 기준입니다!</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>{0} 대신 게시</value>
+  </data>
 </root>

@@ -46,7 +46,7 @@
     <value>遺漏報告</value>
   </data>
   <data name="New Weekly Report" xml:space="preserve">
-    <value>新一週報告</value>
+    <value>新增週報</value>
   </data>
   <data name="Notepad" xml:space="preserve">
     <value>記事本</value>
@@ -76,7 +76,7 @@
     <value>選擇項目...</value>
   </data>
   <data name="Select Week" xml:space="preserve">
-    <value>選擇週份</value>
+    <value>選擇週次</value>
   </data>
   <data name="Show All" xml:space="preserve">
     <value>顯示全部</value>
@@ -118,4 +118,10 @@
     <value>事件記錄時間為協調世界時！</value>
   </data>
 
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>事件記錄時間為協調世界時（UTC）！</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>代表 {0} 發佈</value>
+  </data>
 </root>

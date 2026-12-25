@@ -224,6 +224,12 @@
   </data>
 
   <data name="of {0} days" xml:space="preserve">
-    <value>共 {0} 天</value>
+    <value>/ {0} 天</value>
+  </data>
+  <data name="{0} days" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="in {0} days" xml:space="preserve">
+    <value>{0} 天后</value>
   </data>
 </root>

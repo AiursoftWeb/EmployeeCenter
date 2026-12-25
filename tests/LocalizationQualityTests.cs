@@ -369,6 +369,25 @@ public class LocalizationQualityTests
         Assert.IsEmpty(errors, "Case-mismatched Localizer keys found:\n" + string.Join("\n", errors.Take(30)));
     }
 
+    [TestMethod]
+    public void AllViewsDoNotShadowDefaultViewLocalizer()
+    {
+        var viewsRoot = Path.Combine(GetWebProjectRoot(), "Views");
+        var shadowRegex = new Regex(@"@inject\s+I(?:Html|String)Localizer<[^>]+>\s+Localizer\b", RegexOptions.Compiled);
+        var errors = new List<string>();
+
+        foreach (var viewFile in Directory.GetFiles(viewsRoot, "*.cshtml", SearchOption.AllDirectories))
+        {
+            var content = File.ReadAllText(viewFile);
+            if (shadowRegex.IsMatch(content))
+            {
+                errors.Add(Path.GetRelativePath(viewsRoot, viewFile));
+            }
+        }
+
+        Assert.IsEmpty(errors, "Views shadowing default IViewLocalizer Localizer found:\n" + string.Join("\n", errors));
+    }
+
     private static string GetWebProjectRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
