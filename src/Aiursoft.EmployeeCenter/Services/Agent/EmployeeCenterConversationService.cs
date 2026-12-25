@@ -1,3 +1,5 @@
+using System.Text;
+using System.Threading.Channels;
 using Aiursoft.AgentKit;
 using Aiursoft.AgentKit.Messages;
 
@@ -22,7 +24,15 @@ public sealed record AgentConversationSnapshot(
     IReadOnlyList<AgentConversationMessage> Messages,
     string? ErrorMessage,
     long Version,
-    IReadOnlyList<AgentProgressEvent>? ActiveProcessEvents = null);
+    IReadOnlyList<AgentProgressEvent>? ActiveProcessEvents = null,
+    string? StreamingText = null);
+
+public sealed record AgentConversationStreamEvent(string Kind, string? Text = null, bool Reset = false);
+
+public sealed record AgentConversationSubscription(
+    AgentConversationSnapshot InitialSnapshot,
+    ChannelReader<AgentConversationStreamEvent> Reader,
+    IDisposable Lease);
 
 public sealed record AgentConversationSummary(
     Guid ConversationId,
@@ -213,6 +223,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
             conversation.State = "Thinking";
             conversation.ErrorMessage = null;
             conversation.ActiveEvents.Clear();
+            conversation.StreamingText.Clear();
             conversation.Generation++;
             conversation.Version++;
             conversation.UpdatedAt = _clock.GetUtcNow();
@@ -226,6 +237,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
             activeRun = new ActiveRun(lease, runCts);
             conversation.ActiveRun = activeRun;
             conversation.Messages.Add(new AgentConversationMessage("user", trimmed));
+            BroadcastLocked(conversation, new AgentConversationStreamEvent("snapshot"));
             historySnapshot = conversation.History.Select(m => m.DeepCopy()).ToArray();
             generation = conversation.Generation;
         }
@@ -388,15 +400,50 @@ public sealed class EmployeeCenterConversationService : IDisposable
                 return null;
             }
 
-            return new AgentConversationSnapshot(
-                c.Id,
-                c.State,
-                c.Messages.ToArray(),
-                c.ErrorMessage,
-                c.Version,
-                c.Active ? c.ActiveEvents.ToArray() : null);
+            return BuildSnapshotLocked(c);
         }
     }
+
+    public AgentConversationSubscription? Subscribe(string ownerUserId, Guid conversationId)
+    {
+        lock (_sync)
+        {
+            Cleanup();
+            if (!_conversations.TryGetValue(conversationId, out var c) ||
+                !string.Equals(c.OwnerUserId, ownerUserId, StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            var channel = Channel.CreateBounded<AgentConversationStreamEvent>(new BoundedChannelOptions(256)
+            {
+                SingleReader = true,
+                SingleWriter = false,
+                FullMode = BoundedChannelFullMode.DropOldest
+            });
+            c.Subscribers.Add(channel);
+            var snapshot = BuildSnapshotLocked(c);
+            if (!c.Active)
+            {
+                channel.Writer.TryComplete();
+            }
+
+            return new AgentConversationSubscription(
+                snapshot,
+                channel.Reader,
+                new SubscriptionLease(_sync, c, channel));
+        }
+    }
+
+    private static AgentConversationSnapshot BuildSnapshotLocked(Conversation c) =>
+        new(
+            c.Id,
+            c.State,
+            c.Messages.ToArray(),
+            c.ErrorMessage,
+            c.Version,
+            c.Active ? c.ActiveEvents.ToArray() : null,
+            c.StreamingText.Length > 0 ? c.StreamingText.ToString() : null);
 
     public bool Cancel(string ownerUserId, Guid conversationId)
     {
@@ -415,10 +462,13 @@ public sealed class EmployeeCenterConversationService : IDisposable
                 toCancel = c.ActiveRun;
                 c.State = "Cancelled";
                 c.Active = false;
+                c.StreamingText.Clear();
                 c.Generation++;
                 c.Version++;
                 c.UpdatedAt = _clock.GetUtcNow();
                 c.ActiveRun = null;
+                BroadcastLocked(c, new AgentConversationStreamEvent("snapshot"));
+                CompleteSubscribersLocked(c);
             }
         }
 
@@ -446,7 +496,9 @@ public sealed class EmployeeCenterConversationService : IDisposable
             toCancel = c.ActiveRun;
             c.ActiveRun = null;
             c.Active = false;
+            c.StreamingText.Clear();
             c.Generation++;
+            CompleteSubscribersLocked(c);
             _conversations.Remove(conversationId);
         }
 
@@ -499,23 +551,40 @@ public sealed class EmployeeCenterConversationService : IDisposable
                         if (ev.Kind is AgentRunEventKind.ToolCallProposed or AgentRunEventKind.ToolExecutionStarted)
                         {
                             conversation.State = "Working";
+                            if (conversation.StreamingText.Length > 0)
+                            {
+                                conversation.StreamingText.Clear();
+                                BroadcastLocked(conversation, new AgentConversationStreamEvent("delta", Reset: true));
+                            }
                         }
                         conversation.Version++;
                         conversation.UpdatedAt = _clock.GetUtcNow();
+                        BroadcastLocked(conversation, new AgentConversationStreamEvent("snapshot"));
                     }
                 }
 
                 return ValueTask.CompletedTask;
             }
 
-            var turn = await agentService.ExecuteTurnAsync(
-                actor,
-                question,
-                historySnapshot,
-                preferredLanguage,
-                currentPath,
-                HandleEvent,
-                cancellationToken);
+            var modelClient = scope.ServiceProvider.GetService<OpenAiCompatibleAgentModelClient>();
+            modelClient?.ConfigureTextDeltaObserver((delta, reset, ct) =>
+                PublishTextDeltaAsync(conversation, generation, delta, reset, ct));
+            EmployeeAgentTurnResult turn;
+            try
+            {
+                turn = await agentService.ExecuteTurnAsync(
+                    actor,
+                    question,
+                    historySnapshot,
+                    preferredLanguage,
+                    currentPath,
+                    HandleEvent,
+                    cancellationToken);
+            }
+            finally
+            {
+                modelClient?.ConfigureTextDeltaObserver(null);
+            }
 
             lock (_sync)
             {
@@ -525,6 +594,7 @@ public sealed class EmployeeCenterConversationService : IDisposable
                 }
 
                 conversation.Active = false;
+                conversation.StreamingText.Clear();
                 conversation.UpdatedAt = _clock.GetUtcNow();
                 conversation.Version++;
                 conversation.ActiveEvents.Clear();
@@ -551,6 +621,8 @@ public sealed class EmployeeCenterConversationService : IDisposable
                 }
 
                 DetachRunLocked(conversation, activeRun);
+                BroadcastLocked(conversation, new AgentConversationStreamEvent("snapshot"));
+                CompleteSubscribersLocked(conversation);
             }
         }
         catch (OperationCanceledException)
@@ -560,10 +632,13 @@ public sealed class EmployeeCenterConversationService : IDisposable
                 if (conversation.Generation == generation)
                 {
                     conversation.Active = false;
+                    conversation.StreamingText.Clear();
                     conversation.State = "Cancelled";
                     conversation.Version++;
                     conversation.UpdatedAt = _clock.GetUtcNow();
                     DetachRunLocked(conversation, activeRun);
+                    BroadcastLocked(conversation, new AgentConversationStreamEvent("snapshot"));
+                    CompleteSubscribersLocked(conversation);
                 }
             }
         }
@@ -575,11 +650,14 @@ public sealed class EmployeeCenterConversationService : IDisposable
                 if (conversation.Generation == generation)
                 {
                     conversation.Active = false;
+                    conversation.StreamingText.Clear();
                     conversation.State = "Failed";
                     conversation.ErrorMessage = "ModelFailure";
                     conversation.Version++;
                     conversation.UpdatedAt = _clock.GetUtcNow();
                     DetachRunLocked(conversation, activeRun);
+                    BroadcastLocked(conversation, new AgentConversationStreamEvent("snapshot"));
+                    CompleteSubscribersLocked(conversation);
                 }
             }
         }
@@ -668,10 +746,13 @@ public sealed class EmployeeCenterConversationService : IDisposable
                     runs.Add(run);
                     c.ActiveRun = null;
                     c.Active = false;
+                    c.StreamingText.Clear();
                     c.State = "Cancelled";
                     c.Generation++;
                     c.Version++;
                     c.UpdatedAt = now;
+                    BroadcastLocked(c, new AgentConversationStreamEvent("snapshot"));
+                    CompleteSubscribersLocked(c);
                 }
             }
         }
@@ -680,6 +761,56 @@ public sealed class EmployeeCenterConversationService : IDisposable
         {
             run.TryCancel();
             run.Lease.Dispose();
+        }
+    }
+
+    private ValueTask PublishTextDeltaAsync(
+        Conversation conversation,
+        int generation,
+        string delta,
+        bool reset,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (string.IsNullOrEmpty(delta) && !reset) return ValueTask.CompletedTask;
+        lock (_sync)
+        {
+            if (conversation.Generation != generation || !conversation.Active)
+            {
+                return ValueTask.CompletedTask;
+            }
+
+            if (reset)
+            {
+                conversation.StreamingText.Clear();
+            }
+
+            if (!string.IsNullOrEmpty(delta) && conversation.StreamingText.Length < 24_000)
+            {
+                var remaining = 24_000 - conversation.StreamingText.Length;
+                conversation.StreamingText.Append(delta.Length <= remaining ? delta : delta[..remaining]);
+            }
+
+            conversation.UpdatedAt = _clock.GetUtcNow();
+            BroadcastLocked(conversation, new AgentConversationStreamEvent("delta", string.IsNullOrEmpty(delta) ? null : delta, reset));
+        }
+
+        return ValueTask.CompletedTask;
+    }
+
+    private static void BroadcastLocked(Conversation conversation, AgentConversationStreamEvent streamEvent)
+    {
+        foreach (var subscriber in conversation.Subscribers)
+        {
+            subscriber.Writer.TryWrite(streamEvent);
+        }
+    }
+
+    private static void CompleteSubscribersLocked(Conversation conversation)
+    {
+        foreach (var subscriber in conversation.Subscribers)
+        {
+            subscriber.Writer.TryComplete();
         }
     }
 
@@ -734,7 +865,25 @@ public sealed class EmployeeCenterConversationService : IDisposable
         public List<TranscriptMessage> History { get; set; } = [];
         public List<AgentConversationMessage> Messages { get; } = [];
         public List<AgentProgressEvent> ActiveEvents { get; } = [];
+        public StringBuilder StreamingText { get; } = new();
+        public HashSet<Channel<AgentConversationStreamEvent>> Subscribers { get; } = [];
         public ActiveRun? ActiveRun { get; set; }
+    }
+
+    private sealed class SubscriptionLease(
+        object sync,
+        Conversation conversation,
+        Channel<AgentConversationStreamEvent> channel) : IDisposable
+    {
+        public void Dispose()
+        {
+            lock (sync)
+            {
+                conversation.Subscribers.Remove(channel);
+            }
+
+            channel.Writer.TryComplete();
+        }
     }
 
     private sealed class AsyncTaskRecord(string taskId, string ownerUserId, DateTimeOffset createdAt)
