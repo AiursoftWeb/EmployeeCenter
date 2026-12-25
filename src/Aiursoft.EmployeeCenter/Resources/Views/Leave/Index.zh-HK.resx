@@ -73,7 +73,7 @@
     <value>請假政策的重點資訊</value>
   </data>
   <data name="Leave Balance Summary" xml:space="preserve">
-    <value>年假結餘摘要</value>
+    <value>假期結餘摘要</value>
   </data>
   <data name="Leave History" xml:space="preserve">
     <value>請假記錄</value>
@@ -91,7 +91,7 @@
     <value>精神健康：毋須診斷證明</value>
   </data>
   <data name="Mental health: no documents required" xml:space="preserve">
-    <value>心理健康的：無需提交文件</value>
+    <value>心理健康：無需提交文件</value>
   </data>
   <data name="My Leave Balance" xml:space="preserve">
     <value>我的假期結餘</value>
@@ -175,7 +175,7 @@
     <value>類型</value>
   </data>
   <data name="Unauthorized absences are considered absence without leave and will result in salary deductions and disciplinary action." xml:space="preserve">
-    <value>未經批准的缺勤將被視為無薪缺勤，並會導致扣薪及紀律處分。</value>
+    <value>未經批准的缺勤將被視為無故缺勤，並會導致扣薪及紀律處分。</value>
   </data>
   <data name="Unused annual leave can carry over to the next year" xml:space="preserve">
     <value>未使用的年假可結轉至下一年</value>
@@ -201,8 +201,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>待審批</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>日</value>
+  <data name="Days" xml:space="preserve">
+    <value>日數</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>日後</value>
@@ -223,4 +223,7 @@
     <value>每年{0}天有薪年假</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>共 {0} 日</value>
+  </data>
 </root>

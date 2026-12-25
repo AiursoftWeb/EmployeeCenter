@@ -49,7 +49,7 @@
     <value>Tillåt Användare Ändra Smeknamn</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
-    <value>Tillåt användare att justera sin smeknamn på sidan för profilhantering.</value>
+    <value>Tillåt användare att justera sitt smeknamn på sidan för profilhantering.</value>
   </data>
   <data name="An application API key with query, create, and mitigate permissions." xml:space="preserve">
     <value>En applikations-API-nyckel med behörighet att söka, skapa och åtgärda.</value>
@@ -94,7 +94,7 @@
     <value>Systemprompt för mötesprotokoll</value>
   </data>
   <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
-    <value>Valfri OpenAI-kompatibel chat completions-endpunkt som används av bakgrundsauppgifter för AI (t.ex. mötesanteckningar). Lämna tomt för att återanvända AI Assistant-endpunkten.</value>
+    <value>Valfri OpenAI-kompatibel chat completions-endpunkt som används av bakgrundsuppgifter för AI (t.ex. mötesanteckningar). Lämna tomt för att återanvända AI Assistant-endpunkten.</value>
   </data>
   <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
     <value>Valfri administratörsstil eller domänriktning för AI-assistenten. Kan inte åsidosätta skrivskyddade, behörighets- eller dataskyddsvillkor.</value>
@@ -166,4 +166,16 @@
     <value>Systemprompten som används för att generera mötesprotokoll från transkriberingar.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Kinesisk yuan (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Japansk yen (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Hongkongdollar (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>Amerikansk dollar (USD)</value>
+  </data>
 </root>

@@ -19,7 +19,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
       <data name="7 days paid sick leave per year" xml:space="preserve">
-    <value>年間7日間の有給病欠勤</value>
+    <value>年間7日間の有給病気休暇</value>
   </data>
   <data name="Actions" xml:space="preserve">
     <value>操作</value>
@@ -109,7 +109,7 @@
     <value>提出済み</value>
   </data>
   <data name="Supporting documents required after leave ends" xml:space="preserve">
-    <value>有給休暇終了後、補助書類の提出が必要です</value>
+    <value>休暇終了後、証明書類の提出が必要です</value>
   </data>
   <data name="Type" xml:space="preserve">
     <value>種類</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>承認待ち</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>日</value>
+  <data name="Days" xml:space="preserve">
+    <value>日数</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>日後</value>
@@ -157,4 +157,7 @@
     <value>1年あたり{0}日分の有給年次休暇</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>/ {0} 日</value>
+  </data>
 </root>

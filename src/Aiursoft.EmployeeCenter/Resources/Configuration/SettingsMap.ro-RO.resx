@@ -55,7 +55,7 @@
     <value>Cheie API de aplicație cu permisiuni de interogare, creare și atenuare.</value>
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
-    <value>Congruă anuală pe an</value>
+    <value>Concediu anual pe an</value>
   </data>
   <data name="Background AI API Token" xml:space="preserve">
     <value>Token API AI de fundal</value>
@@ -139,7 +139,7 @@
     <value>Numele mărcii companiei sau proiectului. De exemplu: Aiursoft.</value>
   </data>
   <data name="The default currency to use when issuing a new payroll." xml:space="preserve">
-    <value>Moneda implicită de utilizat la emiterea unei nouă salarii.</value>
+    <value>Moneda implicită de utilizat la emiterea unui nou stat de plată.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
     <value>Logoul proiectului afișat în bara de navigare și în subsol. Suportă jpg, png, svg.</value>
@@ -154,7 +154,7 @@
     <value>Numele proiectului afișat în interfața utilizatorului.</value>
   </data>
   <data name="The number of paid annual leave days allocated to each employee every year." xml:space="preserve">
-    <value>Numărul de zile de congediu anual plătit alocate fiecărui angajat în fiecare an.</value>
+    <value>Numărul de zile de concediu anual plătit alocate fiecărui angajat în fiecare an.</value>
   </data>
   <data name="The public base URL of this EmployeeCenter instance, used in incident links." xml:space="preserve">
     <value>URL-ul de bază public al acestei instanțe EmployeeCenter, utilizat în linkurile către incidente.</value>
@@ -166,4 +166,16 @@
     <value>Promptul de sistem utilizat pentru a genera minutele de ședință din transcrieri.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Yuan chinezesc (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Yen japonez (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Dolar din Hong Kong (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>Dolar american (USD)</value>
+  </data>
 </root>

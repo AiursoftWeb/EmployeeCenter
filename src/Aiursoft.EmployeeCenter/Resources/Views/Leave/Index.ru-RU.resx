@@ -109,7 +109,7 @@
     <value>Подано</value>
   </data>
   <data name="Supporting documents required after leave ends" xml:space="preserve">
-    <value>Документы, подтверждающие уход, необходимы после окончания отпуска</value>
+    <value>Подтверждающие документы требуются после окончания отпуска</value>
   </data>
   <data name="Type" xml:space="preserve">
     <value>Тип</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>ожидает одобрения</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>дней</value>
+  <data name="Days" xml:space="preserve">
+    <value>Дни</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>через дней</value>
@@ -157,4 +157,7 @@
     <value>{0} дней оплачиваемого ежегодного отпуска в год</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>из {0} дн.</value>
+  </data>
 </root>

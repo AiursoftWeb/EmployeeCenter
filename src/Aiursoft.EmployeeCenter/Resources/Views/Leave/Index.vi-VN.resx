@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>đang chờ phê duyệt</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>ngày</value>
+  <data name="Days" xml:space="preserve">
+    <value>Số ngày</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>cách đây vài ngày</value>
@@ -157,4 +157,7 @@
     <value>{0} ngày nghỉ phép có lương mỗi năm</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>trong {0} ngày</value>
+  </data>
 </root>

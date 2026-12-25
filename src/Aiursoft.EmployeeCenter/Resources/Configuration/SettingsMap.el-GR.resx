@@ -28,10 +28,10 @@
     <value>Διακριτικό API Βοηθού AI</value>
   </data>
   <data name="AI Assistant Custom Instructions" xml:space="preserve">
-    <value>Προσαρμοσμένες Οδηγίες Βοηθού Τέχνης</value>
+    <value>Προσαρμοσμένες Οδηγίες Βοηθού Τεχνητής Νοημοσύνης</value>
   </data>
   <data name="AI Assistant Endpoint" xml:space="preserve">
-    <value>Τελικό σημείο Βοηθού Τέχνης Τεχνητής Νοημοσύνης</value>
+    <value>Τελικό σημείο Βοηθού Τεχνητής Νοημοσύνης</value>
   </data>
   <data name="AI Assistant Model" xml:space="preserve">
     <value>Μοντέλο Βοηθού Τεχνητής Νοημοσύνης</value>
@@ -43,7 +43,7 @@
     <value>AlertCenter κλειδί API</value>
   </data>
   <data name="AlertCenter endpoint" xml:space="preserve">
-    <value>AlertCenter endpoint</value>
+    <value>Τελικό σημείο AlertCenter</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Επιτρέψτε στον Χρήστη να Τροποποιήσει το Κωδικό Όνομα</value>
@@ -67,7 +67,7 @@
     <value>Μοντέλο AI σε δεύτερο επίπεδο</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>Διεύθυνση URL του Σπιτιού της Μάρκας</value>
+    <value>URL αρχικής σελίδας επωνυμίας</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Όνομα Εταιρείας</value>
@@ -133,7 +133,7 @@
     <value>Η διεύθυνση της εταιρείας ή του έργου. Π.χ. https://www.aiursoft.com</value>
   </data>
   <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
-    <value>Το token bearer που αποστέλλεται στο τελικό σημείο (endpoint) του Βοηθού Τέχνης Τέχνης. Αφήστε το κενό αν το τελικό σημείο δεν απαιτεί πειστοποίηση.</value>
+    <value>Το token bearer που αποστέλλεται στο τελικό σημείο (endpoint) του Βοηθού Τεχνητής Νοημοσύνης. Αφήστε το κενό αν το τελικό σημείο δεν απαιτεί ταυτοποίηση.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Το όνομα του σήματος της εταιρείας ή του έργου. Π.χ. Aiursoft.</value>
@@ -142,7 +142,7 @@
     <value>Η προεπιλεγμένη νομισματική μονάδα που θα χρησιμοποιηθεί κατά την έκδοση μιας νέας αποδοχής.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Το λογότυπο του έργου που εμφανίζεται στην ναβιγατόρια και τον ποδόσκαλο. Υποστήριξη jpg, png, svg.</value>
+    <value>Το λογότυπο του έργου που εμφανίζεται στη γραμμή πλοήγησης και στο υποσέλιδο. Υποστήριξη jpg, png, svg.</value>
   </data>
   <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
     <value>Το όνομα του μοντέλου που χρησιμοποιείται από τις εργασίες AI σε δεύτερο πλάνο (όπως τα πρακτικά συνεδριάσεων), π.χ. aiursoft-background-jobs:latest.</value>
@@ -154,10 +154,10 @@
     <value>Το όνομα του έργου που εμφανίζεται στο frontend.</value>
   </data>
   <data name="The number of paid annual leave days allocated to each employee every year." xml:space="preserve">
-    <value>Ο αριθμός των ημερών πληρωμένου ετήσιου άδειας που ανατίθεται σε κάθε υπάλληλο κάθε χρόνο.</value>
+    <value>Ο αριθμός των ημερών αμειβόμενης ετήσιας άδειας που ανατίθεται σε κάθε υπάλληλο κάθε χρόνο.</value>
   </data>
   <data name="The public base URL of this EmployeeCenter instance, used in incident links." xml:space="preserve">
-    <value>Το δημόσιο βασικό URL αυτής της περιόδου EmployeeCenter, χρησιμοποιείται σε συνδέσμους περιστατικών.</value>
+    <value>Το δημόσιο βασικό URL αυτής της εγκατάστασης EmployeeCenter, χρησιμοποιείται σε συνδέσμους περιστατικών.</value>
   </data>
   <data name="The system prompt for the AI assistant." xml:space="preserve">
     <value>Η οδηγία συστήματος για τον βοηθό AI.</value>
@@ -166,4 +166,16 @@
     <value>Η προεντολή συστήματος που χρησιμοποιείται για τη δημιουργία πρακτικών συνεδριάσεων από τα πρακτικά ομιλιών.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Κινεζικό γουάν (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Ιαπωνικό γεν (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Δολάριο Χονγκ Κονγκ (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>Δολάριο ΗΠΑ (USD)</value>
+  </data>
 </root>

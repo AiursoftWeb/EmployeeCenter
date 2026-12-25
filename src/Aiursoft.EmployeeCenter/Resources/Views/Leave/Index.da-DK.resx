@@ -46,7 +46,7 @@
     <value>God ferie!</value>
   </data>
   <data name="Key information about our leave policies" xml:space="preserve">
-    <value>Vigtig information om vores friløbspolitikker</value>
+    <value>Vigtig information om vores ferie- og fraværspolitikker</value>
   </data>
   <data name="Leave Balance Summary" xml:space="preserve">
     <value>Feriebalanceresumé</value>
@@ -64,7 +64,7 @@
     <value>Psykisk sundhed: ingen dokumenter kræves</value>
   </data>
   <data name="My Leave Balance" xml:space="preserve">
-    <value>Mit feriebalance</value>
+    <value>Min feriesaldo</value>
   </data>
   <data name="Next Leave" xml:space="preserve">
     <value>Næste ferie</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>venter godkendelse</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>dage</value>
+  <data name="Days" xml:space="preserve">
+    <value>Dage</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>dage væk</value>
@@ -157,4 +157,7 @@
     <value>{0} dage betalt årlig ferie om året</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>af {0} dage</value>
+  </data>
 </root>

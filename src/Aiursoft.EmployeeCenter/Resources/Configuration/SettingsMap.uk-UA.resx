@@ -55,7 +55,7 @@
     <value>Ключ API застосунку з правами запитів, створення та пом&apos;якшення.</value>
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
-    <value>Річний відпустка на рік</value>
+    <value>Щорічна відпустка на рік</value>
   </data>
   <data name="Background AI API Token" xml:space="preserve">
     <value>Токен API фонових ШІ</value>
@@ -64,7 +64,7 @@
     <value>Фоновий AI-кінцевий вузол</value>
   </data>
   <data name="Background AI Model" xml:space="preserve">
-    <value>Фонову модель ШІ</value>
+    <value>Фонова модель ШІ</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL домашньої сторінки бренду</value>
@@ -73,7 +73,7 @@
     <value>Назва бренду</value>
   </data>
   <data name="Cloudflare API Token" xml:space="preserve">
-    <value>Cloudflare API Token</value>
+    <value>Токен Cloudflare API</value>
   </data>
   <data name="Configure the audit scope from the service audit settings page." xml:space="preserve">
     <value>Налаштуйте область аудиту на сторінці параметрів аудиту служби.</value>
@@ -133,7 +133,7 @@
     <value>URL компанії або проекту. Наприклад, https://www.aiursoft.com</value>
   </data>
   <data name="The bearer token sent to the AI Assistant endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
-    <value>Токен носія, який надсилається до кінцевої точки AI Assistant. Залиште порожнім, якщо кінцева точка не потребує аутентифікації.</value>
+    <value>Bearer-токен, який надсилається до кінцевої точки AI Assistant. Залиште порожнім, якщо кінцева точка не потребує аутентифікації.</value>
   </data>
   <data name="The brand name of the company or project. E.g. Aiursoft." xml:space="preserve">
     <value>Назва бренду компанії або проекту. Наприклад: Aiursoft.</value>
@@ -154,7 +154,7 @@
     <value>Назва проекту, яка відображається на фронтенді.</value>
   </data>
   <data name="The number of paid annual leave days allocated to each employee every year." xml:space="preserve">
-    <value>Кількість оплачуваних днів щорічного відпустки, що виділяються кожному працівникові щорічно.</value>
+    <value>Кількість оплачуваних днів щорічної відпустки, що виділяються кожному працівникові щорічно.</value>
   </data>
   <data name="The public base URL of this EmployeeCenter instance, used in incident links." xml:space="preserve">
     <value>Публічна базова URL-адреса цього екземпляра EmployeeCenter, що використовується в посиланнях на інциденти.</value>
@@ -166,4 +166,16 @@
     <value>Системний запит, що використовується для створення протоколів засідань на основі стенограм.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Китайський юань (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Японська єна (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Гонконгський долар (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>Долар США (USD)</value>
+  </data>
 </root>

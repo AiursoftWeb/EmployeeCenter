@@ -61,7 +61,7 @@
     <value>Maksymalne przenoszenie: {0} dni (wygasa po 1 roku)</value>
   </data>
   <data name="Mental health: no documents required" xml:space="preserve">
-    <value>Zdrowie psychiczne: nie wymagane dokumenty</value>
+    <value>Zdrowie psychiczne: dokumenty nie są wymagane</value>
   </data>
   <data name="My Leave Balance" xml:space="preserve">
     <value>Moje saldo urlopów</value>
@@ -115,7 +115,7 @@
     <value>Typ</value>
   </data>
   <data name="Unauthorized absences are considered absence without leave and will result in salary deductions and disciplinary action." xml:space="preserve">
-    <value>Nieuprawnione nieobecności uznawane są za nieobecność bez zezwolenia i skutkują obniżeniem wynagrodzenia oraz karnymi sankcjami.</value>
+    <value>Nieuprawnione nieobecności uznawane są za nieobecność bez zezwolenia i skutkują obniżeniem wynagrodzenia oraz środkami dyscyplinarnymi.</value>
   </data>
   <data name="Unused days carry over to next year" xml:space="preserve">
     <value>Niewykorzystane dni przenoszone są na następny rok</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>oczekujące na zatwierdzenie</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>dni</value>
+  <data name="Days" xml:space="preserve">
+    <value>Dni</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>dni od wyjazdu</value>
@@ -154,7 +154,10 @@
     <value>żądania</value>
   </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
-    <value>{0} dni urlopu wypłaconego rocznie</value>
+    <value>{0} dni płatnego urlopu wypoczynkowego rocznie</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>z {0} dni</value>
+  </data>
 </root>

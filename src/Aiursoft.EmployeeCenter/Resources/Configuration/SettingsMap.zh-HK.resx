@@ -22,7 +22,7 @@
     <value>用於 DNS Audit 的唯讀 Cloudflare API token。請為所有帳戶授予 DNS Settings:Read 權限，並為所有區域授予 DNS:Read 權限。</value>
   </data>
   <data name="A read-only Cloudflare API token used by Service Audit. Grant DNS Settings:Read for all accounts and DNS:Read for all zones." xml:space="preserve">
-    <value>供 Service Audit 使用的唯讀 Cloudflare API 權杖。請為所有帳戶授予 DNS Settings:Read 權限，並為所有區域授予 DNS:Read 權限。</value>
+    <value>供服務審計使用的唯讀 Cloudflare API 權杖。請為所有帳戶授予 DNS Settings:Read 權限，並為所有區域授予 DNS:Read 權限。</value>
   </data>
   <data name="AI Assistant API Token" xml:space="preserve">
     <value>AI 助理 API 令牌</value>
@@ -166,4 +166,16 @@
     <value>用於根據會議逐字稿生成會議紀要的系統提示詞。</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>人民幣 (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>日圓 (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>港幣 (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>美元 (USD)</value>
+  </data>
 </root>

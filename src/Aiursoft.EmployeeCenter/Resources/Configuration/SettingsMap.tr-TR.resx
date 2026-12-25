@@ -55,7 +55,7 @@
     <value>Sorgulama, oluşturma ve giderme izinlerine sahip bir uygulama API anahtarı.</value>
   </data>
   <data name="Annual Leave Per Year" xml:space="preserve">
-    <value>Yıllık İzin Yılına Göre</value>
+    <value>Yıllık İzin (Yıl Başına)</value>
   </data>
   <data name="Background AI API Token" xml:space="preserve">
     <value>Arka Plan AI API Belirteci</value>
@@ -94,7 +94,7 @@
     <value>Toplantı Tutanakları Sistem İfadesi</value>
   </data>
   <data name="Optional OpenAI-compatible chat completions endpoint used by background AI jobs (such as meeting minutes). Leave empty to reuse the AI Assistant Endpoint." xml:space="preserve">
-    <value>Arka plan yapay zeka işleri (toplanti tutanakları gibi) tarafından kullanılan isteğe bağlı OpenAI uyumlu sohbet tamamlama uç noktası. AI Asistan Uç Noktasını yeniden kullanmak için boş bırakın.</value>
+    <value>Arka plan yapay zeka işleri (toplantı tutanakları gibi) tarafından kullanılan isteğe bağlı OpenAI uyumlu sohbet tamamlama uç noktası. AI Asistan Uç Noktasını yeniden kullanmak için boş bırakın.</value>
   </data>
   <data name="Optional administrator style or domain guidance for the AI Assistant. Cannot override read-only, permission, or data-privacy rules." xml:space="preserve">
     <value>Yapay Zeka Asistanı için isteğe bağlı yönetici stili veya alan yönergesi. Salt okunur, izin veya veri gizliliği kurallarının üzerine yazılamaz.</value>
@@ -145,7 +145,7 @@
     <value>Projenin navbar ve footer&apos;da görünen logosu. jpg, png, svg desteklenir.</value>
   </data>
   <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
-    <value>Arka plan AI işleri (toplanti tutanakları gibi) tarafından kullanılan model adı, örn. aiursoft-background-jobs:latest.</value>
+    <value>Arka plan AI işleri (toplantı tutanakları gibi) tarafından kullanılan model adı, örn. aiursoft-background-jobs:latest.</value>
   </data>
   <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
     <value>Etkileşimli Yapay Zeka Asistanı tarafından kullanılan model adı, örn. aiursoft-instruct:latest.</value>
@@ -154,7 +154,7 @@
     <value>Frontende görüntülenen projenin adı.</value>
   </data>
   <data name="The number of paid annual leave days allocated to each employee every year." xml:space="preserve">
-    <value>Her çalışanın her yıl ayrılan ücretli yıllık izin gün sayısını</value>
+    <value>Her çalışana her yıl ayrılan ücretli yıllık izin gün sayısı.</value>
   </data>
   <data name="The public base URL of this EmployeeCenter instance, used in incident links." xml:space="preserve">
     <value>Bu EmployeeCenter örneğinin olay bağlantılarında kullanılan herkese açık temel URL’si.</value>
@@ -163,7 +163,19 @@
     <value>Yapay zeka asistanı için sistem komutu.</value>
   </data>
   <data name="The system prompt used to generate meeting minutes from transcripts." xml:space="preserve">
-    <value>Daktilo kayıtlarından toplantı tutanakları oluşturmak için kullanılan sistem istemi.</value>
+    <value>Konuşma dökümlerinden toplantı tutanakları oluşturmak için kullanılan sistem istemi.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Çin Yuanı (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Japon Yeni (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Hong Kong Doları (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>ABD Doları (USD)</value>
+  </data>
 </root>

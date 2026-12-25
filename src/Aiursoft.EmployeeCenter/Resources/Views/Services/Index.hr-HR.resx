@@ -126,7 +126,7 @@
   <data name="View Service Audit" xml:space="preserve">
     <value>Pregledajte reviziju usluge</value>
   </data>
-  <data name="active servers" xml:space="preserve">
+  <data name="Active Servers" xml:space="preserve">
     <value>aktivni poslužitelji</value>
   </data>
   <data name="assigned" xml:space="preserve">
@@ -138,7 +138,7 @@
   <data name="healthy subjects" xml:space="preserve">
     <value>zdravi subjekti</value>
   </data>
-  <data name="locations" xml:space="preserve">
+  <data name="Locations" xml:space="preserve">
     <value>lokacije</value>
   </data>
   <data name="registered services" xml:space="preserve">
@@ -148,4 +148,7 @@
     <value>aktivnih</value>
   </data>
 
+  <data name="{0} running · {1} active servers · {2} locations" xml:space="preserve">
+    <value>{0} aktivno · {1} aktivnih poslužitelja · {2} lokacija</value>
+  </data>
 </root>

@@ -148,7 +148,7 @@
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="id" id="returnAssetId" />
-                    <p>@Localizer["Are you sure you want to return asset"] <strong id="returnAssetTag"></strong> @Localizer["to stock?"]</p>
+                    <p>@Localizer["Are you sure you want to return asset {0} to stock?", Html.Raw("<strong id=\"returnAssetTag\"></strong>")]</p>
                     <div class="mb-3">
                         <label class="form-label">@Localizer["Reason"]</label>
                         <textarea name="reason" class="form-control" rows="2"></textarea>

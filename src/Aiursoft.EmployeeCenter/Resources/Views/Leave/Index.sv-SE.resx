@@ -64,13 +64,13 @@
     <value>Psykisk hälsa: inga dokument krävs</value>
   </data>
   <data name="My Leave Balance" xml:space="preserve">
-    <value>Mitt återstående semester</value>
+    <value>Mitt ledighetssaldo</value>
   </data>
   <data name="Next Leave" xml:space="preserve">
     <value>Nästa ledighet</value>
   </data>
   <data name="No approval required, can be used immediately" xml:space="preserve">
-    <value>Ingen godkännande krävs, kan användas omedelbart</value>
+    <value>Inget godkännande krävs, kan användas omedelbart</value>
   </data>
   <data name="No leave history found." xml:space="preserve">
     <value>Ingen semesterhistorik hittades.</value>
@@ -109,13 +109,13 @@
     <value>Inskickat</value>
   </data>
   <data name="Supporting documents required after leave ends" xml:space="preserve">
-    <value>Underlag krävs efter semester avslutas</value>
+    <value>Underlag krävs efter att sjukledigheten avslutats</value>
   </data>
   <data name="Type" xml:space="preserve">
     <value>Typ</value>
   </data>
   <data name="Unauthorized absences are considered absence without leave and will result in salary deductions and disciplinary action." xml:space="preserve">
-    <value>Obehöriga frånvaron anses vara frånvaro utan tillstånd och kommer att leda till avdrags från lön och disciplinära åtgärder.</value>
+    <value>Obehöriga frånvaron anses vara frånvaro utan tillstånd och kommer att leda till löneavdrag och disciplinära åtgärder.</value>
   </data>
   <data name="Unused days carry over to next year" xml:space="preserve">
     <value>Oanvända dagar förflyttas till nästa år</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>väntar på godkännande</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>dagar</value>
+  <data name="Days" xml:space="preserve">
+    <value>Dagar</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>dagar bort</value>
@@ -145,7 +145,7 @@
     <value>om</value>
   </data>
   <data name="no upcoming leave" xml:space="preserve">
-    <value>inget kommande ledighet</value>
+    <value>ingen kommande ledighet</value>
   </data>
   <data name="of" xml:space="preserve">
     <value>av</value>
@@ -157,4 +157,7 @@
     <value>{0} dagars betald årlig semester per år</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>av {0} dagar</value>
+  </data>
 </root>

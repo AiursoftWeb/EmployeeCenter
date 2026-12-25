@@ -67,13 +67,13 @@
     <value>Meu Saldo de Férias</value>
   </data>
   <data name="Next Leave" xml:space="preserve">
-    <value>Próximo Férias</value>
+    <value>Próximas Férias</value>
   </data>
   <data name="No approval required, can be used immediately" xml:space="preserve">
     <value>Nenhuma aprovação necessária, pode ser usada imediatamente</value>
   </data>
   <data name="No leave history found." xml:space="preserve">
-    <value>Nenhuma história de férias encontrada.</value>
+    <value>Nenhum histórico de férias encontrado.</value>
   </data>
   <data name="Pending" xml:space="preserve">
     <value>Pendente</value>
@@ -100,7 +100,7 @@
     <value>Requer aprovação do gestor antes do uso</value>
   </data>
   <data name="Sick Leave" xml:space="preserve">
-    <value>Férias por Doença</value>
+    <value>Licença Médica</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
@@ -109,7 +109,7 @@
     <value>Enviado</value>
   </data>
   <data name="Supporting documents required after leave ends" xml:space="preserve">
-    <value>Documentos comprobatórios obrigatórios após o término das férias</value>
+    <value>Documentos comprobatórios obrigatórios após o término da licença</value>
   </data>
   <data name="Type" xml:space="preserve">
     <value>Tipo</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>aguardando aprovação</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>dias</value>
+  <data name="Days" xml:space="preserve">
+    <value>Dias</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>dias de distância</value>
@@ -157,4 +157,7 @@
     <value>{0} dias de férias remuneradas por ano</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>de {0} dias</value>
+  </data>
 </root>

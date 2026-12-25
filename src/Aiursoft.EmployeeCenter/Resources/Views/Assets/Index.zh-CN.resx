@@ -82,7 +82,7 @@
     <value>丢失</value>
   </data>
   <data name="Maintenance" xml:space="preserve">
-    <value>维护中</value>
+    <value>维护</value>
   </data>
   <data name="Manage Assets" xml:space="preserve">
     <value>管理资产</value>
@@ -118,4 +118,7 @@
     <value>归还至库存？</value>
   </data>
 
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>确定要将资产 {0} 归还至库存吗？</value>
+  </data>
 </root>

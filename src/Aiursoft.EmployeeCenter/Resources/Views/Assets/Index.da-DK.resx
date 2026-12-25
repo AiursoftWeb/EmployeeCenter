@@ -34,7 +34,7 @@
     <value>Aktivertyper</value>
   </data>
   <data name="Asset Models" xml:space="preserve">
-    <value>Aktivmodels</value>
+    <value>Aktivmodeller</value>
   </data>
   <data name="Asset Tag" xml:space="preserve">
     <value>Aktivertag</value>
@@ -106,7 +106,7 @@
     <value>Return</value>
   </data>
   <data name="Return Asset" xml:space="preserve">
-    <value>Return Asset</value>
+    <value>Returner aktiv</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
@@ -118,4 +118,7 @@
     <value>til lager?</value>
   </data>
 
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>Er du sikker på, at du vil returnere aktivet {0} til lager?</value>
+  </data>
 </root>

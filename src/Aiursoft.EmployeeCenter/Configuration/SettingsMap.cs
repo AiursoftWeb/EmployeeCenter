@@ -147,10 +147,10 @@ public class SettingsMap
             DefaultValue = "CNY",
             ChoiceOptions = new Dictionary<string, string>
             {
-                { "CNY", "人民币 (CNY)" },
-                { "JPY", "日元 (JPY)" },
-                { "HKD", "港币 (HKD)" },
-                { "USD", "美元 (USD)" }
+                { "CNY", "Chinese Yuan (CNY)" },
+                { "JPY", "Japanese Yen (JPY)" },
+                { "HKD", "Hong Kong Dollar (HKD)" },
+                { "USD", "US Dollar (USD)" }
             }
         },
         new GlobalSettingDefinition

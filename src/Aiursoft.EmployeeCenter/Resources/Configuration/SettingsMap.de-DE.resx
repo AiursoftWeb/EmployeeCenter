@@ -145,7 +145,7 @@
     <value>Das Logo des Projekts wird in der Navigationsleiste und im Footer angezeigt. Unterstützt jpg, png, svg.</value>
   </data>
   <data name="The model name used by background AI jobs (such as meeting minutes), e.g. aiursoft-background-jobs:latest." xml:space="preserve">
-    <value>Der Modellname, der von Hintergrund-KI-Jobs (z. B. für Meeting-Minuten) verwendet wird, z. B. aiursoft-background-jobs:latest.</value>
+    <value>Der Modellname, der von Hintergrund-KI-Jobs (z. B. für Meeting-Protokolle) verwendet wird, z. B. aiursoft-background-jobs:latest.</value>
   </data>
   <data name="The model name used by the interactive AI Assistant, e.g. aiursoft-instruct:latest." xml:space="preserve">
     <value>Der vom interaktiven KI-Assistenten verwendete Modellname, z. B. aiursoft-instruct:latest.</value>
@@ -166,4 +166,16 @@
     <value>Der Systemprompt, der zur Generierung von Protokollen aus Transkripten verwendet wird.</value>
   </data>
 
+  <data name="Chinese Yuan (CNY)" xml:space="preserve">
+    <value>Chinesischer Yuan (CNY)</value>
+  </data>
+  <data name="Japanese Yen (JPY)" xml:space="preserve">
+    <value>Japanischer Yen (JPY)</value>
+  </data>
+  <data name="Hong Kong Dollar (HKD)" xml:space="preserve">
+    <value>Hongkong-Dollar (HKD)</value>
+  </data>
+  <data name="US Dollar (USD)" xml:space="preserve">
+    <value>US-Dollar (USD)</value>
+  </data>
 </root>

@@ -64,7 +64,7 @@
     <value>정신 건강: 서류 제출 없음</value>
   </data>
   <data name="My Leave Balance" xml:space="preserve">
-    <value>내 연차 잔여량</value>
+    <value>내 휴가 잔여 일수</value>
   </data>
   <data name="Next Leave" xml:space="preserve">
     <value>다음 휴가</value>
@@ -115,7 +115,7 @@
     <value>유형</value>
   </data>
   <data name="Unauthorized absences are considered absence without leave and will result in salary deductions and disciplinary action." xml:space="preserve">
-    <value>무단 결근은 무단 결근으로 간주되며, 급여 공제 및 징계 조치가 적용될 수 있습니다.</value>
+    <value>승인되지 않은 결근은 무단 결근으로 간주되며, 급여 공제 및 징계 조치가 적용될 수 있습니다.</value>
   </data>
   <data name="Unused days carry over to next year" xml:space="preserve">
     <value>사용하지 않은 일수는 다음 해로 이월됩니다.</value>
@@ -135,8 +135,8 @@
   <data name="awaiting approval" xml:space="preserve">
     <value>승인 대기 중</value>
   </data>
-  <data name="days" xml:space="preserve">
-    <value>일</value>
+  <data name="Days" xml:space="preserve">
+    <value>일수</value>
   </data>
   <data name="days away" xml:space="preserve">
     <value>일 후</value>
@@ -145,7 +145,7 @@
     <value>~ 후</value>
   </data>
   <data name="no upcoming leave" xml:space="preserve">
-    <value>upcoming 휴가 없음</value>
+    <value>예정된 휴가 없음</value>
   </data>
   <data name="of" xml:space="preserve">
     <value>의</value>
@@ -157,4 +157,7 @@
     <value>연 {0}일의 유급 연차 휴가</value>
   </data>
 
+  <data name="of {0} days" xml:space="preserve">
+    <value>/ {0}일</value>
+  </data>
 </root>

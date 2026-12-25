@@ -49,7 +49,7 @@
     <value>रद्द करें</value>
   </data>
   <data name="Confirm Return" xml:space="preserve">
-    <value>पुष्टि लौटाएं</value>
+    <value>वापसी की पुष्टि करें</value>
   </data>
   <data name="Details" xml:space="preserve">
     <value>विवरण</value>
@@ -118,4 +118,7 @@
     <value>स्टॉक में वापस करना?</value>
   </data>
 
+  <data name="Are you sure you want to return asset {0} to stock?" xml:space="preserve">
+    <value>क्या आप वाकई संपत्ति {0} को स्टॉक में वापस करना चाहते हैं?</value>
+  </data>
 </root>
