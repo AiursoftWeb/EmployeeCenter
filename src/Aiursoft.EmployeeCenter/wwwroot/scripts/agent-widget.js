@@ -874,7 +874,7 @@
             setLive(true, ds.thinking || 'Analyzing...');
             if (!retriedAfterReset) {
                 input.value = '';
-                input.style.height = 'auto';
+                autoResizeTextarea();
             }
 
             try {
@@ -938,10 +938,19 @@
             sendPrompt(input.value);
         });
 
-        input.addEventListener('input', () => {
-            input.style.height = 'auto';
-            input.style.height = `${Math.min(130, input.scrollHeight)}px`;
-        });
+        function autoResizeTextarea() {
+            if (!input.value) {
+                input.style.height = '';
+                input.style.overflowY = 'hidden';
+            } else {
+                input.style.height = 'auto';
+                const nextHeight = Math.min(130, input.scrollHeight);
+                input.style.height = `${nextHeight}px`;
+                input.style.overflowY = input.scrollHeight > 130 ? 'auto' : 'hidden';
+            }
+        }
+
+        input.addEventListener('input', autoResizeTextarea);
 
         input.addEventListener('keydown', (ev) => {
             if (ev.key === 'Enter' && !ev.shiftKey && !ev.ctrlKey) {
