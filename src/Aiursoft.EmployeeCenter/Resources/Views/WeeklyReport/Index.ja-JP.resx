@@ -24,6 +24,9 @@
   <data name="Close" xml:space="preserve">
     <value>閉じる</value>
   </data>
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>イベントの記録時刻は UTC です！</value>
+  </data>
   <data name="Everything is up to date!" xml:space="preserve">
     <value>すべての提出が最新です！</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="On behalf of" xml:space="preserve">
     <value>～の代わりに</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>{0} の代わりに投稿</value>
   </data>
   <data name="Post Report" xml:space="preserve">
     <value>レポートを投稿</value>
@@ -118,10 +124,4 @@
     <value>イベント記録時間は協定世界時です！</value>
   </data>
 
-  <data name="Event logging time is in UTC!" xml:space="preserve">
-    <value>イベントの記録時刻は UTC です！</value>
-  </data>
-  <data name="On behalf of {0}" xml:space="preserve">
-    <value>{0} の代わりに投稿</value>
-  </data>
 </root>

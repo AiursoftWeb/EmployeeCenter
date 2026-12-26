@@ -144,6 +144,9 @@
   <data name="in" xml:space="preserve">
     <value>の</value>
   </data>
+  <data name="in {0} days" xml:space="preserve">
+    <value>{0} 日後</value>
+  </data>
   <data name="no upcoming leave" xml:space="preserve">
     <value>次の休暇はありません</value>
   </data>
@@ -156,14 +159,11 @@
   <data name="requests" xml:space="preserve">
     <value>リクエスト</value>
   </data>
+  <data name="{0} days" xml:space="preserve">
+    <value>{0} 日</value>
+  </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
     <value>1年あたり{0}日分の有給年次休暇</value>
   </data>
 
-  <data name="{0} days" xml:space="preserve">
-    <value>{0} 日</value>
-  </data>
-  <data name="in {0} days" xml:space="preserve">
-    <value>{0} 日後</value>
-  </data>
 </root>

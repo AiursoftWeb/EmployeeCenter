@@ -144,6 +144,9 @@
   <data name="in" xml:space="preserve">
     <value>في</value>
   </data>
+  <data name="in {0} days" xml:space="preserve">
+    <value>خلال {0} يومًا</value>
+  </data>
   <data name="no upcoming leave" xml:space="preserve">
     <value>لا يوجد إجازة قادمة</value>
   </data>
@@ -156,14 +159,11 @@
   <data name="requests" xml:space="preserve">
     <value>طلبات</value>
   </data>
+  <data name="{0} days" xml:space="preserve">
+    <value>{0} يومًا</value>
+  </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
     <value>{0} يومًا إجازة سنوية مدفوعة في السنة</value>
   </data>
 
-  <data name="{0} days" xml:space="preserve">
-    <value>{0} يومًا</value>
-  </data>
-  <data name="in {0} days" xml:space="preserve">
-    <value>خلال {0} يومًا</value>
-  </data>
 </root>

@@ -24,6 +24,9 @@
   <data name="Close" xml:space="preserve">
     <value>ปิด</value>
   </data>
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>เวลาบันทึกเหตุการณ์เป็นเวลา UTC!</value>
+  </data>
   <data name="Everything is up to date!" xml:space="preserve">
     <value>ทุกอย่างอัปเดตเรียบร้อยแล้ว!</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="On behalf of" xml:space="preserve">
     <value>โดยแทนที่</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>ในนามของ {0}</value>
   </data>
   <data name="Post Report" xml:space="preserve">
     <value>ส่งรายงาน</value>
@@ -118,10 +124,4 @@
     <value>เวลาบันทึกเหตุการณ์คือ เวลาสากลประสานงาน!</value>
   </data>
 
-  <data name="Event logging time is in UTC!" xml:space="preserve">
-    <value>เวลาบันทึกเหตุการณ์เป็นเวลา UTC!</value>
-  </data>
-  <data name="On behalf of {0}" xml:space="preserve">
-    <value>ในนามของ {0}</value>
-  </data>
 </root>

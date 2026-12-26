@@ -144,6 +144,9 @@
   <data name="in" xml:space="preserve">
     <value>vuonna</value>
   </data>
+  <data name="in {0} days" xml:space="preserve">
+    <value>{0} päivän kuluttua</value>
+  </data>
   <data name="no upcoming leave" xml:space="preserve">
     <value>ei tulevaa lomaa</value>
   </data>
@@ -156,14 +159,11 @@
   <data name="requests" xml:space="preserve">
     <value>pyynnöt</value>
   </data>
+  <data name="{0} days" xml:space="preserve">
+    <value>{0} päivää</value>
+  </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
     <value>{0} päivää palkallista vuosilomaa vuodessa</value>
   </data>
 
-  <data name="{0} days" xml:space="preserve">
-    <value>{0} päivää</value>
-  </data>
-  <data name="in {0} days" xml:space="preserve">
-    <value>{0} päivän kuluttua</value>
-  </data>
 </root>

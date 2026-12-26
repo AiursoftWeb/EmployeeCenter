@@ -24,6 +24,9 @@
   <data name="Close" xml:space="preserve">
     <value>닫기</value>
   </data>
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>이벤트 기록 시간은 UTC 기준입니다!</value>
+  </data>
   <data name="Everything is up to date!" xml:space="preserve">
     <value>모든 것이 최신 상태입니다!</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="On behalf of" xml:space="preserve">
     <value>대신에</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>{0} 대신 게시</value>
   </data>
   <data name="Post Report" xml:space="preserve">
     <value>보고서 게시</value>
@@ -118,10 +124,4 @@
     <value>이벤트 기록 시간은 세계 표준시입니다!</value>
   </data>
 
-  <data name="Event logging time is in UTC!" xml:space="preserve">
-    <value>이벤트 기록 시간은 UTC 기준입니다!</value>
-  </data>
-  <data name="On behalf of {0}" xml:space="preserve">
-    <value>{0} 대신 게시</value>
-  </data>
 </root>
