@@ -916,6 +916,13 @@ body[data-theme="dark"] .ec-assistant-page {
     line-height: 1.45;
     max-height: 130px;
     padding: 4px 0;
+    overflow-y: hidden;
+}
+
+.ec-assistant-textarea::placeholder {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .ec-assistant-composer-btns {
