@@ -24,6 +24,9 @@
   <data name="Close" xml:space="preserve">
     <value>Κλείσιμο</value>
   </data>
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>Η ώρα καταγραφής συμβάντων είναι σε UTC!</value>
+  </data>
   <data name="Everything is up to date!" xml:space="preserve">
     <value>Όλα είναι ενημερωμένα!</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="On behalf of" xml:space="preserve">
     <value>Εκ μέρους του</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>Εκ μέρους του/της {0}</value>
   </data>
   <data name="Post Report" xml:space="preserve">
     <value>Δημοσίευση Αναφοράς</value>
@@ -118,10 +124,4 @@
     <value>Η ώρα καταγραφής του γεγονότος είναι η χρονική ζώνη UTC!</value>
   </data>
 
-  <data name="Event logging time is in UTC!" xml:space="preserve">
-    <value>Η ώρα καταγραφής συμβάντων είναι σε UTC!</value>
-  </data>
-  <data name="On behalf of {0}" xml:space="preserve">
-    <value>Εκ μέρους του/της {0}</value>
-  </data>
 </root>

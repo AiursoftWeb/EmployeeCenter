@@ -144,6 +144,9 @@
   <data name="in" xml:space="preserve">
     <value>~ 후</value>
   </data>
+  <data name="in {0} days" xml:space="preserve">
+    <value>{0}일 후</value>
+  </data>
   <data name="no upcoming leave" xml:space="preserve">
     <value>예정된 휴가 없음</value>
   </data>
@@ -156,14 +159,11 @@
   <data name="requests" xml:space="preserve">
     <value>요청</value>
   </data>
+  <data name="{0} days" xml:space="preserve">
+    <value>{0}일</value>
+  </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
     <value>연 {0}일의 유급 연차 휴가</value>
   </data>
 
-  <data name="{0} days" xml:space="preserve">
-    <value>{0}일</value>
-  </data>
-  <data name="in {0} days" xml:space="preserve">
-    <value>{0}일 후</value>
-  </data>
 </root>

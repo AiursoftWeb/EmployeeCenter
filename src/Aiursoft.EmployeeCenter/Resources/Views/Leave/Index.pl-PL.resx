@@ -144,6 +144,9 @@
   <data name="in" xml:space="preserve">
     <value>w</value>
   </data>
+  <data name="in {0} days" xml:space="preserve">
+    <value>za {0} dni</value>
+  </data>
   <data name="no upcoming leave" xml:space="preserve">
     <value>brak nadchodzących urlopów</value>
   </data>
@@ -156,14 +159,11 @@
   <data name="requests" xml:space="preserve">
     <value>żądania</value>
   </data>
+  <data name="{0} days" xml:space="preserve">
+    <value>{0} dni</value>
+  </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
     <value>{0} dni płatnego urlopu wypoczynkowego rocznie</value>
   </data>
 
-  <data name="{0} days" xml:space="preserve">
-    <value>{0} dni</value>
-  </data>
-  <data name="in {0} days" xml:space="preserve">
-    <value>za {0} dni</value>
-  </data>
 </root>

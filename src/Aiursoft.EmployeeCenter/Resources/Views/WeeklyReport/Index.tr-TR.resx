@@ -24,6 +24,9 @@
   <data name="Close" xml:space="preserve">
     <value>Kapat</value>
   </data>
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>Olay kayıt zamanı UTC saat dilimindedir!</value>
+  </data>
   <data name="Everything is up to date!" xml:space="preserve">
     <value>Her şey güncel!</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="On behalf of" xml:space="preserve">
     <value>Kimin adına</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>{0} adına</value>
   </data>
   <data name="Post Report" xml:space="preserve">
     <value>Raporu Gönder</value>
@@ -118,10 +124,4 @@
     <value>Olay kaydı zamanı koordineli evrensel saat!</value>
   </data>
 
-  <data name="Event logging time is in UTC!" xml:space="preserve">
-    <value>Olay kayıt zamanı UTC saat dilimindedir!</value>
-  </data>
-  <data name="On behalf of {0}" xml:space="preserve">
-    <value>{0} adına</value>
-  </data>
 </root>

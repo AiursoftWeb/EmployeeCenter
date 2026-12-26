@@ -24,6 +24,9 @@
   <data name="Close" xml:space="preserve">
     <value>إغلاق</value>
   </data>
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>وقت تسجيل الأحداث بتوقيت UTC!</value>
+  </data>
   <data name="Everything is up to date!" xml:space="preserve">
     <value>كل شيء محدث بالكامل!</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="On behalf of" xml:space="preserve">
     <value>بواسطة</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>نيابة عن {0}</value>
   </data>
   <data name="Post Report" xml:space="preserve">
     <value>إرسال التقرير</value>
@@ -118,10 +124,4 @@
     <value>وقت تسجيل الحدث هو التوقيت العالمي المنسق!</value>
   </data>
 
-  <data name="Event logging time is in UTC!" xml:space="preserve">
-    <value>وقت تسجيل الأحداث بتوقيت UTC!</value>
-  </data>
-  <data name="On behalf of {0}" xml:space="preserve">
-    <value>نيابة عن {0}</value>
-  </data>
 </root>

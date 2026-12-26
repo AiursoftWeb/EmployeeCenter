@@ -24,6 +24,9 @@
   <data name="Close" xml:space="preserve">
     <value>Sulje</value>
   </data>
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>Tapahtumien kirjausaika on UTC-ajassa!</value>
+  </data>
   <data name="Everything is up to date!" xml:space="preserve">
     <value>Kaikki on ajan tasalla!</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="On behalf of" xml:space="preserve">
     <value>Edustamalla</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>Käyttäjän {0} puolesta</value>
   </data>
   <data name="Post Report" xml:space="preserve">
     <value>Lähetä raportti</value>
@@ -118,10 +124,4 @@
     <value>Tapahtuman lokituspäivämäärä on koordinoitu maailmanaika!</value>
   </data>
 
-  <data name="Event logging time is in UTC!" xml:space="preserve">
-    <value>Tapahtumien kirjausaika on UTC-ajassa!</value>
-  </data>
-  <data name="On behalf of {0}" xml:space="preserve">
-    <value>Käyttäjän {0} puolesta</value>
-  </data>
 </root>

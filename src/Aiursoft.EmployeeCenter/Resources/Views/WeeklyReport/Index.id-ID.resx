@@ -24,6 +24,9 @@
   <data name="Close" xml:space="preserve">
     <value>Tutup</value>
   </data>
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>Waktu pencatatan acara dalam UTC!</value>
+  </data>
   <data name="Everything is up to date!" xml:space="preserve">
     <value>Semuanya sudah diperbarui!</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="On behalf of" xml:space="preserve">
     <value>atas nama</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>Atas nama {0}</value>
   </data>
   <data name="Post Report" xml:space="preserve">
     <value>Kirim Laporan</value>
@@ -118,10 +124,4 @@
     <value>Waktu pencatatan kejadian adalah Waktu Dunia Terkoordinasi!</value>
   </data>
 
-  <data name="Event logging time is in UTC!" xml:space="preserve">
-    <value>Waktu pencatatan acara dalam UTC!</value>
-  </data>
-  <data name="On behalf of {0}" xml:space="preserve">
-    <value>Atas nama {0}</value>
-  </data>
 </root>

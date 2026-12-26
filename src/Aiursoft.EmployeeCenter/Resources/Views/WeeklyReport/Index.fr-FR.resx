@@ -24,6 +24,9 @@
   <data name="Close" xml:space="preserve">
     <value>Fermer</value>
   </data>
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>L&apos;heure d&apos;enregistrement des événements est en UTC !</value>
+  </data>
   <data name="Everything is up to date!" xml:space="preserve">
     <value>Tout est à jour !</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="On behalf of" xml:space="preserve">
     <value>Au nom de</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>Au nom de {0}</value>
   </data>
   <data name="Post Report" xml:space="preserve">
     <value>Publier le rapport</value>
@@ -118,10 +124,4 @@
     <value>L&apos;heure d&apos;enregistrement de l&apos;événement est le temps universel coordonné !</value>
   </data>
 
-  <data name="Event logging time is in UTC!" xml:space="preserve">
-    <value>L'heure d'enregistrement des événements est en UTC !</value>
-  </data>
-  <data name="On behalf of {0}" xml:space="preserve">
-    <value>Au nom de {0}</value>
-  </data>
 </root>

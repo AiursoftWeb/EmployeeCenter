@@ -210,6 +210,9 @@
   <data name="in" xml:space="preserve">
     <value>在</value>
   </data>
+  <data name="in {0} days" xml:space="preserve">
+    <value>{0} 天后</value>
+  </data>
   <data name="no upcoming leave" xml:space="preserve">
     <value>暂无即将休假</value>
   </data>
@@ -222,14 +225,11 @@
   <data name="requests" xml:space="preserve">
     <value>申请</value>
   </data>
+  <data name="{0} days" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
   <data name="{0} days paid annual leave per year" xml:space="preserve">
     <value>{0}天带薪年假/年</value>
   </data>
 
-  <data name="{0} days" xml:space="preserve">
-    <value>{0} 天</value>
-  </data>
-  <data name="in {0} days" xml:space="preserve">
-    <value>{0} 天后</value>
-  </data>
 </root>

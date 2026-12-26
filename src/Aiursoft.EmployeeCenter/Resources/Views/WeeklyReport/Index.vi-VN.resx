@@ -24,6 +24,9 @@
   <data name="Close" xml:space="preserve">
     <value>Đóng</value>
   </data>
+  <data name="Event logging time is in UTC!" xml:space="preserve">
+    <value>Thời gian ghi nhận sự kiện tính theo giờ UTC!</value>
+  </data>
   <data name="Everything is up to date!" xml:space="preserve">
     <value>Tất cả đều đã cập nhật mới nhất!</value>
   </data>
@@ -53,6 +56,9 @@
   </data>
   <data name="On behalf of" xml:space="preserve">
     <value>Thay mặt</value>
+  </data>
+  <data name="On behalf of {0}" xml:space="preserve">
+    <value>Thay mặt {0}</value>
   </data>
   <data name="Post Report" xml:space="preserve">
     <value>Gửi báo cáo</value>
@@ -118,10 +124,4 @@
     <value>Thời gian ghi lại sự kiện là giờ UTC!</value>
   </data>
 
-  <data name="Event logging time is in UTC!" xml:space="preserve">
-    <value>Thời gian ghi nhận sự kiện tính theo giờ UTC!</value>
-  </data>
-  <data name="On behalf of {0}" xml:space="preserve">
-    <value>Thay mặt {0}</value>
-  </data>
 </root>
