@@ -16,4 +16,10 @@ public class TransactionsViewModel : UiStackLayoutViewModel
 
     [Display(Name = "Transactions")]
     public List<Transaction> Transactions { get; set; } = new();
+
+    public DateTime? FromDate { get; set; }
+
+    public DateTime? ToDate { get; set; }
+
+    public bool MissingAttachments { get; set; }
 }

@@ -108,6 +108,7 @@ public sealed class CompanyHandler(EmplCliEnvironment env) : NavigationCommandHa
         private readonly Option<string?> _companySecretary = new("--company-secretary") { Description = "Company secretary." };
         private readonly Option<string> _currency = new("--currency") { Description = "Base currency (default: CNY).", DefaultValueFactory = _ => "CNY" };
         private readonly Option<bool> _createLedger = new("--create-ledger") { Description = "Enable double-entry ledger for this entity." };
+        private readonly Option<string?> _lockedBefore = new("--locked-before") { Description = "Optional accounting lock date (yyyy-MM-dd UTC). Transactions before this date cannot be modified." };
 
         protected override IEnumerable<Option> CommandOptions() =>
         [
@@ -115,7 +116,7 @@ public sealed class CompanyHandler(EmplCliEnvironment env) : NavigationCommandHa
             _legalRep, _legalRepLegalName, _companyType, _establishmentDate, _expiryDate,
             _bankName, _bankAccount, _bankAccountName, _swiftCode, _bankCode, _bankAddress,
             _logoPath, _logoFile, _sealPath, _sealFile, _licensePath, _licenseFile, _certPath, _certFile,
-            _registeredCapital, _operationStatus, _scrLocation, _companySecretary, _currency, _createLedger
+            _registeredCapital, _operationStatus, _scrLocation, _companySecretary, _currency, _createLedger, _lockedBefore
         ];
 
         protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context)
@@ -158,7 +159,8 @@ public sealed class CompanyHandler(EmplCliEnvironment env) : NavigationCommandHa
                 SCRLocation = context.GetValue(_scrLocation),
                 CompanySecretary = context.GetValue(_companySecretary),
                 BaseCurrency = context.GetValue(_currency) ?? "CNY",
-                CreateLedger = context.GetValue(_createLedger)
+                CreateLedger = context.GetValue(_createLedger),
+                LockedBeforeDate = CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_lockedBefore), "--locked-before")
             };
 
             return await client.CreateCompanyEntityAsync(request);
@@ -209,6 +211,8 @@ public sealed class CompanyHandler(EmplCliEnvironment env) : NavigationCommandHa
         private readonly Option<string?> _companySecretary = new("--company-secretary") { Description = "Company secretary." };
         private readonly Option<string?> _currency = new("--currency") { Description = "Base currency." };
         private readonly Option<bool?> _createLedger = new("--create-ledger") { Description = "Enable or disable double-entry ledger (true/false)." };
+        private readonly Option<string?> _lockedBefore = new("--locked-before") { Description = "Set accounting lock date (yyyy-MM-dd UTC)." };
+        private readonly Option<bool> _clearLockedBefore = new("--clear-locked-before") { Description = "Remove the accounting lock date." };
 
         protected override IEnumerable<Option> CommandOptions() =>
         [
@@ -216,7 +220,7 @@ public sealed class CompanyHandler(EmplCliEnvironment env) : NavigationCommandHa
             _legalRep, _legalRepLegalName, _companyType, _establishmentDate, _expiryDate,
             _bankName, _bankAccount, _bankAccountName, _swiftCode, _bankCode, _bankAddress,
             _logoPath, _logoFile, _sealPath, _sealFile, _licensePath, _licenseFile, _certPath, _certFile,
-            _registeredCapital, _operationStatus, _scrLocation, _companySecretary, _currency, _createLedger
+            _registeredCapital, _operationStatus, _scrLocation, _companySecretary, _currency, _createLedger, _lockedBefore, _clearLockedBefore
         ];
 
         protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context)
@@ -262,7 +266,10 @@ public sealed class CompanyHandler(EmplCliEnvironment env) : NavigationCommandHa
                 SCRLocation = context.GetValue(_scrLocation) ?? existing.SCRLocation,
                 CompanySecretary = context.GetValue(_companySecretary) ?? existing.CompanySecretary,
                 BaseCurrency = context.GetValue(_currency) ?? existing.BaseCurrency ?? "CNY",
-                CreateLedger = context.GetValue(_createLedger) ?? existing.CreateLedger
+                CreateLedger = context.GetValue(_createLedger) ?? existing.CreateLedger,
+                LockedBeforeDate = context.GetValue(_clearLockedBefore)
+                    ? null
+                    : (CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_lockedBefore), "--locked-before") ?? existing.LockedBeforeDate)
             };
 
             return await client.UpdateCompanyEntityAsync(id, request);
@@ -386,6 +393,10 @@ public sealed class CompanyHandler(EmplCliEnvironment env) : NavigationCommandHa
         output.WriteLine($"Entity Code:   {e.EntityCode}");
         output.WriteLine($"Base Currency: {e.BaseCurrency ?? "-"}");
         output.WriteLine($"Ledger:        {(e.CreateLedger ? "Enabled" : "Disabled")}");
+        if (e.LockedBeforeDate.HasValue)
+        {
+            output.WriteLine($"Locked Before: {CliParsingHelper.FmtDate(e.LockedBeforeDate.Value)} UTC");
+        }
         if (!string.IsNullOrWhiteSpace(e.LegalRepresentative))
         {
             output.WriteLine($"Legal Rep:     {e.LegalRepresentative}");

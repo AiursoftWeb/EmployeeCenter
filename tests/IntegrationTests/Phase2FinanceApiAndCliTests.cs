@@ -592,19 +592,6 @@ public class Phase2FinanceApiAndCliTests : TestBase
         ]);
         Assert.AreNotEqual(0, bothRateAndDest.ProgramReturn);
 
-        // DedupeKey absent from description/notes/attachment path must be rejected.
-        var invalidDedupe = await EmplCommandApp.Create(adminEnv).TestRunAsync([
-            "ledger", "tx", "create",
-            "--entity", entityIdStr,
-            "--description", "Vultr top-up",
-            "--from", bankId.ToString(CultureInfo.InvariantCulture),
-            "--to", prepaidUsdId.ToString(CultureInfo.InvariantCulture),
-            "--amount", "1199.16",
-            "--dest-amount", "150.00",
-            "--dedupe-key", "MISSING-REF-999"
-        ]);
-        Assert.AreNotEqual(0, invalidDedupe.ProgramReturn);
-
         // Valid create with --dest-amount, --notes-file, --dedupe-key, and .jpeg receipt.
         var createVultrRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
             "ledger", "tx", "create",
@@ -714,6 +701,310 @@ public class Phase2FinanceApiAndCliTests : TestBase
         ]);
         Assert.AreEqual(0, clearNotesRes.ProgramReturn, clearNotesRes.StdErr);
         Assert.IsNull(JObject.Parse(clearNotesRes.StdOut)["transaction"]!["notes"]?.Value<string>());
+    }
+
+    [TestMethod]
+    public async Task LedgerAuditImprovementsEndToEnd()
+    {
+        await LoginAsAdmin();
+        var adminKey = await CreateCurrentUserApiKeyAsync("Admin Audit Key");
+        var adminEnv = CreateEnv(adminKey);
+        using var adminSdk = CreateSdkClient(adminKey).Provider;
+        var adminClient = adminSdk.GetRequiredService<EmployeeCenterApiClient>();
+
+        // 1. Create HK entity with base currency HKD and ledger enabled.
+        var entity = (await adminClient.CreateCompanyEntityAsync(new SaveCompanyEntityRequest
+        {
+            CompanyName = "Aiursoft HK Audit Test Ltd.",
+            EntityCode = "HK-AUDIT-001",
+            BaseCurrency = "HKD",
+            CreateLedger = true
+        })).Entity;
+        var entityIdStr = entity.Id.ToString(CultureInfo.InvariantCulture);
+
+        var bankHkd = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Statrys HKD",
+            AccountType = "Asset",
+            Currency = "HKD",
+            ShowInDashboard = true
+        })).Account;
+        var paddleUsd = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Paddle USD",
+            AccountType = "Asset",
+            Currency = "USD",
+            ShowInDashboard = true
+        })).Account;
+        var revenueUsd = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Pro Sales Revenue",
+            AccountType = "Income",
+            Currency = "USD",
+            ShowInDashboard = true
+        })).Account;
+        var cloudExpUsd = (await adminClient.CreateLedgerAccountAsync(entity.Id, new SaveLedgerAccountRequest
+        {
+            AccountName = "Cloud Hosting",
+            AccountType = "Expense",
+            Currency = "USD",
+            ShowInDashboard = true
+        })).Account;
+
+        // Upload one real invoice so we can test --missing-attachments filtering.
+        var invoiceFile = Path.Combine(_tempDir, "audit-invoice.pdf");
+        await File.WriteAllBytesAsync(invoiceFile, "%PDF-1.4\n%audit-test\n"u8.ToArray());
+
+        // 2. Book transactions spanning HK first fiscal year (2026-01-06 .. 2027-03-31):
+        //    - Tx1 (2026-02-01): FX conversion 100 USD -> 775 HKD (implicit rate 7.75), WITH invoice, standalone DedupeKey NOT in notes/description.
+        var tx1Res = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "create",
+            "--entity", entityIdStr,
+            "--description", "FX settlement to HKD",
+            "--from", paddleUsd.Id.ToString(CultureInfo.InvariantCulture),
+            "--to", bankHkd.Id.ToString(CultureInfo.InvariantCulture),
+            "--amount", "100",
+            "--dest-amount", "775",
+            "--time", "2026-02-01T10:00:00Z",
+            "--dedupe-key", "STANDALONE-KEY-001",
+            "--invoice-file", invoiceFile,
+            "--json"
+        ]);
+        Assert.AreEqual(0, tx1Res.ProgramReturn, tx1Res.StdErr);
+        var tx1Json = JObject.Parse(tx1Res.StdOut)["transaction"]!;
+        var tx1Id = tx1Json.Value<int>("id");
+        Assert.AreEqual("STANDALONE-KEY-001", tx1Json.Value<string>("dedupeKey"));
+        Assert.IsNull(tx1Json["notes"]?.Value<string>());
+
+        // Duplicate standalone DedupeKey must fail with Code.Conflict even with different description/notes.
+        var dupStandalone = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            adminClient.CreateLedgerTransactionAsync(entity.Id, new SaveLedgerTransactionRequest
+            {
+                Description = "Different description",
+                SourceAccountId = paddleUsd.Id,
+                DestinationAccountId = bankHkd.Id,
+                Amount = 100m,
+                ExchangeRate = 7.75m,
+                TransactionTime = new DateTime(2026, 2, 1, 10, 0, 0, DateTimeKind.Utc),
+                DedupeKey = "STANDALONE-KEY-001"
+            }));
+        Assert.AreEqual(Code.Conflict, dupStandalone.Response.Code);
+
+        //    - Tx2 (2026-12-15): Sales revenue 200 USD (NO attachment).
+        var tx2 = (await adminClient.CreateLedgerTransactionAsync(entity.Id, new SaveLedgerTransactionRequest
+        {
+            Description = "Dec Pro Sales",
+            SourceAccountId = revenueUsd.Id,
+            DestinationAccountId = paddleUsd.Id,
+            Amount = 200m,
+            ExchangeRate = 1m,
+            TransactionTime = new DateTime(2026, 12, 15, 12, 0, 0, DateTimeKind.Utc),
+            DedupeKey = "ORDER-2026-12"
+        })).Transaction;
+
+        //    - Tx3 (2027-02-10): Sales revenue 50 USD in next calendar year but SAME HK fiscal year (NO attachment).
+        var tx3 = (await adminClient.CreateLedgerTransactionAsync(entity.Id, new SaveLedgerTransactionRequest
+        {
+            Description = "Feb 2027 Pro Sales",
+            SourceAccountId = revenueUsd.Id,
+            DestinationAccountId = paddleUsd.Id,
+            Amount = 50m,
+            ExchangeRate = 1m,
+            TransactionTime = new DateTime(2027, 2, 10, 9, 0, 0, DateTimeKind.Utc),
+            DedupeKey = "ORDER-2027-02"
+        })).Transaction;
+
+        //    - Tx4 (2027-03-20): Expense 30 USD (NO attachment).
+        await adminClient.CreateLedgerTransactionAsync(entity.Id, new SaveLedgerTransactionRequest
+        {
+            Description = "Mar 2027 Cloud Bill",
+            SourceAccountId = paddleUsd.Id,
+            DestinationAccountId = cloudExpUsd.Id,
+            Amount = 30m,
+            ExchangeRate = 1m,
+            TransactionTime = new DateTime(2027, 3, 20, 8, 0, 0, DateTimeKind.Utc)
+        });
+
+        // 3. Verify custom HK fiscal year date range (2026-01-06 .. 2027-03-31) + FX override (USD=7.80 vs implicit 7.75).
+        var fySummaryDefault = await adminClient.GetLedgerSummaryAsync(
+            entity.Id,
+            fromDate: new DateTime(2026, 1, 6, 0, 0, 0, DateTimeKind.Utc),
+            toDate: new DateTime(2027, 3, 31, 0, 0, 0, DateTimeKind.Utc));
+        // Revenue = 250 USD * 7.75 = 1937.50 HKD; Expenses = 30 USD * 7.75 = 232.50 HKD
+        Assert.AreEqual(1937.50m, fySummaryDefault.RevenueForPeriod);
+        Assert.AreEqual(232.50m, fySummaryDefault.ExpensesForPeriod);
+        Assert.AreEqual(1705.00m, fySummaryDefault.NetIncomeForPeriod);
+
+        var fySummaryFxRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "summary",
+            "--entity", entityIdStr,
+            "--from-date", "2026-01-06",
+            "--to-date", "2027-03-31",
+            "--fx", "USD=7.80",
+            "--json"
+        ]);
+        Assert.AreEqual(0, fySummaryFxRes.ProgramReturn, fySummaryFxRes.StdErr);
+        var fySummaryFx = JObject.Parse(fySummaryFxRes.StdOut);
+        // Revenue = 250 USD * 7.80 = 1950.00 HKD; Expenses = 30 USD * 7.80 = 234.00 HKD
+        Assert.AreEqual(1950.00m, fySummaryFx.Value<decimal>("revenueForPeriod"));
+        Assert.AreEqual(234.00m, fySummaryFx.Value<decimal>("expensesForPeriod"));
+        Assert.AreEqual(7.80m, ((JObject)fySummaryFx["exchangeRates"]!).Property("USD", StringComparison.OrdinalIgnoreCase)!.Value.Value<decimal>());
+
+        // Invalid FX override must return InvalidInput.
+        var badFxEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            adminClient.GetLedgerSummaryAsync(entity.Id, fx: "USD=-5"));
+        Assert.AreEqual(Code.InvalidInput, badFxEx.Response.Code);
+
+        // 4. Verify Trial Balance (opening as of 2027-01-01, period 2027-01-01 .. 2027-03-31) via CLI + CSV output.
+        var tbCsvPath = Path.Combine(_tempDir, "tb.csv");
+        var tbRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "trial-balance",
+            "--entity", entityIdStr,
+            "--from-date", "2027-01-01",
+            "--to-date", "2027-03-31",
+            "--fx", "USD=7.80",
+            "--output", tbCsvPath,
+            "--json"
+        ]);
+        Assert.AreEqual(0, tbRes.ProgramReturn, tbRes.StdErr);
+        var tbRows = JObject.Parse(tbRes.StdOut)["rows"]!;
+        var paddleRow = tbRows.Single(r => r.Value<int>("accountId") == paddleUsd.Id);
+        // Opening (before 2027-01-01): +200 - 100 = 100 USD
+        // Period (2027-01-01..03-31): In=50, Out=30 -> Closing = 120 USD (936.00 HKD at 7.80)
+        Assert.AreEqual(100m, paddleRow.Value<decimal>("openingBalance"));
+        Assert.AreEqual(50m, paddleRow.Value<decimal>("periodInflow"));
+        Assert.AreEqual(30m, paddleRow.Value<decimal>("periodOutflow"));
+        Assert.AreEqual(120m, paddleRow.Value<decimal>("closingBalance"));
+        Assert.AreEqual(936.00m, paddleRow.Value<decimal>("closingBalanceInBase"));
+        Assert.IsTrue(File.Exists(tbCsvPath));
+        var tbCsvBytes = await File.ReadAllBytesAsync(tbCsvPath);
+        Assert.IsTrue(tbCsvBytes.Length >= 3 && tbCsvBytes[0] == 0xEF && tbCsvBytes[1] == 0xBB && tbCsvBytes[2] == 0xBF, "Expected UTF-8 BOM.");
+        StringAssert.Contains(await File.ReadAllTextAsync(tbCsvPath), "Paddle USD");
+
+        // 5. Verify MissingAttachments filter + Unbounded Chronological Journal Export (CLI + Web CSV).
+        var missingRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "tx", "list",
+            "--entity", entityIdStr,
+            "--missing-attachments",
+            "--json"
+        ]);
+        Assert.AreEqual(0, missingRes.ProgramReturn, missingRes.StdErr);
+        var missingJson = JObject.Parse(missingRes.StdOut);
+        Assert.AreEqual(3, missingJson.Value<int>("totalCount"));
+
+        var journalCsvPath = Path.Combine(_tempDir, "journal.csv");
+        var exportRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "ledger", "export",
+            "--entity", entityIdStr,
+            "--from-date", "2026-01-06",
+            "--to-date", "2027-03-31",
+            "--output", journalCsvPath,
+            "--json"
+        ]);
+        Assert.AreEqual(0, exportRes.ProgramReturn, exportRes.StdErr);
+        var exportJson = JObject.Parse(exportRes.StdOut);
+        Assert.AreEqual(4, exportJson.Value<int>("totalCount"));
+        // Verify chronological ascending order (Tx1 first).
+        Assert.AreEqual(tx1Id, exportJson["transactions"]!.First().Value<int>("id"));
+        var journalCsv = await File.ReadAllTextAsync(journalCsvPath);
+        StringAssert.Contains(journalCsv, "STANDALONE-KEY-001");
+        StringAssert.Contains(journalCsv, "ORDER-2027-02");
+
+        // Web CSV endpoints return 200 text/csv with BOM.
+        var webTbCsv = await Http.GetAsync($"/Ledger/ExportTrialBalanceCsv/{entity.Id}?fromDate=2027-01-01&toDate=2027-03-31&fx=USD%3D7.80");
+        webTbCsv.EnsureSuccessStatusCode();
+        StringAssert.Contains(await webTbCsv.Content.ReadAsStringAsync(), "936.00");
+
+        var webJournalCsv = await Http.GetAsync($"/Ledger/ExportTransactionsCsv/{entity.Id}?fromDate=2026-01-06&toDate=2027-03-31&missingAttachments=true");
+        webJournalCsv.EnsureSuccessStatusCode();
+        var webJournalText = await webJournalCsv.Content.ReadAsStringAsync();
+        StringAssert.Contains(webJournalText, "ORDER-2026-12");
+        Assert.IsFalse(webJournalText.Contains("STANDALONE-KEY-001", StringComparison.Ordinal));
+
+        // 6. Verify Accounting Period Lock (LockedBeforeDate = 2027-01-01).
+        var lockRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "company", "update",
+            "--id", entityIdStr,
+            "--locked-before", "2027-01-01",
+            "--json"
+        ]);
+        Assert.AreEqual(0, lockRes.ProgramReturn, lockRes.StdErr);
+        Assert.IsNotNull(JObject.Parse(lockRes.StdOut)["entity"]!["lockedBeforeDate"]);
+
+        // Creating a transaction before 2027-01-01 must fail with Code.Conflict.
+        var lockedCreateEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            adminClient.CreateLedgerTransactionAsync(entity.Id, new SaveLedgerTransactionRequest
+            {
+                Description = "Backdated into locked period",
+                SourceAccountId = revenueUsd.Id,
+                DestinationAccountId = paddleUsd.Id,
+                Amount = 10m,
+                ExchangeRate = 1m,
+                TransactionTime = new DateTime(2026, 12, 31, 23, 59, 0, DateTimeKind.Utc)
+            }));
+        Assert.AreEqual(Code.Conflict, lockedCreateEx.Response.Code);
+
+        // Updating a locked transaction (tx2 from 2026-12-15) must fail with Code.Conflict.
+        var lockedUpdateEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            adminClient.UpdateLedgerTransactionAsync(tx2.Id, new SaveLedgerTransactionRequest
+            {
+                Description = "Attempt to alter locked tx",
+                SourceAccountId = revenueUsd.Id,
+                DestinationAccountId = paddleUsd.Id,
+                Amount = 200m,
+                ExchangeRate = 1m,
+                TransactionTime = new DateTime(2027, 1, 5, 0, 0, 0, DateTimeKind.Utc)
+            }));
+        Assert.AreEqual(Code.Conflict, lockedUpdateEx.Response.Code);
+
+        // Backdating an unlocked transaction (tx3 from 2027-02-10) into the locked period must also fail!
+        var lockedBackdateEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            adminClient.UpdateLedgerTransactionAsync(tx3.Id, new SaveLedgerTransactionRequest
+            {
+                Description = "Attempt to backdate into locked period",
+                SourceAccountId = revenueUsd.Id,
+                DestinationAccountId = paddleUsd.Id,
+                Amount = 50m,
+                ExchangeRate = 1m,
+                TransactionTime = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc)
+            }));
+        Assert.AreEqual(Code.Conflict, lockedBackdateEx.Response.Code);
+
+        // Deleting a locked transaction (tx2) must fail with Code.Conflict.
+        var lockedDeleteEx = await Assert.ThrowsAsync<AiurUnexpectedServerResponseException>(() =>
+            adminClient.DeleteLedgerTransactionAsync(tx2.Id));
+        Assert.AreEqual(Code.Conflict, lockedDeleteEx.Response.Code);
+
+        // Creating a transaction on/after 2027-01-01 still succeeds!
+        var unlockedCreate = await adminClient.CreateLedgerTransactionAsync(entity.Id, new SaveLedgerTransactionRequest
+        {
+            Description = "Unlocked 2027 entry",
+            SourceAccountId = revenueUsd.Id,
+            DestinationAccountId = paddleUsd.Id,
+            Amount = 15m,
+            ExchangeRate = 1m,
+            TransactionTime = new DateTime(2027, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+        });
+        Assert.AreEqual(Code.JobDone, unlockedCreate.Code);
+
+        // Clear the lock via CLI and confirm tx2 can now be updated.
+        var unlockRes = await EmplCommandApp.Create(adminEnv).TestRunAsync([
+            "company", "update",
+            "--id", entityIdStr,
+            "--clear-locked-before",
+            "--json"
+        ]);
+        Assert.AreEqual(0, unlockRes.ProgramReturn, unlockRes.StdErr);
+        var updatedAfterUnlock = await adminClient.UpdateLedgerTransactionAsync(tx2.Id, new SaveLedgerTransactionRequest
+        {
+            Description = "Dec Pro Sales (amended after unlock)",
+            SourceAccountId = revenueUsd.Id,
+            DestinationAccountId = paddleUsd.Id,
+            Amount = 200m,
+            ExchangeRate = 1m,
+            TransactionTime = tx2.TransactionTime
+        });
+        Assert.AreEqual(Code.JobDone, updatedAfterUnlock.Code);
     }
 
     [TestMethod]

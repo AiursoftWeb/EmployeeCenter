@@ -125,7 +125,10 @@ public sealed class CompanyEntitiesApiController(
             SCRLocation = TrimOrNull(request.SCRLocation),
             CompanySecretary = TrimOrNull(request.CompanySecretary),
             BaseCurrency = string.IsNullOrWhiteSpace(request.BaseCurrency) ? "CNY" : request.BaseCurrency.Trim(),
-            CreateLedger = request.CreateLedger
+            CreateLedger = request.CreateLedger,
+            LockedBeforeDate = request.LockedBeforeDate.HasValue
+                ? Services.LedgerAuditHelper.NormalizeUtc(request.LockedBeforeDate.Value)
+                : null
         };
 
         dbContext.CompanyEntities.Add(entity);
@@ -209,6 +212,9 @@ public sealed class CompanyEntitiesApiController(
         entity.CompanySecretary = TrimOrNull(request.CompanySecretary);
         entity.BaseCurrency = string.IsNullOrWhiteSpace(request.BaseCurrency) ? "CNY" : request.BaseCurrency.Trim();
         entity.CreateLedger = request.CreateLedger;
+        entity.LockedBeforeDate = request.LockedBeforeDate.HasValue
+            ? Services.LedgerAuditHelper.NormalizeUtc(request.LockedBeforeDate.Value)
+            : null;
         entity.UpdateTime = DateTime.UtcNow;
 
         dbContext.CompanyEntityLogs.Add(new CompanyEntityLog
@@ -512,6 +518,7 @@ public sealed class CompanyEntitiesApiController(
         CompanySecretary = canManage ? entity.CompanySecretary : null,
         BaseCurrency = canManage ? entity.BaseCurrency : null,
         CreateLedger = entity.CreateLedger,
+        LockedBeforeDate = canManage ? entity.LockedBeforeDate : null,
         CreationTime = entity.CreationTime,
         UpdateTime = entity.UpdateTime
     };

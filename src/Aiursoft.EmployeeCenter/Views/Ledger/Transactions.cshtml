@@ -13,11 +13,35 @@
         </ol>
     </nav>
 
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
         <h1 class="h3 mb-0 text-gray-800">@Localizer["Transactions"]</h1>
-        <a asp-action="CreateTransaction" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-primary shadow-sm">
-            <i class="fas fa-plus fa-sm text-white-50"></i> @Localizer["New Transaction"]
-        </a>
+        <div class="d-flex align-items-center flex-wrap gap-2">
+            @{
+                var fromDateStr = Model.FromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                var toDateStr = Model.ToDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            }
+            <form method="get" class="d-flex align-items-center flex-wrap gap-2">
+                <input type="hidden" name="id" value="@Model.Entity.Id" />
+                <input type="date" name="fromDate" value="@fromDateStr" class="form-control form-control-sm" title="@Localizer["From Date"]" />
+                <span class="text-muted">–</span>
+                <input type="date" name="toDate" value="@toDateStr" class="form-control form-control-sm" title="@Localizer["To Date"]" />
+                <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" id="missingAttachments" name="missingAttachments" value="true" @(Model.MissingAttachments ? "checked" : "") />
+                    <label class="form-check-label small" for="missingAttachments">@Localizer["Missing Attachments"]</label>
+                </div>
+                <button type="submit" class="btn btn-sm btn-outline-primary">@Localizer["Filter"]</button>
+                @if (Model.FromDate.HasValue || Model.ToDate.HasValue || Model.MissingAttachments)
+                {
+                    <a asp-action="Transactions" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-outline-secondary">@Localizer["Reset"]</a>
+                }
+            </form>
+            <a asp-action="ExportTransactionsCsv" asp-route-id="@Model.Entity.Id" asp-route-fromDate="@fromDateStr" asp-route-toDate="@toDateStr" asp-route-missingAttachments="@Model.MissingAttachments" class="btn btn-sm btn-outline-success shadow-sm">
+                <i class="fas fa-file-csv fa-sm"></i> @Localizer["Export CSV"]
+            </a>
+            <a asp-action="CreateTransaction" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-primary shadow-sm">
+                <i class="fas fa-plus fa-sm text-white-50"></i> @Localizer["New Transaction"]
+            </a>
+        </div>
     </div>
 
     <div class="card shadow mb-4">

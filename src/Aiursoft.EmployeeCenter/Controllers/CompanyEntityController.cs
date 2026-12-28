@@ -192,7 +192,10 @@ public class CompanyEntityController(
             SCRLocation = model.SCRLocation,
             CompanySecretary = model.CompanySecretary,
             BaseCurrency = model.BaseCurrency,
-            CreateLedger = model.CreateLedger
+            CreateLedger = model.CreateLedger,
+            LockedBeforeDate = model.LockedBeforeDate.HasValue
+                ? LedgerAuditHelper.NormalizeUtc(model.LockedBeforeDate.Value)
+                : null
         };
 
         dbContext.CompanyEntities.Add(entity);
@@ -253,7 +256,8 @@ public class CompanyEntityController(
             SCRLocation = entity.SCRLocation,
             CompanySecretary = entity.CompanySecretary,
             BaseCurrency = entity.BaseCurrency,
-            CreateLedger = entity.CreateLedger
+            CreateLedger = entity.CreateLedger,
+            LockedBeforeDate = entity.LockedBeforeDate
         };
 
         return this.StackView(model);
@@ -342,6 +346,9 @@ public class CompanyEntityController(
         entity.CompanySecretary = model.CompanySecretary;
         entity.BaseCurrency = model.BaseCurrency;
         entity.CreateLedger = model.CreateLedger;
+        entity.LockedBeforeDate = model.LockedBeforeDate.HasValue
+            ? LedgerAuditHelper.NormalizeUtc(model.LockedBeforeDate.Value)
+            : null;
         entity.UpdateTime = DateTime.UtcNow;
 
         await dbContext.SaveChangesAsync();

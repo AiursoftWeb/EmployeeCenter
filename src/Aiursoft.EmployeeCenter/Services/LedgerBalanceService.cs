@@ -91,6 +91,98 @@ public class LedgerBalanceService(EmployeeCenterDbContext dbContext)
     }
 
     /// <summary>
+    /// Computes the trial balance (Opening, Period Inflow, Period Outflow, Closing) for every account
+    /// of the given entity over [<paramref name="startTime"/>, <paramref name="endTime"/>),
+    /// in both original currency and converted to base currency via <paramref name="rates"/>.
+    /// </summary>
+    public async Task<List<TrialBalanceRow>> GetTrialBalanceAsync(
+        int entityId,
+        DateTime startTime,
+        DateTime endTime,
+        Dictionary<string, decimal> rates,
+        bool includeArchived = true)
+    {
+        var accountsQuery = dbContext.FinanceAccounts
+            .AsNoTracking()
+            .Where(a => a.CompanyEntityId == entityId);
+
+        if (!includeArchived)
+        {
+            accountsQuery = accountsQuery.Where(a => !a.IsArchived);
+        }
+
+        var accounts = await accountsQuery
+            .OrderBy(a => a.AccountType)
+            .ThenBy(a => a.AccountName)
+            .ToListAsync();
+
+        // Pomelo-MySQL-safe separate source and destination aggregations
+        var openingSourceSums = await dbContext.Transactions
+            .Where(t => t.SourceAccount!.CompanyEntityId == entityId && t.TransactionTime < startTime)
+            .GroupBy(t => t.SourceAccountId)
+            .Select(g => new { AccountId = g.Key, Sum = g.Sum(t => t.Amount) })
+            .ToDictionaryAsync(x => x.AccountId, x => x.Sum);
+
+        var openingDestSums = await dbContext.Transactions
+            .Where(t => t.DestinationAccount!.CompanyEntityId == entityId && t.TransactionTime < startTime)
+            .GroupBy(t => t.DestinationAccountId)
+            .Select(g => new { AccountId = g.Key, Sum = g.Sum(t => t.Amount * t.ExchangeRate) })
+            .ToDictionaryAsync(x => x.AccountId, x => x.Sum);
+
+        var periodSourceSums = await dbContext.Transactions
+            .Where(t => t.SourceAccount!.CompanyEntityId == entityId &&
+                        t.TransactionTime >= startTime && t.TransactionTime < endTime)
+            .GroupBy(t => t.SourceAccountId)
+            .Select(g => new { AccountId = g.Key, Sum = g.Sum(t => t.Amount) })
+            .ToDictionaryAsync(x => x.AccountId, x => x.Sum);
+
+        var periodDestSums = await dbContext.Transactions
+            .Where(t => t.DestinationAccount!.CompanyEntityId == entityId &&
+                        t.TransactionTime >= startTime && t.TransactionTime < endTime)
+            .GroupBy(t => t.DestinationAccountId)
+            .Select(g => new { AccountId = g.Key, Sum = g.Sum(t => t.Amount * t.ExchangeRate) })
+            .ToDictionaryAsync(x => x.AccountId, x => x.Sum);
+
+        return accounts.Select(a =>
+        {
+            var openSource = openingSourceSums.GetValueOrDefault(a.Id);
+            var openDest = openingDestSums.GetValueOrDefault(a.Id);
+            var periodOutflow = periodSourceSums.GetValueOrDefault(a.Id);
+            var periodInflow = periodDestSums.GetValueOrDefault(a.Id);
+
+            var openingBalance = ComputeSignedBalance(a.AccountType, openSource, openDest);
+            var closingBalance = ComputeSignedBalance(
+                a.AccountType,
+                openSource + periodOutflow,
+                openDest + periodInflow);
+            var rate = rates.GetValueOrDefault(a.Currency, 1m);
+
+            return new TrialBalanceRow
+            {
+                Account = a,
+                ExchangeRateToBase = rate,
+                OpeningBalance = openingBalance,
+                PeriodInflow = periodInflow,
+                PeriodOutflow = periodOutflow,
+                PeriodNetChange = closingBalance - openingBalance,
+                ClosingBalance = closingBalance,
+                OpeningBalanceInBase = openingBalance * rate,
+                PeriodInflowInBase = periodInflow * rate,
+                PeriodOutflowInBase = periodOutflow * rate,
+                ClosingBalanceInBase = closingBalance * rate,
+            };
+        }).ToList();
+    }
+
+    private static decimal ComputeSignedBalance(FinanceAccountType accountType, decimal sourceOutflow, decimal destinationInflow) =>
+        accountType switch
+        {
+            FinanceAccountType.Asset or FinanceAccountType.Expense => destinationInflow - sourceOutflow,
+            FinanceAccountType.Liability or FinanceAccountType.Equity or FinanceAccountType.Income => sourceOutflow - destinationInflow,
+            _ => 0
+        };
+
+    /// <summary>
     /// Computes the total Assets, Liabilities, and Equity values converted to base currency.
     /// </summary>
     public static FinancialSnapshot GetFinancialSnapshot(
@@ -117,4 +209,19 @@ public class FinancialSnapshot
     public decimal TotalAssets { get; init; }
     public decimal TotalLiabilities { get; init; }
     public decimal TotalEquity { get; init; }
+}
+
+public class TrialBalanceRow
+{
+    public required FinanceAccount Account { get; init; }
+    public decimal ExchangeRateToBase { get; init; } = 1;
+    public decimal OpeningBalance { get; init; }
+    public decimal PeriodInflow { get; init; }
+    public decimal PeriodOutflow { get; init; }
+    public decimal PeriodNetChange { get; init; }
+    public decimal ClosingBalance { get; init; }
+    public decimal OpeningBalanceInBase { get; init; }
+    public decimal PeriodInflowInBase { get; init; }
+    public decimal PeriodOutflowInBase { get; init; }
+    public decimal ClosingBalanceInBase { get; init; }
 }

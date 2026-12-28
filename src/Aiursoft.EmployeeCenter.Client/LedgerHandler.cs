@@ -1,4 +1,6 @@
 using System.CommandLine;
+using System.Globalization;
+using System.Text;
 using Aiursoft.AiurProtocol.Models;
 using Aiursoft.CommandFramework.Framework;
 using Aiursoft.EmployeeCenter.SDK;
@@ -17,6 +19,8 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
         new AccountHandler(env),
         new TransactionHandler(env),
         new SummaryHandler(env),
+        new TrialBalanceHandler(env),
+        new ExportHandler(env),
         new ChartHandler(env),
         new AssetTrendHandler(env),
         new DistributionHandler(env)
@@ -41,8 +45,11 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
 
             foreach (var entity in response.Entities)
             {
+                var lockSuffix = entity.LockedBeforeDate.HasValue
+                    ? $" | Locked Before: {CliParsingHelper.FmtDate(entity.LockedBeforeDate.Value)}"
+                    : string.Empty;
                 output.WriteLine(
-                    $"#{CliParsingHelper.FmtInt(entity.Id)}  {entity.CompanyName} ({entity.EntityCode}) | Base Currency: {entity.BaseCurrency}");
+                    $"#{CliParsingHelper.FmtInt(entity.Id)}  {entity.CompanyName} ({entity.EntityCode}) | Base Currency: {entity.BaseCurrency}{lockSuffix}");
             }
         }
     }
@@ -182,11 +189,14 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
             private readonly Option<int?> _account = new("--account") { Description = "Filter by source or destination account ID." };
             private readonly Option<int?> _year = new("--year") { Description = "Filter by year (e.g. 2026)." };
             private readonly Option<int?> _month = new("--month") { Description = "Filter by month (1-12; requires --year)." };
-            private readonly Option<string?> _search = new("--search") { Description = "Filter by keyword matching description, notes, or attachment paths." };
+            private readonly Option<string?> _fromDate = new("--from-date") { Description = "Start date (yyyy-MM-dd or ISO 8601 UTC, inclusive)." };
+            private readonly Option<string?> _toDate = new("--to-date") { Description = "End date (yyyy-MM-dd or ISO 8601 UTC, inclusive for date-only)." };
+            private readonly Option<string?> _search = new("--search") { Description = "Filter by keyword matching description, notes, dedupe key, or attachment paths." };
+            private readonly Option<bool> _missingAttachments = new("--missing-attachments") { Description = "Only show transactions with no invoice, MT103, or voucher attached." };
             private readonly Option<int> _skip = new("--skip") { Description = "Number of transactions to skip for pagination (default 0).", DefaultValueFactory = _ => 0 };
             private readonly Option<int> _take = new("--take") { Description = "Maximum number of transactions (1-500, default 100).", DefaultValueFactory = _ => 100 };
 
-            protected override IEnumerable<Option> CommandOptions() => [_entity, _account, _year, _month, _search, _skip, _take];
+            protected override IEnumerable<Option> CommandOptions() => [_entity, _account, _year, _month, _fromDate, _toDate, _search, _missingAttachments, _skip, _take];
 
             protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context) =>
                 await client.ListLedgerTransactionsAsync(
@@ -196,7 +206,10 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
                     context.GetValue(_month),
                     context.GetValue(_take),
                     context.GetValue(_skip),
-                    context.GetValue(_search));
+                    context.GetValue(_search),
+                    CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_fromDate), "--from-date"),
+                    CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_toDate), "--to-date"),
+                    context.GetValue(_missingAttachments));
 
             protected override void WriteHumanOutput(TextWriter output, object result)
             {
@@ -244,7 +257,7 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
             private readonly Option<string?> _time = new("--time") { Description = "Transaction date/time in ISO 8601 UTC (defaults to now)." };
             private readonly Option<string?> _notes = new("--notes") { Description = "Optional notes." };
             private readonly Option<string?> _notesFile = new("--notes-file") { Description = "Read notes text from a local UTF-8 file (mutually exclusive with --notes)." };
-            private readonly Option<string?> _dedupeKey = new("--dedupe-key") { Description = "Optional duplicate-detection key (e.g. bank reference or invoice number) that must appear in description, notes, or attachment path." };
+            private readonly Option<string?> _dedupeKey = new("--dedupe-key") { Description = "Optional unique idempotency key (e.g. bank reference or Paddle order ID) stored in the dedicated DedupeKey column." };
             private readonly Option<string?> _invoicePath = new("--invoice-path") { Description = "Existing remote invoice vault path." };
             private readonly Option<string?> _invoiceFile = new("--invoice-file") { Description = "Local invoice file to upload." };
             private readonly Option<string?> _mt103Path = new("--mt103-path") { Description = "Existing remote MT103 vault path." };
@@ -332,6 +345,7 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
             private readonly Option<string?> _voucherPath = new("--voucher-path") { Description = "Existing remote payment voucher vault path." };
             private readonly Option<string?> _voucherFile = new("--voucher-file") { Description = "Local payment voucher file to upload." };
             private readonly Option<bool> _clearVoucher = new("--clear-voucher") { Description = "Remove the payment voucher attachment." };
+            private readonly Option<string?> _dedupeKey = new("--dedupe-key") { Description = "Set or update the unique idempotency key." };
 
             protected override IEnumerable<Option> CommandOptions() =>
             [
@@ -339,7 +353,8 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
                 _notes, _notesFile, _appendNotes, _appendNotesFile, _clearNotes,
                 _invoicePath, _invoiceFile, _clearInvoice,
                 _mt103Path, _mt103File, _clearMt103,
-                _voucherPath, _voucherFile, _clearVoucher
+                _voucherPath, _voucherFile, _clearVoucher,
+                _dedupeKey
             ];
 
             protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context)
@@ -417,7 +432,8 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
                     InvoicePath = invoicePath,
                     MT103Path = mt103Path,
                     PaymentVoucherPath = voucherPath,
-                    TransactionTime = CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_time), "--time") ?? existing.TransactionTime
+                    TransactionTime = CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_time), "--time") ?? existing.TransactionTime,
+                    DedupeKey = context.GetValue(_dedupeKey) ?? existing.DedupeKey
                 };
 
                 return await client.UpdateLedgerTransactionAsync(id, request);
@@ -490,23 +506,43 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
         private readonly Option<int?> _account = new("--account") { Description = "Optional filter account ID." };
         private readonly Option<int?> _year = new("--year") { Description = "Target year (defaults to current UTC year)." };
         private readonly Option<int?> _month = new("--month") { Description = "Optional target month (1-12)." };
+        private readonly Option<string?> _fromDate = new("--from-date") { Description = "Custom start date (yyyy-MM-dd UTC, inclusive; requires --to-date)." };
+        private readonly Option<string?> _toDate = new("--to-date") { Description = "Custom end date (yyyy-MM-dd UTC, inclusive; requires --from-date)." };
+        private readonly Option<string?> _fx = new("--fx") { Description = "Optional FX rate overrides (e.g. USD=7.78,PLN=1.95)." };
 
-        protected override IEnumerable<Option> CommandOptions() => [_entity, _account, _year, _month];
+        protected override IEnumerable<Option> CommandOptions() => [_entity, _account, _year, _month, _fromDate, _toDate, _fx];
 
         protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context) =>
             await client.GetLedgerSummaryAsync(
                 context.GetValue(_entity),
                 context.GetValue(_account),
                 context.GetValue(_year),
-                context.GetValue(_month));
+                context.GetValue(_month),
+                CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_fromDate), "--from-date"),
+                CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_toDate), "--to-date"),
+                context.GetValue(_fx));
 
         protected override void WriteHumanOutput(TextWriter output, object result)
         {
             var s = (LedgerSummaryResponse)result;
-            var period = s.Month.HasValue
-                ? $"{CliParsingHelper.FmtInt(s.Year)}-{s.Month.Value.ToString("D2", System.Globalization.CultureInfo.InvariantCulture)}"
-                : CliParsingHelper.FmtInt(s.Year);
+            var period = s.FromDate != default && s.ToDate != default
+                ? $"{CliParsingHelper.FmtDate(s.FromDate)} .. {CliParsingHelper.FmtDate(s.ToDate.AddDays(-1))}"
+                : (s.Month.HasValue
+                    ? $"{CliParsingHelper.FmtInt(s.Year)}-{s.Month.Value.ToString("D2", CultureInfo.InvariantCulture)}"
+                    : CliParsingHelper.FmtInt(s.Year));
             output.WriteLine($"Ledger Summary: #{CliParsingHelper.FmtInt(s.EntityId)} {s.EntityName} ({s.BaseCurrency}) | Period: {period}");
+            if (s.ExchangeRates.Count > 1)
+            {
+                var fxSummary = string.Join(", ", s.ExchangeRates
+                    .Where(kv => !string.Equals(kv.Key, s.BaseCurrency, StringComparison.OrdinalIgnoreCase))
+                    .OrderBy(kv => kv.Key, StringComparer.Ordinal)
+                    .Select(kv => $"{kv.Key}={kv.Value.ToString("G", CultureInfo.InvariantCulture)}"));
+                if (!string.IsNullOrEmpty(fxSummary))
+                {
+                    output.WriteLine($"  Exchange Rates:    {fxSummary} (to {s.BaseCurrency})");
+                }
+            }
+
             output.WriteLine($"  Total Assets:      {CliParsingHelper.FmtDecimal(s.TotalAssets)} {s.BaseCurrency}");
             output.WriteLine($"  Total Liabilities: {CliParsingHelper.FmtDecimal(s.TotalLiabilities)} {s.BaseCurrency}");
             output.WriteLine($"  Total Equity:      {CliParsingHelper.FmtDecimal(s.TotalEquity)} {s.BaseCurrency}");
@@ -518,6 +554,110 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
             if (s.AccountId.HasValue)
             {
                 output.WriteLine($"  Filtered Account #{CliParsingHelper.FmtInt(s.AccountId.Value)}: Balance={CliParsingHelper.FmtDecimal(s.FilteredAccountBalance)}, Inflow={CliParsingHelper.FmtDecimal(s.TotalInflow)}, Outflow={CliParsingHelper.FmtDecimal(s.TotalOutflow)}");
+            }
+        }
+    }
+
+    private sealed class TrialBalanceHandler(EmplCliEnvironment env) : EmplCommandHandler(env)
+    {
+        protected override string Name => "trial-balance";
+        protected override string Description => "Generate an audit-ready trial balance (opening, period inflow/outflow, closing) in original and base currency.";
+
+        private readonly Option<int> _entity = new("--entity") { Description = "Company entity ID.", Required = true };
+        private readonly Option<int?> _year = new("--year") { Description = "Target year (defaults to current UTC year)." };
+        private readonly Option<int?> _month = new("--month") { Description = "Optional target month (1-12)." };
+        private readonly Option<string?> _fromDate = new("--from-date") { Description = "Custom start date (yyyy-MM-dd UTC, inclusive; requires --to-date)." };
+        private readonly Option<string?> _toDate = new("--to-date") { Description = "Custom end date (yyyy-MM-dd UTC, inclusive; requires --from-date)." };
+        private readonly Option<string?> _fx = new("--fx") { Description = "Optional FX rate overrides (e.g. USD=7.78,PLN=1.95)." };
+        private readonly Option<bool> _activeOnly = new("--active-only") { Description = "Exclude archived accounts." };
+        private readonly Option<string?> _outputFile = new("--output") { Description = "Optional local CSV file path to write the trial balance." };
+
+        protected override IEnumerable<Option> CommandOptions() => [_entity, _year, _month, _fromDate, _toDate, _fx, _activeOnly, _outputFile];
+
+        protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context)
+        {
+            var response = await client.GetLedgerTrialBalanceAsync(
+                context.GetValue(_entity),
+                context.GetValue(_year),
+                context.GetValue(_month),
+                CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_fromDate), "--from-date"),
+                CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_toDate), "--to-date"),
+                context.GetValue(_fx),
+                includeArchived: !context.GetValue(_activeOnly));
+
+            var outputPath = context.GetValue(_outputFile);
+            if (!string.IsNullOrWhiteSpace(outputPath))
+            {
+                await WriteTrialBalanceCsvFileAsync(outputPath, response);
+            }
+
+            return response;
+        }
+
+        protected override void WriteHumanOutput(TextWriter output, object result)
+        {
+            var tb = (LedgerTrialBalanceResponse)result;
+            output.WriteLine(
+                $"Trial Balance: #{CliParsingHelper.FmtInt(tb.EntityId)} {tb.EntityName} ({tb.BaseCurrency}) | Period: {CliParsingHelper.FmtDate(tb.FromDate)} .. {CliParsingHelper.FmtDate(tb.ToDate.AddDays(-1))}");
+            foreach (var r in tb.Rows)
+            {
+                output.WriteLine(
+                    $"#{CliParsingHelper.FmtInt(r.AccountId),-4} [{r.AccountType,-9}] {r.AccountName,-36} | {r.Currency,-3} Open={CliParsingHelper.FmtDecimal(r.OpeningBalance),12} In={CliParsingHelper.FmtDecimal(r.PeriodInflow),12} Out={CliParsingHelper.FmtDecimal(r.PeriodOutflow),12} Close={CliParsingHelper.FmtDecimal(r.ClosingBalance),12} | {tb.BaseCurrency} Close={CliParsingHelper.FmtDecimal(r.ClosingBalanceInBase),12} (FX {r.ExchangeRateToBase.ToString("G", CultureInfo.InvariantCulture)})");
+            }
+        }
+    }
+
+    private sealed class ExportHandler(EmplCliEnvironment env) : EmplCommandHandler(env)
+    {
+        protected override string Name => "export";
+        protected override string Description => "Export full chronological audit journal transactions without pagination limits (CSV or --json).";
+
+        private readonly Option<int> _entity = new("--entity") { Description = "Company entity ID.", Required = true };
+        private readonly Option<int?> _account = new("--account") { Description = "Filter by source or destination account ID." };
+        private readonly Option<int?> _year = new("--year") { Description = "Filter by year (e.g. 2026)." };
+        private readonly Option<int?> _month = new("--month") { Description = "Filter by month (1-12; requires --year)." };
+        private readonly Option<string?> _fromDate = new("--from-date") { Description = "Start date (yyyy-MM-dd UTC, inclusive)." };
+        private readonly Option<string?> _toDate = new("--to-date") { Description = "End date (yyyy-MM-dd UTC, inclusive)." };
+        private readonly Option<string?> _search = new("--search") { Description = "Keyword filter." };
+        private readonly Option<bool> _missingAttachments = new("--missing-attachments") { Description = "Only export transactions missing attachments." };
+        private readonly Option<string?> _outputFile = new("--output") { Description = "Local CSV file path to write exported transactions (prints CSV to stdout if omitted)." };
+
+        protected override IEnumerable<Option> CommandOptions() => [_entity, _account, _year, _month, _fromDate, _toDate, _search, _missingAttachments, _outputFile];
+
+        private string? _lastOutputPath;
+
+        protected override async Task<object> InvokeAsync(EmployeeCenterApiClient client, ParseResult context)
+        {
+            var response = await client.ExportLedgerTransactionsAsync(
+                context.GetValue(_entity),
+                context.GetValue(_account),
+                context.GetValue(_year),
+                context.GetValue(_month),
+                CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_fromDate), "--from-date"),
+                CliParsingHelper.ParseOptionalUtcDateTime(context.GetValue(_toDate), "--to-date"),
+                context.GetValue(_search),
+                context.GetValue(_missingAttachments));
+
+            _lastOutputPath = context.GetValue(_outputFile);
+            if (!string.IsNullOrWhiteSpace(_lastOutputPath))
+            {
+                await WriteTransactionsCsvFileAsync(_lastOutputPath, response);
+            }
+
+            return response;
+        }
+
+        protected override void WriteHumanOutput(TextWriter output, object result)
+        {
+            var response = (ExportLedgerTransactionsResponse)result;
+            if (!string.IsNullOrWhiteSpace(_lastOutputPath))
+            {
+                output.WriteLine(
+                    $"Exported {CliParsingHelper.FmtInt(response.TotalCount)} transactions for #{CliParsingHelper.FmtInt(response.EntityId)} {response.EntityName} to {_lastOutputPath}");
+            }
+            else
+            {
+                output.Write(BuildTransactionsCsvContent(response.Transactions));
             }
         }
     }
@@ -622,7 +762,12 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
         output.WriteLine($"Description: {tx.Description}");
         output.WriteLine($"From:        #{CliParsingHelper.FmtInt(tx.SourceAccountId)} {tx.SourceAccountName ?? string.Empty} ({tx.SourceCurrency ?? "-"})");
         output.WriteLine($"To:          #{CliParsingHelper.FmtInt(tx.DestinationAccountId)} {tx.DestinationAccountName ?? string.Empty} ({tx.DestinationCurrency ?? "-"})");
-        output.WriteLine($"Amount:      {CliParsingHelper.FmtDecimal(tx.Amount)} x {tx.ExchangeRate.ToString("G", System.Globalization.CultureInfo.InvariantCulture)} = {CliParsingHelper.FmtDecimal(tx.ConvertedAmount)}");
+        output.WriteLine($"Amount:      {CliParsingHelper.FmtDecimal(tx.Amount)} x {tx.ExchangeRate.ToString("G", CultureInfo.InvariantCulture)} = {CliParsingHelper.FmtDecimal(tx.ConvertedAmount)}");
+        if (!string.IsNullOrWhiteSpace(tx.DedupeKey))
+        {
+            output.WriteLine($"DedupeKey:   {tx.DedupeKey}");
+        }
+
         if (!string.IsNullOrWhiteSpace(tx.Notes))
         {
             output.WriteLine($"Notes:       {tx.Notes}");
@@ -647,7 +792,7 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
     private static string FormatAttachmentSummary(string path, string? url, long? sizeBytes, string? sha256)
     {
         var meta = sizeBytes.HasValue && !string.IsNullOrWhiteSpace(sha256)
-            ? $" [{sizeBytes.Value.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)} bytes, sha256:{sha256}]"
+            ? $" [{sizeBytes.Value.ToString("N0", CultureInfo.InvariantCulture)} bytes, sha256:{sha256}]"
             : string.Empty;
         return $"{path}{meta} ({url ?? "-"})";
     }
@@ -685,5 +830,90 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
         }
 
         return await File.ReadAllTextAsync(filePath);
+    }
+
+    private static async Task WriteTrialBalanceCsvFileAsync(string outputPath, LedgerTrialBalanceResponse tb)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine(string.Join(",",
+            "AccountId", "AccountName", "AccountType", "Currency", "IsArchived", "ExchangeRateToBase",
+            "OpeningBalance", "PeriodInflow", "PeriodOutflow", "PeriodNetChange", "ClosingBalance",
+            $"OpeningBalance ({tb.BaseCurrency})", $"PeriodInflow ({tb.BaseCurrency})",
+            $"PeriodOutflow ({tb.BaseCurrency})", $"ClosingBalance ({tb.BaseCurrency})"));
+        foreach (var r in tb.Rows)
+        {
+            sb.AppendLine(string.Join(",",
+                r.AccountId.ToString(CultureInfo.InvariantCulture),
+                CsvEscape(r.AccountName),
+                CsvEscape(r.AccountType),
+                CsvEscape(r.Currency),
+                r.IsArchived ? "true" : "false",
+                r.ExchangeRateToBase.ToString("G", CultureInfo.InvariantCulture),
+                r.OpeningBalance.ToString("0.00", CultureInfo.InvariantCulture),
+                r.PeriodInflow.ToString("0.00", CultureInfo.InvariantCulture),
+                r.PeriodOutflow.ToString("0.00", CultureInfo.InvariantCulture),
+                r.PeriodNetChange.ToString("0.00", CultureInfo.InvariantCulture),
+                r.ClosingBalance.ToString("0.00", CultureInfo.InvariantCulture),
+                r.OpeningBalanceInBase.ToString("0.00", CultureInfo.InvariantCulture),
+                r.PeriodInflowInBase.ToString("0.00", CultureInfo.InvariantCulture),
+                r.PeriodOutflowInBase.ToString("0.00", CultureInfo.InvariantCulture),
+                r.ClosingBalanceInBase.ToString("0.00", CultureInfo.InvariantCulture)));
+        }
+
+        await File.WriteAllTextAsync(outputPath, sb.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+    }
+
+    private static async Task WriteTransactionsCsvFileAsync(string outputPath, ExportLedgerTransactionsResponse export)
+    {
+        await File.WriteAllTextAsync(
+            outputPath,
+            BuildTransactionsCsvContent(export.Transactions),
+            new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+    }
+
+    private static string BuildTransactionsCsvContent(IReadOnlyList<LedgerTransactionDto> transactions)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine(string.Join(",",
+            "Id", "TransactionTimeUtc", "Description", "Notes", "DedupeKey",
+            "SourceAccountId", "SourceAccountName", "SourceCurrency",
+            "DestinationAccountId", "DestinationAccountName", "DestinationCurrency",
+            "Amount", "ExchangeRate", "ConvertedAmount",
+            "InvoicePath", "MT103Path", "PaymentVoucherPath"));
+        foreach (var t in transactions)
+        {
+            sb.AppendLine(string.Join(",",
+                t.Id.ToString(CultureInfo.InvariantCulture),
+                t.TransactionTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
+                CsvEscape(t.Description),
+                CsvEscape(t.Notes),
+                CsvEscape(t.DedupeKey),
+                t.SourceAccountId.ToString(CultureInfo.InvariantCulture),
+                CsvEscape(t.SourceAccountName),
+                CsvEscape(t.SourceCurrency),
+                t.DestinationAccountId.ToString(CultureInfo.InvariantCulture),
+                CsvEscape(t.DestinationAccountName),
+                CsvEscape(t.DestinationCurrency),
+                t.Amount.ToString("0.00", CultureInfo.InvariantCulture),
+                t.ExchangeRate.ToString("G", CultureInfo.InvariantCulture),
+                t.ConvertedAmount.ToString("0.00", CultureInfo.InvariantCulture),
+                CsvEscape(t.InvoicePath),
+                CsvEscape(t.MT103Path),
+                CsvEscape(t.PaymentVoucherPath)));
+        }
+
+        return sb.ToString();
+    }
+
+    private static string CsvEscape(string? value)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return string.Empty;
+        }
+
+        return value.Contains(',') || value.Contains('"') || value.Contains('\n') || value.Contains('\r')
+            ? $"\"{value.Replace("\"", "\"\"")}\""
+            : value;
     }
 }

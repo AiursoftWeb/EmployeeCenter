@@ -10,6 +10,7 @@ public sealed class LedgerEntityDto
     public string? CompanyNameEnglish { get; set; }
     public string EntityCode { get; set; } = string.Empty;
     public string BaseCurrency { get; set; } = "CNY";
+    public DateTime? LockedBeforeDate { get; set; }
 }
 
 public sealed class LedgerAccountDto
@@ -31,6 +32,7 @@ public sealed class LedgerTransactionDto
     public int EntityId { get; set; }
     public string Description { get; set; } = string.Empty;
     public string? Notes { get; set; }
+    public string? DedupeKey { get; set; }
     public int SourceAccountId { get; set; }
     public string? SourceAccountName { get; set; }
     public string? SourceCurrency { get; set; }
@@ -173,7 +175,10 @@ public sealed class LedgerSummaryResponse : AiurResponse
     public string BaseCurrency { get; set; } = "CNY";
     public int Year { get; set; }
     public int? Month { get; set; }
+    public DateTime FromDate { get; set; }
+    public DateTime ToDate { get; set; }
     public int? AccountId { get; set; }
+    public Dictionary<string, decimal> ExchangeRates { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public List<LedgerAccountDto> Accounts { get; set; } = [];
     public decimal FilteredAccountBalance { get; set; }
     public decimal TotalAssets { get; set; }
@@ -223,4 +228,45 @@ public sealed class LedgerDistributionResponse : AiurResponse
     public int? Month { get; set; }
     public List<LedgerDistributionItemDto> InflowDistribution { get; set; } = [];
     public List<LedgerDistributionItemDto> OutflowDistribution { get; set; } = [];
+}
+
+public sealed class LedgerTrialBalanceRowDto
+{
+    public int AccountId { get; set; }
+    public string AccountName { get; set; } = string.Empty;
+    public string AccountType { get; set; } = string.Empty;
+    public string Currency { get; set; } = "CNY";
+    public bool IsArchived { get; set; }
+    public decimal ExchangeRateToBase { get; set; } = 1;
+    public decimal OpeningBalance { get; set; }
+    public decimal PeriodInflow { get; set; }
+    public decimal PeriodOutflow { get; set; }
+    public decimal PeriodNetChange { get; set; }
+    public decimal ClosingBalance { get; set; }
+    public decimal OpeningBalanceInBase { get; set; }
+    public decimal PeriodInflowInBase { get; set; }
+    public decimal PeriodOutflowInBase { get; set; }
+    public decimal ClosingBalanceInBase { get; set; }
+}
+
+public sealed class LedgerTrialBalanceResponse : AiurResponse
+{
+    public int EntityId { get; set; }
+    public string EntityName { get; set; } = string.Empty;
+    public string BaseCurrency { get; set; } = "CNY";
+    public DateTime FromDate { get; set; }
+    public DateTime ToDate { get; set; }
+    public Dictionary<string, decimal> ExchangeRates { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    public List<LedgerTrialBalanceRowDto> Rows { get; set; } = [];
+}
+
+public sealed class ExportLedgerTransactionsResponse : AiurResponse
+{
+    public int EntityId { get; set; }
+    public string EntityName { get; set; } = string.Empty;
+    public string BaseCurrency { get; set; } = "CNY";
+    public DateTime? FromDate { get; set; }
+    public DateTime? ToDate { get; set; }
+    public int TotalCount { get; set; }
+    public List<LedgerTransactionDto> Transactions { get; set; } = [];
 }

@@ -38,6 +38,7 @@ public sealed class CompanyEntityDto
     public string? CompanySecretary { get; set; }
     public string? BaseCurrency { get; set; }
     public bool CreateLedger { get; set; }
+    public DateTime? LockedBeforeDate { get; set; }
     public DateTime CreationTime { get; set; }
     public DateTime UpdateTime { get; set; }
 }
@@ -156,6 +157,8 @@ public sealed class SaveCompanyEntityRequest
     public string BaseCurrency { get; set; } = "CNY";
 
     public bool CreateLedger { get; set; }
+
+    public DateTime? LockedBeforeDate { get; set; }
 }
 
 public sealed class InvoiceDraftItemDto
