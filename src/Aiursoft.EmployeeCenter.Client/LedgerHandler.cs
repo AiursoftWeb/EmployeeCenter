@@ -535,7 +535,7 @@ public sealed class LedgerHandler(EmplCliEnvironment env) : NavigationCommandHan
             {
                 var fxSummary = string.Join(", ", s.ExchangeRates
                     .Where(kv => !string.Equals(kv.Key, s.BaseCurrency, StringComparison.OrdinalIgnoreCase))
-                    .OrderBy(kv => kv.Key)
+                    .OrderBy(kv => kv.Key, StringComparer.Ordinal)
                     .Select(kv => $"{kv.Key}={kv.Value.ToString("G", CultureInfo.InvariantCulture)}"));
                 if (!string.IsNullOrEmpty(fxSummary))
                 {
