@@ -324,6 +324,10 @@ public abstract partial class EmployeeCenterDbContext(DbContextOptions options) 
             .HasIndex(r => new { r.TransactionId, r.AttachmentType })
             .IsUnique();
 
+        builder.Entity<Transaction>()
+            .HasIndex(t => t.DedupeKey)
+            .IsUnique();
+
         builder.Entity<Audio>()
             .HasOne(a => a.Owner)
             .WithMany()

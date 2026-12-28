@@ -57,7 +57,7 @@ public class LedgerController(
     /// asynchronously via JavaScript calling the DashboardXxxApi endpoints below.
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> Dashboard(int id, int? accountId, int? year, int? month)
+    public async Task<IActionResult> Dashboard(int id, int? accountId, int? year, int? month, DateTime? fromDate = null, DateTime? toDate = null)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
         if (entity == null || !entity.CreateLedger)
@@ -65,7 +65,7 @@ public class LedgerController(
             return NotFound();
         }
 
-        year ??= DateTime.UtcNow.Year;
+        year ??= fromDate?.Year ?? DateTime.UtcNow.Year;
 
         FinanceAccount? filteredAccount = null;
         if (accountId.HasValue)
@@ -82,7 +82,9 @@ public class LedgerController(
             Entity = entity,
             FilteredAccount = filteredAccount,
             Year = year.Value,
-            Month = month,
+            Month = fromDate.HasValue && toDate.HasValue ? null : month,
+            FromDate = fromDate,
+            ToDate = toDate,
             PageTitle = $"{entity.CompanyName} - {(filteredAccount != null ? filteredAccount.AccountName : localizer["Ledger Dashboard"])}"
         };
 
@@ -118,16 +120,26 @@ public class LedgerController(
     /// Returns account balances, financial snapshot, flow totals, and health metrics.
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> DashboardSummaryApi(int id, int? accountId, int? year, int? month)
+    public async Task<IActionResult> DashboardSummaryApi(
+        int id,
+        int? accountId,
+        int? year,
+        int? month,
+        DateTime? fromDate = null,
+        DateTime? toDate = null,
+        string? fx = null)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
         if (entity == null || !entity.CreateLedger) return NotFound();
 
-        year ??= DateTime.UtcNow.Year;
-        var (startTime, endTime) = GetPeriodRange(year.Value, month);
+        var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolvePeriodRange(year, month, fromDate, toDate);
+        if (rangeError != null) return BadRequest(rangeError);
+
+        var (fxOverrides, fxError) = LedgerExchangeRateService.ParseFxOverrides(fx);
+        if (fxError != null) return BadRequest(fxError);
 
         var accountsWithBalance = await balanceService.GetAccountBalancesAsync(id, endTime);
-        var rates = await exchangeRateService.GetLatestExchangeRatesAsync(id, entity.BaseCurrency);
+        var rates = await exchangeRateService.GetEffectiveExchangeRatesAsync(id, entity.BaseCurrency, fxOverrides);
         var snapshot = LedgerBalanceService.GetFinancialSnapshot(accountsWithBalance, rates);
         var flow = await statisticsService.GetFlowSummaryAsync(id, accountId, startTime, endTime, rates);
         var burnRate = await statisticsService.GetBurnRateAsync(id, rates);
@@ -235,14 +247,30 @@ public class LedgerController(
     /// Returns recent transactions for the Dashboard table.
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> DashboardTransactionsApi(int id, int? accountId, int? year, int? month)
+    public async Task<IActionResult> DashboardTransactionsApi(
+        int id,
+        int? accountId,
+        int? year,
+        int? month,
+        DateTime? fromDate = null,
+        DateTime? toDate = null,
+        bool missingAttachments = false)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
         if (entity == null || !entity.CreateLedger) return NotFound();
 
-        year ??= DateTime.UtcNow.Year;
-        var (startTime, endTime) = GetPeriodRange(year.Value, month);
+        var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolvePeriodRange(year, month, fromDate, toDate);
+        if (rangeError != null) return BadRequest(rangeError);
+
         var transactions = await statisticsService.GetRecentTransactionsAsync(id, accountId, startTime, endTime);
+        if (missingAttachments)
+        {
+            transactions = transactions
+                .Where(t => string.IsNullOrEmpty(t.InvoicePath) &&
+                            string.IsNullOrEmpty(t.MT103Path) &&
+                            string.IsNullOrEmpty(t.PaymentVoucherPath))
+                .ToList();
+        }
 
         var dtos = transactions.Select(t => new TransactionDto
         {
@@ -270,13 +298,20 @@ public class LedgerController(
     /// Returns inflow/outflow distribution data for pie charts (only when filtering by a specific account).
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> DashboardDistributionApi(int id, int accountId, int? year, int? month)
+    public async Task<IActionResult> DashboardDistributionApi(
+        int id,
+        int accountId,
+        int? year,
+        int? month,
+        DateTime? fromDate = null,
+        DateTime? toDate = null)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
         if (entity == null || !entity.CreateLedger) return NotFound();
 
-        year ??= DateTime.UtcNow.Year;
-        var (startTime, endTime) = GetPeriodRange(year.Value, month);
+        var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolvePeriodRange(year, month, fromDate, toDate);
+        if (rangeError != null) return BadRequest(rangeError);
+
         var distribution = await statisticsService.GetFlowDistributionAsync(id, accountId, startTime, endTime);
 
         return Json(new DashboardDistributionResponse
@@ -286,22 +321,107 @@ public class LedgerController(
         });
     }
 
-    // ═══════════════════════════════════════════════
-    //  Helpers
-    // ═══════════════════════════════════════════════
-
-    private static (DateTime StartTime, DateTime EndTime) GetPeriodRange(int year, int? month)
+    [HttpGet]
+    public async Task<IActionResult> ExportTrialBalanceCsv(
+        int id,
+        int? year = null,
+        int? month = null,
+        DateTime? fromDate = null,
+        DateTime? toDate = null,
+        string? fx = null,
+        bool includeArchived = true)
     {
-        if (month.HasValue)
+        var entity = await dbContext.CompanyEntities.AsNoTracking().FirstOrDefaultAsync(e => e.Id == id);
+        if (entity == null || !entity.CreateLedger) return NotFound();
+
+        var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolvePeriodRange(year, month, fromDate, toDate);
+        if (rangeError != null) return BadRequest(rangeError);
+
+        var (fxOverrides, fxError) = LedgerExchangeRateService.ParseFxOverrides(fx);
+        if (fxError != null) return BadRequest(fxError);
+
+        var rates = await exchangeRateService.GetEffectiveExchangeRatesAsync(id, entity.BaseCurrency, fxOverrides);
+        var rows = await balanceService.GetTrialBalanceAsync(id, startTime, endTime, rates, includeArchived);
+        var dtos = rows.Select(r => new SDK.Models.LedgerTrialBalanceRowDto
         {
-            var start = new DateTime(year, month.Value, 1, 0, 0, 0, DateTimeKind.Utc);
-            return (start, start.AddMonths(1));
-        }
-        else
+            AccountId = r.Account.Id,
+            AccountName = r.Account.AccountName,
+            AccountType = r.Account.AccountType.ToString(),
+            Currency = r.Account.Currency,
+            IsArchived = r.Account.IsArchived,
+            ExchangeRateToBase = r.ExchangeRateToBase,
+            OpeningBalance = r.OpeningBalance,
+            PeriodInflow = r.PeriodInflow,
+            PeriodOutflow = r.PeriodOutflow,
+            PeriodNetChange = r.PeriodNetChange,
+            ClosingBalance = r.ClosingBalance,
+            OpeningBalanceInBase = r.OpeningBalanceInBase,
+            PeriodInflowInBase = r.PeriodInflowInBase,
+            PeriodOutflowInBase = r.PeriodOutflowInBase,
+            ClosingBalanceInBase = r.ClosingBalanceInBase
+        }).ToList();
+
+        var bytes = LedgerAuditHelper.BuildTrialBalanceCsv(entity.BaseCurrency, dtos);
+        var fileName = $"trial-balance-entity-{id}-{startTime:yyyyMMdd}-{endTime.AddDays(-1):yyyyMMdd}.csv";
+        return File(bytes, "text/csv; charset=utf-8", fileName);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> ExportTransactionsCsv(
+        int id,
+        int? accountId = null,
+        int? year = null,
+        int? month = null,
+        DateTime? fromDate = null,
+        DateTime? toDate = null,
+        bool missingAttachments = false)
+    {
+        var entity = await dbContext.CompanyEntities.AsNoTracking().FirstOrDefaultAsync(e => e.Id == id);
+        if (entity == null || !entity.CreateLedger) return NotFound();
+
+        var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolveOptionalFilterRange(year, month, fromDate, toDate);
+        if (rangeError != null) return BadRequest(rangeError);
+
+        var query = dbContext.Transactions
+            .AsNoTracking()
+            .Include(t => t.SourceAccount)
+            .Include(t => t.DestinationAccount)
+            .Where(t => t.SourceAccount!.CompanyEntityId == id || t.DestinationAccount!.CompanyEntityId == id);
+
+        if (accountId.HasValue)
         {
-            var start = new DateTime(year, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-            return (start, start.AddYears(1));
+            query = query.Where(t => t.SourceAccountId == accountId.Value || t.DestinationAccountId == accountId.Value);
         }
+
+        if (startTime.HasValue)
+        {
+            query = query.Where(t => t.TransactionTime >= startTime.Value);
+        }
+
+        if (endTime.HasValue)
+        {
+            query = query.Where(t => t.TransactionTime < endTime.Value);
+        }
+
+        if (missingAttachments)
+        {
+            query = query.Where(t =>
+                (t.InvoicePath == null || t.InvoicePath == "") &&
+                (t.MT103Path == null || t.MT103Path == "") &&
+                (t.PaymentVoucherPath == null || t.PaymentVoucherPath == ""));
+        }
+
+        var transactions = await query
+            .OrderBy(t => t.TransactionTime)
+            .ThenBy(t => t.Id)
+            .ToListAsync();
+
+        var bytes = LedgerAuditHelper.BuildTransactionsCsv(transactions);
+        var suffix = startTime.HasValue && endTime.HasValue
+            ? $"{startTime.Value:yyyyMMdd}-{endTime.Value.AddDays(-1):yyyyMMdd}"
+            : "all";
+        var fileName = $"journal-entity-{id}-{suffix}.csv";
+        return File(bytes, "text/csv; charset=utf-8", fileName);
     }
 
     [HttpGet]
@@ -391,7 +511,7 @@ public class LedgerController(
     }
 
     [HttpGet]
-    public async Task<IActionResult> Transactions(int id)
+    public async Task<IActionResult> Transactions(int id, DateTime? fromDate = null, DateTime? toDate = null, bool missingAttachments = false)
     {
         var entity = await dbContext.CompanyEntities.FindAsync(id);
         if (entity == null || !entity.CreateLedger)
@@ -399,10 +519,36 @@ public class LedgerController(
             return NotFound();
         }
 
-        var transactions = await dbContext.Transactions
+        var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolveOptionalFilterRange(null, null, fromDate, toDate);
+        if (rangeError != null)
+        {
+            return BadRequest(rangeError);
+        }
+
+        var query = dbContext.Transactions
             .Include(t => t.SourceAccount)
             .Include(t => t.DestinationAccount)
-            .Where(t => t.SourceAccount!.CompanyEntityId == id || t.DestinationAccount!.CompanyEntityId == id)
+            .Where(t => t.SourceAccount!.CompanyEntityId == id || t.DestinationAccount!.CompanyEntityId == id);
+
+        if (startTime.HasValue)
+        {
+            query = query.Where(t => t.TransactionTime >= startTime.Value);
+        }
+
+        if (endTime.HasValue)
+        {
+            query = query.Where(t => t.TransactionTime < endTime.Value);
+        }
+
+        if (missingAttachments)
+        {
+            query = query.Where(t =>
+                (t.InvoicePath == null || t.InvoicePath == "") &&
+                (t.MT103Path == null || t.MT103Path == "") &&
+                (t.PaymentVoucherPath == null || t.PaymentVoucherPath == ""));
+        }
+
+        var transactions = await query
             .OrderByDescending(t => t.TransactionTime)
             .ToListAsync();
 
@@ -410,6 +556,9 @@ public class LedgerController(
         {
             Entity = entity,
             Transactions = transactions,
+            FromDate = fromDate,
+            ToDate = toDate,
+            MissingAttachments = missingAttachments,
             PageTitle = $"{entity.CompanyName} - {localizer["Transactions"]}"
         };
 
@@ -469,6 +618,20 @@ public class LedgerController(
             return this.StackView(model);
         }
 
+        var lockError = await LedgerAuditHelper.CheckPeriodLockAsync(
+            dbContext,
+            [model.EntityId, sourceAccount.CompanyEntityId, destinationAccount.CompanyEntityId],
+            model.TransactionTime);
+        if (lockError != null)
+        {
+            ModelState.AddModelError(nameof(model.TransactionTime), lockError);
+            ViewBag.Accounts = await dbContext.FinanceAccounts
+                .Where(a => a.CompanyEntityId == model.EntityId && !a.IsArchived)
+                .ToListAsync();
+            model.PageTitle = localizer["New Transaction"];
+            return this.StackView(model);
+        }
+
         var transaction = new Transaction
         {
             Description = model.Description,
@@ -492,10 +655,23 @@ public class LedgerController(
     [HttpGet]
     public async Task<IActionResult> EditTransaction(int id, int entityId)
     {
-        var transaction = await dbContext.Transactions.FindAsync(id);
+        var transaction = await dbContext.Transactions
+            .Include(t => t.SourceAccount)
+            .Include(t => t.DestinationAccount)
+            .FirstOrDefaultAsync(t => t.Id == id);
         if (transaction == null)
         {
             return NotFound();
+        }
+
+        var lockError = await LedgerAuditHelper.CheckPeriodLockAsync(
+            dbContext,
+            [entityId, transaction.SourceAccount?.CompanyEntityId ?? 0, transaction.DestinationAccount?.CompanyEntityId ?? 0],
+            transaction.TransactionTime);
+        if (lockError != null)
+        {
+            TempData["Error"] = lockError;
+            return RedirectToAction(nameof(Dashboard), new { id = entityId });
         }
 
         var accounts = await dbContext.FinanceAccounts
@@ -536,10 +712,36 @@ public class LedgerController(
             return this.StackView(model);
         }
 
-        var transaction = await dbContext.Transactions.FindAsync(model.TransactionId);
+        var transaction = await dbContext.Transactions
+            .Include(t => t.SourceAccount)
+            .Include(t => t.DestinationAccount)
+            .FirstOrDefaultAsync(t => t.Id == model.TransactionId);
         if (transaction == null)
         {
             return NotFound();
+        }
+
+        var newSourceAccount = await dbContext.FinanceAccounts.FindAsync(model.SourceAccountId);
+        var newDestAccount = await dbContext.FinanceAccounts.FindAsync(model.DestinationAccountId);
+        var lockError = await LedgerAuditHelper.CheckPeriodLockAsync(
+            dbContext,
+            [
+                model.EntityId,
+                transaction.SourceAccount?.CompanyEntityId ?? 0,
+                transaction.DestinationAccount?.CompanyEntityId ?? 0,
+                newSourceAccount?.CompanyEntityId ?? 0,
+                newDestAccount?.CompanyEntityId ?? 0
+            ],
+            transaction.TransactionTime,
+            model.TransactionTime);
+        if (lockError != null)
+        {
+            ModelState.AddModelError(nameof(model.TransactionTime), lockError);
+            ViewBag.Accounts = await dbContext.FinanceAccounts
+                .Where(a => a.CompanyEntityId == model.EntityId && !a.IsArchived)
+                .ToListAsync();
+            model.PageTitle = localizer["Edit Transaction"];
+            return this.StackView(model);
         }
 
         var changedAttachmentTypes = new[]
@@ -581,10 +783,23 @@ public class LedgerController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteTransaction(int id, int entityId)
     {
-        var transaction = await dbContext.Transactions.FindAsync(id);
+        var transaction = await dbContext.Transactions
+            .Include(t => t.SourceAccount)
+            .Include(t => t.DestinationAccount)
+            .FirstOrDefaultAsync(t => t.Id == id);
         if (transaction == null)
         {
             return NotFound();
+        }
+
+        var lockError = await LedgerAuditHelper.CheckPeriodLockAsync(
+            dbContext,
+            [entityId, transaction.SourceAccount?.CompanyEntityId ?? 0, transaction.DestinationAccount?.CompanyEntityId ?? 0],
+            transaction.TransactionTime);
+        if (lockError != null)
+        {
+            TempData["Error"] = lockError;
+            return RedirectToAction(nameof(Dashboard), new { id = entityId });
         }
 
         dbContext.Transactions.Remove(transaction);

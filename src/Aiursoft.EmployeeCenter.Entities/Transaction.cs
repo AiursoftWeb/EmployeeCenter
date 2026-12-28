@@ -14,6 +14,9 @@ public class Transaction
     [MaxLength(4000)]
     public string? Notes { get; set; }
 
+    [MaxLength(200)]
+    public string? DedupeKey { get; set; }
+
     public int SourceAccountId { get; set; }
 
     [ForeignKey(nameof(SourceAccountId))]

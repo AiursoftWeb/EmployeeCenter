@@ -127,4 +127,8 @@ public class CreateViewModel : UiStackLayoutViewModel
 
     [Display(Name = "Create corresponding ledger")]
     public bool CreateLedger { get; set; }
+
+    [Display(Name = "Ledger Locked Before Date (UTC)")]
+    [DataType(DataType.Date)]
+    public DateTime? LockedBeforeDate { get; set; }
 }

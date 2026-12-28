@@ -105,6 +105,11 @@ public class CompanyEntity
 
     public bool CreateLedger { get; set; }
 
+    /// <summary>
+    /// Optional accounting period lock date (UTC). Transactions with TransactionTime strictly before this date cannot be created, modified, or deleted.
+    /// </summary>
+    public DateTime? LockedBeforeDate { get; set; }
+
     public DateTime CreationTime { get; init; } = DateTime.UtcNow;
 
     public DateTime UpdateTime { get; set; } = DateTime.UtcNow;

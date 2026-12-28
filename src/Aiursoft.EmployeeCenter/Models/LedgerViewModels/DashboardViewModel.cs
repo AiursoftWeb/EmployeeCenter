@@ -35,4 +35,10 @@ public class DashboardViewModel : UiStackLayoutViewModel
 
     [Display(Name = "Month")]
     public int? Month { get; set; }
+
+    [Display(Name = "From Date")]
+    public DateTime? FromDate { get; set; }
+
+    [Display(Name = "To Date")]
+    public DateTime? ToDate { get; set; }
 }

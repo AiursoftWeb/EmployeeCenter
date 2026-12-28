@@ -50,7 +50,8 @@ public sealed class LedgerApiController(
                 CompanyName = e.CompanyName,
                 CompanyNameEnglish = e.CompanyNameEnglish,
                 EntityCode = e.EntityCode,
-                BaseCurrency = e.BaseCurrency
+                BaseCurrency = e.BaseCurrency,
+                LockedBeforeDate = e.LockedBeforeDate
             }).ToList()
         });
     }
@@ -197,9 +198,12 @@ public sealed class LedgerApiController(
         [FromQuery] int? accountId,
         [FromQuery] int? year,
         [FromQuery] int? month,
+        [FromQuery] DateTime? fromDate = null,
+        [FromQuery] DateTime? toDate = null,
         [FromQuery] int take = 100,
         [FromQuery] int skip = 0,
-        [FromQuery] string? search = null)
+        [FromQuery] string? search = null,
+        [FromQuery] bool missingAttachments = false)
     {
         var entity = await dbContext.CompanyEntities.AsNoTracking().FirstOrDefaultAsync(e => e.Id == entityId);
         if (entity == null || !entity.CreateLedger)
@@ -211,45 +215,15 @@ public sealed class LedgerApiController(
             });
         }
 
-        if (month.HasValue && !year.HasValue)
+        var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolveOptionalFilterRange(year, month, fromDate, toDate);
+        if (rangeError != null)
         {
-            return this.InvalidInput("Year is required when Month is specified.");
-        }
-
-        if (month.HasValue && (month.Value < 1 || month.Value > 12))
-        {
-            return this.InvalidInput("Month must be between 1 and 12.");
+            return this.InvalidInput(rangeError);
         }
 
         var clampedTake = Math.Clamp(take, 1, 500);
         var clampedSkip = Math.Max(0, skip);
-        var query = dbContext.Transactions
-            .AsNoTracking()
-            .Include(t => t.SourceAccount)
-            .Include(t => t.DestinationAccount)
-            .Where(t => t.SourceAccount!.CompanyEntityId == entityId || t.DestinationAccount!.CompanyEntityId == entityId);
-
-        if (accountId.HasValue)
-        {
-            query = query.Where(t => t.SourceAccountId == accountId.Value || t.DestinationAccountId == accountId.Value);
-        }
-
-        if (year.HasValue)
-        {
-            var (startTime, endTime) = GetPeriodRange(year.Value, month);
-            query = query.Where(t => t.TransactionTime >= startTime && t.TransactionTime < endTime);
-        }
-
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            var term = search.Trim();
-            query = query.Where(t =>
-                t.Description.Contains(term) ||
-                (t.Notes != null && t.Notes.Contains(term)) ||
-                (t.InvoicePath != null && t.InvoicePath.Contains(term)) ||
-                (t.MT103Path != null && t.MT103Path.Contains(term)) ||
-                (t.PaymentVoucherPath != null && t.PaymentVoucherPath.Contains(term)));
-        }
+        var query = BuildTransactionsFilterQuery(entityId, accountId, startTime, endTime, search, missingAttachments);
 
         var totalCount = await query.CountAsync();
         var transactions = await query
@@ -268,6 +242,52 @@ public sealed class LedgerApiController(
             TotalCount = totalCount,
             Skip = clampedSkip,
             Take = clampedTake,
+            Transactions = transactions.Select(t => ToTransactionDto(t, entityId)).ToList()
+        });
+    }
+
+    [HttpGet("entities/{entityId:int}/export/transactions")]
+    public async Task<IActionResult> ExportTransactions(
+        int entityId,
+        [FromQuery] int? accountId,
+        [FromQuery] int? year,
+        [FromQuery] int? month,
+        [FromQuery] DateTime? fromDate = null,
+        [FromQuery] DateTime? toDate = null,
+        [FromQuery] string? search = null,
+        [FromQuery] bool missingAttachments = false)
+    {
+        var entity = await dbContext.CompanyEntities.AsNoTracking().FirstOrDefaultAsync(e => e.Id == entityId);
+        if (entity == null || !entity.CreateLedger)
+        {
+            return this.Protocol(new AiurResponse
+            {
+                Code = Code.NotFound,
+                Message = $"Ledger-enabled company entity #{entityId} was not found."
+            });
+        }
+
+        var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolveOptionalFilterRange(year, month, fromDate, toDate);
+        if (rangeError != null)
+        {
+            return this.InvalidInput(rangeError);
+        }
+
+        var transactions = await BuildTransactionsFilterQuery(entityId, accountId, startTime, endTime, search, missingAttachments)
+            .OrderBy(t => t.TransactionTime)
+            .ThenBy(t => t.Id)
+            .ToListAsync();
+
+        return this.Protocol(new ExportLedgerTransactionsResponse
+        {
+            Code = Code.ResultShown,
+            Message = "Ledger transactions exported.",
+            EntityId = entity.Id,
+            EntityName = entity.CompanyName,
+            BaseCurrency = entity.BaseCurrency,
+            FromDate = startTime,
+            ToDate = endTime,
+            TotalCount = transactions.Count,
             Transactions = transactions.Select(t => ToTransactionDto(t, entityId)).ToList()
         });
     }
@@ -345,23 +365,42 @@ public sealed class LedgerApiController(
         var trimmedMt103Path = TrimOrNull(request.MT103Path);
         var trimmedVoucherPath = TrimOrNull(request.PaymentVoucherPath);
         var dedupeKey = TrimOrNull(request.DedupeKey);
+        var transactionTime = request.TransactionTime.HasValue
+            ? LedgerAuditHelper.NormalizeUtc(request.TransactionTime.Value)
+            : DateTime.UtcNow;
+
+        var lockError = await LedgerAuditHelper.CheckPeriodLockAsync(
+            dbContext,
+            [entityId, sourceAccount.CompanyEntityId, destinationAccount.CompanyEntityId],
+            transactionTime);
+        if (lockError != null)
+        {
+            return this.Protocol(new AiurResponse
+            {
+                Code = Code.Conflict,
+                Message = lockError
+            });
+        }
 
         if (dedupeKey != null)
         {
-            var appearsInPayload =
-                trimmedDescription.Contains(dedupeKey, StringComparison.OrdinalIgnoreCase) ||
-                (trimmedNotes != null && trimmedNotes.Contains(dedupeKey, StringComparison.OrdinalIgnoreCase)) ||
-                (trimmedInvoicePath != null && trimmedInvoicePath.Contains(dedupeKey, StringComparison.OrdinalIgnoreCase)) ||
-                (trimmedMt103Path != null && trimmedMt103Path.Contains(dedupeKey, StringComparison.OrdinalIgnoreCase)) ||
-                (trimmedVoucherPath != null && trimmedVoucherPath.Contains(dedupeKey, StringComparison.OrdinalIgnoreCase));
+            var exactDuplicate = await dbContext.Transactions
+                .AsNoTracking()
+                .Where(t => t.DedupeKey == dedupeKey)
+                .Select(t => new { t.Id, t.Description, t.TransactionTime })
+                .FirstOrDefaultAsync();
 
-            if (!appearsInPayload)
+            if (exactDuplicate != null)
             {
-                return this.InvalidInput(
-                    "DedupeKey must appear in Description, Notes, or an attachment path so subsequent requests can detect duplicates.");
+                return this.Protocol(new AiurResponse
+                {
+                    Code = Code.Conflict,
+                    Message = $"Duplicate transaction detected for dedupe key '{dedupeKey}': existing transaction #{exactDuplicate.Id} ({exactDuplicate.Description}, {exactDuplicate.TransactionTime:yyyy-MM-dd})."
+                });
             }
 
-            var duplicate = await dbContext.Transactions
+            // Backward compatibility for historical entries created before the dedicated DedupeKey column existed.
+            var legacyDuplicate = await dbContext.Transactions
                 .AsNoTracking()
                 .Where(t => t.SourceAccount!.CompanyEntityId == entityId || t.DestinationAccount!.CompanyEntityId == entityId)
                 .Where(t =>
@@ -374,12 +413,12 @@ public sealed class LedgerApiController(
                 .Select(t => new { t.Id, t.Description, t.TransactionTime })
                 .FirstOrDefaultAsync();
 
-            if (duplicate != null)
+            if (legacyDuplicate != null)
             {
                 return this.Protocol(new AiurResponse
                 {
                     Code = Code.Conflict,
-                    Message = $"Duplicate transaction detected for dedupe key '{dedupeKey}': existing transaction #{duplicate.Id} ({duplicate.Description}, {duplicate.TransactionTime:yyyy-MM-dd})."
+                    Message = $"Duplicate transaction detected for dedupe key '{dedupeKey}': existing transaction #{legacyDuplicate.Id} ({legacyDuplicate.Description}, {legacyDuplicate.TransactionTime:yyyy-MM-dd})."
                 });
             }
         }
@@ -388,6 +427,7 @@ public sealed class LedgerApiController(
         {
             Description = trimmedDescription,
             Notes = trimmedNotes,
+            DedupeKey = dedupeKey,
             SourceAccountId = request.SourceAccountId,
             DestinationAccountId = request.DestinationAccountId,
             Amount = request.Amount,
@@ -395,11 +435,22 @@ public sealed class LedgerApiController(
             InvoicePath = trimmedInvoicePath,
             MT103Path = trimmedMt103Path,
             PaymentVoucherPath = trimmedVoucherPath,
-            TransactionTime = request.TransactionTime ?? DateTime.UtcNow
+            TransactionTime = transactionTime
         };
 
         dbContext.Transactions.Add(transaction);
-        await dbContext.SaveChangesAsync();
+        try
+        {
+            await dbContext.SaveChangesAsync();
+        }
+        catch (DbUpdateException) when (dedupeKey != null)
+        {
+            return this.Protocol(new AiurResponse
+            {
+                Code = Code.Conflict,
+                Message = $"Duplicate transaction detected for dedupe key '{dedupeKey}'."
+            });
+        }
 
         var audit = await GetOperatorAuditContextAsync();
         logger.LogInformation(
@@ -436,7 +487,10 @@ public sealed class LedgerApiController(
             return this.InvalidInput("SourceAccountId and DestinationAccountId cannot be the same account.");
         }
 
-        var transaction = await dbContext.Transactions.FindAsync(transactionId);
+        var transaction = await dbContext.Transactions
+            .Include(t => t.SourceAccount)
+            .Include(t => t.DestinationAccount)
+            .FirstOrDefaultAsync(t => t.Id == transactionId);
         if (transaction == null)
         {
             return this.Protocol(new AiurResponse
@@ -461,6 +515,46 @@ public sealed class LedgerApiController(
                 Code = Code.NotFound,
                 Message = "Source or destination finance account was not found."
             });
+        }
+
+        var newTransactionTime = request.TransactionTime.HasValue
+            ? LedgerAuditHelper.NormalizeUtc(request.TransactionTime.Value)
+            : transaction.TransactionTime;
+        var lockError = await LedgerAuditHelper.CheckPeriodLockAsync(
+            dbContext,
+            [
+                transaction.SourceAccount?.CompanyEntityId ?? 0,
+                transaction.DestinationAccount?.CompanyEntityId ?? 0,
+                sourceAccount.CompanyEntityId,
+                destinationAccount.CompanyEntityId
+            ],
+            transaction.TransactionTime,
+            newTransactionTime);
+        if (lockError != null)
+        {
+            return this.Protocol(new AiurResponse
+            {
+                Code = Code.Conflict,
+                Message = lockError
+            });
+        }
+
+        var newDedupeKey = TrimOrNull(request.DedupeKey);
+        if (newDedupeKey != null && !string.Equals(newDedupeKey, transaction.DedupeKey, StringComparison.Ordinal))
+        {
+            var conflict = await dbContext.Transactions
+                .AsNoTracking()
+                .Where(t => t.Id != transaction.Id && t.DedupeKey == newDedupeKey)
+                .Select(t => new { t.Id, t.Description, t.TransactionTime })
+                .FirstOrDefaultAsync();
+            if (conflict != null)
+            {
+                return this.Protocol(new AiurResponse
+                {
+                    Code = Code.Conflict,
+                    Message = $"Duplicate transaction detected for dedupe key '{newDedupeKey}': existing transaction #{conflict.Id} ({conflict.Description}, {conflict.TransactionTime:yyyy-MM-dd})."
+                });
+            }
         }
 
         var newInvoicePath = TrimOrNull(request.InvoicePath);
@@ -488,6 +582,7 @@ public sealed class LedgerApiController(
 
         transaction.Description = request.Description.Trim();
         transaction.Notes = TrimOrNull(request.Notes);
+        transaction.DedupeKey = newDedupeKey ?? transaction.DedupeKey;
         transaction.SourceAccountId = request.SourceAccountId;
         transaction.DestinationAccountId = request.DestinationAccountId;
         transaction.Amount = request.Amount;
@@ -497,10 +592,21 @@ public sealed class LedgerApiController(
         transaction.PaymentVoucherPath = newVoucherPath;
         if (request.TransactionTime.HasValue)
         {
-            transaction.TransactionTime = request.TransactionTime.Value;
+            transaction.TransactionTime = newTransactionTime;
         }
 
-        await dbContext.SaveChangesAsync();
+        try
+        {
+            await dbContext.SaveChangesAsync();
+        }
+        catch (DbUpdateException) when (newDedupeKey != null)
+        {
+            return this.Protocol(new AiurResponse
+            {
+                Code = Code.Conflict,
+                Message = $"Duplicate transaction detected for dedupe key '{newDedupeKey}'."
+            });
+        }
 
         var audit = await GetOperatorAuditContextAsync();
         logger.LogInformation(
@@ -546,6 +652,19 @@ public sealed class LedgerApiController(
         }
 
         var entityId = transaction.SourceAccount?.CompanyEntityId ?? transaction.DestinationAccount?.CompanyEntityId ?? 0;
+        var lockError = await LedgerAuditHelper.CheckPeriodLockAsync(
+            dbContext,
+            [transaction.SourceAccount?.CompanyEntityId ?? 0, transaction.DestinationAccount?.CompanyEntityId ?? 0],
+            transaction.TransactionTime);
+        if (lockError != null)
+        {
+            return this.Protocol(new AiurResponse
+            {
+                Code = Code.Conflict,
+                Message = lockError
+            });
+        }
+
         var sourceAccountId = transaction.SourceAccountId;
         var destinationAccountId = transaction.DestinationAccountId;
         var amount = transaction.Amount;
@@ -618,7 +737,14 @@ public sealed class LedgerApiController(
     }
 
     [HttpGet("entities/{entityId:int}/summary")]
-    public async Task<IActionResult> GetSummary(int entityId, [FromQuery] int? accountId, [FromQuery] int? year, [FromQuery] int? month)
+    public async Task<IActionResult> GetSummary(
+        int entityId,
+        [FromQuery] int? accountId,
+        [FromQuery] int? year,
+        [FromQuery] int? month,
+        [FromQuery] DateTime? fromDate = null,
+        [FromQuery] DateTime? toDate = null,
+        [FromQuery] string? fx = null)
     {
         var entity = await dbContext.CompanyEntities.AsNoTracking().FirstOrDefaultAsync(e => e.Id == entityId);
         if (entity == null || !entity.CreateLedger)
@@ -630,16 +756,23 @@ public sealed class LedgerApiController(
             });
         }
 
-        if (month.HasValue && (month.Value < 1 || month.Value > 12))
+        var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolvePeriodRange(year, month, fromDate, toDate);
+        if (rangeError != null)
         {
-            return this.InvalidInput("Month must be between 1 and 12.");
+            return this.InvalidInput(rangeError);
         }
 
-        var resolvedYear = year ?? DateTime.UtcNow.Year;
-        var (startTime, endTime) = GetPeriodRange(resolvedYear, month);
+        var (fxOverrides, fxError) = LedgerExchangeRateService.ParseFxOverrides(fx);
+        if (fxError != null)
+        {
+            return this.InvalidInput(fxError);
+        }
+
+        var resolvedYear = fromDate.HasValue ? startTime.Year : (year ?? DateTime.UtcNow.Year);
+        var resolvedMonth = fromDate.HasValue ? null : month;
 
         var accountsWithBalance = await balanceService.GetAccountBalancesAsync(entityId, endTime);
-        var rates = await exchangeRateService.GetLatestExchangeRatesAsync(entityId, entity.BaseCurrency);
+        var rates = await exchangeRateService.GetEffectiveExchangeRatesAsync(entityId, entity.BaseCurrency, fxOverrides);
         var snapshot = LedgerBalanceService.GetFinancialSnapshot(accountsWithBalance, rates);
         var flow = await statisticsService.GetFlowSummaryAsync(entityId, accountId, startTime, endTime, rates);
         var burnRate = await statisticsService.GetBurnRateAsync(entityId, rates);
@@ -665,8 +798,11 @@ public sealed class LedgerApiController(
             EntityName = entity.CompanyName,
             BaseCurrency = entity.BaseCurrency,
             Year = resolvedYear,
-            Month = month,
+            Month = resolvedMonth,
+            FromDate = startTime,
+            ToDate = endTime,
             AccountId = accountId,
+            ExchangeRates = new Dictionary<string, decimal>(rates, StringComparer.OrdinalIgnoreCase),
             Accounts = accountsWithBalance
                 .Where(a => a.Account.ShowInDashboard)
                 .Select(a => ToAccountDto(a.Account, a.Balance))
@@ -684,6 +820,72 @@ public sealed class LedgerApiController(
             NetIncomeForPeriod = flow.TotalInflow - flow.TotalOutflow,
             MonthlyBurnRate = burnRate,
             RunwayMonths = LedgerStatisticsService.CalculateRunway(totalAssetsToRun, burnRate)
+        });
+    }
+
+    [HttpGet("entities/{entityId:int}/trial-balance")]
+    public async Task<IActionResult> GetTrialBalance(
+        int entityId,
+        [FromQuery] int? year,
+        [FromQuery] int? month,
+        [FromQuery] DateTime? fromDate = null,
+        [FromQuery] DateTime? toDate = null,
+        [FromQuery] string? fx = null,
+        [FromQuery] bool includeArchived = true)
+    {
+        var entity = await dbContext.CompanyEntities.AsNoTracking().FirstOrDefaultAsync(e => e.Id == entityId);
+        if (entity == null || !entity.CreateLedger)
+        {
+            return this.Protocol(new AiurResponse
+            {
+                Code = Code.NotFound,
+                Message = $"Ledger-enabled company entity #{entityId} was not found."
+            });
+        }
+
+        var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolvePeriodRange(year, month, fromDate, toDate);
+        if (rangeError != null)
+        {
+            return this.InvalidInput(rangeError);
+        }
+
+        var (fxOverrides, fxError) = LedgerExchangeRateService.ParseFxOverrides(fx);
+        if (fxError != null)
+        {
+            return this.InvalidInput(fxError);
+        }
+
+        var rates = await exchangeRateService.GetEffectiveExchangeRatesAsync(entityId, entity.BaseCurrency, fxOverrides);
+        var rows = await balanceService.GetTrialBalanceAsync(entityId, startTime, endTime, rates, includeArchived);
+
+        return this.Protocol(new LedgerTrialBalanceResponse
+        {
+            Code = Code.ResultShown,
+            Message = "Ledger trial balance retrieved.",
+            EntityId = entity.Id,
+            EntityName = entity.CompanyName,
+            BaseCurrency = entity.BaseCurrency,
+            FromDate = startTime,
+            ToDate = endTime,
+            ExchangeRates = new Dictionary<string, decimal>(rates, StringComparer.OrdinalIgnoreCase),
+            Rows = rows.Select(r => new LedgerTrialBalanceRowDto
+            {
+                AccountId = r.Account.Id,
+                AccountName = r.Account.AccountName,
+                AccountType = r.Account.AccountType.ToString(),
+                Currency = r.Account.Currency,
+                IsArchived = r.Account.IsArchived,
+                ExchangeRateToBase = r.ExchangeRateToBase,
+                OpeningBalance = r.OpeningBalance,
+                PeriodInflow = r.PeriodInflow,
+                PeriodOutflow = r.PeriodOutflow,
+                PeriodNetChange = r.PeriodNetChange,
+                ClosingBalance = r.ClosingBalance,
+                OpeningBalanceInBase = r.OpeningBalanceInBase,
+                PeriodInflowInBase = r.PeriodInflowInBase,
+                PeriodOutflowInBase = r.PeriodOutflowInBase,
+                ClosingBalanceInBase = r.ClosingBalanceInBase
+            }).ToList()
         });
     }
 
@@ -799,6 +1001,58 @@ public sealed class LedgerApiController(
         });
     }
 
+    private IQueryable<Transaction> BuildTransactionsFilterQuery(
+        int entityId,
+        int? accountId,
+        DateTime? startTime,
+        DateTime? endTime,
+        string? search,
+        bool missingAttachments)
+    {
+        var query = dbContext.Transactions
+            .AsNoTracking()
+            .Include(t => t.SourceAccount)
+            .Include(t => t.DestinationAccount)
+            .Where(t => t.SourceAccount!.CompanyEntityId == entityId || t.DestinationAccount!.CompanyEntityId == entityId);
+
+        if (accountId.HasValue)
+        {
+            query = query.Where(t => t.SourceAccountId == accountId.Value || t.DestinationAccountId == accountId.Value);
+        }
+
+        if (startTime.HasValue)
+        {
+            query = query.Where(t => t.TransactionTime >= startTime.Value);
+        }
+
+        if (endTime.HasValue)
+        {
+            query = query.Where(t => t.TransactionTime < endTime.Value);
+        }
+
+        if (missingAttachments)
+        {
+            query = query.Where(t =>
+                (t.InvoicePath == null || t.InvoicePath == "") &&
+                (t.MT103Path == null || t.MT103Path == "") &&
+                (t.PaymentVoucherPath == null || t.PaymentVoucherPath == ""));
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            query = query.Where(t =>
+                t.Description.Contains(term) ||
+                (t.Notes != null && t.Notes.Contains(term)) ||
+                (t.DedupeKey != null && t.DedupeKey.Contains(term)) ||
+                (t.InvoicePath != null && t.InvoicePath.Contains(term)) ||
+                (t.MT103Path != null && t.MT103Path.Contains(term)) ||
+                (t.PaymentVoucherPath != null && t.PaymentVoucherPath.Contains(term)));
+        }
+
+        return query;
+    }
+
     private string? ValidateTransactionAttachments(SaveLedgerTransactionRequest request, Transaction? existing = null)
     {
         var checks = new[]
@@ -876,6 +1130,7 @@ public sealed class LedgerApiController(
             EntityId = entityId,
             Description = transaction.Description,
             Notes = transaction.Notes,
+            DedupeKey = transaction.DedupeKey,
             SourceAccountId = transaction.SourceAccountId,
             SourceAccountName = transaction.SourceAccount?.AccountName,
             SourceCurrency = transaction.SourceAccount?.Currency,

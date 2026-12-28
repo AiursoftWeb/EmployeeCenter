@@ -242,9 +242,46 @@ public sealed partial class EmployeeCenterApiClient(
         int take = 100,
         int skip = 0,
         string? search = null,
+        DateTime? fromDate = null,
+        DateTime? toDate = null,
+        bool missingAttachments = false,
         CancellationToken cancellationToken = default) =>
         await http.Get<ListLedgerTransactionsResponse>(
-            Endpoint($"/api/v1/ledger/entities/{entityId}/transactions", new { accountId, year, month, take, skip, search }),
+            Endpoint($"/api/v1/ledger/entities/{entityId}/transactions", new
+            {
+                accountId,
+                year,
+                month,
+                fromDate = fromDate?.ToString("O", CultureInfo.InvariantCulture),
+                toDate = toDate?.ToString("O", CultureInfo.InvariantCulture),
+                take,
+                skip,
+                search,
+                missingAttachments = missingAttachments ? (bool?)true : null
+            }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<ExportLedgerTransactionsResponse> ExportLedgerTransactionsAsync(
+        int entityId,
+        int? accountId = null,
+        int? year = null,
+        int? month = null,
+        DateTime? fromDate = null,
+        DateTime? toDate = null,
+        string? search = null,
+        bool missingAttachments = false,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<ExportLedgerTransactionsResponse>(
+            Endpoint($"/api/v1/ledger/entities/{entityId}/export/transactions", new
+            {
+                accountId,
+                year,
+                month,
+                fromDate = fromDate?.ToString("O", CultureInfo.InvariantCulture),
+                toDate = toDate?.ToString("O", CultureInfo.InvariantCulture),
+                search,
+                missingAttachments = missingAttachments ? (bool?)true : null
+            }),
             headers: await AuthorizationHeadersAsync(cancellationToken));
 
     public async Task<LedgerTransactionResponse> GetLedgerTransactionAsync(
@@ -302,9 +339,41 @@ public sealed partial class EmployeeCenterApiClient(
         int? accountId = null,
         int? year = null,
         int? month = null,
+        DateTime? fromDate = null,
+        DateTime? toDate = null,
+        string? fx = null,
         CancellationToken cancellationToken = default) =>
         await http.Get<LedgerSummaryResponse>(
-            Endpoint($"/api/v1/ledger/entities/{entityId}/summary", new { accountId, year, month }),
+            Endpoint($"/api/v1/ledger/entities/{entityId}/summary", new
+            {
+                accountId,
+                year,
+                month,
+                fromDate = fromDate?.ToString("O", CultureInfo.InvariantCulture),
+                toDate = toDate?.ToString("O", CultureInfo.InvariantCulture),
+                fx
+            }),
+            headers: await AuthorizationHeadersAsync(cancellationToken));
+
+    public async Task<LedgerTrialBalanceResponse> GetLedgerTrialBalanceAsync(
+        int entityId,
+        int? year = null,
+        int? month = null,
+        DateTime? fromDate = null,
+        DateTime? toDate = null,
+        string? fx = null,
+        bool includeArchived = true,
+        CancellationToken cancellationToken = default) =>
+        await http.Get<LedgerTrialBalanceResponse>(
+            Endpoint($"/api/v1/ledger/entities/{entityId}/trial-balance", new
+            {
+                year,
+                month,
+                fromDate = fromDate?.ToString("O", CultureInfo.InvariantCulture),
+                toDate = toDate?.ToString("O", CultureInfo.InvariantCulture),
+                fx,
+                includeArchived
+            }),
             headers: await AuthorizationHeadersAsync(cancellationToken));
 
     public async Task<LedgerChartResponse> GetLedgerChartAsync(
