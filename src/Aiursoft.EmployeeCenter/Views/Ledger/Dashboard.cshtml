@@ -440,7 +440,7 @@
     </div>
 </div>
 
-<div id="transaction-notes-loc-data" class="d-none">
+<div id="transaction-notes-loc-data" class="d-none" data-from-date="@fromDateStr" data-to-date="@toDateStr">
     <span data-key="notes">@Localizer["Notes"]</span>
 </div>
 
@@ -457,8 +457,9 @@
             var accountId = @(accountId.HasValue ? accountId.Value.ToString() : "null");
             var year = @year;
             var month = @(month.HasValue ? month.Value.ToString() : "null");
-            var fromDate = @(fromDateStr != null ? $"'{fromDateStr}'" : "null");
-            var toDate = @(toDateStr != null ? $"'{toDateStr}'" : "null");
+            var locDataEl = document.getElementById('transaction-notes-loc-data');
+            var fromDate = (locDataEl && locDataEl.dataset.fromDate) || null;
+            var toDate = (locDataEl && locDataEl.dataset.toDate) || null;
             var hasFilteredAccount = @(Model.FilteredAccount != null ? "true" : "false");
             var showAssetLiabilityTrend = @(showAssetLiabilityTrend ? "true" : "false");
 
