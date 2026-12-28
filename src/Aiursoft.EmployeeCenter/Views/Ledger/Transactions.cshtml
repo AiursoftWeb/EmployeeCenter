@@ -5,6 +5,22 @@
 }
 
 <div class="container-fluid">
+    @if (TempData["Error"] is string errorMessage && !string.IsNullOrWhiteSpace(errorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <div class="alert-message">@errorMessage</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (Model.Entity.LockedBeforeDate.HasValue)
+    {
+        <div class="alert alert-info py-2 mb-3" role="alert">
+            <div class="alert-message">
+                <i class="fas fa-lock me-1"></i>
+                @Localizer["Accounting period locked before"]: <strong>@Model.Entity.LockedBeforeDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) UTC</strong>
+            </div>
+        </div>
+    }
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a asp-action="Index">@Localizer["Ledger"]</a></li>
@@ -22,9 +38,9 @@
             }
             <form method="get" class="d-flex align-items-center flex-wrap gap-2">
                 <input type="hidden" name="id" value="@Model.Entity.Id" />
-                <input type="date" name="fromDate" value="@fromDateStr" class="form-control form-control-sm" title="@Localizer["From Date"]" />
+                <input type="date" name="fromDate" value="@fromDateStr" class="form-control form-control-sm" style="width: auto;" title="@Localizer["From Date"]" />
                 <span class="text-muted">–</span>
-                <input type="date" name="toDate" value="@toDateStr" class="form-control form-control-sm" title="@Localizer["To Date"]" />
+                <input type="date" name="toDate" value="@toDateStr" class="form-control form-control-sm" style="width: auto;" title="@Localizer["To Date"]" />
                 <div class="form-check mb-0">
                     <input class="form-check-input" type="checkbox" id="missingAttachments" name="missingAttachments" value="true" @(Model.MissingAttachments ? "checked" : "") />
                     <label class="form-check-label small" for="missingAttachments">@Localizer["Missing Attachments"]</label>

@@ -915,4 +915,35 @@ public class LedgerTests : TestBase
         Assert.AreEqual(1050m, accountSummary.TotalInflow);
         Assert.AreEqual(210m, accountSummary.TotalOutflow);
     }
+
+    [TestMethod]
+    public async Task DashboardCustomDateRange_PassesDatesViaDataAttributesWithoutHtmlEncodedQuotes()
+    {
+        int entityId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var entity = new CompanyEntity
+            {
+                CompanyName = "HK Custom Range Script Test",
+                EntityCode = "HK-RANGE-JS-01",
+                BaseCurrency = "HKD",
+                CreateLedger = true
+            };
+            db.CompanyEntities.Add(entity);
+            await db.SaveChangesAsync();
+            entityId = entity.Id;
+        }
+
+        await LoginAsAdmin();
+
+        var response = await Http.GetAsync($"/Ledger/Dashboard/{entityId}?fromDate=2026-01-06&toDate=2027-03-31");
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync();
+
+        Assert.Contains("data-from-date=\"2026-01-06\"", html);
+        Assert.Contains("data-to-date=\"2027-03-31\"", html);
+        Assert.DoesNotContain("&#x27;2026-01-06&#x27;", html);
+        Assert.DoesNotContain("&#x27;2027-03-31&#x27;", html);
+    }
 }
