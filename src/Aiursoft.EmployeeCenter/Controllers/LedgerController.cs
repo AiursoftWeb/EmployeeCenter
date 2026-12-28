@@ -67,6 +67,19 @@ public class LedgerController(
 
         year ??= fromDate?.Year ?? DateTime.UtcNow.Year;
 
+        DateTime? effectiveFromDate = fromDate;
+        DateTime? effectiveToDate = toDate;
+        if (fromDate.HasValue || toDate.HasValue)
+        {
+            var (_, _, rangeError) = LedgerAuditHelper.ResolvePeriodRange(year, month, fromDate, toDate);
+            if (rangeError != null)
+            {
+                TempData["Error"] = rangeError;
+                effectiveFromDate = null;
+                effectiveToDate = null;
+            }
+        }
+
         FinanceAccount? filteredAccount = null;
         if (accountId.HasValue)
         {
@@ -82,9 +95,9 @@ public class LedgerController(
             Entity = entity,
             FilteredAccount = filteredAccount,
             Year = year.Value,
-            Month = fromDate.HasValue && toDate.HasValue ? null : month,
-            FromDate = fromDate,
-            ToDate = toDate,
+            Month = effectiveFromDate.HasValue && effectiveToDate.HasValue ? null : month,
+            FromDate = effectiveFromDate,
+            ToDate = effectiveToDate,
             PageTitle = $"{entity.CompanyName} - {(filteredAccount != null ? filteredAccount.AccountName : localizer["Ledger Dashboard"])}"
         };
 
@@ -522,7 +535,11 @@ public class LedgerController(
         var (startTime, endTime, rangeError) = LedgerAuditHelper.ResolveOptionalFilterRange(null, null, fromDate, toDate);
         if (rangeError != null)
         {
-            return BadRequest(rangeError);
+            TempData["Error"] = rangeError;
+            fromDate = null;
+            toDate = null;
+            startTime = null;
+            endTime = null;
         }
 
         var query = dbContext.Transactions

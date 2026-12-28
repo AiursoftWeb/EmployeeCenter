@@ -27,7 +27,7 @@ public static class LedgerAuditHelper
         {
             if (!fromDate.HasValue || !toDate.HasValue)
             {
-                return (default, default, "Both fromDate and toDate must be specified when using a custom date range.");
+                return (default, default, "Both start date and end date must be specified when using a custom date range.");
             }
 
             var start = NormalizeUtc(fromDate.Value);
@@ -35,7 +35,7 @@ public static class LedgerAuditHelper
             var end = rawEnd.TimeOfDay == TimeSpan.Zero ? rawEnd.AddDays(1) : rawEnd;
             if (start >= end)
             {
-                return (default, default, "fromDate must be earlier than or equal to toDate.");
+                return (default, default, "Start date must be earlier than or equal to end date.");
             }
 
             return (start, end, null);
@@ -79,7 +79,7 @@ public static class LedgerAuditHelper
 
             if (start.HasValue && end.HasValue && start.Value >= end.Value)
             {
-                return (null, null, "fromDate must be earlier than or equal to toDate.");
+                return (null, null, "Start date must be earlier than or equal to end date.");
             }
 
             return (start, end, null);

@@ -30,7 +30,7 @@
             </div>
         </div>
     }
-    <div class="d-sm-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+    <div class="d-sm-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
         @if (Model.FilteredAccount != null)
         {
             <h1 class="h3 mb-0 text-gray-800">
@@ -45,24 +45,52 @@
             <h1 class="h3 mb-0 text-gray-800">@Model.Entity.CompanyName - @Localizer["Dashboard"]</h1>
         }
         <div class="d-flex align-items-center flex-wrap gap-2">
-            <form method="get" class="mr-3" style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; background: #f8f9fc; padding: 8px 16px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-outline-success dropdown-toggle shadow-sm" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-file-csv fa-sm"></i> @Localizer["Export CSV"]
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                        <a class="dropdown-item" asp-controller="Ledger" asp-action="ExportTrialBalanceCsv" asp-route-id="@Model.Entity.Id" asp-route-year="@Model.Year" asp-route-month="@Model.Month" asp-route-fromDate="@fromDateStr" asp-route-toDate="@toDateStr">
+                            <i class="fas fa-balance-scale fa-sm me-1 text-success"></i> @Localizer["Trial Balance CSV"]
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" asp-controller="Ledger" asp-action="ExportTransactionsCsv" asp-route-id="@Model.Entity.Id" asp-route-accountId="@accountId" asp-route-year="@Model.Year" asp-route-month="@Model.Month" asp-route-fromDate="@fromDateStr" asp-route-toDate="@toDateStr">
+                            <i class="fas fa-file-csv fa-sm me-1 text-secondary"></i> @Localizer["Journal CSV"]
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <a asp-controller="Ledger" asp-action="Accounts" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-info shadow-sm">
+                <i class="fas fa-list fa-sm text-white-50"></i> @Localizer["Manage Accounts"]
+            </a>
+            <a asp-controller="Ledger" asp-action="CreateTransaction" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-primary shadow-sm">
+                <i class="fas fa-plus fa-sm text-white-50"></i> @Localizer["New Transaction"]
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body py-2">
+            <form method="get" class="d-flex align-items-center flex-wrap gap-2">
                 <input type="hidden" name="id" value="@Model.Entity.Id" />
                 @if (Model.FilteredAccount != null)
                 {
                     <input type="hidden" name="accountId" value="@Model.FilteredAccount.Id" />
                 }
-                <div class="d-flex align-items-center">
-                    <i class="fas fa-calendar-alt text-primary mr-2" style="font-size: 14px;"></i>
-                    <select name="year" class="form-control form-control-sm" onchange="this.form.fromDate.value='';this.form.toDate.value='';this.form.submit()" style="border: 1px solid #e3e6f0; border-radius: 6px; padding: 6px 12px; min-width: 90px; font-weight: 500; cursor: pointer;">
+                <div class="d-flex align-items-center gap-1">
+                    <i class="fas fa-calendar-alt text-primary" style="font-size: 14px;"></i>
+                    <select name="year" class="form-select form-select-sm" onchange="this.form.fromDate.value='';this.form.toDate.value='';this.form.submit()" style="min-width: 90px; cursor: pointer;">
                         @for (int y = DateTime.UtcNow.Year; y >= 2020; y--)
                         {
                             <!option value="@y" @(Model.Year == y ? "selected" : "")>@y</!option>
                         }
                     </select>
                 </div>
-                <div class="d-flex align-items-center">
-                    <i class="fas fa-calendar-day text-info mr-2" style="font-size: 14px;"></i>
-                    <select name="month" class="form-control form-control-sm" onchange="this.form.fromDate.value='';this.form.toDate.value='';this.form.submit()" style="border: 1px solid #e3e6f0; border-radius: 6px; padding: 6px 12px; min-width: 120px; font-weight: 500; cursor: pointer;">
+                <div class="d-flex align-items-center gap-1">
+                    <i class="fas fa-calendar-day text-info" style="font-size: 14px;"></i>
+                    <select name="month" class="form-select form-select-sm" onchange="this.form.fromDate.value='';this.form.toDate.value='';this.form.submit()" style="min-width: 120px; cursor: pointer;">
                         <!option value="">@Localizer["All Year"]</!option>
                         @for (int m = 1; m <= 12; m++)
                         {
@@ -70,25 +98,19 @@
                         }
                     </select>
                 </div>
-                <div class="d-flex align-items-center gap-1">
-                    <input type="date" name="fromDate" value="@fromDateStr" class="form-control form-control-sm" title="@Localizer["From Date"]" />
+                <div class="vr d-none d-md-block mx-1"></div>
+                <div class="d-flex align-items-center flex-wrap gap-1">
+                    <input type="date" name="fromDate" value="@fromDateStr" class="form-control form-control-sm" style="width: auto;" title="@Localizer["From Date"]" />
                     <span class="text-muted">–</span>
-                    <input type="date" name="toDate" value="@toDateStr" class="form-control form-control-sm" title="@Localizer["To Date"]" />
+                    <input type="date" name="toDate" value="@toDateStr" class="form-control form-control-sm" style="width: auto;" title="@Localizer["To Date"]" />
                     <button type="submit" class="btn btn-sm btn-outline-primary">@Localizer["Apply"]</button>
+                    @if (fromDateStr != null && toDateStr != null)
+                    {
+                        <a asp-action="Dashboard" asp-route-id="@Model.Entity.Id" asp-route-accountId="@accountId" class="btn btn-sm btn-outline-secondary">@Localizer["Reset"]</a>
+                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle ms-1">@fromDateStr – @toDateStr</span>
+                    }
                 </div>
             </form>
-            <a asp-controller="Ledger" asp-action="ExportTrialBalanceCsv" asp-route-id="@Model.Entity.Id" asp-route-year="@Model.Year" asp-route-month="@Model.Month" asp-route-fromDate="@fromDateStr" asp-route-toDate="@toDateStr" class="btn btn-sm btn-outline-success shadow-sm">
-                <i class="fas fa-balance-scale fa-sm"></i> @Localizer["Trial Balance CSV"]
-            </a>
-            <a asp-controller="Ledger" asp-action="ExportTransactionsCsv" asp-route-id="@Model.Entity.Id" asp-route-accountId="@accountId" asp-route-year="@Model.Year" asp-route-month="@Model.Month" asp-route-fromDate="@fromDateStr" asp-route-toDate="@toDateStr" class="btn btn-sm btn-outline-secondary shadow-sm">
-                <i class="fas fa-file-csv fa-sm"></i> @Localizer["Journal CSV"]
-            </a>
-            <a asp-controller="Ledger" asp-action="Accounts" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-info shadow-sm">
-                <i class="fas fa-list fa-sm text-white-50"></i> @Localizer["Manage Accounts"]
-            </a>
-            <a asp-controller="Ledger" asp-action="CreateTransaction" asp-route-id="@Model.Entity.Id" class="btn btn-sm btn-primary shadow-sm">
-                <i class="fas fa-plus fa-sm text-white-50"></i> @Localizer["New Transaction"]
-            </a>
         </div>
     </div>
 
