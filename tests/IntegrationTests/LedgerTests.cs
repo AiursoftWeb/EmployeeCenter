@@ -658,4 +658,261 @@ public class LedgerTests : TestBase
         Assert.IsTrue(trend.LiabilityData[currentMonthIndex].HasValue,
             $"Liability data for month {currentMonthIndex} should have a value after transactions.");
     }
+
+    [TestMethod]
+    public async Task DashboardSummaryAndChart_SubtractIncomeAndExpenseReversals()
+    {
+        int entityId;
+        int merchantAssetId, hkdBankId, salesRevenueId, processingFeesId;
+        var txTime = DateTime.UtcNow.AddMinutes(-5);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var entity = new CompanyEntity
+            {
+                CompanyName = "Reversal Net Flow Entity",
+                EntityCode = "RNFE01",
+                BaseCurrency = "USD",
+                CreateLedger = true
+            };
+            db.CompanyEntities.Add(entity);
+            await db.SaveChangesAsync();
+            entityId = entity.Id;
+
+            var merchantAsset = new FinanceAccount
+            {
+                CompanyEntityId = entityId,
+                AccountName = "Merchant Account",
+                AccountType = FinanceAccountType.Asset,
+                Currency = "USD",
+                ShowInDashboard = true
+            };
+            var hkdBank = new FinanceAccount
+            {
+                CompanyEntityId = entityId,
+                AccountName = "HKD Bank",
+                AccountType = FinanceAccountType.Asset,
+                Currency = "HKD",
+                ShowInDashboard = true
+            };
+            var salesRevenue = new FinanceAccount
+            {
+                CompanyEntityId = entityId,
+                AccountName = "Sales Revenue",
+                AccountType = FinanceAccountType.Income,
+                Currency = "USD",
+                ShowInDashboard = true
+            };
+            var processingFees = new FinanceAccount
+            {
+                CompanyEntityId = entityId,
+                AccountName = "Processing Fees",
+                AccountType = FinanceAccountType.Expense,
+                Currency = "USD",
+                ShowInDashboard = true
+            };
+            db.FinanceAccounts.AddRange(merchantAsset, hkdBank, salesRevenue, processingFees);
+            await db.SaveChangesAsync();
+
+            merchantAssetId = merchantAsset.Id;
+            hkdBankId = hkdBank.Id;
+            salesRevenueId = salesRevenue.Id;
+            processingFeesId = processingFees.Id;
+
+            db.Transactions.AddRange(
+                // Gross revenue: 29 + 29 = 58 USD
+                new Transaction
+                {
+                    Description = "Sale #1",
+                    SourceAccountId = salesRevenueId,
+                    DestinationAccountId = merchantAssetId,
+                    Amount = 29m,
+                    ExchangeRate = 1m,
+                    TransactionTime = txTime
+                },
+                new Transaction
+                {
+                    Description = "Sale #2",
+                    SourceAccountId = salesRevenueId,
+                    DestinationAccountId = merchantAssetId,
+                    Amount = 29m,
+                    ExchangeRate = 1m,
+                    TransactionTime = txTime
+                },
+                // Same-currency customer refund (Asset -> Income): -29 USD
+                new Transaction
+                {
+                    Description = "Refund #2",
+                    SourceAccountId = merchantAssetId,
+                    DestinationAccountId = salesRevenueId,
+                    Amount = 29m,
+                    ExchangeRate = 1m,
+                    TransactionTime = txTime
+                },
+                // Cross-currency customer refund (HKD Asset -> USD Income): 80 HKD * 0.125 = -10 USD
+                new Transaction
+                {
+                    Description = "Cross-currency refund",
+                    SourceAccountId = hkdBankId,
+                    DestinationAccountId = salesRevenueId,
+                    Amount = 80m,
+                    ExchangeRate = 0.125m,
+                    TransactionTime = txTime
+                },
+                // Gross expense: 19 USD
+                new Transaction
+                {
+                    Description = "Payment processing fees",
+                    SourceAccountId = merchantAssetId,
+                    DestinationAccountId = processingFeesId,
+                    Amount = 19m,
+                    ExchangeRate = 1m,
+                    TransactionTime = txTime
+                },
+                // Expense rebate / reversal (Expense -> Asset): -16.72 USD
+                new Transaction
+                {
+                    Description = "Fee rebate",
+                    SourceAccountId = processingFeesId,
+                    DestinationAccountId = merchantAssetId,
+                    Amount = 16.72m,
+                    ExchangeRate = 1m,
+                    TransactionTime = txTime
+                });
+            await db.SaveChangesAsync();
+        }
+
+        await LoginAsAdmin();
+
+        // 1. Company-wide summary must match net double-entry Income/Expense balances.
+        var summaryResponse = await Http.GetAsync(
+            $"/Ledger/DashboardSummaryApi?id={entityId}&year={txTime.Year}&month={txTime.Month}");
+        summaryResponse.EnsureSuccessStatusCode();
+        var summary = await summaryResponse.Content.ReadFromJsonAsync<DashboardSummaryResponse>();
+        Assert.IsNotNull(summary);
+        Assert.AreEqual(19m, summary.RevenueForPeriod);
+        Assert.AreEqual(19m, summary.TotalInflow);
+        Assert.AreEqual(2.28m, summary.ExpensesForPeriod);
+        Assert.AreEqual(2.28m, summary.TotalOutflow);
+        Assert.AreEqual(16.72m, summary.NetIncomeForPeriod);
+        Assert.AreEqual(2.28m, summary.MonthlyBurnRate);
+
+        var revenueAccount = summary.Accounts.Single(a => a.Id == salesRevenueId);
+        var expenseAccount = summary.Accounts.Single(a => a.Id == processingFeesId);
+        Assert.AreEqual(revenueAccount.Balance, summary.RevenueForPeriod);
+        Assert.AreEqual(expenseAccount.Balance, summary.ExpensesForPeriod);
+
+        // 2. Company-wide monthly chart must also reflect net revenue and net expense.
+        var chartResponse = await Http.GetAsync($"/Ledger/DashboardChartApi?id={entityId}&year={txTime.Year}");
+        chartResponse.EnsureSuccessStatusCode();
+        var chart = await chartResponse.Content.ReadFromJsonAsync<DashboardChartResponse>();
+        Assert.IsNotNull(chart);
+        Assert.AreEqual(19m, chart.InflowData[txTime.Month - 1]);
+        Assert.AreEqual(2.28m, chart.OutflowData[txTime.Month - 1]);
+
+        // 3. Single-account summary must continue showing gross inflows/outflows for that account.
+        var accountSummaryResponse = await Http.GetAsync(
+            $"/Ledger/DashboardSummaryApi?id={entityId}&accountId={merchantAssetId}&year={txTime.Year}&month={txTime.Month}");
+        accountSummaryResponse.EnsureSuccessStatusCode();
+        var accountSummary = await accountSummaryResponse.Content.ReadFromJsonAsync<DashboardSummaryResponse>();
+        Assert.IsNotNull(accountSummary);
+        Assert.AreEqual(74.72m, accountSummary.TotalInflow);
+        Assert.AreEqual(48m, accountSummary.TotalOutflow);
+        Assert.AreEqual(26.72m, accountSummary.FilteredAccountBalance);
+    }
+
+    [TestMethod]
+    public async Task DashboardSummaryApi_WithMoreThan100Transactions_DoesNotTruncateTotals()
+    {
+        int entityId;
+        int bankId;
+        var year = DateTime.UtcNow.Year;
+        var baseTime = new DateTime(year, 1, 15, 0, 0, 0, DateTimeKind.Utc);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var entity = new CompanyEntity
+            {
+                CompanyName = "High Volume Ledger Entity",
+                EntityCode = "HVLE01",
+                BaseCurrency = "USD",
+                CreateLedger = true
+            };
+            db.CompanyEntities.Add(entity);
+            await db.SaveChangesAsync();
+            entityId = entity.Id;
+
+            var bank = new FinanceAccount
+            {
+                CompanyEntityId = entityId,
+                AccountName = "Main Bank",
+                AccountType = FinanceAccountType.Asset,
+                Currency = "USD",
+                ShowInDashboard = true
+            };
+            var sales = new FinanceAccount
+            {
+                CompanyEntityId = entityId,
+                AccountName = "Sales",
+                AccountType = FinanceAccountType.Income,
+                Currency = "USD",
+                ShowInDashboard = true
+            };
+            var ops = new FinanceAccount
+            {
+                CompanyEntityId = entityId,
+                AccountName = "Operations",
+                AccountType = FinanceAccountType.Expense,
+                Currency = "USD",
+                ShowInDashboard = true
+            };
+            db.FinanceAccounts.AddRange(bank, sales, ops);
+            await db.SaveChangesAsync();
+            bankId = bank.Id;
+
+            for (var i = 0; i < 105; i++)
+            {
+                db.Transactions.Add(new Transaction
+                {
+                    Description = $"Order {i + 1}",
+                    SourceAccountId = sales.Id,
+                    DestinationAccountId = bankId,
+                    Amount = 10m,
+                    ExchangeRate = 1m,
+                    TransactionTime = baseTime.AddMinutes(i)
+                });
+                db.Transactions.Add(new Transaction
+                {
+                    Description = $"Expense {i + 1}",
+                    SourceAccountId = bankId,
+                    DestinationAccountId = ops.Id,
+                    Amount = 2m,
+                    ExchangeRate = 1m,
+                    TransactionTime = baseTime.AddMinutes(i)
+                });
+            }
+
+            await db.SaveChangesAsync();
+        }
+
+        await LoginAsAdmin();
+
+        var companySummaryResponse = await Http.GetAsync($"/Ledger/DashboardSummaryApi?id={entityId}&year={year}");
+        companySummaryResponse.EnsureSuccessStatusCode();
+        var companySummary = await companySummaryResponse.Content.ReadFromJsonAsync<DashboardSummaryResponse>();
+        Assert.IsNotNull(companySummary);
+        Assert.AreEqual(1050m, companySummary.RevenueForPeriod);
+        Assert.AreEqual(210m, companySummary.ExpensesForPeriod);
+        Assert.AreEqual(840m, companySummary.NetIncomeForPeriod);
+
+        var accountSummaryResponse = await Http.GetAsync(
+            $"/Ledger/DashboardSummaryApi?id={entityId}&accountId={bankId}&year={year}");
+        accountSummaryResponse.EnsureSuccessStatusCode();
+        var accountSummary = await accountSummaryResponse.Content.ReadFromJsonAsync<DashboardSummaryResponse>();
+        Assert.IsNotNull(accountSummary);
+        Assert.AreEqual(1050m, accountSummary.TotalInflow);
+        Assert.AreEqual(210m, accountSummary.TotalOutflow);
+    }
 }

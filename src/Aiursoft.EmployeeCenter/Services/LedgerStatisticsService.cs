@@ -17,8 +17,10 @@ public class LedgerStatisticsService(EmployeeCenterDbContext dbContext, LedgerBa
     /// Returns monthly inflow/outflow arrays (12 elements each) for the given year.
     /// When <paramref name="accountId"/> is specified, inflow = money entering that account,
     /// outflow = money leaving that account.
-    /// When <paramref name="accountId"/> is null, inflow = company-wide Income,
-    /// outflow = company-wide Expense, both converted to base currency via <paramref name="rates"/>.
+    /// When <paramref name="accountId"/> is null, inflow = company-wide net Income
+    /// (Income outflows minus reversals returning to Income) and outflow = company-wide net Expense
+    /// (Expense inflows minus reversals/rebates leaving Expense), both converted to base currency
+    /// via <paramref name="rates"/>.
     /// </summary>
     public async Task<MonthlyChartData> GetMonthlyChartDataAsync(
         int entityId, int? accountId, int year, Dictionary<string, decimal> rates)
@@ -62,6 +64,17 @@ public class LedgerStatisticsService(EmployeeCenterDbContext dbContext, LedgerBa
             foreach (var g in inflowRows.GroupBy(t => new { t.TransactionTime.Month, t.Currency }))
                 chartInflow[g.Key.Month - 1] += g.Sum(t => t.Amount) * rates.GetValueOrDefault(g.Key.Currency, 1);
 
+            var incomeReversalRows = await dbContext.Transactions
+                .Where(t => t.DestinationAccount!.CompanyEntityId == entityId &&
+                            t.DestinationAccount!.AccountType == FinanceAccountType.Income &&
+                            t.TransactionTime >= yearStart && t.TransactionTime < yearEnd)
+                .Select(t => new { t.TransactionTime, t.DestinationAccount!.Currency, ConvertedAmount = t.Amount * t.ExchangeRate })
+                .AsNoTracking()
+                .ToListAsync();
+
+            foreach (var g in incomeReversalRows.GroupBy(t => new { t.TransactionTime.Month, t.Currency }))
+                chartInflow[g.Key.Month - 1] -= g.Sum(t => t.ConvertedAmount) * rates.GetValueOrDefault(g.Key.Currency, 1);
+
             var outflowRows = await dbContext.Transactions
                 .Where(t => t.DestinationAccount!.CompanyEntityId == entityId &&
                             t.DestinationAccount!.AccountType == FinanceAccountType.Expense &&
@@ -72,6 +85,17 @@ public class LedgerStatisticsService(EmployeeCenterDbContext dbContext, LedgerBa
 
             foreach (var g in outflowRows.GroupBy(t => new { t.TransactionTime.Month, t.Currency }))
                 chartOutflow[g.Key.Month - 1] += g.Sum(t => t.ConvertedAmount) * rates.GetValueOrDefault(g.Key.Currency, 1);
+
+            var expenseReversalRows = await dbContext.Transactions
+                .Where(t => t.SourceAccount!.CompanyEntityId == entityId &&
+                            t.SourceAccount!.AccountType == FinanceAccountType.Expense &&
+                            t.TransactionTime >= yearStart && t.TransactionTime < yearEnd)
+                .Select(t => new { t.TransactionTime, t.SourceAccount!.Currency, t.Amount })
+                .AsNoTracking()
+                .ToListAsync();
+
+            foreach (var g in expenseReversalRows.GroupBy(t => new { t.TransactionTime.Month, t.Currency }))
+                chartOutflow[g.Key.Month - 1] -= g.Sum(t => t.Amount) * rates.GetValueOrDefault(g.Key.Currency, 1);
         }
 
         return new MonthlyChartData
@@ -239,40 +263,78 @@ public class LedgerStatisticsService(EmployeeCenterDbContext dbContext, LedgerBa
     // ────────────────────────────────────
 
     /// <summary>
-    /// Computes total inflow and outflow for a period.
+    /// Computes total inflow and outflow for a period without truncating by transaction count.
     /// For a specific account: inflow = money entering, outflow = money leaving.
-    /// For company-wide: inflow = Income-type outflows, outflow = Expense-type inflows,
+    /// For company-wide: inflow = net Income (Income outflows minus reversals returning to Income),
+    /// outflow = net Expense (Expense inflows minus reversals/rebates leaving Expense),
     /// both converted to base currency.
     /// </summary>
     public async Task<FlowSummary> GetFlowSummaryAsync(
         int entityId, int? accountId, DateTime startTime, DateTime endTime, Dictionary<string, decimal> rates)
     {
-        var recentTransactions = await GetRecentTransactionsQueryBase(entityId, accountId, startTime, endTime)
-            .OrderByDescending(t => t.TransactionTime)
-            .Take(100)
-            .ToListAsync();
-
         decimal totalInflow;
         decimal totalOutflow;
 
         if (accountId.HasValue)
         {
-            totalInflow = recentTransactions
-                .Where(t => t.DestinationAccountId == accountId)
-                .Sum(t => t.Amount * t.ExchangeRate);
-            totalOutflow = recentTransactions
-                .Where(t => t.SourceAccountId == accountId)
-                .Sum(t => t.Amount);
+            var inflowAmounts = await dbContext.Transactions
+                .Where(t => t.DestinationAccountId == accountId &&
+                            t.DestinationAccount!.CompanyEntityId == entityId &&
+                            t.TransactionTime >= startTime && t.TransactionTime < endTime)
+                .Select(t => t.Amount * t.ExchangeRate)
+                .ToListAsync();
+
+            var outflowAmounts = await dbContext.Transactions
+                .Where(t => t.SourceAccountId == accountId &&
+                            t.SourceAccount!.CompanyEntityId == entityId &&
+                            t.TransactionTime >= startTime && t.TransactionTime < endTime)
+                .Select(t => t.Amount)
+                .ToListAsync();
+
+            totalInflow = inflowAmounts.Sum();
+            totalOutflow = outflowAmounts.Sum();
         }
         else
         {
-            totalInflow = recentTransactions
-                .Where(t => t.SourceAccount!.AccountType == FinanceAccountType.Income)
-                .Sum(t => t.Amount * rates.GetValueOrDefault(t.SourceAccount!.Currency, 1));
+            var incomeByCurrency = await dbContext.Transactions
+                .Where(t => t.SourceAccount!.CompanyEntityId == entityId &&
+                            t.SourceAccount!.AccountType == FinanceAccountType.Income &&
+                            t.TransactionTime >= startTime && t.TransactionTime < endTime)
+                .GroupBy(t => t.SourceAccount!.Currency)
+                .Select(g => new { Currency = g.Key, Sum = g.Sum(t => t.Amount) })
+                .ToListAsync();
 
-            totalOutflow = recentTransactions
-                .Where(t => t.DestinationAccount!.AccountType == FinanceAccountType.Expense)
-                .Sum(t => t.Amount * t.ExchangeRate * rates.GetValueOrDefault(t.DestinationAccount!.Currency, 1));
+            var incomeReversalByCurrency = await dbContext.Transactions
+                .Where(t => t.DestinationAccount!.CompanyEntityId == entityId &&
+                            t.DestinationAccount!.AccountType == FinanceAccountType.Income &&
+                            t.TransactionTime >= startTime && t.TransactionTime < endTime)
+                .GroupBy(t => t.DestinationAccount!.Currency)
+                .Select(g => new { Currency = g.Key, Sum = g.Sum(t => t.Amount * t.ExchangeRate) })
+                .ToListAsync();
+
+            var expenseByCurrency = await dbContext.Transactions
+                .Where(t => t.DestinationAccount!.CompanyEntityId == entityId &&
+                            t.DestinationAccount!.AccountType == FinanceAccountType.Expense &&
+                            t.TransactionTime >= startTime && t.TransactionTime < endTime)
+                .GroupBy(t => t.DestinationAccount!.Currency)
+                .Select(g => new { Currency = g.Key, Sum = g.Sum(t => t.Amount * t.ExchangeRate) })
+                .ToListAsync();
+
+            var expenseReversalByCurrency = await dbContext.Transactions
+                .Where(t => t.SourceAccount!.CompanyEntityId == entityId &&
+                            t.SourceAccount!.AccountType == FinanceAccountType.Expense &&
+                            t.TransactionTime >= startTime && t.TransactionTime < endTime)
+                .GroupBy(t => t.SourceAccount!.Currency)
+                .Select(g => new { Currency = g.Key, Sum = g.Sum(t => t.Amount) })
+                .ToListAsync();
+
+            totalInflow =
+                incomeByCurrency.Sum(x => x.Sum * rates.GetValueOrDefault(x.Currency, 1)) -
+                incomeReversalByCurrency.Sum(x => x.Sum * rates.GetValueOrDefault(x.Currency, 1));
+
+            totalOutflow =
+                expenseByCurrency.Sum(x => x.Sum * rates.GetValueOrDefault(x.Currency, 1)) -
+                expenseReversalByCurrency.Sum(x => x.Sum * rates.GetValueOrDefault(x.Currency, 1));
         }
 
         return new FlowSummary
@@ -303,7 +365,8 @@ public class LedgerStatisticsService(EmployeeCenterDbContext dbContext, LedgerBa
     // ────────────────────────────────────
 
     /// <summary>
-    /// Calculates the monthly burn rate (total Expense in the last 30 days), converted to base currency.
+    /// Calculates the monthly burn rate (net Expense in the last 30 days, subtracting expense reversals/rebates),
+    /// converted to base currency.
     /// </summary>
     public async Task<decimal> GetBurnRateAsync(int entityId, Dictionary<string, decimal> rates)
     {
@@ -316,7 +379,16 @@ public class LedgerStatisticsService(EmployeeCenterDbContext dbContext, LedgerBa
             .Select(g => new { Currency = g.Key, Sum = g.Sum(t => t.Amount * t.ExchangeRate) })
             .ToListAsync();
 
-        return burnByCurrency.Sum(b => b.Sum * rates.GetValueOrDefault(b.Currency, 1));
+        var reversalByCurrency = await dbContext.Transactions
+            .Where(t => t.SourceAccount!.CompanyEntityId == entityId &&
+                        t.SourceAccount!.AccountType == FinanceAccountType.Expense &&
+                        t.TransactionTime >= thirtyDaysAgo)
+            .GroupBy(t => t.SourceAccount!.Currency)
+            .Select(g => new { Currency = g.Key, Sum = g.Sum(t => t.Amount) })
+            .ToListAsync();
+
+        return burnByCurrency.Sum(b => b.Sum * rates.GetValueOrDefault(b.Currency, 1)) -
+               reversalByCurrency.Sum(b => b.Sum * rates.GetValueOrDefault(b.Currency, 1));
     }
 
     /// <summary>
