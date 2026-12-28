@@ -30,17 +30,29 @@
   <data name="Edit" xml:space="preserve">
     <value>編集</value>
   </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>CSVエクスポート</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>絞り込み</value>
+  </data>
   <data name="Fix Error" xml:space="preserve">
     <value>エラーを修正</value>
   </data>
   <data name="From" xml:space="preserve">
     <value>送信元</value>
   </data>
+  <data name="From Date" xml:space="preserve">
+    <value>開始日</value>
+  </data>
   <data name="Invoice" xml:space="preserve">
     <value>請求書</value>
   </data>
   <data name="Ledger" xml:space="preserve">
     <value>勘定</value>
+  </data>
+  <data name="Missing Attachments" xml:space="preserve">
+    <value>添付ファイルなし</value>
   </data>
   <data name="New Transaction" xml:space="preserve">
     <value>新規取引</value>
@@ -51,11 +63,17 @@
   <data name="OCR" xml:space="preserve">
     <value>OCR</value>
   </data>
+  <data name="Reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
   <data name="Supporting Materials" xml:space="preserve">
     <value>補足資料</value>
   </data>
   <data name="To" xml:space="preserve">
     <value>宛先</value>
+  </data>
+  <data name="To Date" xml:space="preserve">
+    <value>終了日</value>
   </data>
   <data name="Transactions" xml:space="preserve">
     <value>取引</value>
