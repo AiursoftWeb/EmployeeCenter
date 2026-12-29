@@ -101,41 +101,61 @@ public class Phase3HrAndCollaborationApiAndCliTests : TestBase
         return (user.Id, email, apiKey);
     }
 
-    private static DateTime FindFutureWorkingDay(int minDaysAhead)
+    private static DateTime FindWorkingDayInCurrentYear(int preferredMinDaysAhead, DateTime? exclude = null)
     {
         var today = DateTime.UtcNow.Date;
         var yearEnd = new DateTime(today.Year, 12, 31);
-        var candidate = today.AddDays(minDaysAhead);
-        while (candidate <= yearEnd)
+        var minDate = today.AddDays(-7);
+
+        for (var candidate = today.AddDays(preferredMinDaysAhead); candidate <= yearEnd; candidate = candidate.AddDays(1))
+        {
+            if (candidate.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday) && candidate != exclude)
+            {
+                return candidate;
+            }
+        }
+
+        for (var candidate = today; candidate <= yearEnd; candidate = candidate.AddDays(1))
+        {
+            if (candidate.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday) && candidate != exclude)
+            {
+                return candidate;
+            }
+        }
+
+        for (var candidate = today.AddDays(-1); candidate >= minDate; candidate = candidate.AddDays(-1))
+        {
+            if (candidate.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday) && candidate != exclude)
+            {
+                return candidate;
+            }
+        }
+
+        return today;
+    }
+
+    private static DateTime? TryFindWithdrawableWorkingDayInCurrentYear(int preferredMinDaysAhead)
+    {
+        var today = DateTime.UtcNow.Date;
+        var yearEnd = new DateTime(today.Year, 12, 31);
+
+        for (var candidate = today.AddDays(preferredMinDaysAhead); candidate <= yearEnd; candidate = candidate.AddDays(1))
         {
             if (candidate.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday))
             {
                 return candidate;
             }
-
-            candidate = candidate.AddDays(1);
         }
 
-        // Fallback if minDaysAhead crosses yearEnd: still pick a working day > 24h ahead in the current year if available.
-        candidate = today.AddDays(2);
-        while (candidate <= yearEnd)
+        for (var candidate = today.AddDays(2); candidate <= yearEnd; candidate = candidate.AddDays(1))
         {
             if (candidate.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday))
             {
                 return candidate;
             }
-
-            candidate = candidate.AddDays(1);
         }
 
-        // Final fallback for the last two days of December: pick the first working day > 24h ahead in the next year.
-        candidate = today.AddDays(2);
-        while (candidate.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday)
-        {
-            candidate = candidate.AddDays(1);
-        }
-
-        return candidate;
+        return null;
     }
 
     [TestMethod]
@@ -362,8 +382,9 @@ public class Phase3HrAndCollaborationApiAndCliTests : TestBase
         var initialRemaining = JObject.Parse(initialRes.StdOut)["balance"]!.Value<decimal>("remainingAnnualLeave");
         Assert.IsTrue(initialRemaining >= 2m, $"Expected >= 2 annual leave days, got {initialRemaining}");
 
-        // 2. Apply for a future working day (> 2 days out so withdrawal is also testable).
-        var leaveDay1 = FindFutureWorkingDay(minDaysAhead: 3);
+        // 2. Apply for a working day within the current year (leaving a >24h future day available for withdrawal when possible).
+        var leaveDay2 = TryFindWithdrawableWorkingDayInCurrentYear(preferredMinDaysAhead: 8);
+        var leaveDay1 = FindWorkingDayInCurrentYear(preferredMinDaysAhead: 3, exclude: leaveDay2);
         var leaveDay1Str = leaveDay1.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
         var applyRes = await EmplCommandApp.Create(subEnv).TestRunAsync([
@@ -439,26 +460,42 @@ public class Phase3HrAndCollaborationApiAndCliTests : TestBase
         Assert.IsTrue(JObject.Parse(adminSearchCalRes.StdOut)["searchedUserLeaves"]!.Any(l => l.Value<int>("id") == leave1Id));
 
         // 4. Apply for a second future day & withdraw (>24h) refunds balance.
-        var leaveDay2 = FindFutureWorkingDay(minDaysAhead: 8);
-        if (leaveDay2 == leaveDay1)
+        int leave2Id;
+        if (leaveDay2.HasValue)
         {
-            leaveDay2 = leaveDay1.AddDays(1);
-            while (leaveDay2.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday)
+            var leave2 = (await subClient.ApplyLeaveAsync(new ApplyLeaveRequest
             {
-                leaveDay2 = leaveDay2.AddDays(1);
-            }
+                LeaveType = "AnnualLeave",
+                StartDate = leaveDay2.Value,
+                EndDate = leaveDay2.Value,
+                Reason = "Will withdraw"
+            })).Leave;
+            leave2Id = leave2.Id;
+        }
+        else
+        {
+            // On Dec 30-31 no working day > 24h ahead remains in the current year, so seed a >24h pending leave directly.
+            using var scope = Server!.Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
+            var futureDate = DateTime.UtcNow.Date.AddDays(5);
+            var seeded = new LeaveApplication
+            {
+                UserId = subId,
+                LeaveType = LeaveType.AnnualLeave,
+                StartDate = futureDate,
+                EndDate = futureDate,
+                TotalDays = 1m,
+                Reason = "Will withdraw",
+                IsPending = true,
+                IsApproved = false
+            };
+            db.LeaveApplications.Add(seeded);
+            await db.SaveChangesAsync();
+            leave2Id = seeded.Id;
         }
 
-        var leave2 = (await subClient.ApplyLeaveAsync(new ApplyLeaveRequest
-        {
-            LeaveType = "AnnualLeave",
-            StartDate = leaveDay2,
-            EndDate = leaveDay2,
-            Reason = "Will withdraw"
-        })).Leave;
-
         var withdrawRes = await EmplCommandApp.Create(subEnv).TestRunAsync([
-            "leave", "withdraw", "--id", leave2.Id.ToString(CultureInfo.InvariantCulture), "--json"
+            "leave", "withdraw", "--id", leave2Id.ToString(CultureInfo.InvariantCulture), "--json"
         ]);
         Assert.AreEqual(0, withdrawRes.ProgramReturn, withdrawRes.StdErr);
         Assert.AreEqual("Withdrawn", JObject.Parse(withdrawRes.StdOut)["leave"]!.Value<string>("status"));
