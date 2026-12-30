@@ -171,29 +171,21 @@ public class LeaveTests
         // 2. Initialize Allocation (Visit Index)
         await _http.GetAsync("/Leave/Index");
 
-        // 3. Apply for FUTURE leave within the current calendar year whenever possible (or seed next year balance on Dec 31).
+        // 3. Apply for FUTURE leave within the current calendar year. The server rejects
+        // applications beyond Dec 31 and withdrawals within 24 hours of the start date, so
+        // prefer a date comfortably in the future but never beyond the current year. Near
+        // the year end (Dec 30-31) the only remaining in-year date starts within 24 hours:
+        // apply for it anyway and expect the withdrawal to be rejected.
         // Mark the selected date as a work day so the test remains deterministic around public holidays and year boundaries.
         var today = DateTime.UtcNow.Date;
         var yearEnd = new DateTime(today.Year, 12, 31);
-        var futureLeaveDate = today.AddDays(30) <= yearEnd
-            ? today.AddDays(30)
-            : (today.AddDays(14) <= yearEnd ? today.AddDays(14) : today.AddDays(2));
+        var preferredLeaveDate = today.AddDays(30);
+        var futureLeaveDate = preferredLeaveDate <= yearEnd ? preferredLeaveDate : yearEnd;
+        var canWithdraw = DateTime.UtcNow.AddHours(24) <= futureLeaveDate;
         var userId = await GetUserIdByEmail(email);
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
-            if (futureLeaveDate.Year != today.Year &&
-                !await db.LeaveBalances.AnyAsync(b => b.UserId == userId && b.Year == futureLeaveDate.Year))
-            {
-                db.LeaveBalances.Add(new LeaveBalance
-                {
-                    UserId = userId,
-                    Year = futureLeaveDate.Year,
-                    AnnualLeaveAllocation = 12,
-                    SickLeaveAllocation = 7
-                });
-            }
-
             var existingHoliday = await db.AdjustedHolidays.FirstOrDefaultAsync(h => h.Date == futureLeaveDate);
             if (existingHoliday == null)
             {
@@ -238,9 +230,10 @@ public class LeaveTests
         // And method is POST.
 
         // Need token for withdraw form? Yes, ValidateAntiForgeryToken is on.
-        // I need to get token from Index page which has the form?
-        // Or just get any token from Leave/Index.
-        var withdrawToken = await GetAntiCsrfToken("/Leave/Index");
+        // The withdraw form on the Index page only renders for leaves starting more than
+        // 24 hours from now, so near the year end we take any token from the Apply page
+        // instead (the antiforgery token is not bound to a specific form).
+        var withdrawToken = await GetAntiCsrfToken("/Leave/Apply");
 
         // The form submits to /Leave/Withdraw/{id}
         var withdrawResponse = await _http.PostAsync($"/Leave/Withdraw/{leaveId}", new FormUrlEncodedContent(new Dictionary<string, string>
@@ -248,14 +241,23 @@ public class LeaveTests
             { "__RequestVerificationToken", withdrawToken }
         }));
 
-        Assert.AreEqual(HttpStatusCode.Found, withdrawResponse.StatusCode); // Redirect to Index
+        // The leave starts within 24 hours near the year end, so the server must refuse
+        // the withdrawal. Otherwise the withdrawal succeeds and the leave is marked withdrawn.
+        if (canWithdraw)
+        {
+            Assert.AreEqual(HttpStatusCode.Found, withdrawResponse.StatusCode); // Redirect to Index
+        }
+        else
+        {
+            Assert.AreEqual(HttpStatusCode.BadRequest, withdrawResponse.StatusCode);
+        }
 
         // 6. Verify IsWithdrawn
         using (var scope = _server!.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<EmployeeCenterDbContext>();
             var leave = await db.LeaveApplications.FindAsync(leaveId);
-            Assert.IsTrue(leave!.IsWithdrawn);
+            Assert.AreEqual(canWithdraw, leave!.IsWithdrawn);
         }
     }
 
