@@ -251,7 +251,11 @@ public class DnsAuditControllerTests : TestBase
     public async Task AuditSettingsPageUsesGeneratedChineseResources()
     {
         await LoginAsAdmin();
-        var response = await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/ServiceAudit/Settings");
+        var response = await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["culture"] = "zh-CN",
+            ["returnUrl"] = "/ServiceAudit/Settings"
+        }));
         Assert.AreEqual(HttpStatusCode.Found, response.StatusCode);
         var html = WebUtility.HtmlDecode(await Http.GetStringAsync("/ServiceAudit/Settings"));
         Assert.Contains("审计设置", html);

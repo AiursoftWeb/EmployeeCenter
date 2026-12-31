@@ -40,11 +40,11 @@ public class QualificationsTests : TestBase
     {
         await LoginAsAdmin();
         var qualification = await UploadQualification();
-        await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/Qualifications");
+        await SetCultureAsync("zh-CN", "/Qualifications");
         var chinesePage = await Http.GetAsync("/Qualifications");
         var chineseHtml = await chinesePage.Content.ReadAsStringAsync();
         Assert.Contains(WebUtility.HtmlEncode("业务资质"), chineseHtml);
-        await Http.GetAsync("/Culture/Set?culture=en-US&returnUrl=/Qualifications");
+        await SetCultureAsync("en-US", "/Qualifications");
         await Http.GetAsync("/Account/LogOff");
         var (email, _) = await RegisterAndLoginAsync();
         using (var scope = Server!.Services.CreateScope())
@@ -141,7 +141,7 @@ public class QualificationsTests : TestBase
         var detailBody = PageBody(await traceDetail.Content.ReadAsStringAsync());
         Assert.Contains(record.Id.ToString(), detailBody);
         Assert.DoesNotContain("/Qualifications", detailBody);
-        await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/ManageQualifications");
+        await SetCultureAsync("zh-CN", "/ManageQualifications");
         var chineseDetail = await Http.GetAsync($"/ManageQualifications/Record/{record.Id}");
         Assert.Contains("资质生成记录详情", PageBody(WebUtility.HtmlDecode(await chineseDetail.Content.ReadAsStringAsync())));
         var detected = await Upload("/ManageQualifications/Detect", "ImagePath", "copy.png", archivedPng, new());
@@ -286,7 +286,7 @@ public class QualificationsTests : TestBase
         Assert.DoesNotContain($"/ManageQualifications/Retire/{qualification.Id}", employeeHtml);
         Assert.DoesNotContain($"/ManageQualifications/Enable/{qualification.Id}", employeeHtml);
         Assert.Contains("Generate Watermark and Download", employeeHtml);
-        await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/ManageQualifications");
+        await SetCultureAsync("zh-CN", "/ManageQualifications");
         var chineseManage = await Http.GetAsync("/ManageQualifications");
         Assert.Contains("停止使用", WebUtility.HtmlDecode(await chineseManage.Content.ReadAsStringAsync()));
         var chineseEmployee = await Http.GetAsync("/Qualifications");
@@ -376,7 +376,7 @@ public class QualificationsTests : TestBase
         Assert.Contains("All Download Records", PageBody(await records.Content.ReadAsStringAsync()));
         foreach (var oldUrl in new[] { "/Qualifications/Manage", "/Qualifications/Create", "/Qualifications/Detect" })
             Assert.AreEqual(HttpStatusCode.NotFound, (await Http.GetAsync(oldUrl)).StatusCode);
-        await Http.GetAsync("/Culture/Set?culture=zh-CN&returnUrl=/ManageQualifications");
+        await SetCultureAsync("zh-CN", "/ManageQualifications");
         foreach (var (url, title) in new[]
         {
             ("/Qualifications", "业务资质"), ("/ManageQualifications", "管理业务资质"),
@@ -424,7 +424,7 @@ public class QualificationsTests : TestBase
     {
         await LoginAsAdmin();
         var qualification = await UploadQualification();
-        await Http.GetAsync($"/Culture/Set?culture={uiCulture}&returnUrl=/Qualifications");
+        await SetCultureAsync(uiCulture, "/Qualifications");
         var applyUrl = $"/Qualifications/Apply/{qualification.Id}";
         var page = await Http.GetAsync(applyUrl);
         var pageHtml = await page.Content.ReadAsStringAsync();
@@ -668,5 +668,15 @@ public class QualificationsTests : TestBase
     {
         Assert.IsTrue(response.StatusCode == HttpStatusCode.Forbidden ||
             response.StatusCode == HttpStatusCode.Found && response.Headers.Location!.OriginalString.Contains("Code403"));
+    }
+
+    private async Task SetCultureAsync(string culture, string returnUrl)
+    {
+        var response = await Http.PostAsync("/Culture/Set", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["culture"] = culture,
+            ["returnUrl"] = returnUrl
+        }));
+        Assert.AreEqual(HttpStatusCode.Found, response.StatusCode);
     }
 }
